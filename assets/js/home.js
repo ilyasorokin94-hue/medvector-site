@@ -602,10 +602,15 @@
     e.preventDefault(); next.click(); next.focus({ preventScroll: true });
   });
 
-  /* карта регионов: когда круг проявления дошёл до краёв, маску снимаем, чтобы огоньки не тянули её за собой в каждом кадре */
-  $$('.g2__frame').forEach(function (f) {
-    f.addEventListener('transitionend', function (e) { if (e.propertyName === '--g2r' && f.parentElement.classList.contains('is-in')) f.classList.add('is-shown'); });
-  });
+  /* планета регионов: её скрипт и картинка суши подгружаются, только когда блок близко к экрану */
+  var globe = document.querySelector('[data-globe]');
+  if (globe) {
+    var gsrc = (document.currentScript || document.querySelector('script[src*="home.js"]') || {}).src || '';
+    var loadGlobe = function () { var sc = document.createElement('script'); sc.src = gsrc.replace(/home\.js.*$/, 'home-globe.js'); sc.async = true; sc.onerror = function () { globe.classList.add('is-flat'); }; document.head.appendChild(sc); };
+    if (!gsrc) globe.classList.add('is-flat');
+    else if (!('IntersectionObserver' in window)) loadGlobe();
+    else { var gio = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { gio.disconnect(); loadGlobe(); } }, { rootMargin: '60% 0px' }); gio.observe(globe); }
+  }
 
 })();
 
