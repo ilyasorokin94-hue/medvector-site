@@ -59,7 +59,6 @@
 /* недельный отчёт на телефоне: строки таблицы столбиком, вбок ничего не уезжает */
 @media (max-width: 640px) {
   #cities ~ #report .rep__kpis div { justify-content: flex-end; }
-  #cities ~ #report .rep__kpis dd { font-size: 27px; }
   #cities ~ #report .rep__scroll { overflow: visible; }
   #cities ~ #report .rep__table { display: block; min-width: 0; white-space: normal; text-align: left; }
   #cities ~ #report .rep__table thead { display: none; }

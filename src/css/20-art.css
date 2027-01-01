@@ -89,6 +89,7 @@
 .rep__notes { display: grid; gap: 8px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 15px; color: var(--ink-2); }
 .rep__notes b { color: var(--ink); font-weight: 500; }
 @media (max-width: 560px) {
-  .rep__kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .rep__kpis { grid-template-columns: auto auto; gap: 16px 28px; }
   .rep__kpis dd { font-size: 32px; }
+  .rep__kpis div:last-child { grid-column: 1 / -1; }
 }

@@ -189,3 +189,8 @@ html:has(.is-obrazec) { scroll-padding-top: calc(var(--hdr) + 64px); }
   .km td { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 48px; font-size: 17px; line-height: 1.1; }
   .km td small { display: block; font-size: 11px; opacity: .8; }
 }
+/* самый узкий телефон: пять колонок с миллионами должны поместиться */
+@media (max-width: 359px) {
+  .kt th, .kt td { padding-left: 3px; font-size: 13px; letter-spacing: -.01em; }
+  .kt thead th { font-size: 11px; }
+}
