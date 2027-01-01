@@ -27,7 +27,7 @@
 <!-- шрифт Geologica, как на главной: только нужные начертания и буквы, кириллица и цифры нужны первому экрану -->
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/geologica-cyrillic-text.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/geologica-latin-text.woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/pages.css?v=4b67fc75">
+<link rel="stylesheet" href="../assets/css/pages.css?v=ca1afee7">
 
 <link rel="preload" as="image" href="../assets/img/pages/med-hero-1000.webp" imagesrcset="../assets/img/pages/med-hero-640.webp 640w, ../assets/img/pages/med-hero-1000.webp 1000w, ../assets/img/pages/med-hero-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
 <!-- блоки появляются по мере прокрутки; если скрипт страницы не загрузился за пять секунд, показываем всё сразу, как без скриптов -->
@@ -266,7 +266,7 @@
 </div>
 
     <div class="loix" data-look="loss-index">
-      <div class="loix__panes">
+      <div class="loix__panes" data-stack>
         <article class="loix__p" data-rv>
           <h3 class="h3 loix__h">Врачи есть, свободные часы тоже</h3>
           <p class="loix__ex">Расписание заполнено наполовину, а&nbsp;откуда должны прийти новые пациенты, непонятно: реклама клиники идёт на&nbsp;все услуги сразу.</p>
@@ -459,7 +459,7 @@
   <p class="sh__note" data-rv style="--d:1">Запуск без подготовки чаще всего и&nbsp;приводит к&nbsp;тому, что бюджет потрачен, а&nbsp;записей нет.</p>
 </div>
 
-    <ol class="stpd" style="--n:4">
+    <ol class="stpd" data-stack style="--n:4">
       <li class="stpd__i" style="--i:0">
         <div class="stpd__card" data-rv="scale">
 <p class="stpd__big">Разбор</p>          <div class="stpd__body">
@@ -722,6 +722,6 @@
 <a href="#start" class="mcta" data-magnetic><span>Разобрать клинику</span></a>
 
 <script src="../assets/js/vendor/lenis.min.js" defer></script>
-<script src="../assets/js/pages.js?v=3d4b0ebd" defer></script>
+<script src="../assets/js/pages.js?v=989bcdbb" defer></script>
 </body>
 </html>
