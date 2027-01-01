@@ -639,6 +639,8 @@
     // карточка выезжает только при смене города, не при открытии страницы
     var onClick = function () { sec.classList.add('v-sw'); setTimeout(function () { place(); count(); }, 0); };
     grid.addEventListener('click', onClick); addEventListener('resize', place); place();
+    // высота строк меняется и без клика: догрузился шрифт, выбранная строка сдвинулась и перенеслась, кейс раскрылся под городом
+    if ('ResizeObserver' in window) { var ro = new ResizeObserver(place); ro.observe(list); qa('.c3__row', list).forEach(function (r) { ro.observe(r); }); }
     seen(one('.c3__view', sec), count, .4);
   }
 
@@ -735,16 +737,28 @@
   var one = function (s, r) { return (r || document).querySelector(s); };
   var stacked = matchMedia('(max-width: 1100px)');
 
-  /* кейсы: на узком экране карточка стоит под списком городов. Если после выбора города её начало ушло под нижний край,
-     плавно подкручиваем страницу, но так, чтобы выбранный город остался на экране */
+  /* кейсы: на узком экране карточка раскрывается прямо под выбранным городом, поэтому длинный список не уводит цифры вниз.
+     Нажатая строка остаётся на месте, хотя прежний кейс над ней закрылся; если карточка не влезла, страница плавно подкручивается */
   var cases = document.getElementById('cases'), view = cases && one('.c3__view', cases);
-  if (view) one('.c3__grid', cases).addEventListener('click', function (e) {
-    var row = e.target.closest('.c3__row'); if (!row || !stacked.matches) return;
-    setTimeout(function () {
-      var v = view.getBoundingClientRect(), r = row.getBoundingClientRect(), need = v.top + Math.min(v.height, 300) - (innerHeight - 16), by = Math.min(need, r.top - 12);
+  if (view) {
+    var grid = one('.c3__grid', cases), was = 0;
+    var dock = function () {
+      var row = one('.c3__row.is-on', cases), to = stacked.matches && row;
+      if (to ? row.nextElementSibling === view : view.parentNode === grid) return;
+      if (to) row.after(view); else grid.appendChild(view);
+      if (MV.line) MV.line.rebuild();
+    };
+    dock(); stacked.addEventListener('change', dock);
+    document.addEventListener('click', function (e) { var r = e.target.closest('#cases .c3__row'); if (r) was = r.getBoundingClientRect().top; }, true);
+    // общий обработчик вкладок стоит на document раньше этого: кейс к этому моменту уже переключён
+    document.addEventListener('click', function (e) {
+      var row = e.target.closest('#cases .c3__row'); if (!row) return;
+      dock(); if (!stacked.matches) return;
+      scrollBy({ top: row.getBoundingClientRect().top - was, behavior: 'instant' });
+      var v = view.getBoundingClientRect(), by = Math.min(v.bottom - innerHeight + 16, row.getBoundingClientRect().top - 56);
       if (by > 4) scrollBy({ top: by, behavior: MV.reduce ? 'auto' : 'smooth' });
-    }, 30);
-  });
+    });
+  }
 
   /* услуги «Стопка» на узком экране: высота нижней панели для её остановки у края экрана (--ph)
      и доля, на которую её закрыла верхняя (--q). Считается, только пока секция на экране */

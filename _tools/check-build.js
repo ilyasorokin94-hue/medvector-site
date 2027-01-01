@@ -83,7 +83,8 @@ for (const f of htmlFiles) {
   const dashes = (text.match(/\s—\s|\s–\s/g) || []).length;
   if (dashes) notes.push(`${rel}: тире в тексте: ${dashes}`);
 
-  if (rel.endsWith('/index.html')) pages.push(rel.replace(/index\.html$/, ''));
+  // образцы кейсов с условными цифрами в карту сайта не входят (см. _tools/check-kejsy.js)
+  if (rel.endsWith('/index.html') && !/<body class="[^"]*\bis-obrazec\b/.test(html)) pages.push(rel.replace(/index\.html$/, ''));
 }
 
 // стили: url() внутри css

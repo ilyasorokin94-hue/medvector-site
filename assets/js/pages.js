@@ -298,16 +298,69 @@
     $('[data-reset]', bar).addEventListener('click', function () { try { localStorage.removeItem(key); } catch (e) {} location.reload(); });
   };
 
+  /* ---------- карточки стопкой на телефоне: список с data-stack ---------- */
+  var stacks = function () {
+    var lists = $$('[data-stack]'), narrow = matchMedia('(max-width: 760px)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+    if (!lists.length) return;
+    var gapTop = 12, step = 10, w = 0, h = 0;
+    var fit = function () {
+      w = root.clientWidth; h = innerHeight;
+      var hh = hdr ? hdr.offsetHeight : 0;
+      var low = mcta && mcta.offsetHeight ? mcta.offsetHeight + (parseFloat(getComputedStyle(mcta).bottom) || 0) + 12 : 16;
+      lists.forEach(function (list) {
+        var items = [].slice.call(list.children), n = items.length;
+        list.classList.remove('is-stack');
+        if (!narrow.matches || calm.matches || n < 3 || n > 6) return;
+        var x = items[0].offsetLeft, tall = 0;
+        if (items.some(function (el) { tall = Math.max(tall, el.offsetHeight); return el.offsetLeft !== x; })) return;
+        if (!tall || hh + gapTop + (n - 1) * step + tall > h - low) return;
+        items.forEach(function (el, i) { el.style.setProperty('--k', i); });
+        list.classList.add('is-stack');
+      });
+    };
+    fit();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    addEventListener('load', fit);
+    // адресная строка телефона меняет высоту на ходу: из-за неё стопку не пересчитываем
+    addEventListener('resize', function () { if (root.clientWidth !== w || Math.abs(innerHeight - h) > 120) fit(); });
+    [narrow, calm].forEach(function (m) { m.addEventListener('change', fit); });
+    // переход с клавиатуры: прокручиваем туда, где карточка с этой ссылкой лежит сверху и открыта
+    document.addEventListener('focusin', function (e) {
+      var list = e.target.closest('.is-stack'); if (!list || !e.target.matches(':focus-visible')) return;
+      requestAnimationFrame(function () {
+        var items = [].slice.call(list.children), i = items.findIndex(function (el) { return el.contains(e.target); });
+        var y = list.getBoundingClientRect().top + scrollY + i * (items[0].offsetHeight + (parseFloat(getComputedStyle(list).rowGap) || 0));
+        scrollTo({ top: y - (hdr ? hdr.offsetHeight : 0) - gapTop - i * step, behavior: 'instant' });
+      });
+    });
+  };
+
   /* ---------- запуск ---------- */
   var boot = function () {
     pickUI();
     tocSpy();
     mount(document);
+    stacks();
     onHeader();
     requestAnimationFrame(loop);
   };
   MV.boot = boot;
 })();
+
+// раздел кейсов: фильтр по каналу и сроку
+MV.looks['kejs-list'] = function (el) {
+  var btns = [].slice.call(el.querySelectorAll('.kfl button'));
+  var items = [].slice.call(el.querySelectorAll('.kl__i'));
+  el.querySelector('.kfl').addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    items.forEach(function (i) {
+      i.hidden = i.dataset.t.split(' ').indexOf(b.dataset.f) < 0;
+      if (!i.hidden) i.classList.add('is-in');
+    });
+  });
+};
 
 /* потери «Указатель»: на широком экране строит слева список проблем, справа показывает разбор выбранной */
 MV.looks['loss-index'] = function (el) {

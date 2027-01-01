@@ -147,6 +147,14 @@ module.exports = function (cfg) {
   cfg.addFilter('json', v => JSON.stringify(v));
   cfg.addFilter('pad2', n => String(n).padStart(2, '0'));
 
+  // кейсы: исходные числа в src/_data/kejsy.json, цены, итоги и доли считает _tools/kejsy-calc.js
+  cfg.addGlobalData('kejsyCalc', () => {
+    delete require.cache[require.resolve('./_tools/kejsy-calc.js')];
+    return require('./_tools/kejsy-calc.js').calc(readJSON('kejsy.json'));
+  });
+
+  cfg.addFilter('n', v => require('./_tools/kejsy-calc.js').fmt(v));
+  cfg.addFilter('mln', v => (v / 1e6).toFixed(2).replace('.', ','));
   cfg.addGlobalData('pick', PICK);
   cfg.addNunjucksGlobal('PICK', PICK);
   // точку в конце заголовка секции не показываем: на главной заголовки без точек

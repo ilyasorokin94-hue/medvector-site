@@ -381,7 +381,15 @@ main { position: relative; display: block; }
 .js [data-rv] .ba__r i { transform: scaleX(0); transition: transform 1.2s var(--ease) .35s; }
 .js .is-in .ba__r i { transform: none; }
 /* ---------- 3. кейсы ---------- */
-.c__stub { margin-top: 26px; }
+.c3__more { margin-top: 24px; }
+.c3__tag { width: fit-content; margin-bottom: 16px; padding: 6px 11px; border-radius: 7px; background: #dceffa; font-size: 14px; line-height: 1.25; color: var(--ink); }
+/* пометка едет под шапкой, пока на экране блок с цифрами */
+@media (max-width: 374px) {
+  #cases .cnums { grid-template-columns: auto auto; }
+  #cases .cnums li:last-child { grid-column: 1 / -1; }
+}
+.c3__tag--hold { position: sticky; z-index: 4; top: calc(var(--hdr) + 8px); box-shadow: 0 0 0 4px var(--paper); }
+.hdr.is-hidden ~ main .c3__tag--hold { top: 8px; }
 /* 3.3 «Указатель» */
 .c3__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px clamp(24px, 4vw, 72px); align-items: start; }
 .c3__list { border-top: 1px solid var(--ink); }
@@ -400,6 +408,13 @@ main { position: relative; display: block; }
 @media (max-width: 1100px) {
   .c3__grid { grid-template-columns: 1fr; }
   .c3__view { position: static; }
+  #cases { overflow-anchor: none; }
+  .c3__list .c3__view { position: relative; top: 0; z-index: 1; margin: 14px 0 20px; }
+}
+/* десять строк на компьютере: города мельче, чтобы список и карточка помещались рядом */
+@media (min-width: 1101px) {
+  .c3__row { padding: clamp(12px, 1.15vw, 18px) 0; }
+  .c3__row b { font-size: calc(clamp(28px, 2.9vw, 44px) * var(--h-k)); }
 }
 @media (max-width: 860px) {
   .cnums { gap: 14px 22px; }

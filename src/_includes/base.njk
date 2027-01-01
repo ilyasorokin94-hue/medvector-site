@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 {% block base %}{% endblock %}
-{# весь сайт закрыт от поиска, пока в src/_data/site.json стоит "closed": true; служебную страницу закрывает поле noindex #}
-{% if site.closed or noindex %}
+{# весь сайт закрыт от поиска, пока в src/_data/site.json стоит "closed": true; служебную страницу закрывает поле noindex, образец кейса с условными цифрами — поле sample: эти запреты остаются и после запуска #}
+{% if site.closed or noindex or sample %}
 <meta name="robots" content="noindex, nofollow">
 {% endif %}
 <title>{{ title }}</title>

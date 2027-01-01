@@ -64,7 +64,7 @@
 <section{{ c.attrs(s, 'lk-steps-deck') }}>
   <div class="wrap">
     {{ c.head(s) }}
-    <ol class="stpd" style="--n:{{ s.items.length }}">
+    <ol class="stpd" data-stack style="--n:{{ s.items.length }}">
 {% for r in s.items %}
       <li class="stpd__i{% if loop.last %} stpd__i--end{% endif %}" style="--i:{{ loop.index0 }}">
         <div class="stpd__card{% if r[3] %} stpd__card--out{% endif %}" data-rv="scale">

@@ -260,6 +260,18 @@
 .solo .ph__h { margin-top: 0; }
 .h1--page { max-width: 14em; font-family: var(--disp); font-weight: var(--h-w); font-size: calc(clamp(38px, 5.4vw, 88px) * var(--h-k)); line-height: calc(var(--h-lh) + .02); letter-spacing: var(--h-ls); text-wrap: balance; }
 
+/* карточки стопкой на телефоне: список с data-stack, класс ставит скрипт основы, когда каждая карточка целиком
+   помещается между шапкой и нижней кнопкой. Высота у карточек одна, чтобы нижняя не выглядывала из-под верхней */
+@media (max-width: 760px) {
+  [data-stack].is-stack { grid-auto-rows: 1fr; gap: 16px; }
+  [data-stack].is-stack > * { position: sticky; top: calc(var(--hdr) + 12px + var(--k, 0) * 10px); box-shadow: 0 -1px 0 var(--line), 0 -10px 18px -16px rgba(0, 15, 64, .3); }
+  [data-stack].is-stack > :first-child { box-shadow: none; }
+  .sec--dark [data-stack].is-stack > * { background: var(--ink); }
+  .stpd.is-stack > .stpd__i { display: grid; border-radius: var(--r); }
+  .stpd.is-stack .stpd__card { align-content: start; box-shadow: none; }
+  .loix__panes.is-stack > .loix__p { grid-template-rows: auto 1fr auto; }
+}
+
 /* ---------- печать: статьи и документы читаются на бумаге ---------- */
 @media print {
   .pg main { padding-top: 0; }

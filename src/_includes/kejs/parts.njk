@@ -1,0 +1,95 @@
+{# Части кейса: пометка образца, «было и стало», столбики по месяцам, таблицы, места в Картах, карточка кейса.
+   Все числа приходят готовыми из _tools/kejsy-calc.js. У каждого блока с цифрами стоит data-nums и пометка: это проверяет _tools/check-kejsy.js. #}
+
+{% macro tag(k, label) %}{% if k.sample %}<span class="obt">{{ label }}</span>{% endif %}{% endmacro %}
+
+{# полоса под шапкой: видна на любом месте страницы #}
+{% macro strip(label, more) %}
+<p class="obr"><b>{{ label }}</b>{% if more %} <span>{{ more | t | safe }}</span>{% endif %}</p>
+{% endmacro %}
+
+{# «Было и стало»: одна величина, две полоски #}
+{% macro compare(k, label) %}
+<div class="kb dark" data-nums data-rv style="--d:2">
+  <p class="kb__top"><b>Было и стало</b>{{ tag(k, label) }}</p>
+{% for r in k.compare.rows %}
+  <div class="kb__i">
+    <p class="kb__l">{{ r.name }}</p>
+    <p class="kb__r"><small>{{ k.compare.la | t | safe }}</small><i style="--w:{{ r.wa }}%"></i><b>{{ r.a }}</b></p>
+    <p class="kb__r kb__r--now"><small>{{ k.compare.lb | t | safe }}</small><i style="--w:{{ r.wb }}%"></i><b>{{ r.b }}</b></p>
+  </div>
+{% endfor %}
+</div>
+{% endmacro %}
+
+{# столбики: один показатель, одна шкала; число стоит над столбиком #}
+{% macro chart(c) %}
+<figure class="kc{% if c.bars.length > 7 %} kc--many{% endif %}">
+  <figcaption>{{ c.title }}</figcaption>
+  <ol class="kc__b">
+{% for b in c.bars %}
+    <li class="{% if b.last %}is-last{% endif %}{% if b.edge %} is-edge{% endif %}" title="{{ b.l }}: {{ b.t }}"><span class="kc__v">{{ b.t }}</span><i style="--hn:{{ b.h / 100 }}"></i><small>{{ b.m }}</small></li>
+{% endfor %}
+  </ol>
+</figure>
+{% endmacro %}
+
+{# таблица мест в Картах #}
+{% macro places(k, label) %}
+<div class="km" data-nums data-rv="fade">
+  <div class="km__top">
+    <ul class="km__key"><li class="km--a">с 1 по 3 место</li><li class="km--b">с 4 по 10</li><li class="km--c">с 11 по 20</li><li class="km--d">ниже 20</li></ul>
+    {{ tag(k, label) }}
+  </div>
+  <table>
+    <caption class="sr">Место карточки в Яндекс Картах по запросам: старт и шесть месяцев</caption>
+    <thead><tr><th scope="col">Запрос</th>{% for p in k.points %}<th scope="col">{{ p if loop.first else p + ' мес.' }}</th>{% endfor %}</tr></thead>
+{% for g in k.places %}
+    <tbody>
+      <tr class="km__g"><th scope="rowgroup" colspan="{{ k.points.length + 1 }}"><b>{{ g.name }}</b> <span>{{ g.about | t | safe }}</span></th></tr>
+{% for r in g.rows %}
+      <tr><th scope="row">{{ r.q }}</th>{% for c in r.cells %}<td class="km--{{ c.s }}"><small>{{ 'старт' if loop.first else loop.index0 }}</small>{{ c.v }}</td>{% endfor %}</tr>
+{% endfor %}
+    </tbody>
+{% endfor %}
+  </table>
+</div>
+{% endmacro %}
+
+{# карточка кейса в разделе и в «Других кейсах»: big — на всю ширину, с графиком или местами в Картах #}
+{% macro card(k, label, big) %}
+<li class="kl__i{% if big %} kl__i--big{% endif %}" data-nums{% if not k.sample %}="real"{% endif %} data-t="all {{ k.channel }} {{ k.span }}" data-rv>
+  <div class="kl__main">
+    <p class="kl__top"><span>{{ k.channelName }}, {{ k.term[1] | t | safe }}</span>{{ tag(k, label) }}</p>
+    <h3 class="kl__h"><a href="{{ k.url }}">{{ k.city }}<small>{{ k.service | t | safe }}</small></a></h3>
+    <p class="kl__res">{{ k.result | t | safe }}</p>
+    <dl class="kl__n">
+{% if k.channel == 'maps' %}
+      <div><dt>звонков в месяц</dt><dd>{{ k.last.calls }}</dd></div>
+      <div><dt>маршрутов в месяц</dt><dd>{{ k.last.routes }}</dd></div>
+      <div><dt>запросов в первой тройке</dt><dd>{{ k.e.top3 }} из {{ k.e.all }}</dd></div>
+      <div><dt>запросов в первой десятке</dt><dd>{{ k.e.top10 }} из {{ k.e.all }}</dd></div>
+{% else %}
+{% for f in k.facts %}
+      <div><dt>{{ f[1] }}</dt><dd>{{ f[0] }}</dd></div>
+{% endfor %}
+{% endif %}
+    </dl>
+    <span class="kl__go link" aria-hidden="true">Открыть кейс</span>
+  </div>
+{% if big %}
+  <div class="kl__pic" aria-hidden="true">
+{% if k.channel == 'maps' %}
+    <p class="kl__cap">Место карточки: старт и шестой месяц</p>
+    <ul class="kl__pl">
+{% for g in k.places %}{% for r in g.rows %}{% if loop.index0 < 2 %}
+      <li><span>{{ r.q }}</span><i class="km--{{ r.cells[0].s }}">{{ r.from }}</i><i class="km--{{ r.cells[r.cells.length - 1].s }}">{{ r.to }}</i></li>
+{% endif %}{% endfor %}{% endfor %}
+    </ul>
+{% else %}
+    {{ chart({ title: 'Заявки по месяцам', bars: k.mini }, '-й месяц') }}
+{% endif %}
+  </div>
+{% endif %}
+</li>
+{% endmacro %}

@@ -48,6 +48,8 @@ const PAGES = [
   { url: '/blog/socseti-stomatologii/', form: true },
   { url: '/blog/ekonomika-stomatologii/', form: true },
   { url: '/kejsy/', form: true },
+  { url: '/kejsy/ekaterinburg-all-on-4/', form: true },
+  { url: '/kejsy/yandex-karty-samara/', form: true },
   { url: '/kontakty/', form: true },
   { url: '/politika/' },
   { url: '/soglasie/' },
@@ -243,10 +245,10 @@ const plain = s => s.replace(/\s+/g, ' ').replace(/ /g, ' ').trim();
     log('Интерактив', 'планета: названия в небе сменяются сами, высота блока не прыгает, заголовок, кнопка и форма от города не зависят', (g1.flat || (!!g1.name && !!g2.name && g1.name !== g2.name)) && g1.h === g2.h && await page.evaluate(() => /в\s+любом\s+городе/.test(document.querySelector('#geo h2').textContent) && document.querySelector('#geo .gv1__go').textContent.trim() === 'Разобрать клинику' && !((document.querySelector('#start form [name=city]') || {}).value)));
     log('Интерактив', 'на странице нет тире и точек между словами', await page.evaluate(() => { const dash = e => ['::before', '::after'].some(w => { const b = getComputedStyle(e, w); return b.content === '""' && parseFloat(b.width) >= 4 && parseFloat(b.height) <= 4 && b.position !== 'absolute'; }) || (() => { const b = getComputedStyle(e, '::before'); return b.content === '""' && b.position === 'absolute' && parseFloat(b.width) < 40 && parseFloat(b.height) <= 3; })(); return !/[\u2014\u2013\u2022\u00b7]/.test(document.querySelector('main').innerText) && ![...document.querySelectorAll('main .label, main li, .ctag span, .c3__row')].some(dash); }));
     await page.evaluate(() => document.getElementById('cases').scrollIntoView()); await page.waitForTimeout(500);
-    await page.click('#cases [data-tab="d"]'); await page.waitForTimeout(300);
-    log('Интерактив', 'указатель кейсов переключается', await page.evaluate(() => !document.querySelector('#cases [data-pane="d"]').hidden && document.querySelector('#cases [data-pane="a"]').hidden && document.querySelector('#cases [data-tab="d"]').getAttribute('aria-selected') === 'true'));
+    await page.click('#cases [data-tab="j"]'); await page.waitForTimeout(300);
+    log('Интерактив', 'указатель кейсов переключается', await page.evaluate(() => !document.querySelector('#cases [data-pane="j"]').hidden && document.querySelector('#cases [data-pane="a"]').hidden && document.querySelector('#cases [data-tab="j"]').getAttribute('aria-selected') === 'true'));
     // цифры набегают по кадрам: ждём значения, а не паузу
-    log('Интерактив', 'кейсы: подсветка стоит на выбранном городе, цифры набежали до своих значений', await stal(page, () => { const m = document.querySelector('#cases .c3__mark'), r = document.querySelector('#cases .c3__row.is-on'); if (!m || !r) return false; const a = m.getBoundingClientRect(), b = r.getBoundingClientRect(); return Math.abs(a.top - b.top) < 3 && Math.abs(a.height - b.height) < 3 && /в\s2,7\sраза/.test(document.querySelector('#cases [data-pane="d"] .c3__big').textContent) && document.querySelector('#cases [data-pane="d"] .ba__r--now b').textContent === '131'; }));
+    log('Интерактив', 'кейсы: подсветка стоит на выбранном городе, цифры набежали до своих значений', await stal(page, () => { const m = document.querySelector('#cases .c3__mark'), r = document.querySelector('#cases .c3__row.is-on'); if (!m || !r) return false; const a = m.getBoundingClientRect(), b = r.getBoundingClientRect(); return Math.abs(a.top - b.top) < 3 && Math.abs(a.height - b.height) < 3 && /в\s2,7\sраза/.test(document.querySelector('#cases [data-pane="j"] .c3__big').textContent) && document.querySelector('#cases [data-pane="j"] .ba__r--now b').textContent === '131'; }));
     await page.evaluate(() => { const p = document.querySelectorAll('#services .s1__p')[1]; scrollTo(0, p.getBoundingClientRect().top + scrollY - 300); });
     log('Интерактив', 'услуги: вторая панель наезжает на первую', await stal(page, () => { const [a, b] = document.querySelectorAll('#services .s1__p'), ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); return rb.top < ra.bottom - 40 && +a.style.getPropertyValue('--q') > 0.1; }));
     await page.evaluate(() => document.querySelector('#sites .w5__wall').scrollIntoView({ block: 'center' }));

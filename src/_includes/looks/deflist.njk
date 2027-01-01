@@ -85,7 +85,7 @@
 <section class="sec sec--dark dark lk-deflist-panels"{% if s.id %} id="{{ s.id }}"{% endif %} data-sec="{{ s.type }}">
   <div class="wrap">
     {{ c.head(s) }}
-    <ul class="dp">
+    <ul class="dp" data-stack>
 {% for r in s.items %}
       <li class="dp__i" data-rv style="--d: {{ loop.index0 % 2 }}">
         <h3 class="dp__h">{{ r[0] | t | safe }}</h3>
