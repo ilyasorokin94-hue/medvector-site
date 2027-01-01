@@ -40,14 +40,17 @@ const href = key => {
 const esc = s => String(s).replace(/&(?!(?:[a-z]+|#\d+);)/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const glue = s => s
   .replace(/(\d) (?=\d{3}(?!\d))/g, '$1&nbsp;')
-  .replace(/(\d) (₽|%|рабоч|дн|мес|недел|минут|час|страниц|счёт|счета|этап|оффер|клиник|лет|год)/g, '$1&nbsp;$2')
+  .replace(/(\d) (₽|%|м²|рабоч|дн|мес|недел|минут|секунд|час|страниц|счёт|счета|этап|оффер|клиник|лет|год|млн|млрд|тыс|январ|феврал|март|апрел|ма[йя]|июн|июл|август|сентябр|октябр|ноябр|декабр)/g, '$1&nbsp;$2')
+  .replace(/(\d) кв\. м(?![а-яё])/g, '$1&nbsp;кв.&nbsp;м')
+  // «часть 7», «статьи 24», «пункт 5», «№ 852» не расходятся по строкам
+  .replace(/((?:^|[\s(«>;])(?:[Чч]аст[а-яё]+|[Сс]тать[а-яё]+|[Пп]ункт[а-яё]*|[Пп]риложени[а-яё]+|[Шш]аг[а-яё]*|№)) (?=\d)/g, '$1&nbsp;')
   // частицы «ли», «же», «бы» держатся за предыдущее слово, остальные короткие слова за следующее
   .replace(/ (ли|же|бы|б|ж)(?=[\s,.!?:;»)]|$)/g, '&nbsp;$1')
-  .replace(/(?<=^|[\s(«"„>;])(?!(?:ли|же|бы|б|ж) )([А-Яа-яЁё]{1,2}) (?=\S)/g, '$1&nbsp;')
+  .replace(/(?<=^|[\s(«"„>;])(?!(?:ли|же|бы|б|ж) )([А-Яа-яЁё]{1,2}|[Дд]ля|[Бб]ез|[Пп]од|[Нн]ад|[Пп]ри|[Пп]ро) (?=\S)/g, '$1&nbsp;')
   .replace(/ (—|–) /g, '&nbsp;$1 ');
-// «All-on-4», «чего-то», «какой-нибудь» не рвутся на дефисе
+// «All-on-4», «Санкт-Петербург», «чего-то», «какой-нибудь» не рвутся на дефисе
 // **так** в тексте страницы выделяет слова полужирным, *так* курсивом с засечками (акцент в заголовке)
-const typo = s => (s == null ? '' : glue(esc(s)).replace(/All-on-\d|[А-Яа-яЁё]+-(?:то|либо|нибудь|таки)(?![А-Яа-яЁё])/g, '<span class="nw">$&</span>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<em>$1</em>'));
+const typo = s => (s == null ? '' : glue(esc(s)).replace(/All-on-\d|Санкт-Петербург[а-яё]*|[А-Яа-яЁё]+-(?:то|либо|нибудь|таки)(?![А-Яа-яЁё])/g, '<span class="nw">$&</span>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<em>$1</em>'));
 // Тот же текст без разметки: для JSON-LD и атрибутов.
 const plain = s => String(s == null ? '' : s).replace(/<[^>]+>/g, '').replace(/\*/g, '').replace(/&nbsp;/g, ' ').replace(/ /g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 
@@ -124,6 +127,8 @@ module.exports = function (cfg) {
   cfg.addNunjucksGlobal('jsonld', jsonld);
   cfg.addFilter('t', typo);
   cfg.addFilter('plain', plain);
+  // вопросы с полем draft ждут подтверждения: видны только в показе (MV_DRAFT=1), на сайт и в разметку не попадают
+  cfg.addFilter('ready', list => (list || []).filter(f => !f.draft || process.env.MV_DRAFT));
   cfg.addFilter('h2ids', c => h2split(c).out);
   cfg.addFilter('h2list', c => h2split(c).items);
   // таблицы статей: у каждой ячейки подпись её колонки (data-label), на телефоне строка таблицы становится карточкой
@@ -142,6 +147,14 @@ module.exports = function (cfg) {
   cfg.addFilter('json', v => JSON.stringify(v));
   cfg.addFilter('pad2', n => String(n).padStart(2, '0'));
 
+  // кейсы: исходные числа в src/_data/kejsy.json, цены, итоги и доли считает _tools/kejsy-calc.js
+  cfg.addGlobalData('kejsyCalc', () => {
+    delete require.cache[require.resolve('./_tools/kejsy-calc.js')];
+    return require('./_tools/kejsy-calc.js').calc(readJSON('kejsy.json'));
+  });
+
+  cfg.addFilter('n', v => require('./_tools/kejsy-calc.js').fmt(v));
+  cfg.addFilter('mln', v => (v / 1e6).toFixed(2).replace('.', ','));
   cfg.addGlobalData('pick', PICK);
   cfg.addNunjucksGlobal('PICK', PICK);
   // точку в конце заголовка секции не показываем: на главной заголовки без точек
@@ -185,14 +198,22 @@ module.exports = function (cfg) {
     const crypto = require('node:crypto');
     const ver = s => crypto.createHash('sha1').update(s).digest('hex').slice(0, 8);
     const cssV = ver(out), jsV = ver(js);
+    // у главной свои файлы, их правят руками: отпечаток считаем по тому, что лежит в assets
+    const own = ['css/home.css', 'js/home.js'].map(f => [f, path.join(__dirname, 'assets', f)]).filter(([, p]) => fs.existsSync(p)).map(([f, p]) => [f, ver(fs.readFileSync(p, 'utf8'))]);
     for (const r of results || []) {
       if (!r.outputPath || !String(r.outputPath).endsWith('.html') || !fs.existsSync(r.outputPath)) continue;
       const html = fs.readFileSync(r.outputPath, 'utf8');
-      const next = html.replace(/assets\/css\/pages\.css(\?v=\w+)?"/g, `assets/css/pages.css?v=${cssV}"`).replace(/assets\/js\/pages\.js(\?v=\w+)?"/g, `assets/js/pages.js?v=${jsV}"`);
+      let next = html.replace(/assets\/css\/pages\.css(\?v=\w+)?"/g, `assets/css/pages.css?v=${cssV}"`).replace(/assets\/js\/pages\.js(\?v=\w+)?"/g, `assets/js/pages.js?v=${jsV}"`);
+      for (const [f, v] of own) next = next.replace(new RegExp(`assets/${f.replace('.', '\\.')}(\\?v=\\w+)?"`, 'g'), `assets/${f}?v=${v}"`);
       if (next !== html) fs.writeFileSync(r.outputPath, next);
     }
   });
 
+
+  // заметки для себя (<!-- … -->) остаются в исходниках, в готовую страницу не попадают
+  cfg.addTransform('no-comments', function (content) {
+    return (this.page.outputPath || '').endsWith('.html') ? content.replace(/[ \t]*<!--(?!\[if)[\s\S]*?-->[ \t]*\n?/g, '') : content;
+  });
 
   cfg.addTransform('relative-urls', function (content) {
     if (!(this.page.outputPath || '').endsWith('.html')) return content;
@@ -204,10 +225,10 @@ module.exports = function (cfg) {
       .replace(/\b(srcset|imagesrcset)="([^"]*)"/g, (m, a, list) => `${a}="${list.split(',').map(c => { const s = c.trim(); return s.startsWith('/') && !s.startsWith('//') ? relative(s.split(/\s+/)[0], depth) + s.slice(s.split(/\s+/)[0].length) : s; }).join(', ')}"`);
   });
 
-  // Главная собрана из готовой разметки секций (src/_includes/home), статьи блога написаны готовым HTML: фильтр t к ним не применяется.
+  // Главная собрана из готовой разметки секций (src/_includes/home), статьи блога, политика и согласие написаны готовым HTML: фильтр t к ним не применяется.
   // Поэтому неразрывные пробелы расставляются по готовой странице: только в тексте между тегами внутри <main>.
   cfg.addTransform('home-typography', function (content) {
-    if (!(this.page.url === '/' || (this.page.url || '').startsWith('/blog/')) || !(this.page.outputPath || '').endsWith('.html')) return content;
+    if (!/^\/($|blog\/|politika\/|soglasie\/)/.test(this.page.url || '') || !(this.page.outputPath || '').endsWith('.html')) return content;
     const a = content.indexOf('<main'), b = content.indexOf('</main>');
     if (a < 0 || b < 0) return content;
     return content.slice(0, a) + content.slice(a, b).replace(/>([^<>]*[А-Яа-яЁё\d][^<>]*)</g, (m, text) => '>' + glue(text) + '<') + content.slice(b);

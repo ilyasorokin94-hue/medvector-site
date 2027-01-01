@@ -7,130 +7,140 @@
       "h": 1067
     }
   },
-  "/blog/": {
-    "hero": {
-      "src": "/assets/img/pages/blog-hero",
-      "alt": "Руки врача делают заметки в блокноте у окна",
-      "h": 1067
-    }
-  },
   "/blog/akcii-dlya-stomatologii/": {
     "cover": {
-      "src": "/assets/img/pages/blog-akcii",
-      "alt": "Пациентка берёт открытку из конверта на стойке клиники",
-      "h": 1067
+      "src": "/assets/img/pages/statya-akcii",
+      "alt": "Фарфоровый зуб, перевязанный голубой лентой, с пустой биркой",
+      "h": 1067,
+      "og": "/assets/img/og/statya-akcii.jpg"
     }
   },
   "/blog/brend-i-vyveska-stomatologii/": {
     "cover": {
-      "src": "/assets/img/pages/blog-brend",
-      "alt": "Макет фасада клиники с пустой вывеской и образцы цветов",
-      "h": 833
+      "src": "/assets/img/pages/statya-brend",
+      "alt": "Макет фасада клиники с пустой вывеской и веер образцов цвета",
+      "h": 1067,
+      "og": "/assets/img/og/statya-brend.jpg"
     }
   },
   "/blog/crm-dlya-stomatologii/": {
     "cover": {
-      "src": "/assets/img/pages/blog-crm",
-      "alt": "Администратор работает за ноутбуком на стойке клиники",
-      "h": 1067
+      "src": "/assets/img/pages/statya-crm",
+      "alt": "Три стеклянные колонки с карточками заявок, на последней зуб",
+      "h": 1067,
+      "og": "/assets/img/og/statya-crm.jpg"
     }
   },
   "/blog/ekonomika-stomatologii/": {
     "cover": {
-      "src": "/assets/img/pages/blog-ekonomika",
-      "alt": "Медсестра протирает кресло в кабинете в конце рабочего дня",
-      "h": 1067
+      "src": "/assets/img/pages/statya-ekonomika",
+      "alt": "Четыре растущие стопки фарфоровых монет, на последней зуб",
+      "h": 1067,
+      "og": "/assets/img/og/statya-ekonomika.jpg"
     }
   },
   "/blog/kak-otkryt-stomatologiyu/": {
     "cover": {
-      "src": "/assets/img/pages/blog-otkryt",
-      "alt": "Новый кабинет стоматологии после ремонта, кресло ещё в плёнке",
-      "h": 1067
+      "src": "/assets/img/pages/statya-otkryt",
+      "alt": "Большой ключ с головкой в виде зуба и замочная скважина",
+      "h": 1067,
+      "og": "/assets/img/og/statya-otkryt.jpg"
     }
   },
   "/blog/kak-otvechat-na-otzyvy-pacientov/": {
     "cover": {
-      "src": "/assets/img/pages/blog-otzyvy",
-      "alt": "Сотрудница клиники пишет ответ в телефоне",
-      "h": 1067
+      "src": "/assets/img/pages/statya-otzyvy",
+      "alt": "Отзыв с пятью звёздами и ответ клиники с галочкой, два облака сообщений",
+      "h": 1067,
+      "og": "/assets/img/og/statya-otzyvy.jpg"
     }
   },
   "/blog/kak-privlech-pacientov-v-stomatologiyu/": {
     "cover": {
-      "src": "/assets/img/pages/blog-privlech",
-      "alt": "Пациенты ждут приёма в холле стоматологии",
-      "h": 917
+      "src": "/assets/img/pages/statya-privlech",
+      "alt": "Пять ступеней ведут к фарфоровому зубу, по ним лежит дорожка из стекла",
+      "h": 1067,
+      "og": "/assets/img/og/statya-privlech.jpg"
     }
   },
   "/blog/nazvanie-dlya-stomatologii/": {
     "cover": {
-      "src": "/assets/img/pages/blog-nazvanie",
-      "alt": "Пустые карточки с набросками на столе",
-      "h": 1067
+      "src": "/assets/img/pages/statya-nazvanie",
+      "alt": "Ряд пустых фарфоровых плиток для букв, на одной рельеф зуба",
+      "h": 1067,
+      "og": "/assets/img/og/statya-nazvanie.jpg"
     }
   },
   "/blog/prodazhi-v-stomatologii/": {
     "cover": {
-      "src": "/assets/img/pages/blog-prodazhi",
-      "alt": "Врач объясняет пациенту план лечения на модели челюсти",
-      "h": 1067
+      "src": "/assets/img/pages/statya-prodazhi",
+      "alt": "Модель челюсти с одним голубым зубом и план лечения на планшете",
+      "h": 1067,
+      "og": "/assets/img/og/statya-prodazhi.jpg"
     }
   },
   "/blog/reklama-stomatologii/": {
     "cover": {
-      "src": "/assets/img/pages/blog-reklama",
-      "alt": "Женщина с телефоном на эскалаторе метро",
-      "h": 901
+      "src": "/assets/img/pages/statya-reklama",
+      "alt": "Рекламный щит из голубого стекла с фарфоровым зубом, рядом мегафон",
+      "h": 1067,
+      "og": "/assets/img/og/statya-reklama.jpg"
     }
   },
   "/blog/skripty-administratora-stomatologii/": {
     "cover": {
-      "src": "/assets/img/pages/blog-skripty",
-      "alt": "Администраторы клиники у стойки регистрации, одна говорит по телефону",
-      "h": 1067
+      "src": "/assets/img/pages/statya-skripty",
+      "alt": "Фарфоровый телефон, за ним карточки с репликами",
+      "h": 1067,
+      "og": "/assets/img/og/statya-skripty.jpg"
     }
   },
   "/blog/socseti-stomatologii/": {
     "cover": {
-      "src": "/assets/img/pages/blog-socseti",
-      "alt": "Врач записывает видео на телефон, коллега проверяет кадр",
-      "h": 1067
+      "src": "/assets/img/pages/statya-socseti",
+      "alt": "Телефон на штативе снимает фарфоровый зуб в кольце света",
+      "h": 1067,
+      "og": "/assets/img/og/statya-socseti.jpg"
     }
   },
   "/blog/trebovaniya-k-sajtu-medorganizacii/": {
     "cover": {
-      "src": "/assets/img/pages/blog-trebovaniya",
-      "alt": "Папка с чистыми листами и очки рядом с закрытым ноутбуком",
-      "h": 1067
+      "src": "/assets/img/pages/statya-trebovaniya",
+      "alt": "Окно сайта из стекла со списком проверки, рядом фарфоровый зуб",
+      "h": 1067,
+      "og": "/assets/img/og/statya-trebovaniya.jpg"
     }
   },
   "/blog/utp-stomatologii/": {
     "cover": {
-      "src": "/assets/img/pages/blog-utp",
-      "alt": "Синяя зубная щётка среди белых в стаканах на полке",
-      "h": 1067
+      "src": "/assets/img/pages/statya-utp",
+      "alt": "Пять стаканов с зубными щётками, одна щётка синяя, остальные белые",
+      "h": 1067,
+      "og": "/assets/img/og/statya-utp.jpg"
     }
   },
   "/blog/voronka-i-pokazateli-kliniki/": {
     "cover": {
-      "src": "/assets/img/pages/blog-voronka",
-      "alt": "Пациентка идёт из зоны ожидания в кабинет, медсестра открывает дверь",
-      "h": 1067
+      "src": "/assets/img/pages/statya-voronka",
+      "alt": "Стеклянная воронка с белыми шариками, под ней фарфоровый зуб",
+      "h": 1067,
+      "og": "/assets/img/og/statya-voronka.jpg"
     }
   },
   "/blog/yandex-biznes-dlya-kliniki/": {
     "cover": {
-      "src": "/assets/img/pages/blog-yabiznes",
-      "alt": "Мужчина с телефоном у входа в клинику вечером",
-      "h": 1067
+      "src": "/assets/img/pages/statya-yabiznes",
+      "alt": "Макет клиники на карте города, над ней метка с зубом",
+      "h": 1067,
+      "og": "/assets/img/og/statya-yabiznes.jpg"
     }
   },
   "/blog/zakon-o-reklame-medicinskih-uslug/": {
     "cover": {
-      "src": "/assets/img/pages/blog-zakon",
-      "alt": "Закрытая синяя книга, очки и перьевая ручка на столе",
-      "h": 1067
+      "src": "/assets/img/pages/statya-zakon",
+      "alt": "Рекламный щит с зубом и полосой для предупреждения, рядом печать",
+      "h": 1067,
+      "og": "/assets/img/og/statya-zakon.jpg"
     }
   },
   "/geo-prodvizhenie/": {
@@ -157,7 +167,7 @@
   "/kontakty/": {
     "hero": {
       "src": "/assets/img/pages/kontakty-hero",
-      "alt": "Вид из окна офиса на набережную Санкт-Петербурга",
+      "alt": "Набережная Санкт-Петербурга за окном",
       "h": 1067
     }
   },

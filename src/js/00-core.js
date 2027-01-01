@@ -167,7 +167,7 @@
     $$('form[data-form]', scope).forEach(function (form) {
       if (form.__f) return; form.__f = 1;
       var dir = $('.fm__dir', form);
-      var sync = function () { var v = (form.querySelector('input[name="service"]:checked') || {}).value; if (dir) dir.hidden = v === 'site'; };
+      var sync = function () { var v = (form.querySelector('input[name="service"]:checked') || {}).value; if (dir) dir.hidden = v !== 'direct' && !dir.hasAttribute('data-any'); };
       $$('input[name="service"]', form).forEach(function (r) { r.addEventListener('change', sync); });
       sync();
       form.addEventListener('submit', function (e) {
@@ -187,7 +187,9 @@
   document.addEventListener('click', function (e) {
     var a = e.target.closest('[data-pick]');
     if (!a) return;
-    $$('#start input[name="service"][value="' + a.dataset.pick + '"]').forEach(function (r) { r.checked = true; r.dispatchEvent(new Event('change')); });
+    // на странице своей услуги (отзывы, 2ГИС и другие) кнопка оставляет выбранной её, а не общий ответ
+    var own = $$('#start input[data-own="' + a.dataset.pick + '"]');
+    (own.length ? own : $$('#start input[name="service"][value="' + a.dataset.pick + '"]')).forEach(function (r) { r.checked = true; r.dispatchEvent(new Event('change')); });
     if (a.dataset.dir) $$('#start select[name="direction"]').forEach(function (d) { d.value = a.dataset.dir; });
   });
 
@@ -232,7 +234,9 @@
       var cur = hs[0];
       hs.forEach(function (h) { if (h.getBoundingClientRect().top < innerHeight * .5) cur = h; });
       links.forEach(function (a) { a.classList.toggle('is-here', a === byId[cur.id]); });
-    }, { rootMargin: '0px 0px -50% 0px', threshold: [0, 1] });
+    // запас сверху большой: заголовок считается пройденным, пока он выше середины экрана,
+    // поэтому отметка верна и после прыжка по ссылке или клавише Home
+    }, { rootMargin: '200000px 0px -50% 0px' });
     hs.forEach(function (h) { io.observe(h); });
   };
 
@@ -294,11 +298,49 @@
     $('[data-reset]', bar).addEventListener('click', function () { try { localStorage.removeItem(key); } catch (e) {} location.reload(); });
   };
 
+  /* ---------- карточки стопкой на телефоне: список с data-stack ---------- */
+  var stacks = function () {
+    var lists = $$('[data-stack]'), narrow = matchMedia('(max-width: 760px)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+    if (!lists.length) return;
+    var gapTop = 12, step = 10, w = 0, h = 0;
+    var fit = function () {
+      w = root.clientWidth; h = innerHeight;
+      var hh = hdr ? hdr.offsetHeight : 0;
+      var low = mcta && mcta.offsetHeight ? mcta.offsetHeight + (parseFloat(getComputedStyle(mcta).bottom) || 0) + 12 : 16;
+      lists.forEach(function (list) {
+        var items = [].slice.call(list.children), n = items.length;
+        list.classList.remove('is-stack');
+        if (!narrow.matches || calm.matches || n < 3 || n > 6) return;
+        var x = items[0].offsetLeft, tall = 0;
+        if (items.some(function (el) { tall = Math.max(tall, el.offsetHeight); return el.offsetLeft !== x; })) return;
+        if (!tall || hh + gapTop + (n - 1) * step + tall > h - low) return;
+        items.forEach(function (el, i) { el.style.setProperty('--k', i); });
+        list.classList.add('is-stack');
+      });
+    };
+    fit();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    addEventListener('load', fit);
+    // адресная строка телефона меняет высоту на ходу: из-за неё стопку не пересчитываем
+    addEventListener('resize', function () { if (root.clientWidth !== w || Math.abs(innerHeight - h) > 120) fit(); });
+    [narrow, calm].forEach(function (m) { m.addEventListener('change', fit); });
+    // переход с клавиатуры: прокручиваем туда, где карточка с этой ссылкой лежит сверху и открыта
+    document.addEventListener('focusin', function (e) {
+      var list = e.target.closest('.is-stack'); if (!list || !e.target.matches(':focus-visible')) return;
+      requestAnimationFrame(function () {
+        var items = [].slice.call(list.children), i = items.findIndex(function (el) { return el.contains(e.target); });
+        var y = list.getBoundingClientRect().top + scrollY + i * (items[0].offsetHeight + (parseFloat(getComputedStyle(list).rowGap) || 0));
+        scrollTo({ top: y - (hdr ? hdr.offsetHeight : 0) - gapTop - i * step, behavior: 'instant' });
+      });
+    });
+  };
+
   /* ---------- запуск ---------- */
   var boot = function () {
     pickUI();
     tocSpy();
     mount(document);
+    stacks();
     onHeader();
     requestAnimationFrame(loop);
   };

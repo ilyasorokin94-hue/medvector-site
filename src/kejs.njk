@@ -1,0 +1,267 @@
+---
+pagination:
+  data: kejsyCalc.list
+  size: 1
+  alias: k
+  addAllPagesToCollections: true
+permalink: "/kejsy/{{ k.slug }}/"
+section: cases
+---
+{% extends "base.njk" %}
+
+{% block main %}
+{% import "sec.njk" as S %}
+{% import "looks/_c.njk" as c %}
+{% import "kejs/parts.njk" as p %}
+{{ useLook('kejs', 'page') }}{{ useLook('kejs', 'list') }}
+{% set u = page.url %}
+{% set L = kejsyCalc.label %}
+{% set isMaps = k.channel == 'maps' %}
+{% if k.sample %}
+{{ p.strip(L, kejsyCalc.labelMore) }}
+{% endif %}
+
+<section class="kh" id="intro" data-sec="hero">
+  <div class="wrap">
+    {{ c.crumbs(crumbs) }}
+    <div class="kh__grid">
+      <div class="kh__say">
+        <p class="kh__meta" data-rv="fade">{{ k.channelName }}, {{ k.term[1] | t | safe }}</p>
+        <h1 class="kh__h" data-rv>{{ k.title | t | safe }}</h1>
+        <p class="ph__lead" data-rv style="--d:1">{{ k.lead | t | safe }}</p>
+      </div>
+      <div class="kh__facts" data-nums data-rv="fade" style="--d:1">
+        {{ p.tag(k, L) }}
+        <dl>
+{% for f in k.facts %}
+          <div><dt>{{ f[1] | t | safe }}</dt><dd class="num">{{ f[0] }}</dd></div>
+{% endfor %}
+          <div><dt>срок работы</dt><dd class="num">{{ k.termShort | t | safe }}</dd></div>
+        </dl>
+      </div>
+      {{ p.compare(k, L) }}
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--fog" id="start-point">
+  <div class="wrap ks">
+    <div class="ks__head">
+      <h2 class="h2" data-rv>С чего начинали</h2>
+      {{ p.tag(k, L) }}
+    </div>
+    <div class="ks__text" data-rv style="--d:1">
+{% for t in k.start.text %}
+      <p>{{ t | t | safe }}</p>
+{% endfor %}
+    </div>
+    <dl class="ks__limits" data-rv style="--d:2">
+{% for l in k.start.limits %}
+      <div><dt>{{ l[0] }}</dt><dd>{{ l[1] | t | safe }}</dd></div>
+{% endfor %}
+    </dl>
+  </div>
+</section>
+
+{% if isMaps %}
+<section class="sec" id="places">
+  <div class="wrap">
+    {{ c.head({ title: 'На каком месте карточка', note: 'Двенадцать запросов, один замер в месяц. Число в клетке показывает, какой по счёту клиника стоит в списке.' }) }}
+    {{ p.places(k, L) }}
+  </div>
+</section>
+{% endif %}
+
+<section class="sec{% if isMaps %} sec--fog{% endif %}" id="months">
+  <div class="wrap">
+    {{ c.head({ title: 'Что делали люди в карточке' if isMaps else 'Цифры по месяцам', note: 'Нажатия кнопок за месяц. 0 на графике означает месяц до начала работы.' if isMaps else (k.monthsNote or 'У каждого показателя свой график и своя шкала. Полные числа в таблицах под графиками.') }) }}
+    <div class="kcs" data-nums data-rv="fade">
+      {{ p.tag(k, L) }}
+      <div class="kcs__grid">
+{% for ch in k.charts %}
+        {{ p.chart(ch) }}
+{% endfor %}
+      </div>
+    </div>
+{% if isMaps %}
+    <div class="kt kt--one" data-nums data-rv="fade">
+      {{ p.tag(k, L) }}
+      <table>
+        <caption>Действия в карточке</caption>
+        <thead><tr><th scope="col">Месяц</th><th scope="col">Показы</th><th scope="col">Звонки</th><th scope="col">Марш&shy;руты</th><th scope="col">Сайт</th></tr></thead>
+        <tbody>
+{% for m in k.table %}
+          <tr><th scope="row">{{ 'Старт' if loop.first else m.m }}</th><td>{{ k.charts[0].bars[loop.index0].t }}</td><td>{{ m.calls }}</td><td>{{ m.routes }}</td><td>{{ m.site }}</td></tr>
+{% endfor %}
+        </tbody>
+      </table>
+      <p class="kt__side">Рейтинг карточки: {{ k.rating.was[0] }} по {{ k.rating.was[1] }} оценкам в&nbsp;начале, {{ k.rating.now[0] }} по {{ k.rating.now[1] }} оценкам через полгода. Отзывы просили только у&nbsp;тех, кто был на&nbsp;приёме.</p>
+    </div>
+{% else %}
+    <div class="kt" data-nums data-rv="fade">
+      {{ p.tag(k, L) }}
+      <table>
+        <caption>Реклама</caption>
+        <thead><tr><th scope="col">Месяц</th><th scope="col">Расход,&nbsp;₽</th><th scope="col">Клики</th><th scope="col">Заявки</th><th scope="col">Цена заявки,&nbsp;₽</th></tr></thead>
+        <tbody>
+{% for m in k.months %}
+          <tr><th scope="row">{{ m.m }}</th><td>{{ m.spend | n }}</td><td>{{ m.clicks | n }}</td><td>{{ m.leads | n }}</td><td>{{ m.cpl | n }}</td></tr>
+{% endfor %}
+        </tbody>
+        <tfoot><tr><th scope="row">Всего</th><td>{{ k.total.spend | n }}</td><td>{{ k.total.clicks | n }}</td><td>{{ k.total.leads | n }}</td><td>{{ k.total.cpl | n }}</td></tr></tfoot>
+      </table>
+      <table>
+        <caption>Клиника</caption>
+        <thead><tr><th scope="col">Месяц</th><th scope="col">Записи</th><th scope="col">Цена записи,&nbsp;₽</th><th scope="col">Пришли</th><th scope="col">{{ k.L.started | t | safe }}</th>{% if k.hasSum %}<th scope="col">Дого&shy;воры, млн&nbsp;₽</th>{% endif %}</tr></thead>
+        <tbody>
+{% for m in k.months %}
+          <tr><th scope="row">{{ m.m }}</th><td>{{ m.booked | n }}</td><td>{{ m.cpb | n }}</td><td>{{ m.visits | n }}</td><td>{{ m.started | n }}</td>{% if k.hasSum %}<td>{{ m.sum | mln }}</td>{% endif %}</tr>
+{% endfor %}
+        </tbody>
+        <tfoot><tr><th scope="row">Всего</th><td>{{ k.total.booked | n }}</td><td>{{ k.total.cpb | n }}</td><td>{{ k.total.visits | n }}</td><td>{{ k.total.started | n }}</td>{% if k.hasSum %}<td>{{ k.total.sum | mln }}</td>{% endif %}</tr></tfoot>
+      </table>
+    </div>
+{% endif %}
+  </div>
+</section>
+
+{% if not isMaps %}
+<section class="sec sec--dark dark" id="path">
+  <div class="wrap">
+    {{ c.head({ title: 'От заявки до лечения', note: 'За заявки отвечает реклама, за запись и приём отвечает клиника. Поэтому показываем весь путь и цену каждого шага.' }) }}
+    <div class="kf" data-nums data-rv="fade">
+      {{ p.tag(k, L) }}
+      <ol>
+{% for s in k.path %}
+        <li style="--w:{{ s.w }}%">
+          <span class="kf__name">{{ s.name }}</span>
+          <b class="kf__n num">{{ s.n }}</b>
+          <i aria-hidden="true"></i>
+          <span class="kf__s">{{ s.share or 'все, кто обратился' }}</span>
+          <span class="kf__c">{{ s.cost }} <small>за одного</small></span>
+        </li>
+{% endfor %}
+      </ol>
+{% if k.hasSum %}
+      <dl class="kf__money">
+        <div><dt>сумма договоров</dt><dd class="num">{{ k.total.sum | n }}&nbsp;₽</dd></div>
+        <div><dt>средний договор</dt><dd class="num">{{ k.total.avg | n }}&nbsp;₽</dd></div>
+        <div><dt>реклама от суммы договоров</dt><dd class="num">{{ k.total.drr | n }}%</dd></div>
+      </dl>
+      <p class="kf__note">Долю рекламы считаем от расхода в&nbsp;Яндексе. Работа агентства, материалы и&nbsp;зарплаты в&nbsp;неё не&nbsp;входят.</p>
+{% endif %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{{ S.section({ type: 'steps', id: 'done', title: 'Что сделали', note: L if k.sample else '', items: k.steps, looks: ['rail'] if k.steps.length > 4 else ['line'] }, u) }}
+
+{% if k.queries %}
+<section class="sec kq-sec" id="queries">
+  <div class="wrap kq">
+    <div data-rv>
+      <h2 class="h3">По этим запросам показывали рекламу</h2>
+      <ul>{% for q in k.queries.on %}<li>{{ q }}</li>{% endfor %}</ul>
+    </div>
+    <div class="kq__off" data-rv style="--d:1">
+      <h2 class="h3">Эти исключили</h2>
+      <ul>{% for q in k.queries.off %}<li>{{ q }}</li>{% endfor %}</ul>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if not isMaps %}
+<section class="sec sec--fog" id="campaigns">
+  <div class="wrap">
+    {{ c.head({ title: 'Куда ушёл бюджет', note: k.campaignsNote or 'Бюджет делим по записям и начатому лечению, а не по числу заявок.' }) }}
+    <div class="kk" data-nums data-rv="fade">
+      {{ p.tag(k, L) }}
+      <table>
+        <caption class="sr">Кампании: расход, заявки, записи и лечение</caption>
+        <thead><tr><th scope="col">Кампания</th><th scope="col">Расход</th><th scope="col">Заявки</th><th scope="col">Цена заявки</th><th scope="col">Записи</th><th scope="col">{{ k.L.started | t | safe }}</th><th scope="col">{{ k.L.startedOne | t | safe }}</th></tr></thead>
+        <tbody>
+{% for r in k.campaigns %}
+          <tr><th scope="row"><b>{{ r.name | t | safe }}</b><small>{{ r.about | t | safe }}</small></th><td data-l="Расход">{{ r.spend | n }}&nbsp;₽</td><td data-l="Заявки">{{ r.leads | n }}</td><td data-l="Цена заявки">{{ r.cpl | n }}&nbsp;₽</td><td data-l="Записи">{{ r.booked | n }}</td><td data-l="{{ k.L.started }}">{{ r.started | n }}</td><td data-l="{{ k.L.startedOne }}">{{ r.cps | n }}&nbsp;₽</td></tr>
+{% endfor %}
+        </tbody>
+        <tfoot><tr><th scope="row"><b>Всего</b></th><td data-l="Расход">{{ k.total.spend | n }}&nbsp;₽</td><td data-l="Заявки">{{ k.total.leads | n }}</td><td data-l="Цена заявки">{{ k.total.cpl | n }}&nbsp;₽</td><td data-l="Записи">{{ k.total.booked | n }}</td><td data-l="{{ k.L.started }}">{{ k.total.started | n }}</td><td data-l="{{ k.L.startedOne }}">{{ k.total.cps | n }}&nbsp;₽</td></tr></tfoot>
+      </table>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="sec{% if isMaps %} sec--fog{% endif %}" id="failed">
+  <div class="wrap">
+    {{ c.head({ title: 'Что не получилось', note: L if k.sample else '' }) }}
+    <div class="kn{% if k.clinic %} kn--two{% endif %}">
+      <ol class="kn__list">
+{% for f in k.failed %}
+        <li data-rv style="--d:{{ loop.index0 }}"><h3 class="h3">{{ f[0] | t | safe }}</h3><p>{{ f[1] | t | safe }}</p></li>
+{% endfor %}
+      </ol>
+{% if k.clinic %}
+      <div class="kn__clinic" data-rv style="--d:1">
+        <h3 class="h3">Что сделала клиника</h3>
+        <ul class="ticks">{% for i in k.clinic %}<li>{{ i | t | safe }}</li>{% endfor %}</ul>
+      </div>
+{% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="sec{% if not isMaps %} sec--fog{% endif %}" id="proof">
+  <div class="wrap">
+    {{ c.head({ title: 'Чем подтверждаем цифры', note: 'В настоящем кейсе здесь стоят снимки с датами. Имена и телефоны пациентов на них закрываем.' }) }}
+    <ul class="kp">
+{% for s in k.shots %}
+      <li data-rv style="--d:{{ loop.index0 }}">
+{% if s[2] %}
+        <img src="{{ s[2] }}" alt="{{ s[0] }}: {{ s[1] }}" width="{{ s[3] or 1600 }}" height="{{ s[4] or 1000 }}" loading="lazy">
+{% else %}
+        <p class="kp__ph">Здесь будет снимок {{ 'карточки' if isMaps and loop.index < 3 else 'кабинета' }}</p>
+{% endif %}
+        <h3>{{ s[0] }}</h3><p>{{ s[1] | t | safe }}</p>
+      </li>
+{% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="sec{% if isMaps %} sec--fog{% endif %}" id="method">
+  <div class="wrap ku">
+    <div>
+      <h2 class="ku__h" data-rv>{{ 'Как замеряли' if isMaps else 'Как считали' }}</h2>
+      <dl class="ku__d" data-rv style="--d:1">
+{% for d in k.counted %}
+        <div><dt>{{ d[0] }}</dt><dd>{{ d[1] | t | safe }}</dd></div>
+{% endfor %}
+      </dl>
+    </div>
+    <div>
+{% if k.unseen %}
+      <h2 class="ku__h" data-rv>Чего по этим цифрам не&nbsp;видно</h2>
+      <ul class="ku__u" data-rv style="--d:1">{% for i in k.unseen %}<li>{{ i | t | safe }}</li>{% endfor %}</ul>
+{% endif %}
+      <h2 class="ku__h{% if k.unseen %} ku__h--next{% endif %}" data-rv>Что дальше</h2>
+      <p class="ku__n" data-rv style="--d:1">{{ k.next | t | safe }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec{% if not isMaps %} sec--fog{% endif %}" id="more">
+  <div class="wrap">
+    {{ c.head({ title: 'Другие кейсы' }) }}
+    <ul class="kl kl--three">
+{% for o in k.others %}
+      {{ p.card(kejsyCalc.list[o], L, false) }}
+{% endfor %}
+    </ul>
+    <p class="own"><a href="{{ href('cases') }}">Все кейсы</a></p>
+  </div>
+</section>
+
+{{ S.section({ type: 'start', id: 'start', d: { pick: 'site' if isMaps else 'direct', title: 'Разберём вашу клинику' } }, u) }}
+{% endblock %}

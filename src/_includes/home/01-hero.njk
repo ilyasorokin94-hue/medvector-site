@@ -6,10 +6,10 @@
     <!-- на компьютере ролик ставится сразу, ещё до первой отрисовки: экран открывается уже с врачами, без задержки.
          На телефоне сразу ставится только лёгкий кадр-заставка, сам ролик догружается после страницы -->
     <script>(function () { var b = document.querySelector('[data-hero-film]'), v = b && b.firstChild, c = navigator.connection || {}, m = function (q) { return matchMedia(q).matches; }, l = document.querySelector('link[href*="home.css"]');
-      var wide = innerWidth > 1020 && m('(hover: hover) and (pointer: fine)'), small = innerWidth < 601;
-      if (!v || !v.canPlayType || !(wide || small) || m('(prefers-reduced-motion: reduce)') || c.saveData || /2g|3g/.test(c.effectiveType || '')) return;
+      var small = innerWidth < 601, still = m('(prefers-reduced-motion: reduce)') || c.saveData;
+      if (!v || !v.canPlayType) return;
       var n = (l ? l.getAttribute('href').replace(/css\/[^/]*$/, 'video/') : 'assets/video/') + b.getAttribute('data-hero-film') + (small ? '-m' : '');
-      v.poster = n + '.webp'; b.classList.add('is-on', 'is-early'); b.parentNode.classList.add('is-film', 'is-early'); if (small) return;
+      v.poster = n + '.webp'; b.classList.add('is-on', 'is-early'); b.parentNode.classList.add('is-film', 'is-early'); if (small || still) return;
       v.preload = 'auto'; v.src = n + (v.canPlayType('video/webm; codecs="vp9"') ? '.webm' : '.mp4');
       var p = v.play(); if (p && p.catch) p.catch(function () {}); })();</script>
     <div class="wrap hv2__grid">
@@ -23,7 +23,7 @@
       </h1>
       <ul class="terms hv2__terms" data-rv style="--d:5">
         <li><b class="num">0&nbsp;₽</b><span>агентству на&nbsp;первом тесте Директа</span></li>
-        <li><b class="num">4 дня</b><span>максимум от&nbsp;доступов до&nbsp;запуска рекламы</span></li>
+        <li><b class="num">4 дня</b><span>максимум на&nbsp;запуск рекламы, когда лендинг готов</span></li>
         <li><b class="num">Каждую неделю</b><span>отчёт и&nbsp;созвон с&nbsp;менеджером</span></li>
       </ul>
       <i data-vp data-vp-r="z" data-vp-f="0.04" class="vp vp--rb"></i>

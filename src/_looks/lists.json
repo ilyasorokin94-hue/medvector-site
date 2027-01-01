@@ -192,36 +192,41 @@
     },
     "/kontakty/": {
       "services": [
-        "big",
-        "rows",
-        "cards"
+        "groups"
       ]
     },
     "/blog/": {
       "ads": [
         "photo",
-        "cards",
+        "rows",
         "big"
       ],
       "maps": [
-        "big",
         "photo",
-        "dark"
+        "rows",
+        "big"
       ],
       "law": [
-        "dark",
         "photo",
+        "rows",
         "big"
       ],
       "manage": [
-        "rows",
         "photo",
+        "rows",
         "big"
       ],
       "opening": [
-        "cards",
         "photo",
+        "rows",
         "big"
+      ]
+    },
+    "/spasibo/": {
+      "read": [
+        "photo",
+        "rows",
+        "cards"
       ]
     }
   },
@@ -243,6 +248,7 @@
     "demo-mock": "Макет",
     "demo-stage": "Витрина",
     "demo-phone": "Телефон",
-    "links-photo": "С обложками"
+    "links-photo": "С обложками",
+    "links-groups": "Группами"
   }
 }

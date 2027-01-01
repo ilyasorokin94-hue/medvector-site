@@ -37,12 +37,12 @@ Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), 
 <FilesMatch "\.html$">
 Header set Cache-Control "no-cache"
 </FilesMatch>
-# Стили и скрипт внутренних страниц подключаются с отпечатком содержимого (?v=…), их можно держать год.
-<FilesMatch "^pages\.(css|js)$">
+# Стили и скрипты страниц подключаются с отпечатком содержимого (?v=…), их можно держать год.
+<FilesMatch "^(pages|home)\.(css|js)$">
 Header set Cache-Control "public, max-age=31536000, immutable"
 </FilesMatch>
 # Остальные стили и скрипты, картинки: сутки, потом браузер сверяется с сервером.
-<FilesMatch "^(?!pages\.).*\.(css|js|webp|jpg|jpeg|png|svg|ico)$">
+<FilesMatch "^(?!(pages|home)\.(css|js)$).*\.(css|js|webp|jpg|jpeg|png|svg|ico)$">
 Header set Cache-Control "public, max-age=86400"
 </FilesMatch>
 # Шрифты и видео меняются редко: месяц.

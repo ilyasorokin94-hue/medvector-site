@@ -31,7 +31,7 @@
   .likp, .likp[data-n] { grid-template-columns: minmax(0, 1fr); }
   .likp[data-n] .likp__i:first-child { display: flex; grid-column: auto; }
   .likp[data-n] .likp__i:first-child .likp__img { margin-bottom: 8px; }
-  .likp[data-n] .likp__i:first-child .likp__h { font-size: calc(clamp(21px, 1.7vw, 25px) * var(--h-k)); }
+  .likp[data-n] .likp__i:first-child .likp__h { align-self: auto; font-size: calc(clamp(21px, 1.7vw, 25px) * var(--h-k)); }
   /* на телефоне после первой карточки обложки маленькие, слева от текста: список короче */
   .likp { gap: 24px; }
   .likp__i:not(:first-child):not(.likp__i--bare) { display: grid; grid-template-columns: 96px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 16px; row-gap: 6px; }
