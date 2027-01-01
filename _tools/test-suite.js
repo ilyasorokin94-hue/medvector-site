@@ -48,6 +48,8 @@ const PAGES = [
   { url: '/blog/socseti-stomatologii/', form: true },
   { url: '/blog/ekonomika-stomatologii/', form: true },
   { url: '/kejsy/', form: true },
+  { url: '/kejsy/ekaterinburg-all-on-4/', form: true },
+  { url: '/kejsy/yandex-karty-samara/', form: true },
   { url: '/kontakty/', form: true },
   { url: '/politika/' },
   { url: '/soglasie/' },

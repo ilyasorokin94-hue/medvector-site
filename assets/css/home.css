@@ -414,7 +414,8 @@ main { position: relative; display: block; }
 .js [data-rv] .ba__r i { transform: scaleX(0); transition: transform 1.2s var(--ease) .35s; }
 .js .is-in .ba__r i { transform: none; }
 /* ---------- 3. кейсы ---------- */
-.c__stub { margin-top: 26px; }
+.c3__more { margin-top: 24px; }
+.c3__tag { width: fit-content; margin-bottom: 16px; padding: 6px 11px; border-radius: 7px; background: #dceffa; font-size: 14px; line-height: 1.25; color: var(--ink); }
 /* 3.3 «Указатель» */
 .c3__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px clamp(24px, 4vw, 72px); align-items: start; }
 .c3__list { border-top: 1px solid var(--ink); }
