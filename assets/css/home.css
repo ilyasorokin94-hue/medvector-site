@@ -436,14 +436,62 @@ main { position: relative; display: block; }
 }
 
 /* ---------- 5. как идёт работа и отчёт ---------- */
-.p__ticks { margin-top: clamp(22px, 2.6vw, 36px); font-size: calc(17px * var(--t-k)); line-height: 1.4; }
-/* 5.1 «Отчёт» */
-.p1__lead { max-width: 520px; margin-top: clamp(18px, 2vw, 28px); }
-/* 5.4 «Объём»: айфон с живой перепиской */
-.c5__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: center; }
-.c5__phone { grid-column: 2 / 6; text-align: center; }
-.c5__phone .stub { margin-top: 18px; }
-.c5__text { grid-column: 7 / 13; }
+/* Слева текст, справа показ: лист отчёта и айфон с перепиской. На узком экране порядок: заголовок, отчёт, телефон, строки и кнопка */
+.pr__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr; column-gap: 24px; align-items: center; }
+.pr__head { grid-column: 1; grid-row: 1; align-self: end; }
+.pr__foot { grid-column: 1; grid-row: 2; align-self: start; }
+.pr__vis { grid-column: 2; grid-row: 1 / 3; position: relative; display: grid; align-items: center; }
+.pr__lead { max-width: 520px; text-wrap: pretty; margin-top: clamp(18px, 2vw, 28px); }
+.pr__ticks { margin-top: clamp(22px, 2.6vw, 36px); font-size: calc(17px * var(--t-k)); line-height: 1.4; }
+.pr__acts { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: clamp(24px, 2.4vw, 34px); }
+.pr__cap { grid-column: 1 / -1; margin-top: 22px; font-size: 14px; line-height: 1.4; color: var(--ink-3); text-align: center; }
+
+/* лист отчёта: выезжает из-за телефона и остаётся рядом */
+.pr--b .pr__vis { grid-template-columns: minmax(0, 1fr) 343px; }
+.rs { position: relative; z-index: 1; container-type: inline-size; margin: 0 -34px 0 0; padding: 30px 62px 28px 30px; border-radius: 28px; background: var(--paper); box-shadow: 0 0 0 1px rgba(0, 15, 64, .07), 0 50px 90px -56px rgba(0, 15, 64, .55); }
+.js .rs[data-rv="sheet"] { transform: translateX(34%) scale(.95); transition: opacity .6s ease .2s, transform 1.3s var(--ease) .2s; }
+.js .rs[data-rv="sheet"].is-in { transform: none; }
+.rs__top { display: grid; gap: 2px; position: relative; }
+.rs__top i { position: absolute; right: 0; top: 0; padding: 4px 11px 5px; border-radius: 99px; background: var(--fog); font-size: 13px; font-style: normal; line-height: 1.3; color: var(--ink-2); }
+.rs__top b { padding-right: 84px; font-size: 17px; line-height: 1.3; }
+.rs__top span { font-size: 14px; line-height: 1.4; color: var(--ink-3); }
+/* цепочка: заявка, запись, визит. Размер цифр идёт от ширины листа, линия над шагом к визиту становится ярче */
+.rs__sum { display: flex; align-items: baseline; gap: 10px; margin-top: 18px; font-size: 15px; line-height: 1.3; color: var(--ink-2); }
+.rs__sum b { font-size: 19px; color: var(--ink); white-space: nowrap; }
+.rs__way { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin: 16px 0 0; padding: 0; list-style: none; }
+.rs__way li { display: grid; align-content: start; padding-top: 14px; border-top: 3px solid rgba(0, 140, 216, .28); }
+.rs__way li:nth-child(2) { border-color: rgba(0, 140, 216, .6); }
+.rs__way li:nth-child(3) { border-color: var(--vec); }
+.rs__way span { font-size: 15px; line-height: 1.3; }
+.rs__way .num { margin-top: 8px; font-size: clamp(19px, 7.4cqi, 40px); line-height: 1; white-space: nowrap; }
+.rs__way small { margin-top: 6px; font-size: 13px; line-height: 1.4; color: var(--ink-3); }
+.rs__t { width: 100%; margin-top: 24px; border-collapse: collapse; font-size: 15px; line-height: 1.3; text-align: right; white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; }
+.rs__t th, .rs__t td { padding: 10px 0 10px 8px; border-bottom: 1px solid var(--line); font-weight: 400; }
+.rs__t th:first-child { padding-left: 0; text-align: left; }
+.rs__t thead th { padding-top: 0; font-size: 13px; color: var(--ink-3); }
+/* строка, о которой менеджер пишет в переписке: загорается вместе с его сообщением */
+.rs__weak th, .rs__weak td { transition: background-color .6s ease, box-shadow .6s ease; background: var(--vec-soft); box-shadow: 0 0 0 0 var(--vec-soft); }
+.rs__weak th:first-child { box-shadow: -10px 0 0 var(--vec-soft); }
+.rs__weak td:last-child { box-shadow: 10px 0 0 var(--vec-soft); font-weight: 500; }
+.js .rs__weak:not(.on) th, .js .rs__weak:not(.on) td { background: transparent; box-shadow: none; }
+.rs__note { margin-top: 10px; font-size: 14px; line-height: 1.45; color: var(--ink-2); }
+.rs__t + .rs__note { margin-top: 18px; }
+/* узкий лист: таблица плотнее, на телефоне без цены записи по услугам: цены уже стоят в цепочке */
+@container (max-width: 360px) {
+  .rs__t { font-size: 14px; }
+  .rs__t th, .rs__t td { padding-left: 5px; }
+  .rs__t th:first-child { padding-left: 0; }
+  .rs__t thead th { font-size: 12px; white-space: normal; vertical-align: bottom; }
+}
+@container (max-width: 300px) {
+  .rs__t { font-size: 15px; }
+  .rs__t thead th { font-size: 13px; }
+  .rs__t :is(th, td):nth-child(5) { display: none; }
+  .rs__weak td:nth-child(4) { box-shadow: 10px 0 0 var(--vec-soft); }
+  .js .rs__weak:not(.on) td:nth-child(4) { box-shadow: none; }
+}
+@container (max-width: 260px) { .rs__t { font-size: 14px; } .rs__t thead th { font-size: 12px; } }
+.rs__note b { color: var(--ink); }
 
 /* телефон */
 /* корпус айфона: тёмная рамка вокруг экрана, снаружи кант цвета титана, скругления как у телефона */
@@ -466,11 +514,11 @@ main { position: relative; display: block; }
 .cx__top b { font-size: 15px; color: var(--ink); }
 .cx__status { font-size: 12px; color: var(--vec-ink); }
 .cx__status.is-typing::after { content: "…"; }
-.cx__view { position: relative; height: 452px; overflow: hidden; background: var(--fog); }
+.cx__view { position: relative; height: 500px; overflow: hidden; background: var(--fog); }
 html:not(.js) .cx__view { height: auto; }
-.cx__feed { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px 12px; transition: transform .55s var(--ease); }
+.cx__feed { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; padding: 12px; transition: transform .55s var(--ease); }
 .cx__day { align-self: center; margin: 4px 0 2px; padding: 2px 10px; border-radius: 999px; background: rgba(255, 255, 255, .8); font-size: 12px; color: var(--ink-3); }
-.cx__m { position: relative; max-width: 86%; margin: 0; padding: 9px 13px 19px; border-radius: 18px 18px 18px 6px; background: #fff; font-size: 14px; line-height: 1.4; color: var(--ink); transform-origin: 0 100%; }
+.cx__m { position: relative; max-width: 86%; margin: 0; padding: 8px 13px 18px; border-radius: 18px 18px 18px 6px; background: #fff; font-size: 14px; line-height: 1.4; color: var(--ink); transform-origin: 0 100%; }
 .cx__m time { position: absolute; right: 11px; bottom: 4px; font-size: 10.5px; line-height: 1; color: var(--ink-3); }
 .cx__m--me { align-self: flex-end; border-radius: 18px 18px 6px 18px; background: var(--vec-ink); color: #fff; transform-origin: 100% 100%; }
 .cx__m--me time { right: 28px; color: rgba(255, 255, 255, .78); }
@@ -479,9 +527,9 @@ html:not(.js) .cx__view { height: auto; }
 .cx__m--me.is-read time::after, html:not(.js) .cx__m--me time::after { background: #9fdcff; }
 .cx__m--file { display: grid; gap: 2px; padding-left: 52px; background: var(--vec-soft); }
 .cx__m--file::before { content: ""; position: absolute; left: 12px; top: 10px; width: 30px; height: 36px; border-radius: 6px; background: linear-gradient(135deg, var(--vec) 0 70%, #fff 70%); box-shadow: inset 0 0 0 1px rgba(0, 106, 166, .2); }
-.cx__m--file span { font-size: 12px; color: var(--ink-2); }
-.js .cx__feed > * { visibility: hidden; opacity: 0; transform: translateY(14px) scale(.94); }
-.js .cx__feed > .on { visibility: visible; opacity: 1; transform: none; transition: opacity .35s ease, transform .5s var(--ease); }
+.cx__m--file .cx__s { font-size: 12.5px; color: var(--ink-2); }
+.js .cx__feed > * { opacity: 0; transform: translateY(14px) scale(.94); }
+.js .cx__feed > .on { opacity: 1; transform: none; transition: opacity .35s ease, transform .5s var(--ease); }
 /* менеджер печатает */
 .cx__typing { position: absolute; left: 12px; bottom: 12px; display: flex; gap: 4px; margin: 0; padding: 12px 14px; border-radius: 18px 18px 18px 6px; background: #fff; opacity: 0; transform: translateY(10px); transition: opacity .25s, transform .35s var(--ease); }
 .cx__typing.on { opacity: 1; transform: none; }
@@ -499,38 +547,60 @@ html:not(.js) .cx__view { height: auto; }
 .cx__send { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--vec-ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 10l14-6-5 13-2-5z' fill='%23fff'/%3E%3C/svg%3E") 52% 50% / 18px no-repeat; transition: transform .2s, background-color .2s; }
 .cx__send.is-on { transform: scale(.84); background-color: var(--vec); }
 
-.c5__stage { position: relative; }
-
-/* 4. Объём: перспектива, цифры отчёта перед телефоном */
-.c5--4 .c5__text { grid-column: 1 / 7; grid-row: 1; }
-.c5--4 .c5__phone { grid-column: 8 / 13; grid-row: 1; }
-.c5--4 .c5__stage { perspective: 1400px; padding: 10px 0; }
-.c5__dev { position: relative; transform-style: preserve-3d; transform: rotateY(var(--ry, -16deg)) rotateX(var(--rx, 6deg)); transition: transform .7s var(--ease); }
-.c5--4 .cx { box-shadow: inset 0 0 0 1.5px #2b2f38, 0 0 0 2px #9aa0aa, 0 0 0 3.5px #4b505b, 0 0 0 4.5px #c5cad2, 40px 60px 90px -40px rgba(0, 15, 64, .6); }
-.c5__chip { position: absolute; z-index: 4; display: grid; gap: 2px; margin: 0; padding: 12px 16px; border-radius: 16px; background: #fff; box-shadow: 0 24px 50px -24px rgba(0, 15, 64, .6), 0 0 0 1px rgba(0, 15, 64, .06); text-align: left; transform: translateZ(90px); }
-.c5__chip b { font: var(--h-w) calc(30px * var(--h-k))/1 var(--disp); letter-spacing: -.03em; color: var(--ink); }
-.c5__chip span { font-size: 13px; color: var(--ink-3); }
-.c5__chip--1 { left: -16%; top: 12%; }
-.c5__chip--2 { left: -30%; top: 40%; }
-.c5__chip--3 { left: -14%; top: 70%; }
-.js .c5__chip { opacity: 0; transform: translateZ(20px) scale(.9); transition: opacity .5s ease calc(var(--k) * .25s + .2s), transform .8s var(--ease) calc(var(--k) * .25s + .2s); }
-.js .c5__chip.on { opacity: 1; transform: translateZ(90px); }
-
-@media (max-width: 1100px) {
-  .c5__text { grid-column: 7 / 13; }
-  .c5--4 .c5__text { grid-column: 1 / 7; }
-  .c5--4 .c5__phone { grid-column: 7 / 13; }
-  .c5__chip--1 { left: -6%; } .c5__chip--2 { left: -12%; } .c5__chip--3 { left: -4%; }
+/* айфон в перспективе, чуть поворачивается за мышью */
+.pr__phone { position: relative; z-index: 2; }
+.pr__stage { position: relative; perspective: 1400px; padding: 10px 0; }
+.pr__dev { position: relative; transform-style: preserve-3d; transform: rotateY(var(--ry, -16deg)) rotateX(var(--rx, 6deg)); transition: transform .7s var(--ease); }
+.pr .cx { box-shadow: inset 0 0 0 1.5px #2b2f38, 0 0 0 2px #9aa0aa, 0 0 0 3.5px #4b505b, 0 0 0 4.5px #c5cad2, 40px 60px 90px -40px rgba(0, 15, 64, .6); }
+/* большой экран: заголовок крупнее, колонке текста нужно больше места, чтобы он стоял в две строки */
+@media (min-width: 1600px) {
+  .pr__grid { grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); }
+}
+/* ноутбук и планшет: текст в две колонки сверху, под ним отчёт и телефон рядом */
+@media (max-width: 1339px) {
+  .pr--b.pr__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; column-gap: 40px; align-items: start; }
+  .pr--b .pr__head { align-self: start; }
+  .pr--b .pr__foot { grid-column: 2; grid-row: 1; }
+  .pr--b .pr__ticks { margin-top: 38px; }
+  .pr--b .pr__vis { grid-column: 1 / 3; grid-row: 2; justify-content: center; grid-template-columns: minmax(0, 620px) 343px; margin-top: 44px; }
 }
 @media (max-width: 860px) {
-  .c5__grid { display: flex; flex-direction: column; align-items: stretch; }
-  .c5__text { order: 1; }
-  .c5__phone { order: 2; margin-top: 36px; }
-  .c5__dev { transform: none; }
-  .c5__chip { position: static; display: inline-grid; margin: 10px 6px 0 0; transform: none !important; }
+  .pr__grid, .pr--b.pr__grid { display: block; }
+  .pr__grid { display: flex !important; flex-direction: column; align-items: stretch; }
+  .pr__vis { order: 2; margin-top: 32px; }
+  .pr__foot { order: 3; }
+  .pr--b .pr__vis { margin-top: 32px; }
+  .pr__ticks, .pr--b .pr__ticks { margin-top: 30px; }
+  .pr__dev { transform: none; }
+}
+/* телефон: отчёт во всю ширину, под ним айфон в натуральный размер, чтобы переписку можно было прочитать */
+@media (max-width: 759px) {
+  .pr--b .pr__vis { grid-template-columns: minmax(0, 1fr); }
+  .rs { margin: 0; padding: 24px 20px 22px; border-radius: 24px; }
+  .js .rs[data-rv="sheet"] { transform: translateY(40px) scale(.97); }
+  .pr--b .pr__phone { margin-top: 26px; }
+  .pr .cx { margin: 0 auto; width: calc(100% - 9px); }
+  .pr .cx__view { height: 492px; }
+  .pr--b .cx__view { height: 373px; }
+}
+@media (max-width: 380px) {
+  .rs { padding: 22px 16px 20px; }
+  .pr .cx__island { width: 84px; margin-left: -42px; }
+}
+@media (max-width: 340px) {
+  .pr--b .cx__view { height: 436px; }
+  .pr .cx__sb { padding: 4px 18px 0 24px; }
+  .pr .cx__island { width: 72px; margin-left: -36px; }
+  .pr .cx__top b { font-size: 13.5px; }
+}
+/* мыши нет: телефон один раз доворачивается к читателю и стоит ровно, в наклоне мелкий текст размывается */
+@media (max-width: 860px) and (prefers-reduced-motion: no-preference) {
+  .js .pr__stage { perspective: 1200px; }
+  .js .pr__dev { transform: rotateY(-18deg) rotateX(10deg); transition: transform 1.6s var(--ease) .1s; }
+  .js .is-in .pr__dev { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .c5 *, .c5 *::before, .c5 *::after { animation: none !important; transition: none !important; }
+  .pr *, .pr *::before, .pr *::after { animation: none !important; transition: none !important; }
 }
 
 /* ---------- макет страницы, нарисованный в коде: все размеры в em, чтобы масштабировать кеглем ---------- */
@@ -809,45 +879,6 @@ button.link { border: 0; cursor: pointer; }
   #cases .c3__row.is-on { padding-left: 18px; }
   /* метки карточки обычной строкой: при переносе запятая остаётся у слова, а не начинает новую строку */
   .ctag { display: block; }
-}
-/* «Как идёт работа»: компоновка как на компьютере, только меньше. Айфон уменьшен целиком (zoom сохраняет пропорции и раскладку),
-   цифры отчёта висят перед его левым краем. Вся группа по центру и занимает около половины экрана телефона */
-@media (max-width: 860px) {
-  #process { --cx-z: .9; --cx-l: 150px; }
-  #process .c5__phone { margin-top: 36px; }
-  #process .c5__dev { width: fit-content; margin: 0 auto; padding-left: var(--cx-l); transform-origin: 70% 50%; }
-  #process .cx { width: 334px; max-width: none; margin: 0; zoom: var(--cx-z); }
-  #process .cx__view { height: 430px; }
-  #process .c5__chip { position: absolute; display: grid; margin: 0; padding: 10px 13px; transform: translateZ(60px) !important; }
-  .js #process .c5__chip:not(.on) { transform: translateZ(20px) scale(.9) !important; }
-  #process .c5__chip b { font-size: calc(26px * var(--h-k)); }
-  #process .c5__chip--1 { left: 10px; top: 12%; }
-  #process .c5__chip--2 { left: 0; top: 40%; }
-  #process .c5__chip--3 { left: 14px; top: 68%; }
-}
-@media (max-width: 600px) {
-  #process { --cx-z: .66; --cx-l: 112px; }
-}
-@media (max-width: 374px) {
-  #process { --cx-z: .62; --cx-l: 96px; }
-}
-@media (max-width: 359px) {
-  #process { --cx-z: .58; --cx-l: 74px; }
-  #process .c5__chip { padding: 8px 11px; }
-  #process .c5__chip b { font-size: calc(22px * var(--h-k)); }
-}
-/* телефон повёрнут боком: экран низкий, айфон уменьшается сильнее, чтобы влезал по высоте целиком */
-@media (max-width: 860px) and (max-height: 520px) {
-  #process { --cx-z: .5; --cx-l: 120px; }
-  #process .c5__chip { padding: 8px 11px; }
-  #process .c5__chip b { font-size: calc(22px * var(--h-k)); }
-}
-/* «Объём» на телефоне: мыши нет, поэтому телефон один раз доворачивается к читателю, когда появляется на экране, и дальше стоит ровно.
-   Ровно, а не с наклоном: текст переписки мелкий, а в наклонённом слое браузер его размывает */
-@media (max-width: 860px) and (prefers-reduced-motion: no-preference) {
-  .js #process .c5__stage { perspective: 1200px; }
-  .js #process .c5__dev { transform: rotateY(-18deg) rotateX(10deg); transition: transform 1.6s var(--ease) .1s; }
-  .js #process .is-in .c5__dev { transform: none; }
 }
 /* сайты «Наклон» на телефоне: стена макетов наклонена, как на компьютере, только мягче, и выезжает из глубины при появлении.
    Края гаснут градиентом цвета секции, без маски: маска на наклонённом слое тяжела для телефона */
