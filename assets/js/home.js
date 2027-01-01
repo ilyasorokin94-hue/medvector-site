@@ -262,64 +262,60 @@
   })();
 
   /* ---------- «Как идёт работа»: живая переписка в телефоне ----------
-     Когда телефон на экране, менеджер «печатает» и присылает сообщения по одному, клиент набирает ответ в поле
-     и отправляет, лента подъезжает вверх. Двигается только transform, раскладка страницы не меняется.
-     Без JS и при «уменьшить движение» видна вся переписка сразу. */
-  (function () {
-    var ph = $('#process .cx'); if (!ph) return;
-    var sec = ph.closest('section'), view = $('.cx__view', ph), feed = $('.cx__feed', ph), typing = $('.cx__typing', ph),
-      status = $('.cx__status', ph), field = $('.cx__field', ph), send = $('.cx__send', ph), hint = field.textContent,
-      items = $$('.cx__feed > *', ph), msgs = items.filter(function (x) { return x.classList.contains('cx__m'); });
+     Первое сообщение и файл отчёта уже в ленте, поэтому пустого чата не видно. Когда телефон на экране, разговор идёт дальше:
+     менеджер «печатает», клиент набирает ответ в поле и отправляет, лента подъезжает вверх, часы в телефоне идут вместе с ней.
+     Двигается только transform, раскладка страницы не меняется. Без JS и при «уменьшить движение» видна вся переписка сразу.
+     Элементы с data-at="n" загораются вместе с сообщением n. */
+  $$('#process .cx').forEach(function (ph) {
+    var box = ph.closest('.pr__grid'), view = $('.cx__view', ph), feed = $('.cx__feed', ph), typing = $('.cx__typing', ph),
+      status = $('.cx__status', ph), clock = $('.cx__clock', ph), field = $('.cx__field', ph), send = $('.cx__send', ph), hint = field.textContent,
+      msgs = $$('.cx__m', feed);
     var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
     var fit = function (extra) {
-      var last = null; items.forEach(function (x) { if (x.classList.contains('on')) last = x; });
-      var y = Math.min(0, view.clientHeight - 14 - (extra || 0) - (last ? last.offsetTop + last.offsetHeight : 0));
-      feed.style.transform = 'translateY(' + y + 'px)';
+      var on = $$('.on', feed), last = on[on.length - 1];
+      feed.style.transform = 'translateY(' + Math.min(0, view.clientHeight - 12 - (extra || 0) - (last ? last.offsetTop + last.offsetHeight : 0)) + 'px)';
     };
-    var show = function (i) {
-      var m = msgs[i];
-      for (var k = items.indexOf(m) - 1; k >= 0 && !items[k].classList.contains('cx__m'); k--) items[k].classList.add('on');
-      m.classList.add('on'); fit();
-      $$('[data-at]', sec).forEach(function (x) { x.classList.toggle('on', +x.dataset.at <= i); });
+    var show = function (m) {
+      m.classList.add('on'); clock.textContent = $('time', m).textContent; fit();
+      var i = msgs.indexOf(m);
+      if (i >= 0) $$('[data-at]', box).forEach(function (x) { if (+x.dataset.at <= i) x.classList.add('on'); });
     };
-    var one = function (i) {
-      var m = msgs[i];
+    var one = function (m) {
+      if (reduce) { show(m); m.classList.add('is-read'); return Promise.resolve(); }
       if (m.classList.contains('cx__m--me')) {
         var t = $('.cx__t', m).textContent, c = 0;
         field.classList.add('is-typing');
         var type = function () {
-          if (c < t.length) { c++; field.textContent = t.slice(0, c); return wait(t[c - 1] === ' ' ? 70 : 38).then(type); }
-          return wait(380).then(function () { send.classList.add('is-on'); return wait(260); }).then(function () {
-            field.textContent = hint; field.classList.remove('is-typing'); send.classList.remove('is-on'); show(i);
-            return wait(900);
-          }).then(function () { m.classList.add('is-read'); return wait(600); });
+          if (c < t.length) { c++; field.textContent = t.slice(0, c); return wait(34).then(type); }
+          return wait(320).then(function () { send.classList.add('is-on'); return wait(240); }).then(function () {
+            field.textContent = hint; field.classList.remove('is-typing'); send.classList.remove('is-on'); show(m);
+            return wait(700);
+          }).then(function () { m.classList.add('is-read'); return wait(350); });
         };
         return type();
       }
       status.textContent = 'печатает'; status.classList.add('is-typing');
-      if (items.slice(0, items.indexOf(m)).some(function (x) { return x.classList.contains('on'); })) fit(46);
-      typing.classList.add('on');
-      return wait(Math.min(1800, 600 + m.textContent.length * 12)).then(function () {
-        typing.classList.remove('on'); status.textContent = 'в сети'; status.classList.remove('is-typing'); show(i);
-        return wait(750);
+      fit(48); typing.classList.add('on');
+      return wait(Math.min(1700, 500 + m.textContent.length * 11)).then(function () {
+        typing.classList.remove('on'); status.textContent = 'в сети'; status.classList.remove('is-typing'); show(m);
+        return wait(1100);
       });
     };
-    var run = function (i) { if (i < msgs.length) one(i).then(function () { run(i + 1); }); };
-    if (reduce || !('IntersectionObserver' in window)) { msgs.forEach(function (m, i) { show(i); m.classList.add('is-read'); }); return; }
-    /* на телефоне телефон проезжает экран за пару секунд: отчёт менеджера уже в ленте, а живая переписка начинается,
-       как только верх телефона показался, поэтому пустого чата никто не увидит */
-    var from = fine ? 0 : 1;
-    if (!fine) show(0);
+    var queue = Promise.resolve();
+    var play = function (list) { list.forEach(function (m) { queue = queue.then(function () { return one(m); }); }); return queue; };
+    $('.cx__day', feed).classList.add('on');
+    if (reduce || !('IntersectionObserver' in window)) { msgs.forEach(function (m) { show(m); m.classList.add('is-read'); }); return; }
+    msgs.slice(0, 2).forEach(show);
     var io = new IntersectionObserver(function (es) {
       if (!es[es.length - 1].isIntersecting) return;
-      io.disconnect(); wait(fine ? 400 : 150).then(function () { run(from); });
-    }, fine ? { threshold: 0.45 } : { threshold: 0, rootMargin: '0px 0px -12% 0px' });
+      io.disconnect(); wait(900).then(function () { play(msgs.slice(2)); });
+    }, { threshold: fine ? 0.45 : 0.35 });
     io.observe(ph);
     addEventListener('resize', function () { fit(); });
 
     /* телефон чуть поворачивается за мышью */
-    var stage = $('[data-tilt]', sec), dev = stage && $('.c5__dev', stage);
-    if (stage && dev && fine) {
+    var stage = ph.closest('[data-tilt]'), dev = stage && $('.pr__dev', stage);
+    if (dev && fine) {
       var raf = 0, px = 0.5, py = 0.5;
       stage.addEventListener('pointermove', function (e) {
         var r = stage.getBoundingClientRect(); px = (e.clientX - r.left) / r.width; py = (e.clientY - r.top) / r.height;
@@ -327,7 +323,7 @@
       });
       stage.addEventListener('pointerleave', function () { dev.style.removeProperty('--ry'); dev.style.removeProperty('--rx'); });
     }
-  })();
+  });
 
   /* ---------- секции за экраном ставят свои бесконечные анимации на паузу ---------- */
   if ('IntersectionObserver' in window) {
