@@ -29,7 +29,7 @@
 <!-- шрифт Geologica, как на главной: только нужные начертания и буквы, кириллица и цифры нужны первому экрану -->
 <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/geologica-cyrillic-text.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/geologica-latin-text.woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/pages.css?v=851ec44e">
+<link rel="stylesheet" href="../../assets/css/pages.css?v=90be716d">
 
 <!-- блоки появляются по мере прокрутки; если скрипт страницы не загрузился за пять секунд, показываем всё сразу, как без скриптов -->
 <script>document.documentElement.classList.replace('no-js', 'js'); setTimeout(function () { if (!window.MV) document.documentElement.classList.replace('js', 'no-js'); }, 5000);</script>
@@ -216,7 +216,10 @@
 
 <section class="sec sec--fog" id="start-point">
   <div class="wrap ks">
-    <h2 class="h2" data-rv>С чего начинали</h2>
+    <div class="ks__head">
+      <h2 class="h2" data-rv>С чего начинали</h2>
+      <span class="obt">Образец, цифры условные</span>
+    </div>
     <div class="ks__text" data-rv style="--d:1">
       <p>Клинику знают по&nbsp;рекомендациям и&nbsp;Картам, контекстную рекламу она раньше не&nbsp;запускала.</p>
       <p>Задача: на&nbsp;небольших деньгах понять, придут&nbsp;ли по&nbsp;рекламе пациенты на&nbsp;установку одного импланта.</p>
@@ -244,7 +247,7 @@
         <figure class="kc">
   <figcaption>Расход, тыс. ₽</figcaption>
   <ol class="kc__b">
-    <li class=" is-edge" title="Тест-й месяц: 150"><span class="kc__v">150</span><i style="--hn:0.259"></i><small>Тест</small></li>
+    <li class=" is-edge" title="Тест: 150"><span class="kc__v">150</span><i style="--hn:0.259"></i><small>Тест</small></li>
     <li class="" title="1-й месяц: 470"><span class="kc__v">470</span><i style="--hn:0.81"></i><small>1</small></li>
     <li class="is-last is-edge" title="2-й месяц: 580"><span class="kc__v">580</span><i style="--hn:1"></i><small>2</small></li>
   </ol>
@@ -253,7 +256,7 @@
         <figure class="kc">
   <figcaption>Заявки</figcaption>
   <ol class="kc__b">
-    <li class=" is-edge" title="Тест-й месяц: 48"><span class="kc__v">48</span><i style="--hn:0.198"></i><small>Тест</small></li>
+    <li class=" is-edge" title="Тест: 48"><span class="kc__v">48</span><i style="--hn:0.198"></i><small>Тест</small></li>
     <li class="" title="1-й месяц: 190"><span class="kc__v">190</span><i style="--hn:0.785"></i><small>1</small></li>
     <li class="is-last is-edge" title="2-й месяц: 242"><span class="kc__v">242</span><i style="--hn:1"></i><small>2</small></li>
   </ol>
@@ -262,7 +265,7 @@
         <figure class="kc">
   <figcaption>Цена заявки, ₽</figcaption>
   <ol class="kc__b">
-    <li class=" is-edge" title="Тест-й месяц: 3 125"><span class="kc__v">3 125</span><i style="--hn:1"></i><small>Тест</small></li>
+    <li class=" is-edge" title="Тест: 3 125"><span class="kc__v">3 125</span><i style="--hn:1"></i><small>Тест</small></li>
     <li class="" title="1-й месяц: 2 474"><span class="kc__v">2 474</span><i style="--hn:0.792"></i><small>1</small></li>
     <li class="is-last is-edge" title="2-й месяц: 2 397"><span class="kc__v">2 397</span><i style="--hn:0.767"></i><small>2</small></li>
   </ol>
@@ -271,7 +274,7 @@
         <figure class="kc">
   <figcaption>Записи</figcaption>
   <ol class="kc__b">
-    <li class=" is-edge" title="Тест-й месяц: 16"><span class="kc__v">16</span><i style="--hn:0.157"></i><small>Тест</small></li>
+    <li class=" is-edge" title="Тест: 16"><span class="kc__v">16</span><i style="--hn:0.157"></i><small>Тест</small></li>
     <li class="" title="1-й месяц: 74"><span class="kc__v">74</span><i style="--hn:0.725"></i><small>1</small></li>
     <li class="is-last is-edge" title="2-й месяц: 102"><span class="kc__v">102</span><i style="--hn:1"></i><small>2</small></li>
   </ol>
@@ -356,6 +359,7 @@
   <div>
     <h2 class="h2" data-rv>Что сделали</h2>
   </div>
+  <p class="sh__note" data-rv style="--d:1">Образец, цифры условные</p>
 </div>
 
     <ol class="sl sl--3" data-rv="fade">
@@ -369,7 +373,7 @@
         <span class="sl__top"><b class="sl__n">2</b><span class="sl__when">1-й месяц</span></span>
         <span class="sl__bar" aria-hidden="true"><i></i></span>
         <h3 class="sl__h">Другой список запросов</h3>
-        <p>Убрали удаление, лечение по&nbsp;полису и&nbsp;поиск работы. Добавили запросы о&nbsp;цене под ключ.</p>
+        <p>Убрали запросы про удаление зуба, лечение по&nbsp;полису и&nbsp;поиск работы. Добавили запросы о&nbsp;цене под ключ.</p>
       </li>
       <li class="sl__i" style="--i:2">
         <span class="sl__top"><b class="sl__n">3</b><span class="sl__when">2-й месяц</span></span>
@@ -392,7 +396,7 @@
   <div>
     <h2 class="h2" data-rv>Куда ушёл бюджет</h2>
   </div>
-  <p class="sh__note" data-rv style="--d:1">Бюджет делим по&nbsp;записям: сколько людей из&nbsp;каждой кампании дошли до&nbsp;клиники.</p>
+  <p class="sh__note" data-rv style="--d:1">Две трети бюджета ушли на&nbsp;прямые запросы об&nbsp;установке импланта. Они дали 136 из&nbsp;192 записей.</p>
 </div>
 
     <div class="kk" data-nums data-rv="fade">
@@ -417,6 +421,7 @@
   <div>
     <h2 class="h2" data-rv>Что не&nbsp;получилось</h2>
   </div>
+  <p class="sh__note" data-rv style="--d:1">Образец, цифры условные</p>
 </div>
 
     <div class="kn">
@@ -447,7 +452,7 @@
       </li>
       <li data-rv style="--d:2">
         <p class="kp__ph">Здесь будет снимок кабинета</p>
-        <h3>CRM клиники</h3><p>Статусы заявок, без имён и&nbsp;телефонов</p>
+        <h3>Программа клиники</h3><p>Статусы заявок, без имён и&nbsp;телефонов</p>
       </li>
     </ul>
   </div>
@@ -463,7 +468,7 @@
         <div><dt>Пришёл</dt><dd>Администратор отметил визит.</dd></div>
         <div><dt>Начал лечение</dt><dd>Подписан договор или внесена предоплата.</dd></div>
         <div><dt>Расход</dt><dd>Списания Яндекса с&nbsp;НДС. Работа агентства сюда не&nbsp;входит.</dd></div>
-        <div><dt>Откуда цифры</dt><dd>Расход и&nbsp;клики из&nbsp;Директа, заявки из&nbsp;Метрики и&nbsp;учёта звонков, записи и&nbsp;визиты из&nbsp;CRM клиники.</dd></div>
+        <div><dt>Откуда цифры</dt><dd>Расход и&nbsp;клики из&nbsp;Директа, заявки из&nbsp;Метрики и&nbsp;учёта звонков, записи и&nbsp;визиты из&nbsp;программы клиники.</dd></div>
       </dl>
     </div>
     <div>

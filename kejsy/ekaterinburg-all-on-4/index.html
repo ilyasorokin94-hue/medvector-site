@@ -29,7 +29,7 @@
 <!-- шрифт Geologica, как на главной: только нужные начертания и буквы, кириллица и цифры нужны первому экрану -->
 <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/geologica-cyrillic-text.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/geologica-latin-text.woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/pages.css?v=851ec44e">
+<link rel="stylesheet" href="../../assets/css/pages.css?v=90be716d">
 
 <!-- блоки появляются по мере прокрутки; если скрипт страницы не загрузился за пять секунд, показываем всё сразу, как без скриптов -->
 <script>document.documentElement.classList.replace('no-js', 'js'); setTimeout(function () { if (!window.MV) document.documentElement.classList.replace('js', 'no-js'); }, 5000);</script>
@@ -216,14 +216,17 @@
 
 <section class="sec sec--fog" id="start-point">
   <div class="wrap ks">
-    <h2 class="h2" data-rv>С чего начинали</h2>
+    <div class="ks__head">
+      <h2 class="h2" data-rv>С чего начинали</h2>
+      <span class="obt">Образец, цифры условные</span>
+    </div>
     <div class="ks__text" data-rv style="--d:1">
       <p>Клиника на&nbsp;четыре кресла, два хирурга-имплантолога, свой томограф. Реклама в&nbsp;Директе шла второй год: одна кампания на&nbsp;все услуги сразу, объявления вели на&nbsp;главную страницу сайта.</p>
       <p>Задача: загрузить хирургов работами на&nbsp;всю челюсть и&nbsp;не&nbsp;потерять поток на&nbsp;одиночные импланты.</p>
     </div>
     <dl class="ks__limits" data-rv style="--d:2">
       <div><dt>Хирурги</dt><dd>оперируют четыре дня в&nbsp;неделю</dd></div>
-      <div><dt>Консультации</dt><dd>не&nbsp;больше 40 свободных мест в&nbsp;неделю</dd></div>
+      <div><dt>Консультации</dt><dd>не&nbsp;больше 50 свободных мест в&nbsp;неделю</dd></div>
       <div><dt>Звонки</dt><dd>администратор на&nbsp;месте с&nbsp;9 до&nbsp;20</dd></div>
       <div><dt>Учёт</dt><dd>заявки записывали в&nbsp;тетрадь, источник не&nbsp;отмечали</dd></div>
     </dl>
@@ -380,6 +383,7 @@
   <div class="wrap stpr">
     <div class="stpr__head">
   <h2 class="h2" data-rv>Что сделали</h2>
+  <p class="stpr__head-note" data-rv style="--d:1">Образец, цифры условные</p>
 </div>
 
     <ol class="stpr__list" data-prog data-prog-hook="stpr">
@@ -395,13 +399,13 @@
       </li>
       <li class="stpr__i" data-rv style="--d:0">
         <p class="stpr__when">2-й месяц</p>
-        <h3 class="stpr__h">Заявки дошли до&nbsp;CRM</h3>
+        <h3 class="stpr__h">Заявки попали в&nbsp;программу клиники</h3>
         <p class="stpr__p">У&nbsp;каждой заявки появились источник и&nbsp;статус. С&nbsp;этого дня кампании сравнивали по&nbsp;записям.</p>
       </li>
       <li class="stpr__i" data-rv style="--d:1">
         <p class="stpr__when">3-й месяц</p>
         <h3 class="stpr__h">Проверили новые площадки</h3>
-        <p class="stpr__p">Включили рекламную сеть и&nbsp;Мастер кампаний. Сеть оставили с&nbsp;узкими настройками, Мастер отключили.</p>
+        <p class="stpr__p">Включили рекламную сеть и&nbsp;Мастер кампаний, автоматическую рекламу Яндекса. Сеть оставили с&nbsp;узкими настройками, Мастер отключили.</p>
       </li>
       <li class="stpr__i" data-rv style="--d:0">
         <p class="stpr__when">4-й и&nbsp;5-й месяцы</p>
@@ -454,7 +458,7 @@
           <tr><th scope="row"><b>Рекламная сеть</b><small>Объявления о&nbsp;консультации хирурга и&nbsp;снимке КТ</small></th><td data-l="Расход">780 000&nbsp;₽</td><td data-l="Заявки">460</td><td data-l="Цена заявки">1 696&nbsp;₽</td><td data-l="Записи">128</td><td data-l="Начали лечение">9</td><td data-l="Цена начатого лечения">86 667&nbsp;₽</td></tr>
           <tr><th scope="row"><b>Вернувшиеся на&nbsp;сайт</b><small>Те, кто смотрел страницу с&nbsp;ценой и&nbsp;не&nbsp;оставил заявку</small></th><td data-l="Расход">220 000&nbsp;₽</td><td data-l="Заявки">130</td><td data-l="Цена заявки">1 692&nbsp;₽</td><td data-l="Записи">60</td><td data-l="Начали лечение">7</td><td data-l="Цена начатого лечения">31 429&nbsp;₽</td></tr>
           <tr><th scope="row"><b>Название клиники</b><small>Ищут клинику по&nbsp;имени</small></th><td data-l="Расход">60 000&nbsp;₽</td><td data-l="Заявки">45</td><td data-l="Цена заявки">1 333&nbsp;₽</td><td data-l="Записи">38</td><td data-l="Начали лечение">4</td><td data-l="Цена начатого лечения">15 000&nbsp;₽</td></tr>
-          <tr><th scope="row"><b>Мастер кампаний</b><small>Отключили на&nbsp;третьем месяце</small></th><td data-l="Расход">240 000&nbsp;₽</td><td data-l="Заявки">90</td><td data-l="Цена заявки">2 667&nbsp;₽</td><td data-l="Записи">14</td><td data-l="Начали лечение">1</td><td data-l="Цена начатого лечения">240 000&nbsp;₽</td></tr>
+          <tr><th scope="row"><b>Мастер кампаний</b><small>Автоматическая реклама Яндекса, отключили на&nbsp;третьем месяце</small></th><td data-l="Расход">240 000&nbsp;₽</td><td data-l="Заявки">90</td><td data-l="Цена заявки">2 667&nbsp;₽</td><td data-l="Записи">14</td><td data-l="Начали лечение">1</td><td data-l="Цена начатого лечения">240 000&nbsp;₽</td></tr>
         </tbody>
         <tfoot><tr><th scope="row"><b>Всего</b></th><td data-l="Расход">3 900 000&nbsp;₽</td><td data-l="Заявки">1 625</td><td data-l="Цена заявки">2 400&nbsp;₽</td><td data-l="Записи">650</td><td data-l="Начали лечение">98</td><td data-l="Цена начатого лечения">39 796&nbsp;₽</td></tr></tfoot>
       </table>
@@ -468,6 +472,7 @@
   <div>
     <h2 class="h2" data-rv>Что не&nbsp;получилось</h2>
   </div>
+  <p class="sh__note" data-rv style="--d:1">Образец, цифры условные</p>
 </div>
 
     <div class="kn kn--two">
@@ -504,7 +509,7 @@
       </li>
       <li data-rv style="--d:2">
         <p class="kp__ph">Здесь будет снимок кабинета</p>
-        <h3>CRM клиники</h3><p>Статусы заявок, без имён и&nbsp;телефонов</p>
+        <h3>Программа клиники</h3><p>Статусы заявок, без имён и&nbsp;телефонов</p>
       </li>
     </ul>
   </div>
@@ -520,14 +525,14 @@
         <div><dt>Пришёл</dt><dd>Администратор отметил визит.</dd></div>
         <div><dt>Начал лечение</dt><dd>Подписан договор или внесена предоплата.</dd></div>
         <div><dt>Расход</dt><dd>Списания Яндекса с&nbsp;НДС. Работа агентства сюда не&nbsp;входит.</dd></div>
-        <div><dt>Откуда цифры</dt><dd>Расход и&nbsp;клики из&nbsp;Директа, заявки из&nbsp;Метрики и&nbsp;учёта звонков, записи и&nbsp;визиты из&nbsp;CRM клиники.</dd></div>
+        <div><dt>Откуда цифры</dt><dd>Расход и&nbsp;клики из&nbsp;Директа, заявки из&nbsp;Метрики и&nbsp;учёта звонков, записи и&nbsp;визиты из&nbsp;программы клиники.</dd></div>
       </dl>
     </div>
     <div>
       <h2 class="ku__h" data-rv>Чего по этим цифрам не&nbsp;видно</h2>
       <ul class="ku__u" data-rv style="--d:1"><li>Сезон. За&nbsp;полгода не&nbsp;видно, как спрос меняется в&nbsp;течение года.</li><li>Отложенные решения. Часть людей после консультации <span class="nw">All-on-4</span> приходит на&nbsp;лечение через несколько месяцев.</li><li>Прибыль клиники. Сумма договоров не&nbsp;учитывает материалы, зарплаты и&nbsp;аренду.</li><li>Другие каналы. <span class="nw">Кто-то</span> до&nbsp;заявки видел вывеску, карточку на&nbsp;Картах или слышал о&nbsp;клинике от&nbsp;знакомых.</li></ul>
       <h2 class="ku__h ku__h--next" data-rv>Что дальше</h2>
-      <p class="ku__n" data-rv style="--d:1">Отдельная кампания на&nbsp;города области: оттуда уже приезжают на&nbsp;консультации. Сначала сделаем страницу с&nbsp;планом приездов, потом включим показы.</p>
+      <p class="ku__n" data-rv style="--d:1">Отдельная страница про съёмный протез на&nbsp;имплантах. Такие запросы в&nbsp;отчёте есть, а&nbsp;сейчас они ведут на&nbsp;страницу <span class="nw">All-on-4</span>, и&nbsp;люди уходят.</p>
     </div>
   </div>
 </section>
@@ -545,7 +550,7 @@
   <div class="kl__main">
     <p class="kl__top"><span>Яндекс Директ, 5&nbsp;месяцев</span><span class="obt">Образец, цифры условные</span></p>
     <h3 class="kl__h"><a href="../../kejsy/moskva-implantaciya/">Москва<small>Имплантация</small></a></h3>
-    <p class="kl__res">С&nbsp;190 до&nbsp;615 заявок в&nbsp;месяц</p>
+    <p class="kl__res">С&nbsp;190 до&nbsp;645 заявок в&nbsp;месяц</p>
     <dl class="kl__n">
       <div><dt>рекламный бюджет</dt><dd>8 640 000 ₽</dd></div>
       <div><dt>заявок</dt><dd>2 400</dd></div>

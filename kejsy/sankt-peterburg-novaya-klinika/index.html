@@ -29,7 +29,7 @@
 <!-- шрифт Geologica, как на главной: только нужные начертания и буквы, кириллица и цифры нужны первому экрану -->
 <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/geologica-cyrillic-text.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/geologica-latin-text.woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/pages.css?v=851ec44e">
+<link rel="stylesheet" href="../../assets/css/pages.css?v=90be716d">
 
 <!-- блоки появляются по мере прокрутки; если скрипт страницы не загрузился за пять секунд, показываем всё сразу, как без скриптов -->
 <script>document.documentElement.classList.replace('no-js', 'js'); setTimeout(function () { if (!window.MV) document.documentElement.classList.replace('js', 'no-js'); }, 5000);</script>
@@ -216,13 +216,16 @@
 
 <section class="sec sec--fog" id="start-point">
   <div class="wrap ks">
-    <h2 class="h2" data-rv>С чего начинали</h2>
+    <div class="ks__head">
+      <h2 class="h2" data-rv>С чего начинали</h2>
+      <span class="obt">Образец, цифры условные</span>
+    </div>
     <div class="ks__text" data-rv style="--d:1">
       <p>Новая клиника в&nbsp;жилом районе, четыре кресла. Сайт только что запустили, отзывов на&nbsp;Картах ещё нет.</p>
       <p>Задача: познакомить с&nbsp;клиникой тех, кто живёт рядом, и&nbsp;к&nbsp;концу года загрузить всех врачей.</p>
     </div>
     <dl class="ks__limits" data-rv style="--d:2">
-      <div><dt>Врачи</dt><dd>первые месяцы работали двое терапевтов и&nbsp;гигиенист</dd></div>
+      <div><dt>Врачи</dt><dd>первые месяцы работали двое терапевтов, хирург и&nbsp;гигиенист</dd></div>
       <div><dt>Район</dt><dd>рядом ещё несколько клиник, которые открылись раньше</dd></div>
     </dl>
   </div>
@@ -410,6 +413,7 @@
   <div>
     <h2 class="h2" data-rv>Что сделали</h2>
   </div>
+  <p class="sh__note" data-rv style="--d:1">Образец, цифры условные</p>
 </div>
 
     <ol class="sl sl--3" data-rv="fade">
@@ -420,16 +424,16 @@
         <p>Кариес, каналы, гигиена, удаление. На&nbsp;каждой цена, врач и&nbsp;ближайшее время приёма.</p>
       </li>
       <li class="sl__i" style="--i:1">
-        <span class="sl__top"><b class="sl__n">2</b><span class="sl__when">1-й–4-й месяцы</span></span>
+        <span class="sl__top"><b class="sl__n">2</b><span class="sl__when">1-й–5-й месяцы</span></span>
         <span class="sl__bar" aria-hidden="true"><i></i></span>
         <h3 class="sl__h">Только соседние районы</h3>
         <p>Показывали рекламу там, откуда до&nbsp;клиники можно дойти или доехать за&nbsp;четверть часа.</p>
       </li>
       <li class="sl__i" style="--i:2">
-        <span class="sl__top"><b class="sl__n">3</b><span class="sl__when">5-й–12-й месяцы</span></span>
+        <span class="sl__top"><b class="sl__n">3</b><span class="sl__when">6-й–12-й месяцы</span></span>
         <span class="sl__bar" aria-hidden="true"><i></i></span>
         <h3 class="sl__h">Новые услуги по&nbsp;одной</h3>
-        <p>Протезирование и&nbsp;имплантацию включали, когда выходил врач и&nbsp;появлялось место в&nbsp;расписании.</p>
+        <p>Протезирование и&nbsp;имплантацию включили, когда вышли ортопед и&nbsp;имплантолог и&nbsp;в&nbsp;расписании появились места.</p>
       </li>
     </ol>
     
@@ -446,7 +450,7 @@
   <div>
     <h2 class="h2" data-rv>Куда ушёл бюджет</h2>
   </div>
-  <p class="sh__note" data-rv style="--d:1">Бюджет делим по&nbsp;записям: сколько людей из&nbsp;каждой кампании дошли до&nbsp;клиники.</p>
+  <p class="sh__note" data-rv style="--d:1">Почти половина тех, кто остался лечиться, пришла с&nbsp;кариесом и&nbsp;острой болью. Протезирование и&nbsp;имплантация дороже, 2&nbsp;375&nbsp;₽ за&nbsp;заявку, поэтому их&nbsp;включили позже.</p>
 </div>
 
     <div class="kk" data-nums data-rv="fade">
@@ -472,6 +476,7 @@
   <div>
     <h2 class="h2" data-rv>Что не&nbsp;получилось</h2>
   </div>
+  <p class="sh__note" data-rv style="--d:1">Образец, цифры условные</p>
 </div>
 
     <div class="kn">
@@ -502,7 +507,7 @@
       </li>
       <li data-rv style="--d:2">
         <p class="kp__ph">Здесь будет снимок кабинета</p>
-        <h3>CRM клиники</h3><p>Статусы заявок, без имён и&nbsp;телефонов</p>
+        <h3>Программа клиники</h3><p>Статусы заявок, без имён и&nbsp;телефонов</p>
       </li>
     </ul>
   </div>
@@ -518,7 +523,7 @@
         <div><dt>Пришёл</dt><dd>Администратор отметил визит.</dd></div>
         <div><dt>Остался лечиться</dt><dd>После первого приёма записался ещё раз и&nbsp;пришёл.</dd></div>
         <div><dt>Расход</dt><dd>Списания Яндекса с&nbsp;НДС. Работа агентства сюда не&nbsp;входит.</dd></div>
-        <div><dt>Откуда цифры</dt><dd>Расход и&nbsp;клики из&nbsp;Директа, заявки из&nbsp;Метрики и&nbsp;учёта звонков, записи и&nbsp;визиты из&nbsp;CRM клиники.</dd></div>
+        <div><dt>Откуда цифры</dt><dd>Расход и&nbsp;клики из&nbsp;Директа, заявки из&nbsp;Метрики и&nbsp;учёта звонков, записи и&nbsp;визиты из&nbsp;программы клиники.</dd></div>
       </dl>
     </div>
     <div>

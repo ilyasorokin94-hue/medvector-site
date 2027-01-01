@@ -1077,6 +1077,21 @@ main > .phf:first-child { padding-top: calc(var(--hdr) + 16px); }
 .kfl { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--gut) * -1); padding-inline: var(--gut); scrollbar-width: none; }
 .kfl button { flex: none; }
 }
+@media (max-width: 640px) {
+#cities ~ #report .rep__scroll { overflow: visible; }
+#cities ~ #report .rep__table { display: block; min-width: 0; white-space: normal; text-align: left; }
+#cities ~ #report .rep__table thead { display: none; }
+#cities ~ #report .rep__table tbody, #cities ~ #report .rep__table tfoot { display: block; }
+#cities ~ #report .rep__table tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 16px 0; border-top: 1px solid var(--line); }
+#cities ~ #report .rep__table th, #cities ~ #report .rep__table td { padding: 0; border: 0; font-size: 16px; white-space: nowrap; }
+#cities ~ #report .rep__table th { grid-column: 1 / -1; font-weight: 500; }
+#cities ~ #report .rep__table td::before { display: block; font-size: 13px; font-weight: 400; color: var(--ink-3); }
+#cities ~ #report .rep__table td:nth-of-type(1)::before { content: 'Расход'; }
+#cities ~ #report .rep__table td:nth-of-type(2)::before { content: 'Переходы'; }
+#cities ~ #report .rep__table td:nth-of-type(3)::before { content: 'Заявки'; }
+#cities ~ #report .rep__table td:nth-of-type(4)::before { content: 'Цена заявки'; }
+#cities ~ #report .rep__table td:nth-of-type(5)::before { content: 'Записи'; }
+}
 .is-kejs.is-obrazec { --obr: 44px; }
 html:has(.is-obrazec) { scroll-padding-top: calc(var(--hdr) + 64px); }
 .kh { padding: clamp(28px, 3vw, 48px) 0 var(--sec); }
@@ -1105,7 +1120,7 @@ html:has(.is-obrazec) { scroll-padding-top: calc(var(--hdr) + 64px); }
 .kb__r b { font-weight: 500; font-size: 18px; text-align: right; white-space: nowrap; color: var(--on-dark-2); }
 .kb__r--now b { color: #fff; }
 .ks { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: clamp(28px, 3vw, 44px); }
-.ks > .h2 { grid-column: 1 / 6; }
+.ks__head { grid-column: 1 / 6; display: grid; gap: 18px; justify-items: start; align-content: start; }
 .ks__text { grid-column: 7 / 13; display: grid; gap: 16px; font-size: calc(18px * var(--t-k)); line-height: 1.55; color: var(--ink-2); }
 .ks__limits { grid-column: 1 / 13; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; padding-top: 24px; border-top: 1px solid var(--line); }
 .ks__limits--three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 24px; }
@@ -1219,7 +1234,7 @@ html:has(.is-obrazec) { scroll-padding-top: calc(var(--hdr) + 64px); }
 html:has(.is-obrazec) { scroll-padding-top: calc(var(--hdr) + 52px); }
 .kh__facts dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; }
 .kh__facts dd { font-size: clamp(25px, 7.4vw, 34px); }
-.ks > .h2, .ks__text { grid-column: 1 / -1; }
+.ks__head, .ks__text { grid-column: 1 / -1; }
 .ks__limits, .ks__limits--three { grid-template-columns: 1fr; gap: 18px; }
 .kcs__grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
 .kt th, .kt td { padding: 10px 0 10px 6px; font-size: 15px; }

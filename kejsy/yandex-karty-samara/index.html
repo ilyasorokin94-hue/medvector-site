@@ -29,7 +29,7 @@
 <!-- шрифт Geologica, как на главной: только нужные начертания и буквы, кириллица и цифры нужны первому экрану -->
 <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/geologica-cyrillic-text.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/geologica-latin-text.woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/pages.css?v=851ec44e">
+<link rel="stylesheet" href="../../assets/css/pages.css?v=90be716d">
 
 <!-- блоки появляются по мере прокрутки; если скрипт страницы не загрузился за пять секунд, показываем всё сразу, как без скриптов -->
 <script>document.documentElement.classList.replace('no-js', 'js'); setTimeout(function () { if (!window.MV) document.documentElement.classList.replace('js', 'no-js'); }, 5000);</script>
@@ -216,7 +216,10 @@
 
 <section class="sec sec--fog" id="start-point">
   <div class="wrap ks">
-    <h2 class="h2" data-rv>С чего начинали</h2>
+    <div class="ks__head">
+      <h2 class="h2" data-rv>С чего начинали</h2>
+      <span class="obt">Образец, цифры условные</span>
+    </div>
     <div class="ks__text" data-rv style="--d:1">
       <p>Карточку завели при открытии и&nbsp;почти не&nbsp;трогали: одна рубрика, восемь фотографий, цены только на&nbsp;три услуги. На&nbsp;отзывы не&nbsp;отвечали.</p>
       <p>Задача: чтобы клинику находили те, кто живёт и&nbsp;работает рядом, и&nbsp;звонили прямо из&nbsp;карточки.</p>
@@ -260,7 +263,7 @@
       <tr><th scope="row">брекеты Октябрьский район</th><td class="km--d"><small>старт</small>21</td><td class="km--c"><small>1</small>19</td><td class="km--c"><small>2</small>16</td><td class="km--c"><small>3</small>12</td><td class="km--b"><small>4</small>8</td><td class="km--b"><small>5</small>9</td><td class="km--b"><small>6</small>6</td></tr>
     </tbody>
     <tbody>
-      <tr class="km__g"><th scope="rowgroup" colspan="8"><b>По городу</b> <span>Самая плотная выдача: клиники всей Самары</span></th></tr>
+      <tr class="km__g"><th scope="rowgroup" colspan="8"><b>По городу</b> <span>Самый длинный список: клиники всей Самары</span></th></tr>
       <tr><th scope="row">All-on-4 Самара</th><td class="km--d"><small>старт</small>24</td><td class="km--d"><small>1</small>22</td><td class="km--c"><small>2</small>18</td><td class="km--c"><small>3</small>13</td><td class="km--b"><small>4</small>10</td><td class="km--b"><small>5</small>8</td><td class="km--b"><small>6</small>6</td></tr>
       <tr><th scope="row">имплантация зубов Самара</th><td class="km--d"><small>старт</small>31</td><td class="km--d"><small>1</small>29</td><td class="km--d"><small>2</small>23</td><td class="km--c"><small>3</small>18</td><td class="km--c"><small>4</small>14</td><td class="km--c"><small>5</small>11</td><td class="km--b"><small>6</small>9</td></tr>
       <tr><th scope="row">виниры Самара</th><td class="km--d"><small>старт</small>29</td><td class="km--d"><small>1</small>28</td><td class="km--d"><small>2</small>24</td><td class="km--c"><small>3</small>19</td><td class="km--c"><small>4</small>15</td><td class="km--c"><small>5</small>13</td><td class="km--c"><small>6</small>11</td></tr>
@@ -287,7 +290,7 @@
         <figure class="kc">
   <figcaption>Показы карточки</figcaption>
   <ol class="kc__b">
-    <li class=" is-edge" title="0-й месяц: 1 900"><span class="kc__v">1 900</span><i style="--hn:0.5"></i><small>0</small></li>
+    <li class=" is-edge" title="До начала работы: 1 900"><span class="kc__v">1 900</span><i style="--hn:0.5"></i><small>0</small></li>
     <li class="" title="1-й месяц: 2 050"><span class="kc__v">2 050</span><i style="--hn:0.539"></i><small>1</small></li>
     <li class="" title="2-й месяц: 2 400"><span class="kc__v">2 400</span><i style="--hn:0.632"></i><small>2</small></li>
     <li class="" title="3-й месяц: 2 800"><span class="kc__v">2 800</span><i style="--hn:0.737"></i><small>3</small></li>
@@ -300,7 +303,7 @@
         <figure class="kc">
   <figcaption>Звонки</figcaption>
   <ol class="kc__b">
-    <li class=" is-edge" title="0-й месяц: 48"><span class="kc__v">48</span><i style="--hn:0.366"></i><small>0</small></li>
+    <li class=" is-edge" title="До начала работы: 48"><span class="kc__v">48</span><i style="--hn:0.366"></i><small>0</small></li>
     <li class="" title="1-й месяц: 55"><span class="kc__v">55</span><i style="--hn:0.42"></i><small>1</small></li>
     <li class="" title="2-й месяц: 68"><span class="kc__v">68</span><i style="--hn:0.519"></i><small>2</small></li>
     <li class="" title="3-й месяц: 84"><span class="kc__v">84</span><i style="--hn:0.6409999999999999"></i><small>3</small></li>
@@ -313,7 +316,7 @@
         <figure class="kc">
   <figcaption>Построили маршрут</figcaption>
   <ol class="kc__b">
-    <li class=" is-edge" title="0-й месяц: 120"><span class="kc__v">120</span><i style="--hn:0.42100000000000004"></i><small>0</small></li>
+    <li class=" is-edge" title="До начала работы: 120"><span class="kc__v">120</span><i style="--hn:0.42100000000000004"></i><small>0</small></li>
     <li class="" title="1-й месяц: 131"><span class="kc__v">131</span><i style="--hn:0.46"></i><small>1</small></li>
     <li class="" title="2-й месяц: 158"><span class="kc__v">158</span><i style="--hn:0.5539999999999999"></i><small>2</small></li>
     <li class="" title="3-й месяц: 190"><span class="kc__v">190</span><i style="--hn:0.667"></i><small>3</small></li>
@@ -326,7 +329,7 @@
         <figure class="kc">
   <figcaption>Переходы на сайт</figcaption>
   <ol class="kc__b">
-    <li class=" is-edge" title="0-й месяц: 95"><span class="kc__v">95</span><i style="--hn:0.409"></i><small>0</small></li>
+    <li class=" is-edge" title="До начала работы: 95"><span class="kc__v">95</span><i style="--hn:0.409"></i><small>0</small></li>
     <li class="" title="1-й месяц: 104"><span class="kc__v">104</span><i style="--hn:0.44799999999999995"></i><small>1</small></li>
     <li class="" title="2-й месяц: 126"><span class="kc__v">126</span><i style="--hn:0.5429999999999999"></i><small>2</small></li>
     <li class="" title="3-й месяц: 152"><span class="kc__v">152</span><i style="--hn:0.655"></i><small>3</small></li>
@@ -353,7 +356,7 @@
           <tr><th scope="row">6</th><td>3 800</td><td>131</td><td>285</td><td>232</td></tr>
         </tbody>
       </table>
-      <p class="kt__side">Рейтинг карточки: 4,3 по 64 оценкам в&nbsp;начале, 4,7 по 142 оценкам через полгода. Отзывы просили только у&nbsp;тех, кто был на&nbsp;приёме.</p>
+      <p class="kt__side">Рейтинг карточки: 4,3 по 64 оценкам в&nbsp;начале, 4,6 по 142 оценкам через полгода. Отзывы просили только у&nbsp;тех, кто был на&nbsp;приёме.</p>
     </div>
   </div>
 </section>
@@ -365,6 +368,7 @@
   <div>
     <h2 class="h2" data-rv>Что сделали</h2>
   </div>
+  <p class="sh__note" data-rv style="--d:1">Образец, цифры условные</p>
 </div>
 
     <ol class="sl sl--4" data-rv="fade">
@@ -408,11 +412,12 @@
   <div>
     <h2 class="h2" data-rv>Что не&nbsp;получилось</h2>
   </div>
+  <p class="sh__note" data-rv style="--d:1">Образец, цифры условные</p>
 </div>
 
     <div class="kn">
       <ol class="kn__list">
-        <li data-rv style="--d:0"><h3 class="h3">На&nbsp;пятом месяце два запроса просели</h3><p>По&nbsp;брекетам и&nbsp;детской стоматологии карточка опустилась на&nbsp;одно место. В&nbsp;прайсе не&nbsp;хватало этих услуг. Добавили их&nbsp;с&nbsp;ценами, и&nbsp;к&nbsp;шестому месяцу места выросли.</p></li>
+        <li data-rv style="--d:0"><h3 class="h3">На&nbsp;пятом месяце два запроса просели</h3><p>По&nbsp;брекетам и&nbsp;детской стоматологии карточка опустилась на&nbsp;одно место. В&nbsp;тот&nbsp;же месяц рядом открылась клиника с&nbsp;детским врачом и&nbsp;ортодонтом. Добавили фото детского кабинета и&nbsp;ответы на&nbsp;вопросы о&nbsp;брекетах, на&nbsp;шестом месяце места выросли. Помогли&nbsp;ли именно эти правки, Карты не&nbsp;показывают.</p></li>
         <li data-rv style="--d:1"><h3 class="h3">По&nbsp;всему городу в&nbsp;тройку не&nbsp;вышли</h3><p>Карты учитывают, где стоит человек, и&nbsp;на&nbsp;другом конце Самары показывают ближайшие к&nbsp;нему клиники. Для охвата всего города нужны сайт и&nbsp;Директ.</p></li>
       </ol>
     </div>
@@ -453,7 +458,7 @@
         <div><dt>Место</dt><dd>Каким по&nbsp;счёту идёт клиника в&nbsp;списке Яндекс Карт по&nbsp;запросу.</dd></div>
         <div><dt>Когда и откуда</dt><dd>Раз в&nbsp;месяц, в&nbsp;один и&nbsp;тот&nbsp;же день и&nbsp;час, из&nbsp;одной точки у&nbsp;входа в&nbsp;клинику, без входа в&nbsp;аккаунт.</dd></div>
         <div><dt>Звонки, маршруты, сайт</dt><dd>Нажатия кнопок в&nbsp;карточке за&nbsp;месяц, статистика Яндекс Бизнеса. Это не&nbsp;то&nbsp;же самое, что записи.</dd></div>
-        <div><dt>Реклама</dt><dd>Платное размещение не&nbsp;включали, поэтому в&nbsp;таблице обычная выдача.</dd></div>
+        <div><dt>Реклама</dt><dd>Платное размещение не&nbsp;включали, поэтому в&nbsp;таблице обычные места, без рекламы.</dd></div>
       </dl>
     </div>
     <div>
@@ -493,7 +498,7 @@
   <div class="kl__main">
     <p class="kl__top"><span>Яндекс Директ, 5&nbsp;месяцев</span><span class="obt">Образец, цифры условные</span></p>
     <h3 class="kl__h"><a href="../../kejsy/moskva-implantaciya/">Москва<small>Имплантация</small></a></h3>
-    <p class="kl__res">С&nbsp;190 до&nbsp;615 заявок в&nbsp;месяц</p>
+    <p class="kl__res">С&nbsp;190 до&nbsp;645 заявок в&nbsp;месяц</p>
     <dl class="kl__n">
       <div><dt>рекламный бюджет</dt><dd>8 640 000 ₽</dd></div>
       <div><dt>заявок</dt><dd>2 400</dd></div>
