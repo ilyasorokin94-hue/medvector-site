@@ -1,7 +1,7 @@
 /* МедВектор, главная. Один файл из трёх частей:
    1. Общее: шапка, меню, появление блоков, счётчики, шар в колесе вопросов, курсор, вкладки, форма.
    2. Линия-вектор: одна линия через всю страницу по меткам [data-vp].
-   3. Секции: указатель кейсов, макеты сайтов, колесо вопросов.
+   3. Секции: указатель кейсов, колесо вопросов.
    Плавная прокрутка: assets/js/vendor/lenis.min.js (подключается раньше). */
 
 /* ===== Общее: шапка, меню, появление блоков, счётчики, зуб, курсор, вкладки, форма ===== */
@@ -511,7 +511,7 @@
   if ('ResizeObserver' in window) { var mh = 0, mt = 0; new ResizeObserver(function () { var h = main.offsetHeight; if (h === mh) return; mh = h; clearTimeout(mt); mt = setTimeout(MV.line.rebuild, 90); }).observe(main); }
 })();
 
-/* ===== Секции: указатель кейсов, макеты сайтов, колесо вопросов ===== */
+/* ===== Секции: указатель кейсов, колесо вопросов ===== */
 (function () {
   'use strict';
   var MV = window.MV; if (!MV) return;
@@ -523,33 +523,6 @@
       t.addEventListener('pointerenter', function () { if (!t.classList.contains('is-on')) t.click(); });
     });
   }
-
-  /* макеты страниц в секции сайтов: рисуем из одного описания, чтобы не повторять разметку пятнадцать раз */
-  var MOCKS = {
-    implant: { c: 'light', t: 'Имплантация зубов под ключ', s: 'Имплант, абатмент и коронка в одной цене', h: 'Цены под ключ', p: ['Имплант с коронкой', 'Костная пластика', 'Консультация и снимок'], d: 'Хирург-имплантолог' },
-    allon4: { c: 'dark', t: 'Зубы на четырёх имплантах', s: 'All-on-4: протез ставят в день операции', h: 'Что входит в цену', p: ['Четыре импланта', 'Временный протез', 'Постоянный протез'], d: 'Хирург-имплантолог' },
-    ortho: { c: 'azure', t: 'Элайнеры и брекеты', s: 'План лечения и цена известны до начала', h: 'Цены на лечение', p: ['Элайнеры', 'Брекеты', 'Ретейнеры'], d: 'Врач-ортодонт' },
-    clinic: { c: 'fog', t: 'Стоматология рядом с домом', s: 'Врачи, цены и запись онлайн', h: 'Услуги и цены', p: ['Лечение кариеса', 'Имплантация', 'Исправление прикуса'], d: 'Главный врач' },
-    doctors: { c: 'light', t: 'Наши врачи', s: 'Стаж, образование и документы каждого', h: 'Приём врачей', p: ['Терапевт', 'Хирург', 'Ортодонт'], d: 'Стоматолог-терапевт' }
-  };
-  function mockHTML(k) {
-    var m = MOCKS[k] || MOCKS.implant;
-    return '<div class="mk mk--' + m.c + '">' +
-      '<div class="mk__bar"><i></i><span></span><span></span><span></span><b></b></div>' +
-      '<div class="mk__hero"><div><p class="mk__t">' + m.t + '</p><p class="mk__s">' + m.s + '</p><p class="mk__btn">Записаться</p></div><div class="mk__pic"></div></div>' +
-      '<div class="mk__row"><i></i><i></i><i></i></div>' +
-      '<p class="mk__h">' + m.h + '</p>' +
-      '<div class="mk__price">' + m.p.map(function (x) { return '<p><span>' + x + '</span><b></b></p>'; }).join('') + '</div>' +
-      '<p class="mk__h">Врач</p>' +
-      '<div class="mk__doc"><i></i><div><b>' + m.d + '</b><span></span><span></span></div></div>' +
-      '<p class="mk__h">Этапы лечения</p>' +
-      '<div class="mk__steps"><i></i><i></i><i></i><i></i></div>' +
-      '<p class="mk__h">Отзывы</p>' +
-      '<div class="mk__rev"><div><b>Яндекс Карты</b><span></span><span></span></div><div><b>ПроДокторов</b><span></span><span></span></div></div>' +
-      '<p class="mk__lic">Имеются противопоказания. Необходима консультация специалиста. Лицензия на медицинскую деятельность</p>' +
-      '</div>';
-  }
-  $$('.mock[data-mock]').forEach(function (el) { el.setAttribute('aria-hidden', 'true'); el.innerHTML = mockHTML(el.dataset.mock); });
 
   /* колесо вопросов из первого варианта сайта: на широком экране заменяет раскрывающийся список (переключают стили).
      Кольцо с делениями поворачивается целиком, выбранный вопрос встаёт против указателя, ответ меняется справа.
@@ -693,8 +666,13 @@
     });
   }
 
-  /* сайты: «Наклон» */
-  function sites1(sec) { seen(one('.w5__wall', sec), function () { sec.classList.add('v-go'); }, .25); }
+  /* сайты: лента выезжает при появлении и едет, только пока секция рядом с экраном */
+  function sites1(sec) {
+    var show = one('.w5__show', sec);
+    seen(show, function () { sec.classList.add('v-go'); }, .2);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { sec.classList.toggle('is-near', e[e.length - 1].isIntersecting); }, { rootMargin: '10% 0px' }).observe(show);
+    else sec.classList.add('is-near');
+  }
 
   /* письмо: «Чтение» */
   function team3(sec) {
