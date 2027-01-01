@@ -52,7 +52,7 @@
 <section class="sec sec--azure st st--form"{% if s.id %} id="{{ s.id }}"{% endif %} data-sec="start">
   <div class="wrap">
     <p class="label" data-rv="fade">Заявка</p>
-    <h2 class="h2 st__h" data-rv>{{ (d.title or 'Оставьте заявку. За 2 рабочих дня разберём клинику и посчитаем запуск.') | nodot | t | safe }}</h2>
+    <h2 class="h2 st__h" data-rv>{{ (d.title or 'Оставьте заявку. Разберём клинику и посчитаем запуск.') | nodot | t | safe }}</h2>
     <div class="st__grid">
       <div class="st__text" data-rv>{{ text(d) }}</div>
       <form class="fm st__form" novalidate action="#" aria-label="Заявка" data-form data-rv style="--d:1">{{ fields(d) }}</form>
@@ -68,7 +68,7 @@
   <div class="wrap stc__grid">
     <div class="stc__text">
       <p class="label" data-rv="fade">Заявка</p>
-      <h2 class="h2 stc__h" data-rv>{{ (d.title or 'Оставьте заявку. За 2 рабочих дня разберём клинику и посчитаем запуск.') | nodot | t | safe }}</h2>
+      <h2 class="h2 stc__h" data-rv>{{ (d.title or 'Оставьте заявку. Разберём клинику и посчитаем запуск.') | nodot | t | safe }}</h2>
       <div data-rv style="--d:1">{{ text(d) }}</div>
     </div>
     <form class="fm stc__form" novalidate action="#" aria-label="Заявка" data-form data-rv style="--d:1">{{ fields(d) }}</form>
@@ -84,7 +84,7 @@
    <div class="sth__box">
     <div class="sth__head">
       <p class="label" data-rv="fade">Заявка</p>
-      <h2 class="h2 sth__h" data-rv>{{ (d.title or 'Оставьте заявку. За 2 рабочих дня разберём клинику и посчитаем запуск.') | nodot | t | safe }}</h2>
+      <h2 class="h2 sth__h" data-rv>{{ (d.title or 'Оставьте заявку. Разберём клинику и посчитаем запуск.') | nodot | t | safe }}</h2>
     </div>
     <div class="sth__text" data-rv style="--d:1">{{ text(d) }}</div>
     <form class="fm sth__form" novalidate action="#" aria-label="Заявка" data-form data-rv style="--d:2">{{ fields(d) }}</form>
