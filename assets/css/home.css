@@ -453,7 +453,7 @@ main { position: relative; display: block; }
 .srp__q span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .srp__q b { padding: 0 18px; border-radius: 11px; background: var(--ink); color: #fff; font-size: 15px; font-weight: 500; line-height: 42px; }
 .srp__c { position: relative; display: grid; gap: 5px; padding: 14px 16px; border-radius: 16px; font-size: 14.5px; line-height: 1.35; }
-.srp__c--dim { color: #8b92ab; }
+.srp__c--dim { color: #6a7290; }
 .srp__c--dim + .srp__c--dim { padding-top: 4px; }
 .srp__n { display: flex; align-items: center; gap: 8px; font-size: 14px; }
 .srp__n i { flex: none; width: 20px; height: 20px; border-radius: 50%; background: radial-gradient(circle, #fff 0 4px, #008cd8 4.6px); }
