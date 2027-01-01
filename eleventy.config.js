@@ -124,6 +124,8 @@ module.exports = function (cfg) {
   cfg.addNunjucksGlobal('jsonld', jsonld);
   cfg.addFilter('t', typo);
   cfg.addFilter('plain', plain);
+  // вопросы с полем draft ждут подтверждения: видны только в показе (MV_DRAFT=1), на сайт и в разметку не попадают
+  cfg.addFilter('ready', list => (list || []).filter(f => !f.draft || process.env.MV_DRAFT));
   cfg.addFilter('h2ids', c => h2split(c).out);
   cfg.addFilter('h2list', c => h2split(c).items);
   // таблицы статей: у каждой ячейки подпись её колонки (data-label), на телефоне строка таблицы становится карточкой

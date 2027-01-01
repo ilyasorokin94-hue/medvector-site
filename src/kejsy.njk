@@ -42,7 +42,7 @@ rules:
 {% endif %}
 <section class="sec sec--fog" id="cities" data-sec="cases" data-look="kejs-list">
   <div class="wrap">
-    {{ c.head({ title: 'Кейсы по городам', note: 'Семь кейсов по рекламе в Яндекс Директе и один по Яндекс Картам. Внутри расход, заявки, записи и то, что не сработало.' }) }}
+    {{ c.head({ title: 'Кейсы по городам', note: 'Девять кейсов по рекламе в Яндекс Директе и один по Яндекс Картам. Внутри расход, заявки, записи и то, что не сработало.' }) }}
     <div class="kfl" role="group" aria-label="Показать кейсы">
 {% for f in kejsyCalc.filters %}
       <button type="button" data-f="{{ f[0] }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ f[1] | t | safe }}<span>{{ f[2] }}</span></button>

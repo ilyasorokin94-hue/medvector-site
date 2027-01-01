@@ -1,7 +1,7 @@
 /* МедВектор, главная. Один файл из трёх частей:
    1. Общее: шапка, меню, появление блоков, счётчики, шар в колесе вопросов, курсор, вкладки, форма.
    2. Линия-вектор: одна линия через всю страницу по меткам [data-vp].
-   3. Секции: указатель кейсов, макеты сайтов, колесо вопросов.
+   3. Секции: указатель кейсов, колесо вопросов.
    Плавная прокрутка: assets/js/vendor/lenis.min.js (подключается раньше). */
 
 /* ===== Общее: шапка, меню, появление блоков, счётчики, зуб, курсор, вкладки, форма ===== */
@@ -101,7 +101,7 @@
   };
   MV.teeth = function () { return teeth; };
 
-  /* ---------- шар из точек в центре колеса вопросов, как в первом варианте сайта ----------
+  /* ---------- шар из точек в центре круга вопросов, как в первом варианте сайта ----------
      Точки лежат на сфере по спирали Фибоначчи и медленно вращаются, часть точек синие. Рисуем только пока шар виден. */
   var makeOrb = function (cv) {
     var ctx = cv.getContext('2d'), N = +cv.dataset.orb || 360, pts = [], gold = Math.PI * (3 - Math.sqrt(5));
@@ -225,8 +225,8 @@
   (function () {
     var box = $('[data-hero-film]'); if (!box) return;
     var v = $('video', box), conn = navigator.connection || {};
-    var wide = fine && innerWidth > 1020, small = innerWidth < 601;
-    if (reduce || !(wide || small) || conn.saveData || /2g|3g/.test(conn.effectiveType || '') || !v.canPlayType || !('IntersectionObserver' in window)) return;
+    var small = innerWidth < 601;
+    if (reduce || conn.saveData || !v.canPlayType || !('IntersectionObserver' in window)) return;
     var me = document.currentScript || $('script[src*="home.js"]'), src = me && me.getAttribute('src');
     var base = src ? src.replace(/js\/[^/]*$/, 'video/') : 'assets/video/';
     var name = base + box.getAttribute('data-hero-film') + (small ? '-m' : ''), seen = true, loaded = false, shown = false;
@@ -257,69 +257,69 @@
     }, { threshold: 0.15 }).observe(box);
     document.addEventListener('visibilitychange', function () { if (!loaded) return; if (document.hidden) v.pause(); else if (seen) play(); });
     var later = function () { (window.requestIdleCallback || function (f) { setTimeout(f, 400); })(start, { timeout: 1500 }); };
-    if (has) return;
+    if (has) {
+      var mp4 = function () { if (/\.webm/.test(v.src)) { v.src = name + '.mp4'; if (seen) play(); } };
+      if (v.error) mp4(); else v.addEventListener('error', mp4, { once: true });
+      return;
+    }
     if (document.readyState === 'complete') later(); else addEventListener('load', later);
   })();
 
   /* ---------- «Как идёт работа»: живая переписка в телефоне ----------
-     Когда телефон на экране, менеджер «печатает» и присылает сообщения по одному, клиент набирает ответ в поле
-     и отправляет, лента подъезжает вверх. Двигается только transform, раскладка страницы не меняется.
-     Без JS и при «уменьшить движение» видна вся переписка сразу. */
-  (function () {
-    var ph = $('#process .cx'); if (!ph) return;
-    var sec = ph.closest('section'), view = $('.cx__view', ph), feed = $('.cx__feed', ph), typing = $('.cx__typing', ph),
-      status = $('.cx__status', ph), field = $('.cx__field', ph), send = $('.cx__send', ph), hint = field.textContent,
-      items = $$('.cx__feed > *', ph), msgs = items.filter(function (x) { return x.classList.contains('cx__m'); });
+     Первое сообщение и файл отчёта уже в ленте, поэтому пустого чата не видно. Когда телефон на экране, разговор идёт дальше:
+     менеджер «печатает», клиент набирает ответ в поле и отправляет, лента подъезжает вверх, часы в телефоне идут вместе с ней.
+     Двигается только transform, раскладка страницы не меняется. Без JS и при «уменьшить движение» видна вся переписка сразу.
+     Элементы с data-at="n" загораются вместе с сообщением n. */
+  $$('#process .cx').forEach(function (ph) {
+    var box = ph.closest('.pr__grid'), view = $('.cx__view', ph), feed = $('.cx__feed', ph), typing = $('.cx__typing', ph),
+      status = $('.cx__status', ph), clock = $('.cx__clock', ph), field = $('.cx__field', ph), send = $('.cx__send', ph), hint = field.textContent,
+      msgs = $$('.cx__m', feed);
     var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
     var fit = function (extra) {
-      var last = null; items.forEach(function (x) { if (x.classList.contains('on')) last = x; });
-      var y = Math.min(0, view.clientHeight - 14 - (extra || 0) - (last ? last.offsetTop + last.offsetHeight : 0));
-      feed.style.transform = 'translateY(' + y + 'px)';
+      var on = $$('.on', feed), last = on[on.length - 1];
+      feed.style.transform = 'translateY(' + Math.min(0, view.clientHeight - 12 - (extra || 0) - (last ? last.offsetTop + last.offsetHeight : 0)) + 'px)';
     };
-    var show = function (i) {
-      var m = msgs[i];
-      for (var k = items.indexOf(m) - 1; k >= 0 && !items[k].classList.contains('cx__m'); k--) items[k].classList.add('on');
-      m.classList.add('on'); fit();
-      $$('[data-at]', sec).forEach(function (x) { x.classList.toggle('on', +x.dataset.at <= i); });
+    var show = function (m) {
+      m.classList.add('on'); clock.textContent = $('time', m).textContent; fit();
+      var i = msgs.indexOf(m);
+      if (i >= 0) $$('[data-at]', box).forEach(function (x) { if (+x.dataset.at <= i) x.classList.add('on'); });
     };
-    var one = function (i) {
-      var m = msgs[i];
+    var one = function (m) {
+      if (reduce) { show(m); m.classList.add('is-read'); return Promise.resolve(); }
       if (m.classList.contains('cx__m--me')) {
         var t = $('.cx__t', m).textContent, c = 0;
         field.classList.add('is-typing');
         var type = function () {
-          if (c < t.length) { c++; field.textContent = t.slice(0, c); return wait(t[c - 1] === ' ' ? 70 : 38).then(type); }
-          return wait(380).then(function () { send.classList.add('is-on'); return wait(260); }).then(function () {
-            field.textContent = hint; field.classList.remove('is-typing'); send.classList.remove('is-on'); show(i);
-            return wait(900);
-          }).then(function () { m.classList.add('is-read'); return wait(600); });
+          if (c < t.length) { c++; field.textContent = t.slice(0, c); return wait(34).then(type); }
+          return wait(320).then(function () { send.classList.add('is-on'); return wait(240); }).then(function () {
+            field.textContent = hint; field.classList.remove('is-typing'); send.classList.remove('is-on'); show(m);
+            return wait(700);
+          }).then(function () { m.classList.add('is-read'); return wait(350); });
         };
         return type();
       }
       status.textContent = 'печатает'; status.classList.add('is-typing');
-      if (items.slice(0, items.indexOf(m)).some(function (x) { return x.classList.contains('on'); })) fit(46);
-      typing.classList.add('on');
-      return wait(Math.min(1800, 600 + m.textContent.length * 12)).then(function () {
-        typing.classList.remove('on'); status.textContent = 'в сети'; status.classList.remove('is-typing'); show(i);
-        return wait(750);
+      fit(48); typing.classList.add('on');
+      return wait(Math.min(1700, 500 + m.textContent.length * 11)).then(function () {
+        typing.classList.remove('on'); status.textContent = 'в сети'; status.classList.remove('is-typing'); show(m);
+        return wait(1100);
       });
     };
-    var run = function (i) { if (i < msgs.length) one(i).then(function () { run(i + 1); }); };
-    if (reduce || !('IntersectionObserver' in window)) { msgs.forEach(function (m, i) { show(i); m.classList.add('is-read'); }); return; }
-    /* на телефоне телефон проезжает экран за пару секунд: отчёт менеджера уже в ленте, а живая переписка начинается,
-       как только верх телефона показался, поэтому пустого чата никто не увидит */
-    var from = fine ? 0 : 1;
-    if (!fine) show(0);
+    var queue = Promise.resolve();
+    var play = function (list) { list.forEach(function (m) { queue = queue.then(function () { return one(m); }); }); return queue; };
+    $('.cx__day', feed).classList.add('on');
+    if (reduce || !('IntersectionObserver' in window)) { msgs.forEach(function (m) { show(m); m.classList.add('is-read'); }); return; }
+    msgs.slice(0, 2).forEach(show);
     var io = new IntersectionObserver(function (es) {
       if (!es[es.length - 1].isIntersecting) return;
-      io.disconnect(); wait(fine ? 400 : 150).then(function () { run(from); });
-    }, fine ? { threshold: 0.45 } : { threshold: 0, rootMargin: '0px 0px -12% 0px' });
+      io.disconnect(); wait(900).then(function () { play(msgs.slice(2)); });
+    }, { threshold: fine ? 0.45 : 0.35 });
     io.observe(ph);
     addEventListener('resize', function () { fit(); });
 
     /* телефон чуть поворачивается за мышью */
-    var stage = $('[data-tilt]', sec), dev = stage && $('.c5__dev', stage);
-    if (stage && dev && fine) {
+    var stage = ph.closest('[data-tilt]'), dev = stage && $('.pr__dev', stage);
+    if (dev && fine) {
       var raf = 0, px = 0.5, py = 0.5;
       stage.addEventListener('pointermove', function (e) {
         var r = stage.getBoundingClientRect(); px = (e.clientX - r.left) / r.width; py = (e.clientY - r.top) / r.height;
@@ -327,7 +327,7 @@
       });
       stage.addEventListener('pointerleave', function () { dev.style.removeProperty('--ry'); dev.style.removeProperty('--rx'); });
     }
-  })();
+  });
 
   /* ---------- секции за экраном ставят свои бесконечные анимации на паузу ---------- */
   if ('IntersectionObserver' in window) {
@@ -511,7 +511,7 @@
   if ('ResizeObserver' in window) { var mh = 0, mt = 0; new ResizeObserver(function () { var h = main.offsetHeight; if (h === mh) return; mh = h; clearTimeout(mt); mt = setTimeout(MV.line.rebuild, 90); }).observe(main); }
 })();
 
-/* ===== Секции: указатель кейсов, макеты сайтов, колесо вопросов ===== */
+/* ===== Секции: указатель кейсов, колесо вопросов ===== */
 (function () {
   'use strict';
   var MV = window.MV; if (!MV) return;
@@ -524,76 +524,6 @@
     });
   }
 
-  /* макеты страниц в секции сайтов: рисуем из одного описания, чтобы не повторять разметку пятнадцать раз */
-  var MOCKS = {
-    implant: { c: 'light', t: 'Имплантация зубов под ключ', s: 'Имплант, абатмент и коронка в одной цене', h: 'Цены под ключ', p: ['Имплант с коронкой', 'Костная пластика', 'Консультация и снимок'], d: 'Хирург-имплантолог' },
-    allon4: { c: 'dark', t: 'Зубы на четырёх имплантах', s: 'All-on-4: протез ставят в день операции', h: 'Что входит в цену', p: ['Четыре импланта', 'Временный протез', 'Постоянный протез'], d: 'Хирург-имплантолог' },
-    ortho: { c: 'azure', t: 'Элайнеры и брекеты', s: 'План лечения и цена известны до начала', h: 'Цены на лечение', p: ['Элайнеры', 'Брекеты', 'Ретейнеры'], d: 'Врач-ортодонт' },
-    clinic: { c: 'fog', t: 'Стоматология рядом с домом', s: 'Врачи, цены и запись онлайн', h: 'Услуги и цены', p: ['Лечение кариеса', 'Имплантация', 'Исправление прикуса'], d: 'Главный врач' },
-    doctors: { c: 'light', t: 'Наши врачи', s: 'Стаж, образование и документы каждого', h: 'Приём врачей', p: ['Терапевт', 'Хирург', 'Ортодонт'], d: 'Стоматолог-терапевт' }
-  };
-  function mockHTML(k) {
-    var m = MOCKS[k] || MOCKS.implant;
-    return '<div class="mk mk--' + m.c + '">' +
-      '<div class="mk__bar"><i></i><span></span><span></span><span></span><b></b></div>' +
-      '<div class="mk__hero"><div><p class="mk__t">' + m.t + '</p><p class="mk__s">' + m.s + '</p><p class="mk__btn">Записаться</p></div><div class="mk__pic"></div></div>' +
-      '<div class="mk__row"><i></i><i></i><i></i></div>' +
-      '<p class="mk__h">' + m.h + '</p>' +
-      '<div class="mk__price">' + m.p.map(function (x) { return '<p><span>' + x + '</span><b></b></p>'; }).join('') + '</div>' +
-      '<p class="mk__h">Врач</p>' +
-      '<div class="mk__doc"><i></i><div><b>' + m.d + '</b><span></span><span></span></div></div>' +
-      '<p class="mk__h">Этапы лечения</p>' +
-      '<div class="mk__steps"><i></i><i></i><i></i><i></i></div>' +
-      '<p class="mk__h">Отзывы</p>' +
-      '<div class="mk__rev"><div><b>Яндекс Карты</b><span></span><span></span></div><div><b>ПроДокторов</b><span></span><span></span></div></div>' +
-      '<p class="mk__lic">Имеются противопоказания. Необходима консультация специалиста. Лицензия на медицинскую деятельность</p>' +
-      '</div>';
-  }
-  $$('.mock[data-mock]').forEach(function (el) { el.setAttribute('aria-hidden', 'true'); el.innerHTML = mockHTML(el.dataset.mock); });
-
-  /* колесо вопросов из первого варианта сайта: на широком экране заменяет раскрывающийся список (переключают стили).
-     Кольцо с делениями поворачивается целиком, выбранный вопрос встаёт против указателя, ответ меняется справа.
-     Колесо замкнуто: после последнего вопроса идёт первый, кольцо продолжает вращаться в ту же сторону. */
-  $$('[data-wheel]').forEach(function (qa) {
-    var box = qa.parentElement, wheel = box.querySelector('.wheel'); if (!wheel) return;
-    var items = $$('.qa__item', qa).map(function (d) { return { q: d.querySelector('.qa__q').innerHTML, a: d.querySelector('.qa__a').innerHTML }; });
-    var N = items.length, STEP = 26, half = N >> 1;
-    var ring = wheel.querySelector('.wheel__ring'), tabs = $$('.wheel__q', wheel), panel = wheel.querySelector('.wheel__panel');
-    var title = wheel.querySelector('.wheel__title'), ans = wheel.querySelector('.wheel__a'), count = wheel.querySelector('.wheel__count b');
-    var hub = wheel.querySelector('.wheel__hub canvas');
-    if (!N || tabs.length !== N) return;
-    var near = function (k) { return ((k % N) + N + half) % N - half; }; // смещение по кругу от -half до half - 1
-    var cur = -1, pos = 0, swap;
-    var pick = function (i, focus) {
-      i = ((i % N) + N) % N;
-      if (i === cur) return;
-      var first = cur < 0;
-      pos += first ? i : near(i - cur); cur = i;
-      ring.style.setProperty('--rot', (-pos * STEP) + 'deg');
-      tabs.forEach(function (t, k) {
-        var o = near(k - cur), on = k === cur;
-        t.style.setProperty('--a', ((pos + o) * STEP) + 'deg');
-        t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; t.classList.toggle('is-far', Math.abs(o) > 2);
-      });
-      panel.setAttribute('aria-labelledby', tabs[cur].id);
-      count.textContent = cur + 1;
-      var fill = function () { title.innerHTML = items[cur].q; ans.innerHTML = items[cur].a; panel.classList.remove('is-swap'); };
-      clearTimeout(swap);
-      if (first || MV.reduce) fill(); else { panel.classList.add('is-swap'); swap = setTimeout(fill, 220); }
-      if (focus) tabs[cur].focus({ preventScroll: true });
-    };
-    tabs.forEach(function (t, k) { t.addEventListener('click', function () { pick(k); }); });
-    $$('.wheel__btn', wheel).forEach(function (b) { b.addEventListener('click', function () { pick(cur + +b.dataset.step); }); });
-    wheel.querySelector('.wheel__tabs').addEventListener('keydown', function (e) {
-      var step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-      if (step) { e.preventDefault(); pick(cur + step, true); }
-      else if (e.key === 'Home') { e.preventDefault(); pick(0, true); }
-      else if (e.key === 'End') { e.preventDefault(); pick(N - 1, true); }
-    });
-    pick(0);
-    // зуб в середине доворачивается вслед за колесом
-    MV.frames.push(function () { var t = hub && hub.__tooth; if (!t || !t.state) return false; t.state.extraYaw += (pos * 0.7 - t.state.extraYaw) * 0.06; });
-  });
   /* стрелки на клавиатуре переключают вкладки */
   document.addEventListener('keydown', function (e) {
     var k = e.key, d = k === 'ArrowDown' || k === 'ArrowRight' ? 1 : k === 'ArrowUp' || k === 'ArrowLeft' ? -1 : 0;
@@ -602,10 +532,15 @@
     e.preventDefault(); next.click(); next.focus({ preventScroll: true });
   });
 
-  /* карта регионов: когда круг проявления дошёл до краёв, маску снимаем, чтобы огоньки не тянули её за собой в каждом кадре */
-  $$('.g2__frame').forEach(function (f) {
-    f.addEventListener('transitionend', function (e) { if (e.propertyName === '--g2r' && f.parentElement.classList.contains('is-in')) f.classList.add('is-shown'); });
-  });
+  /* планета регионов: её скрипт и картинка суши подгружаются, только когда блок близко к экрану */
+  var globe = document.querySelector('[data-globe]');
+  if (globe) {
+    var gsrc = (document.currentScript || document.querySelector('script[src*="home.js"]') || {}).src || '';
+    var loadGlobe = function () { var sc = document.createElement('script'); sc.src = gsrc.replace(/home\.js.*$/, 'home-globe.js'); sc.async = true; sc.onerror = function () { globe.classList.add('is-flat'); }; document.head.appendChild(sc); };
+    if (!gsrc) globe.classList.add('is-flat');
+    else if (!('IntersectionObserver' in window)) loadGlobe();
+    else { var gio = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { gio.disconnect(); loadGlobe(); } }, { rootMargin: '60% 0px' }); gio.observe(globe); }
+  }
 
 })();
 
@@ -680,6 +615,8 @@
     // карточка выезжает только при смене города, не при открытии страницы
     var onClick = function () { sec.classList.add('v-sw'); setTimeout(function () { place(); count(); }, 0); };
     grid.addEventListener('click', onClick); addEventListener('resize', place); place();
+    // высота строк меняется и без клика: догрузился шрифт, выбранная строка сдвинулась и перенеслась, кейс раскрылся под городом
+    if ('ResizeObserver' in window) { var ro = new ResizeObserver(place); ro.observe(list); qa('.c3__row', list).forEach(function (r) { ro.observe(r); }); }
     seen(one('.c3__view', sec), count, .4);
   }
 
@@ -693,8 +630,13 @@
     });
   }
 
-  /* сайты: «Наклон» */
-  function sites1(sec) { seen(one('.w5__wall', sec), function () { sec.classList.add('v-go'); }, .25); }
+  /* сайты: лента выезжает при появлении и едет, только пока секция рядом с экраном */
+  function sites1(sec) {
+    var show = one('.w5__show', sec);
+    seen(show, function () { sec.classList.add('v-go'); }, .2);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { sec.classList.toggle('is-near', e[e.length - 1].isIntersecting); }, { rootMargin: '10% 0px' }).observe(show);
+    else sec.classList.add('is-near');
+  }
 
   /* письмо: «Чтение» */
   function team3(sec) {
@@ -708,12 +650,36 @@
     });
   }
 
-  /* вопросы: «Прокрутка» */
+  /* вопросы: «Прокрутка». Список раскрывается сам; здесь стрелка круга идёт к открытому вопросу, на широком экране открыт один,
+     а прокрутка открывает их по очереди */
   function faq1(sec) {
-    var wheel = one('.wheel', sec), tabs = qa('.wheel__q', sec), auto = false;
-    var p = pin(sec, tabs.length, function (i) { if (selected(tabs) !== i) { auto = true; tabs[i].click(); auto = false; } });
-    var onClick = function (e) { if (auto || !wide() || !e.target.closest('.wheel__q, .wheel__btn')) return; setTimeout(function () { p.go(selected(tabs)); }, 0); };
-    wheel.addEventListener('click', onClick);
+    var dial = one('.dial', sec); if (!dial) return;
+    var list = one('.qa', sec), items = qa('.qa__item', list), cur = 0, ang = null, len = 0, raf = 0, till = 0, was = 0;
+    var two = matchMedia('(min-width: 1021px)'), still = matchMedia('(min-width: 1101px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)');
+    // стрелка догоняет строку: пока ответ раскрывается, строки двигаются. Счёт по времени, а не по кадрам, поэтому на слабом устройстве она приходит так же быстро
+    var aim = function (now) {
+      raf = 0;
+      if (!two.matches) return;
+      var d = dial.getBoundingClientRect(), s = items[cur].firstElementChild.getBoundingClientRect();
+      var x = s.left - 16 - (d.left + d.width / 2), y = s.top + s.height / 2 - (d.top + d.height / 2);
+      var a = Math.atan2(y, x) * 180 / Math.PI, l = Math.sqrt(x * x + y * y), k = ang === null || reduce ? 1 : 1 - Math.exp(-Math.max(0, now - was) / 95);
+      was = now;
+      ang = k === 1 ? a : ang + (a - ang) * k; len = k === 1 ? l : len + (l - len) * k;
+      dial.style.setProperty('--na', ang.toFixed(2) + 'deg'); dial.style.setProperty('--nl', len.toFixed(1) + 'px');
+      if (now < till || Math.abs(a - ang) > .05 || Math.abs(l - len) > .3) raf = requestAnimationFrame(aim);
+    };
+    var turn = function () { till = performance.now() + 700; if (!raf) was = performance.now(), raf = requestAnimationFrame(aim); };
+    var show = function (i) { cur = i; items.forEach(function (d, k) { if (d.open !== (k === i)) d.open = k === i; }); turn(); };
+    var p = pin(sec, items.length, function (i) { if (still.matches) show(i); });
+    list.addEventListener('click', function (e) {
+      var s = e.target.closest('summary'), i = s ? items.indexOf(s.parentNode) : -1;
+      if (i < 0 || !two.matches || items[i].open) return;
+      e.preventDefault(); show(i);
+      if (still.matches) p.go(i);
+    });
+    list.addEventListener('toggle', turn, true);
+    addEventListener('resize', turn);
+    turn();
   }
 
   /* заявка: «Контур» */
@@ -740,16 +706,28 @@
   var one = function (s, r) { return (r || document).querySelector(s); };
   var stacked = matchMedia('(max-width: 1100px)');
 
-  /* кейсы: на узком экране карточка стоит под списком городов. Если после выбора города её начало ушло под нижний край,
-     плавно подкручиваем страницу, но так, чтобы выбранный город остался на экране */
+  /* кейсы: на узком экране карточка раскрывается прямо под выбранным городом, поэтому длинный список не уводит цифры вниз.
+     Нажатая строка остаётся на месте, хотя прежний кейс над ней закрылся; если карточка не влезла, страница плавно подкручивается */
   var cases = document.getElementById('cases'), view = cases && one('.c3__view', cases);
-  if (view) one('.c3__grid', cases).addEventListener('click', function (e) {
-    var row = e.target.closest('.c3__row'); if (!row || !stacked.matches) return;
-    setTimeout(function () {
-      var v = view.getBoundingClientRect(), r = row.getBoundingClientRect(), need = v.top + Math.min(v.height, 300) - (innerHeight - 16), by = Math.min(need, r.top - 12);
+  if (view) {
+    var grid = one('.c3__grid', cases), was = 0;
+    var dock = function () {
+      var row = one('.c3__row.is-on', cases), to = stacked.matches && row;
+      if (to ? row.nextElementSibling === view : view.parentNode === grid) return;
+      if (to) row.after(view); else grid.appendChild(view);
+      if (MV.line) MV.line.rebuild();
+    };
+    dock(); stacked.addEventListener('change', dock);
+    document.addEventListener('click', function (e) { var r = e.target.closest('#cases .c3__row'); if (r) was = r.getBoundingClientRect().top; }, true);
+    // общий обработчик вкладок стоит на document раньше этого: кейс к этому моменту уже переключён
+    document.addEventListener('click', function (e) {
+      var row = e.target.closest('#cases .c3__row'); if (!row) return;
+      dock(); if (!stacked.matches) return;
+      scrollBy({ top: row.getBoundingClientRect().top - was, behavior: 'instant' });
+      var v = view.getBoundingClientRect(), by = Math.min(v.bottom - innerHeight + 16, row.getBoundingClientRect().top - 56);
       if (by > 4) scrollBy({ top: by, behavior: MV.reduce ? 'auto' : 'smooth' });
-    }, 30);
-  });
+    });
+  }
 
   /* услуги «Стопка» на узком экране: высота нижней панели для её остановки у края экрана (--ph)
      и доля, на которую её закрыла верхняя (--q). Считается, только пока секция на экране */
@@ -770,3 +748,61 @@
   }
 })();
 /* ===== Телефон: конец ===== */
+
+/* планета, «Ваш город»: выбранный город меняет заголовок и кнопку и уходит в заявку (поле city).
+   Шар сообщает о смене города событием gp:city: { name, where: «в Самаре», how: auto | look | pick } */
+(function () {
+  'use strict';
+  var sec = document.getElementById('geo'), fig = sec && sec.querySelector('[data-globe]'); if (!fig) return;
+  var one = function (s, r) { return (r || sec).querySelector(s); }, all = function (s, r) { return Array.prototype.slice.call((r || sec).querySelectorAll(s)); };
+  var say = one('[data-gv-say]');
+
+  if (one('.gv1')) (function () {
+    var where = one('[data-gv-where]'), team = one('[data-gv-team]'), yours = one('[data-gv-yours]'), cta = one('[data-gv-go]');
+    var btns = all('.gp__city'), homeB = one('[data-gv-home]'), otherB = one('[data-gv-other]');
+    var form = document.querySelector('#start form'), note = document.querySelector('#start .f2__note'), noteText = note && note.textContent, field = null, chosen = null;
+    var choose = function (b) {
+      if (b === chosen) return; chosen = b;
+      var city = b === otherB ? '' : b.textContent.trim(), at = b === otherB ? 'в любом городе' : b === homeB ? 'в Петербурге' : b.getAttribute('data-v');
+      btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      where.textContent = at.replace(/^в /, 'в\u00a0') + ','; where.classList.remove('is-new'); void where.offsetWidth; where.classList.add('is-new');
+      team.textContent = b === homeB ? 'команда тоже' : 'команда в\u00a0Петербурге';
+      cta.textContent = 'Разобрать клинику' + (city ? ' ' + at.replace(/^в /, 'в\u00a0') : '');
+      say.textContent = city ? 'Ваша клиника ' + at + ', ' + team.textContent : 'Ваша клиника в любом городе, команда в Петербурге';
+      /* город уходит в заявку: человеку не придётся называть его ещё раз */
+      if (!form) return;
+      if (!field) { field = document.createElement('input'); field.type = 'hidden'; field.name = 'city'; form.appendChild(field); }
+      field.value = city;
+      if (note) note.textContent = city ? 'Ваш город: ' + city + '. Оставьте телефон, перезвоним, спросим про клинику и\u00a0договоримся о\u00a0бесплатном разборе.' : noteText;
+    };
+    btns.forEach(function (b) { b.addEventListener('click', function () { choose(b); }); });
+    homeB.addEventListener('click', function () { if (fig.__gp) fig.__gp.go(-1, 'pick'); });
+    otherB.addEventListener('click', function () { if (fig.__gp) fig.__gp.go(-1, 'pick', true); });
+    fig.addEventListener('gp:city', function (e) {
+      var d = e.detail;
+      if (d.how === 'pick' && d.i >= 0) btns.forEach(function (b) { if (b.textContent.trim() === d.name) choose(b); });
+      [homeB, otherB].forEach(function (b) { b.setAttribute('aria-pressed', b === chosen ? 'true' : 'false'); });
+      yours.hidden = !(chosen && d.name === chosen.textContent.trim());
+    });
+    /* лента тянется мышью; пока мышь на сцене, города сами не листаются */
+    var lane = one('.gv1__lane'), x0 = 0, s0 = 0, down = false;
+    lane.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse' || e.button) return; down = true; x0 = e.clientX; s0 = lane.scrollLeft; });
+    addEventListener('pointermove', function (e) { if (!down) return; var d = e.clientX - x0; if (Math.abs(d) > 5) lane.classList.add('is-drag'); if (lane.classList.contains('is-drag')) lane.scrollLeft = s0 - d; });
+    addEventListener('pointerup', function () { down = false; setTimeout(function () { lane.classList.remove('is-drag'); }, 0); });
+    lane.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    /* название показываем только целиком, край ленты обозначают стрелки. Клавиатуре и чтению с экрана они не нужны: города и так идут подряд */
+    var arr = all('[data-gv-arr]'), busy = 0, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var edges = function () {
+      busy = 0; var b = lane.getBoundingClientRect();
+      all('.gv1__lane .gp__city').map(function (c) { var q = c.getBoundingClientRect(); return [c, q.left + 8 < b.left || q.right - 8 > b.right]; }).forEach(function (x) { x[0].classList.toggle('is-cut', x[1]); });
+      var max = lane.scrollWidth - lane.clientWidth; arr.forEach(function (a) { a.classList.toggle('is-off', a.dataset.gvArr < 0 ? lane.scrollLeft < 6 : lane.scrollLeft > max - 6); });
+    };
+    var ask = function () { if (!busy) busy = requestAnimationFrame(edges); };
+    lane.addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); if (document.fonts && document.fonts.ready) document.fonts.ready.then(ask); ask();
+    arr.forEach(function (a) { a.addEventListener('click', function () { 
+      /* вправо первым встаёт следующий непоказанный город, влево последним встаёт предыдущий */
+      var b = lane.getBoundingClientRect(), fwd = a.dataset.gvArr > 0, out = all('.gv1__lane .gp__city').map(function (c) { return c.getBoundingClientRect(); }).filter(function (q) { return fwd ? q.right - 8 > b.right : q.left + 8 < b.left; }), q = fwd ? out[0] : out[out.length - 1];
+      if (q) lane.scrollBy({ left: fwd ? q.left - b.left : q.right - b.right, behavior: still ? 'auto' : 'smooth' });
+    }); });
+  })();
+})();

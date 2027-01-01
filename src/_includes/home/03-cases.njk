@@ -15,7 +15,7 @@
 {% endif %}
       <div class="c3__grid" data-tabs="a" data-hover-tabs>
         <div class="c3__list" role="tablist" aria-label="Кейсы">
-{% set tabs = ['a', 'b', 'c', 'd', 'e'] %}
+{% set tabs = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l'] %}
 {% for k in kejsyCalc.home %}
           <button type="button" role="tab" class="c3__row{% if loop.first %} is-on{% endif %}" aria-selected="{{ 'true' if loop.first else 'false' }}" data-tab="{{ tabs[loop.index0] }}" data-rv style="--d:{{ loop.index0 }}"><b>{{ k.city }}</b><span>{{ 'Яндекс Карты' if k.channel == 'maps' else k.service + ', Директ' }}</span><em>{{ 'звонков ' + k.resultHome[0] + ' больше' if k.channel == 'maps' else k.resultHome[0] + ' за заявку' }}</em></button>
 {% endfor %}

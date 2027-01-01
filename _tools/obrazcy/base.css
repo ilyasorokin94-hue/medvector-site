@@ -1,0 +1,41 @@
+/* Общее для образцов лендингов: шрифты, шапка, кнопка. Свой стиль у каждого образца внутри его страницы */
+@font-face { font-family: 'Sofia Cond'; font-weight: 400 900; src: url(fonts/sofiacond.woff2); }
+@font-face { font-family: 'Sofia Sans'; font-weight: 400 900; src: url(fonts/sofia.woff2); }
+@font-face { font-family: 'Golos'; font-weight: 400 900; src: url(fonts/golos.woff2); }
+@font-face { font-family: 'Commissioner'; font-weight: 400 900; src: url(fonts/commissioner.woff2); }
+@font-face { font-family: 'Dela'; font-weight: 400 900; src: url(fonts/dela.woff2); }
+@font-face { font-family: 'Madefor'; font-weight: 400 900; src: url(fonts/madefor.woff2); }
+@font-face { font-family: 'Nunito'; font-weight: 400 1000; src: url(fonts/nunito.woff2); }
+@font-face { font-family: 'Oranien'; font-weight: 400; src: url(fonts/oranien.woff2); }
+@font-face { font-family: 'Rubik'; font-weight: 400 900; src: url(fonts/rubik.woff2); }
+/* у этих шрифтов кириллица, латиница и знак рубля лежат в разных файлах */
+@font-face { font-family: 'Unbounded'; font-weight: 400 900; src: url(fonts/unbounded-cyrillic.woff2); unicode-range: U+0400-045F, U+0490-0491, U+2116; }
+@font-face { font-family: 'Unbounded'; font-weight: 400 900; src: url(fonts/unbounded-latin.woff2); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: 'Forum'; src: url(fonts/forum-cyrillic.woff2); unicode-range: U+0400-045F, U+0490-0491, U+2116; }
+@font-face { font-family: 'Forum'; src: url(fonts/forum-latin.woff2); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: 'Forum'; src: url(fonts/forum-latin-ext.woff2); unicode-range: U+20A0-20C0; }
+@font-face { font-family: 'Martian'; font-weight: 400 800; src: url(fonts/martian-cyrillic.woff2); unicode-range: U+0400-045F, U+0490-0491, U+2116; }
+@font-face { font-family: 'Martian'; font-weight: 400 800; src: url(fonts/martian-latin.woff2); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: 'Martian'; font-weight: 400 800; src: url(fonts/martian-latin-ext.woff2); unicode-range: U+20A0-20C0; }
+@font-face { font-family: 'Onest'; font-weight: 400 900; src: url(fonts/onest-cyrillic.woff2); unicode-range: U+0400-045F, U+0490-0491, U+2116; }
+@font-face { font-family: 'Onest'; font-weight: 400 900; src: url(fonts/onest-latin.woff2); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: 'Onest'; font-weight: 400 900; src: url(fonts/onest-latin-ext.woff2); unicode-range: U+20A0-20C0; }
+@font-face { font-family: 'PT Mono'; src: url(fonts/ptmono-cyrillic.woff2); unicode-range: U+0400-045F, U+0490-0491, U+2116; }
+@font-face { font-family: 'PT Mono'; src: url(fonts/ptmono-latin.woff2); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: 'PT Mono'; src: url(fonts/ptmono-latin-ext.woff2); unicode-range: U+20A0-20C0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+.pg { position: relative; width: 720px; height: 1360px; overflow: hidden; }
+.pg.tel { width: 390px; height: 844px; }
+.pg > * { position: absolute; }
+.hd { z-index: 5; left: 40px; right: 40px; top: 26px; display: flex; align-items: center; justify-content: space-between; gap: 20px; font-size: 16.5px; line-height: 1.28; }
+.lg { display: flex; align-items: center; gap: 12px; font-size: 25px; line-height: 1; font-weight: 800; white-space: nowrap; }
+.lg svg { flex: none; width: 42px; height: 42px; }
+.ph { text-align: right; white-space: nowrap; }
+.ph b { font-size: 22px; line-height: 1.15; }
+.bt { display: inline-flex; align-items: center; justify-content: center; height: 84px; padding: 0 38px; border-radius: 18px; font-weight: 800; font-size: 28px; line-height: 1; white-space: nowrap; }
+.tel .hd { left: 20px; right: 20px; top: 18px; }
+.tel .lg { font-size: 18px; gap: 9px; } .tel .lg svg { width: 32px; height: 32px; }
+.tel .bt { height: 58px; border-radius: 15px; font-size: 19px; }
+.tl { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; } .tl svg { width: 20px; height: 20px; }
+img { display: block; }
