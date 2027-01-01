@@ -219,7 +219,7 @@ const plain = s => s.replace(/\s+/g, ' ').replace(/ /g, ' ').trim();
     await open(page, '/yandex-direkt/');
     await page.click('#faq .qa__item:nth-child(2) summary');
     log('Интерактив', 'вопрос на Директе раскрывается', await page.evaluate(() => document.querySelector('#faq .qa__item:nth-child(2)').open));
-    // главная: первый экран, карта, указатель кейсов, колесо вопросов, линия-вектор до кнопки формы, форма
+    // главная: первый экран, карта, указатель кейсов, круг вопросов, линия-вектор до кнопки формы, форма
     await open(page, '/');
     await page.waitForTimeout(800);
     log('Интерактив', 'на первом экране нет зуба, только надпись', await page.evaluate(() => !document.querySelector('#hero canvas') && !!document.querySelector('#hero [data-fit]')));
@@ -244,18 +244,21 @@ const plain = s => s.replace(/\s+/g, ' ').replace(/ /g, ' ').trim();
     log('Интерактив', 'письмо: текст проявляется по мере прокрутки, в конце подпись', dim > 40 && await page.evaluate(() => { const w = [...document.querySelectorAll('#team .t5__w')], e = document.querySelector('#team .t5__sheet'); return w.length > 60 && w.every(x => x.classList.contains('on')) && e.classList.contains('is-signed') && e.textContent.includes('Мне важна репутация'); }), 'бледных слов до прокрутки: ' + dim);
     log('Интерактив', 'макеты сайтов нарисованы', await page.evaluate(() => document.querySelectorAll('#sites .mock .mk').length >= 6));
     log('Интерактив', 'в кнопках и ссылках нет стрелок', await page.evaluate(() => ![...document.querySelectorAll('a, button')].some(e => /[→←]/.test(e.textContent))));
-    log('Интерактив', 'на широком экране вопросы собраны в колесо', await page.evaluate(() => getComputedStyle(document.querySelector('#faq .wheel')).display === 'grid' && getComputedStyle(document.querySelector('#faq .qa')).display === 'none'));
-    await page.evaluate(() => { const e = document.querySelector('#faq .wheel'); scrollTo(0, e.getBoundingClientRect().top + scrollY - 80); }); await page.waitForTimeout(500);
-    await page.click('#wq-2');
-    await page.waitForTimeout(500);
-    log('Интерактив', 'колесо показывает выбранный вопрос и ответ', await page.evaluate(() => { const t = document.getElementById('wq-2'), item = document.querySelector('#faq .qa__item:nth-child(3)'); return t.getAttribute('aria-selected') === 'true' && document.querySelector('.wheel__title').textContent === item.querySelector('.qa__q').textContent && document.querySelector('.wheel__a').textContent.trim() === item.querySelector('.qa__a').textContent.trim() && document.querySelector('.wheel__count b').textContent === '3'; }));
-    await page.focus('.wheel__q[aria-selected="true"]'); await page.keyboard.press('ArrowDown'); await page.waitForTimeout(500);
-    log('Интерактив', 'колесо листается стрелками', await page.evaluate(() => document.getElementById('wq-3').getAttribute('aria-selected') === 'true' && document.activeElement === document.getElementById('wq-3')));
-    for (let i = 0; i < 5; i++) { await page.click('.wheel__btn--next'); await page.waitForTimeout(250); }
-    log('Интерактив', 'колесо замкнуто: после последнего вопроса идёт первый', await page.evaluate(() => document.getElementById('wq-0').getAttribute('aria-selected') === 'true' && document.querySelector('.wheel__ring').style.getPropertyValue('--rot') === '-208deg'));
-    log('Интерактив', 'шар из точек в середине колеса нарисован', await page.evaluate(() => { const c = document.querySelector('.wheel__orb'); if (!c || !c.width) return false; const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i]) n++; return n > 2000; }));
-    await page.evaluate(() => { const b = document.querySelector('#faq .sec__body'), r = b.getBoundingClientRect(); scrollTo(0, r.top + scrollY + (r.height - innerHeight) * 4.5 / 8); }); await page.waitForTimeout(700);
-    log('Интерактив', 'вопросы: секция стоит на месте, колесо поворачивается прокруткой', await page.evaluate(() => document.getElementById('wq-4').getAttribute('aria-selected') === 'true' && Math.abs(document.querySelector('#faq .wrap').getBoundingClientRect().top) < 2));
+    // вопросы: все стоят списком, круг показывает стрелкой на открытый
+    const faqN = await page.evaluate(() => document.querySelectorAll('#faq .qa__item').length);
+    // ждём результата, а не паузу: на загруженной машине плавные движения идут дольше
+    const faqDone = (fn, arg) => page.waitForFunction(fn, arg, { timeout: 10000 }).then(() => true, () => false);
+    const faqAim = k => faqDone(k => { if ([...document.querySelectorAll('#faq .qa__item')].some((d, i) => d.open !== (i === k))) return false; const r = e => e.getBoundingClientRect(), d = document.querySelector('#faq .dial'), c = r(d), s = r(document.querySelectorAll('#faq .qa__item summary')[k]), a = parseFloat(d.style.getPropertyValue('--na')) * Math.PI / 180, l = parseFloat(d.style.getPropertyValue('--nl')); return Math.abs(c.top + c.height / 2 + Math.sin(a) * l - s.top - s.height / 2) < 3 && Math.abs(c.left + c.width / 2 + Math.cos(a) * l - s.left + 16) < 3; }, k);
+    await page.evaluate(() => { const b = document.querySelector('#faq .sec__body'); scrollTo(0, b.getBoundingClientRect().top + scrollY + 10); }); await page.waitForTimeout(700);
+    log('Интерактив', 'вопросы: на широком экране видны сразу все', await page.evaluate(() => [...document.querySelectorAll('#faq .qa__item summary')].every(s => { const r = s.getBoundingClientRect(); return r.height >= 44 && r.top >= 0 && r.bottom <= innerHeight; })));
+    await page.click('#faq .qa__item:nth-child(3) summary');
+    log('Интерактив', 'вопросы: нажатый открыт один, стрелка круга показывает на него', await faqAim(2));
+    await page.focus('#faq .qa__item:nth-child(4) summary'); await page.keyboard.press('Enter');
+    log('Интерактив', 'вопросы: открываются с клавиатуры', await faqAim(3));
+    log('Интерактив', 'шар из точек в середине круга нарисован', await faqDone(() => { const c = document.querySelector('.dial__orb'); if (!c || !c.width) return false; const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i]) n++; return n > 1500; }));
+    await page.evaluate(n => { const b = document.querySelector('#faq .sec__body'), r = b.getBoundingClientRect(); scrollTo(0, r.top + scrollY + (r.height - innerHeight) * (n - 1.5) / n); }, faqN);
+    log('Интерактив', 'вопросы: секция стоит на месте, прокрутка открывает следующий', await faqAim(faqN - 2) && await page.evaluate(() => Math.abs(document.querySelector('#faq .wrap').getBoundingClientRect().top) < 2));
+    log('Интерактив', 'вопросы: «Задать свой вопрос» ведёт к форме', await page.evaluate(() => document.querySelector('#faq .fq__ask a').getAttribute('href') === '#start' && !!document.querySelector('#start form')));
     await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight)); await page.waitForTimeout(2500);
     log('Интерактив', 'линия-вектор доходит до кнопки формы', await page.evaluate(() => { const l = MV.line.state(); return l.total > 3000 && l.cur >= l.total - 1; }));
     log('Интерактив', 'заявка: надпись залита целиком к концу страницы', await page.evaluate(() => document.querySelector('#start .f2__big').style.getPropertyValue('--f') === '100.0' && document.getElementById('start').classList.contains('v-full')));
@@ -270,11 +273,11 @@ const plain = s => s.replace(/\s+/g, ' ').replace(/ /g, ' ').trim();
     await ctx.close();
   }
   {
-    // телефон: вместо колеса раскрывающийся список
+    // телефон: круга нет, вопросы раскрываются
     const ctx = await chromium.newContext({ ...devices['Pixel 7'] });
     const page = await ctx.newPage();
     await open(page, '/');
-    log('Интерактив', 'на телефоне вопросы идут списком', await page.evaluate(() => getComputedStyle(document.querySelector('#faq .wheel')).display === 'none' && getComputedStyle(document.querySelector('#faq .qa')).display !== 'none'));
+    log('Интерактив', 'на телефоне вопросы идут списком', await page.evaluate(() => getComputedStyle(document.querySelector('#faq .dial')).display === 'none' && getComputedStyle(document.querySelector('#faq .qa')).display !== 'none'));
     await page.click('#faq .qa__item:nth-child(2) summary');
     log('Интерактив', 'вопрос на телефоне раскрывается', await page.evaluate(() => document.querySelector('#faq .qa__item:nth-child(2)').open));
     await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(1800);
