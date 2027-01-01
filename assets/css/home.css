@@ -1117,7 +1117,7 @@ button.link { border: 0; cursor: pointer; }
 /* «Можно по отдельности»: на компьютере метки, на телефоне строка плиток, листается пальцем. Голубым в рисунке то, что делает агентство */
 .solo__t, .solo__art { display: none; }
 @media (max-width: 720px) {
-  #services .solo { display: block; }
+  #services .solo { display: block; scroll-margin-top: 30px; }
   #services .solo__h { margin-bottom: 16px; font-size: calc(20px * var(--t-k)); font-weight: var(--t-b); line-height: 1.25; color: var(--ink); }
   /* строка начинается по краю карточки и уходит за правый край экрана; левый край скруглён как плитка, поэтому до линии-вектора ничего не доезжает */
   .solo__row { --w: calc((100vw - var(--gut) - 70px) / 2); flex-wrap: nowrap; gap: 10px; margin-right: calc(var(--gut) * -1); padding-right: var(--gut); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-right: var(--gut); scrollbar-width: none; border-radius: 20px 0 0 20px; }
