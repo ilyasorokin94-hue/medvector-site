@@ -73,6 +73,16 @@ const plain = s => s.replace(/\s+/g, ' ').replace(/ /g, ' ').trim();
 (async () => {
   const chromium = await pw.chromium.launch(chromeOpts);
 
+  /* ---------- 0. Образцы лендингов: открываются, закрыты от поиска, помечены, не вылезают за экран ---------- */
+  for (const o of require('../src/_data/obrazcy.js')) for (const w of [1440, 1020, 390]) {
+    const ctx = await chromium.newContext({ viewport: { width: w, height: 844 } }), page = await ctx.newPage(), bad = [];
+    page.on('pageerror', e => bad.push(e.message)); page.on('response', r => { if (r.status() >= 400) bad.push(r.status() + ' ' + r.url()); });
+    await page.goto(new URL('obrazcy/' + o.slug + '/', base).href, { waitUntil: 'load' }); await page.waitForTimeout(300);
+    const r = await page.evaluate(() => ({ noindex: /noindex/.test(document.querySelector('meta[name="robots"]').content), mark: /клиника вымышленная/.test(document.querySelector('.mvo').textContent) && document.querySelector('.mvo').offsetHeight > 20, wide: document.documentElement.scrollWidth > innerWidth, h1: document.querySelectorAll('h1').length, warn: /противопоказания/i.test(document.body.textContent) }));
+    log('Образцы', `${o.slug}, ${w} px: без ошибок, пометка, предупреждение, noindex, без вылета`, !bad.length && r.noindex && r.mark && r.warn && !r.wide && r.h1 === 1, bad.join('; '));
+    await ctx.close();
+  }
+
   /* ---------- 1. Каждая страница: ошибки, файлы, SEO, разметка ---------- */
   for (const p of PAGES) {
     const ctx = await chromium.newContext({ viewport: { width: 1440, height: 900 } });
@@ -234,13 +244,18 @@ const plain = s => s.replace(/\s+/g, ' ').replace(/ /g, ' ').trim();
     log('Интерактив', 'кейсы: подсветка стоит на выбранном городе, цифры набежали до своих значений', await page.evaluate(() => { const m = document.querySelector('#cases .c3__mark'), r = document.querySelector('#cases .c3__row.is-on'); if (!m || !r) return false; const a = m.getBoundingClientRect(), b = r.getBoundingClientRect(); return Math.abs(a.top - b.top) < 3 && Math.abs(a.height - b.height) < 3 && /в\s2,7\sраза/.test(document.querySelector('#cases [data-pane="d"] .c3__big').textContent) && document.querySelector('#cases [data-pane="d"] .ba__r--now b').textContent === '131'; }));
     await page.evaluate(() => { const p = document.querySelectorAll('#services .s1__p')[1]; scrollTo(0, p.getBoundingClientRect().top + scrollY - 300); }); await page.waitForTimeout(500);
     log('Интерактив', 'услуги: вторая панель наезжает на первую', await page.evaluate(() => { const [a, b] = document.querySelectorAll('#services .s1__p'), ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); return rb.top < ra.bottom - 40 && +a.style.getPropertyValue('--q') > 0.1; }));
-    await page.evaluate(() => document.querySelector('#sites .w5__wall').scrollIntoView({ block: 'center' })); await page.waitForTimeout(2600);
-    log('Интерактив', 'сайты: стена макетов стоит под наклоном', await page.evaluate(() => document.getElementById('sites').classList.contains('v-go') && getComputedStyle(document.querySelector('#sites .w5__wall')).transform.startsWith('matrix3d')));
+    await page.evaluate(() => document.querySelector('#sites .vt').scrollIntoView({ block: 'center' })); await page.waitForTimeout(2000);
+    await page.click('#sites [data-tab="viniry"]'); await page.waitForTimeout(1500);
+    log('Интерактив', 'сайты: вкладка меняет образец, снимок страницы загружен', await page.evaluate(() => { const p = document.querySelector('#sites [data-pane="viniry"]'), i = p.querySelector('.vt__scr img'); return document.getElementById('sites').classList.contains('v-go') && !p.hidden && document.querySelector('#sites [data-pane="all-on-4"]').hidden && i.complete && i.naturalWidth > 1000; }));
+    await page.click('#sites [data-pane="viniry"] .vt__stage'); await page.waitForTimeout(1500);
+    log('Интерактив', 'сайты: образец открывается целиком в окне', await page.evaluate(() => { const d = document.querySelector('#sites .ob'), f = d.querySelector('iframe'); return d.open && /obrazcy\/viniry/.test(f.src) && !!f.contentDocument.querySelector('h1'); }));
+    await page.keyboard.press('Escape'); await page.waitForTimeout(400);
+    log('Интерактив', 'сайты: окно образца закрывается, страница снова листается', await page.evaluate(() => !document.querySelector('#sites .ob').open && !document.querySelector('#sites .ob iframe') && !document.documentElement.style.overflow));
     await page.evaluate(() => { const e = document.querySelector('#team .t5__sheet'); scrollTo(0, e.getBoundingClientRect().top + scrollY - innerHeight * .9); }); await page.waitForTimeout(400);
     const dim = await page.evaluate(() => document.querySelectorAll('#team .t5__w:not(.on)').length);
     await page.evaluate(() => { const e = document.querySelector('#team .t5__sheet'); scrollTo(0, e.getBoundingClientRect().top + scrollY - 90); }); await page.waitForTimeout(500);
     log('Интерактив', 'письмо: текст проявляется по мере прокрутки, в конце подпись', dim > 40 && await page.evaluate(() => { const w = [...document.querySelectorAll('#team .t5__w')], e = document.querySelector('#team .t5__sheet'); return w.length > 60 && w.every(x => x.classList.contains('on')) && e.classList.contains('is-signed') && e.textContent.includes('Мне важна репутация'); }), 'бледных слов до прокрутки: ' + dim);
-    log('Интерактив', 'макеты сайтов нарисованы', await page.evaluate(() => document.querySelectorAll('#sites .mock .mk').length >= 6));
+    log('Интерактив', 'сайты: шесть образцов, у каждого пометка «клиника вымышленная»', await page.evaluate(() => { const p = [...document.querySelectorAll('#sites .vt__pane')]; return p.length === 6 && p.every(x => /клиника вымышленная/.test(x.textContent)); }));
     log('Интерактив', 'в кнопках и ссылках нет стрелок', await page.evaluate(() => ![...document.querySelectorAll('a, button')].some(e => /[→←]/.test(e.textContent))));
     log('Интерактив', 'на широком экране вопросы собраны в колесо', await page.evaluate(() => getComputedStyle(document.querySelector('#faq .wheel')).display === 'grid' && getComputedStyle(document.querySelector('#faq .qa')).display === 'none'));
     await page.evaluate(() => { const e = document.querySelector('#faq .wheel'); scrollTo(0, e.getBoundingClientRect().top + scrollY - 80); }); await page.waitForTimeout(500);
