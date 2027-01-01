@@ -14,7 +14,7 @@ addEventListener('DOMContentLoaded', function () {
       if (b.getAttribute('aria-disabled') === 'true') return;
       b.setAttribute('aria-disabled', 'true');
       var pair = $$('[data-q="' + b.dataset.ask + '"]', feed);
-      pair.forEach(function (m, i) { m.querySelector('time').textContent = '10:' + (min + i); feed.appendChild(m); });
+      pair.forEach(function (m, i) { m.querySelector('time').textContent = '10:' + (min + i); feed.appendChild(m); m.classList.add('is-asked'); });
       min += 2; chat.play(pair);
     };
     $$('[data-ask]', box).forEach(function (b) { b.addEventListener('click', function () { ask(b); }); });

@@ -31,6 +31,8 @@
 
 /* 3. «Спросите сами»: вопросы владельца кнопками рядом с телефоном, на узком экране сразу под ним */
 .pc { grid-column: 1; grid-row: 1; justify-self: end; position: relative; z-index: 3; display: grid; justify-items: end; gap: 12px; width: 300px; margin-right: 26px; }
+/* незаданные вопросы места в ленте не занимают */
+.js .cx__m[data-q]:not(.is-asked) { display: none; }
 .pc__h { margin-bottom: 4px; font-size: 15px; color: var(--ink-3); }
 .pc__q { min-height: 48px; padding: 11px 18px 12px; border: 0; border-radius: 20px 20px 6px 20px; background: #fff; box-shadow: 0 24px 50px -24px rgba(0, 15, 64, .6), 0 0 0 1px rgba(0, 106, 166, .35); color: var(--vec-ink); font: 500 15px/1.3 var(--text); text-align: left; cursor: pointer; transition: background-color .3s, color .3s, box-shadow .3s; }
 .pc__q:hover { background: var(--vec-soft); }
