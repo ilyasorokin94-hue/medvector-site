@@ -757,9 +757,10 @@
   var svc = document.getElementById('services'), ps = svc ? svc.querySelectorAll('.s1__p') : [];
   if (ps.length > 1 && 'IntersectionObserver' in window) {
     var pa = ps[0], pb = ps[1], near = false, q = '';
-    var size = function () { if (stacked.matches) pa.style.setProperty('--ph', pa.offsetHeight + 'px'); };
+    // высота нужна и на компьютере: на низком экране панель встаёт нижним краем к краю экрана
+    var size = function () { pa.style.setProperty('--ph', pa.offsetHeight + 'px'); pb.style.setProperty('--ph', pb.offsetHeight + 'px'); };
     size(); addEventListener('resize', size);
-    if ('ResizeObserver' in window) new ResizeObserver(size).observe(pa);
+    if ('ResizeObserver' in window) { var ro = new ResizeObserver(size); ro.observe(pa); ro.observe(pb); }
     new IntersectionObserver(function (es) { near = es[es.length - 1].isIntersecting; if (near && MV.wake) MV.wake(); }, { rootMargin: '200px 0px' }).observe(svc);
     MV.frames.push(function () {
       if (!near || !stacked.matches) return false;

@@ -1,4 +1,5 @@
-<!-- «Две панели»: Директ и комплекс стоят рядом, под ними услуги по отдельности. Заголовки, вторые ссылки и метки ведут на страницы услуг -->
+<!-- «Стопка»: одна страница поиска в двух положениях. Директ показывает клинику в рекламе сверху, комплекс ниже: на картах, в поиске и в отзывах. Под панелями услуги по отдельности -->
+{% macro clinic(name, mark) %}<p class="srp__n"><i></i><span>{{ name }}</span>{% if mark %}<em>{{ mark }}</em>{% endif %}</p>{% endmacro %}
 <section class="sec" id="services" data-line="light">
   <div class="sec__body s1">
     <div class="wrap">
@@ -6,43 +7,112 @@
       <div class="sh">
         <div>
           <p class="label" data-rv="fade">Услуги</p>
-          <h2 class="h2 rvh"><span class="ln" style="--l:0"><span>Два формата работы</span></span></h2>
+          <h2 class="h2 rvh"><span class="ln" style="--l:0"><span>Два способа</span></span> <span class="ln" style="--l:1"><span>привести пациентов</span></span></h2>
         </div>
-        <p class="sh__note" data-rv style="--d:2">Директ приводит заявки быстро. Комплекс делает так, чтобы клинику находили в поиске и на картах и без рекламы. Любую услугу можно заказать отдельно.</p>
+        <p class="sh__note" data-rv style="--d:2">Директ показывает клинику в рекламе, как только кампании готовы. Комплексное продвижение стоматологии делает её заметной на картах, в поиске и в отзывах. Любую услугу можно заказать отдельно.</p>
       </div>
       <div class="s1__grid">
         <article class="s1__p" data-rv>
-          <p class="s1__tag">Быстрый результат</p>
-          <h3 class="s1__h"><a href="{{ href('direct') }}">Яндекс Директ</a></h3>
-          <p class="s1__big num">4 дня</p>
-          <p class="s1__cap">максимум от доступов до первых показов рекламы</p>
-          <ul class="ticks">
-            <li>Поиск и РСЯ по имплантации, <span class="nw">All-on-4</span> и ортодонтии</li>
-            <li>Отдельный лендинг под каждую услугу</li>
-            <li>Подключаемся к вашей CRM, любой</li>
-            <li>Аккаунт-менеджер, отчёт и созвон каждую неделю</li>
-          </ul>
-          <p class="s1__terms"><b>Первый тест без комиссии агентства.</b> Вы оплачиваете только рекламный бюджет: 150 000 ₽ примерно на две недели. Условия дальнейшей работы фиксируем в договоре по итогам теста.</p>
-          <div class="s1__acts">
-            <a href="#start" class="btn" data-magnetic>Обсудить тест</a>
-            <a href="{{ href('direct') }}" class="link">Подробнее о Директе</a>
+          <div class="s1__top">
+            <p class="s1__tag">Быстрый результат</p>
+            <h3 class="s1__h"><a href="{{ href('direct') }}">Яндекс Директ</a></h3>
+            <p class="s1__who">Когда пациенты нужны сейчас и в клинике есть кому отвечать на звонки</p>
+          </div>
+          <figure class="srp srp--a">
+            <div class="srp__page" aria-hidden="true">
+              <p class="srp__q"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>имплантация зубов цена</span><b>Найти</b></p>
+              <div class="srp__c is-hit">
+                <b class="srp__tag">Яндекс Директ</b>
+                {{ clinic('Ваша клиника', 'Реклама') }}
+                <p class="srp__t">Имплантация зубов в Петербурге</p>
+                <p class="srp__d">Хирург, снимок и план лечения за один визит. Пять минут от метро</p>
+                <p class="srp__l"><span>Цены</span><span>Врачи</span><span>Запись</span></p>
+                <p class="srp__w">Имеются противопоказания. Необходима консультация специалиста</p>
+                <img class="srp__imp" src="/assets/img/uslugi/implant.webp" alt="" width="420" height="714" loading="lazy" decoding="async">
+              </div>
+              <div class="srp__c srp__c--dim">
+                {{ clinic('Другая клиника') }}
+                <p class="srp__t">Импланты, цены и сроки установки</p>
+                <p class="srp__d">Виды имплантов, подготовка и этапы операции</p>
+              </div>
+              <div class="srp__c srp__c--dim">
+                {{ clinic('Справочник') }}
+                <p class="srp__t">Сколько стоит имплантация зуба</p>
+                <p class="srp__d">Из чего складывается цена под ключ</p>
+              </div>
+              <div class="srp__c srp__c--dim">
+                {{ clinic('Медицинский журнал') }}
+                <p class="srp__t">Какие бывают импланты</p>
+                <p class="srp__d">Материалы, размеры и сроки приживления</p>
+              </div>
+            </div>
+            <figcaption class="srp__cap">Образец выдачи, клиника условная</figcaption>
+          </figure>
+          <div class="s1__rest">
+            <p class="s1__sum"><b class="s1__big num">2 недели</b><span class="s1__cap">примерно столько идёт первый тест, без комиссии агентства</span></p>
+            <ul class="ticks">
+              <li>Лендинг под услугу готовим до 7 рабочих дней</li>
+              <li>Ещё 3 или 4 дня уходит на запуск в Поиске и РСЯ</li>
+              <li>Отчёт и созвон с менеджером каждую неделю</li>
+              <li>Записи отмечает ваш администратор, мы сводим их с рекламой</li>
+            </ul>
+            <p class="s1__terms"><b>Платите только Яндексу: 150 000 ₽ на рекламу.</b> Продолжать или нет, решаете сами по итогам теста.</p>
+            <div class="s1__acts">
+              <a href="#start" class="btn" data-magnetic>Обсудить тест</a>
+              <a href="{{ href('direct') }}" class="link">Подробнее о Директе</a>
+            </div>
           </div>
         </article>
         <article class="s1__p s1__p--dark dark" data-rv style="--d:1">
-          <p class="s1__tag">Надолго</p>
-          <h3 class="s1__h"><a href="{{ href('complex') }}">Комплексный маркетинг</a></h3>
-          <p class="s1__big num">3 месяца</p>
-          <p class="s1__cap">ведения входит в первый этап</p>
-          <ul class="ticks">
-            <li>Сайт с нуля под поиск и требования к медицинской рекламе</li>
-            <li>Страница под каждую услугу клиники</li>
-            <li>Яндекс Карты с каталогом услуг, 2ГИС и ПроДокторов</li>
-            <li>Ответы на отзывы и SEO в своём городе</li>
-          </ul>
-          <p class="s1__terms"><b>Вернём деньги, пока сайт не опубликован.</b> Первый этап 80 000 ₽ двумя платежами. <span class="stub">Заглушка: сумма на согласовании</span></p>
-          <div class="s1__acts">
-            <a href="#start" class="btn btn--light" data-magnetic>Обсудить комплекс</a>
-            <a href="{{ href('complex') }}" class="link">Подробнее о комплексе</a>
+          <div class="s1__top">
+            <p class="s1__tag">Надолго</p>
+            <h3 class="s1__h"><a href="{{ href('complex') }}">Комплексный маркетинг</a></h3>
+            <p class="s1__who">Когда клиника новая или сайтом, картами и отзывами давно никто не занимался</p>
+          </div>
+          <figure class="srp srp--b">
+            <div class="srp__page" aria-hidden="true">
+              <div class="srp__c srp__c--dim">
+                {{ clinic('Форум') }}
+                <p class="srp__t">Больно ли ставить имплант</p>
+                <p class="srp__d">Вопросы пациентов и ответы врачей</p>
+              </div>
+              <div class="srp__c srp__c--dim">
+                {{ clinic('Новости города') }}
+                <p class="srp__t">Как выбрать клинику для имплантации</p>
+                <p class="srp__d">На что смотреть до первого визита</p>
+              </div>
+              <div class="srp__c srp__c--map is-hit">
+                <b class="srp__tag">Карты и 2ГИС</b>
+                <img src="/assets/img/uslugi/karta.webp" alt="" width="1040" height="508" loading="lazy" decoding="async">
+                <div class="srp__org">{{ clinic('Ваша клиника') }}<p class="srp__r"><b>4,9</b><i class="srp__st"></i>цены и фото</p></div>
+              </div>
+              <div class="srp__c is-hit" style="--n:1">
+                <b class="srp__tag">Сайт и SEO</b>
+                {{ clinic('Ваша клиника') }}
+                <p class="srp__t">Имплантация зубов: цены, этапы, врачи</p>
+                <p class="srp__d">Сколько стоит имплант с коронкой и кто проводит операцию</p>
+              </div>
+              <div class="srp__c is-hit" style="--n:2">
+                <b class="srp__tag">Отзывы</b>
+                <p class="srp__r"><i class="srp__st srp__st--5"></i>Понятно объяснили план и цену</p>
+                <p class="srp__d"><b>Ответ клиники.</b> Спасибо за отзыв, передали команде</p>
+              </div>
+            </div>
+            <figcaption class="srp__cap">Та же страница поиска, чуть ниже</figcaption>
+          </figure>
+          <div class="s1__rest">
+            <p class="s1__sum"><b class="s1__big num">3 месяца</b><span class="s1__cap">стартовый пакет: сайт, карты, отзывы и SEO вместе</span></p>
+            <ul class="ticks">
+              <li>Сайт с нуля под поиск и закон о медицинской рекламе</li>
+              <li>Отдельная страница под каждую услугу клиники</li>
+              <li>Яндекс Карты с каталогом услуг, 2ГИС и ПроДокторов</li>
+              <li>Ответы на отзывы и SEO в вашем городе</li>
+            </ul>
+            <p class="s1__terms"><b>Вернём деньги, пока сайт не опубликован.</b> Первый этап 80 000 ₽ двумя платежами. <span class="stub">Заглушка: сумма на согласовании</span></p>
+            <div class="s1__acts">
+              <a href="#start" class="btn btn--light" data-magnetic>Обсудить комплекс</a>
+              <a href="{{ href('complex') }}" class="link">Подробнее о комплексе</a>
+            </div>
           </div>
         </article>
       </div>
