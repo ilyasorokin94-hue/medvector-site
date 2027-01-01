@@ -46,7 +46,7 @@ const show = (n, unit) => fmt(n) + (unit === '₽' ? NB + '₽' : unit);
 // столбики: высота считается от большего значения ряда
 const bars = (points, get, text = fmt) => {
   const vals = points.map(get), max = Math.max(...vals);
-  return points.map((p, i) => ({ m: p.m, v: vals[i], t: text(vals[i]), h: +(vals[i] / max * 100).toFixed(1), last: i === points.length - 1, edge: i === 0 || i === points.length - 1 || vals[i] === max }));
+  return points.map((p, i) => ({ m: p.m, l: p.label || mLabel(p.m), v: vals[i], t: text(vals[i]), h: +(vals[i] / max * 100).toFixed(1), last: i === points.length - 1, edge: i === 0 || i === points.length - 1 || vals[i] === max }));
 };
 
 const mLabel = m => (/^\d+$/.test(m) ? m + '-й месяц' : m);
@@ -96,7 +96,7 @@ function maps(k, miss) {
   const first = at(0), last = at(n);
   const total = Object.fromEntries(keys.map(f => [f, S[f].slice(1).reduce((a, b) => a + b, 0)]));
   const vars = { ...total, was: first, first, last, x: ratio(last, first), w, e };
-  const pts = k.points.map((m, i) => ({ m: i ? m : '0', ...at(i) }));
+  const pts = k.points.map((m, i) => ({ m: i ? m : '0', label: i ? mLabel(m) : 'До начала работы', ...at(i) }));
   const compare = { la: 'До работы, за месяц', lb: '6-й месяц', rows: ['calls', 'routes', 'site'].map(f => {
     const a = first[f], b = last[f], max = Math.max(a, b);
     return { name: METRICS[f][0], a: fmt(a), b: fmt(b), wa: Math.round(a / max * 100), wb: Math.round(b / max * 100) };

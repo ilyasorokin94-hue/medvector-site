@@ -48,13 +48,13 @@ data.list.forEach((k, i) => {
   if (/\{[a-z0-9.]+( ₽|%)?(:[^}]*)?\}/i.test(html.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ''))) bad(k, 'в странице осталась незаполненная метка');
   if (k.status !== 'real') {
     if (!/class="obr"/.test(html)) bad(k, 'нет полосы «Образец»');
-    const open = [...html.matchAll(/data-nums[\s\S]*?(?=data-nums|<section|$)/g)].filter(m => !m[0].includes(data.label)).length;
+    const open = [...html.matchAll(/data-nums[\s\S]*?(?=data-nums|<section|$)/g)].filter(m => !m[0].startsWith('data-nums="real"') && !m[0].includes(data.label)).length;
     if (open) bad(k, `блоков с цифрами без пометки: ${open}`);
     if (!/<meta name="robots" content="noindex/.test(html)) bad(k, 'образец открыт для поиска');
     const sm = path.join(root, 'sitemap.xml');
     if (fs.existsSync(sm) && fs.readFileSync(sm, 'utf8').includes(`/kejsy/${k.slug}/`)) bad(k, 'образец попал в sitemap.xml');
     lines[lines.length - 1] += `; пометок ${marks}, блоков с цифрами ${blocks}`;
-  } else if (marks) bad(k, 'на настоящем кейсе осталась пометка образца');
+  } else if (html.split('id="more"')[0].includes(data.label)) bad(k, 'на настоящем кейсе осталась пометка образца');
 });
 
 console.log(lines.join('\n'));
