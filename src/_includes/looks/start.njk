@@ -10,13 +10,19 @@
     <label class="fm__opt"><input type="radio" name="service" value="unsure"{% if d.pick == 'unsure' %} checked{% endif %}><span>Пока не&nbsp;знаю</span></label>
   </div>
 </fieldset>
-<label class="fld fm__dir"><span>Услуга для рекламы</span>
+<label class="fld fm__dir"><span>{{ d.dirLabel or 'Услуга для рекламы' }}</span>
   <select name="direction">
+{% if d.dirs %}
+{% for o in d.dirs %}
+    <option value="{{ o[0] }}">{{ o[1] }}</option>
+{% endfor %}
+{% else %}
     <option value="implant">Имплантация</option>
     <option value="all-on-4">All-on-4, полное восстановление</option>
     <option value="ortho">Брекеты и элайнеры</option>
     <option value="running">Реклама уже идёт, нужен разбор</option>
     <option value="other">Другая услуга</option>
+{% endif %}
   </select>
 </label>
 <div class="fm__row">
