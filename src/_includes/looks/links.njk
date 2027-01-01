@@ -8,7 +8,7 @@
     {{ c.head(s) }}
     <ul class="lnr">
 {% for r in s.items %}
-      <li class="lnr__i" data-rv><h3 class="h3"><a class="lnr__a" href="{{ r[2] }}">{{ r[0] | t | safe }}</a></h3><p>{{ r[1] | t | safe }}</p><span class="lnr__go" aria-hidden="true"></span></li>
+      <li class="lnr__i" data-rv><h3 class="h3"><a class="lnr__a" href="{{ r[2] }}">{{ r[0] | t | safe }}</a></h3><p>{{ r[1] | t | safe }}</p></li>
 {% endfor %}
     </ul>
     {{ c.own(s) }}
@@ -51,9 +51,9 @@
 <section class="sec sec--dark dark lk-links-dark"{% if s.id %} id="{{ s.id }}"{% endif %} data-sec="{{ s.type }}">
   <div class="wrap">
     {{ c.head(s) }}
-    <ul class="likd">
+    <ul class="likd" data-stack>
 {% for r in s.items %}
-      <li class="likd__i" data-rv style="--d:{{ loop.index0 % 2 }}"><h3 class="likd__h"><a class="likd__a" href="{{ r[2] }}">{{ r[0] | t | safe }}</a></h3><p>{{ r[1] | t | safe }}</p><span class="likd__go" aria-hidden="true"></span></li>
+      <li class="likd__i" data-rv style="--d:{{ loop.index0 % 2 }}"><h3 class="likd__h"><a class="likd__a" href="{{ r[2] }}">{{ r[0] | t | safe }}</a></h3><p>{{ r[1] | t | safe }}</p></li>
 {% endfor %}
     </ul>
     {{ c.own(s) }}

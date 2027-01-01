@@ -24,7 +24,7 @@
 <section{{ c.attrs(s, 'lk-loss-deck') }}>
   <div class="wrap">
     {{ c.head(s) }}
-    <ul class="lodk">
+    <ul class="lodk" data-stack>
 {% for r in s.items %}
       <li class="lodk__i" data-rv style="--d:{{ loop.index0 % 2 }}">
         <div class="lodk__top"><h3 class="h3">{{ r.title | t | safe }}</h3><p>{{ r.ex | t | safe }}</p></div>
@@ -72,7 +72,7 @@
   <div class="wrap">
     {{ c.head(s) }}
     <div class="loix" data-look="loss-index">
-      <div class="loix__panes">
+      <div class="loix__panes" data-stack>
 {% for r in s.items %}
         <article class="loix__p" data-rv>
           <h3 class="h3 loix__h">{{ r.title | t | safe }}</h3>
