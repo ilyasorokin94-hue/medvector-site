@@ -27,9 +27,10 @@
 <!-- шрифт Geologica, как на главной: только нужные начертания и буквы, кириллица и цифры нужны первому экрану -->
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/geologica-cyrillic-text.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/geologica-latin-text.woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/pages.css?v=316299bd">
+<link rel="stylesheet" href="../assets/css/pages.css?v=b54902e6">
 
-<link rel="preload" as="image" href="../assets/img/pages/karty-hero-1000.webp" imagesrcset="../assets/img/pages/karty-hero-640.webp 640w, ../assets/img/pages/karty-hero-1000.webp 1000w, ../assets/img/pages/karty-hero-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" media="(min-width: 901px)" href="../assets/img/pages/karty-night-1000.webp" imagesrcset="../assets/img/pages/karty-night-1000.webp 1000w, ../assets/img/pages/karty-night-1600.webp 1600w" imagesizes="92vw" fetchpriority="high">
+<link rel="preload" as="image" media="(max-width: 900px)" href="../assets/img/pages/karty-night-m-480.webp" imagesrcset="../assets/img/pages/karty-night-m-480.webp 480w, ../assets/img/pages/karty-night-m-900.webp 900w" imagesizes="(max-width: 520px) 100vw, 520px" fetchpriority="high">
 <!-- блоки появляются по мере прокрутки; если скрипт страницы не загрузился за пять секунд, показываем всё сразу, как без скриптов -->
 <script>document.documentElement.classList.replace('no-js', 'js'); setTimeout(function () { if (!window.MV) document.documentElement.classList.replace('js', 'no-js'); }, 5000);</script>
 
@@ -251,11 +252,18 @@
 </div>
 
 <main id="main">
-<section class="ph phf sec--dark dark phf--img" id="intro" data-sec="hero" data-over>
-  <div class="phf__bg">
-    <img class="phf__img" src="../assets/img/pages/karty-hero-1000.webp" srcset="../assets/img/pages/karty-hero-640.webp 640w, ../assets/img/pages/karty-hero-1000.webp 1000w, ../assets/img/pages/karty-hero-1600.webp 1600w" sizes="100vw" width="1600" height="1067" alt="Вход в стоматологию на первом этаже жилого дома вечером" fetchpriority="high" decoding="async">
+
+<section class="ph pha pha--night pha--full sec--dark dark" id="intro" data-sec="hero" data-over style="--bg: #010a24">
+  <div class="pha__bg">
+    <div class="pha__fit">
+      <picture>
+        <source media="(max-width: 900px)" srcset="../assets/img/pages/karty-night-m-480.webp 480w, ../assets/img/pages/karty-night-m-900.webp 900w" sizes="(max-width: 520px) 100vw, 520px" width="900" height="900">
+        <img class="pha__img" src="../assets/img/pages/karty-night-1000.webp" srcset="../assets/img/pages/karty-night-1000.webp 1000w, ../assets/img/pages/karty-night-1600.webp 1600w" sizes="92vw" width="1600" height="900" alt="Ночной город сверху, к стеклянной метке с зубом сходятся маршруты" fetchpriority="high" decoding="async">
+      </picture>
+      <span class="pha__tag pha__tag--pill" aria-hidden="true" style="--x:63;--y:78;--w:30;--mx:32;--my:78;--mw:60"><span data-look="hero-obj" data-words='["стоматология рядом","имплантация рядом","детский стоматолог"]'>стоматология рядом</span></span>
+    </div>
   </div>
-  <div class="wrap phf__grid">
+  <div class="wrap pha__grid">
     <nav class="crumbs" aria-label="Хлебные крошки">
   <ol>
     <li><a href="../">Главная</a></li>
@@ -264,12 +272,12 @@
   </ol>
 </nav>
 
-    <h1 class="ph__h phf__h" data-rv>Продвижение клиники на&nbsp;Яндекс Картах</h1>
-    <div class="phf__say">
-      <p class="ph__lead" data-rv style="--d:1">Оформляем карточку организации так, чтобы человек, который ищет стоматологию рядом, выбрал вашу: услуги с&nbsp;ценами, врачи, фото, витрина и&nbsp;ответы на&nbsp;отзывы. Каждый месяц показываем звонки, маршруты и&nbsp;переходы на&nbsp;сайт из&nbsp;карточки.</p>
+    <h1 class="ph__h pha__h" data-rv>Продвижение клиники на&nbsp;Яндекс Картах</h1>
+    <div class="pha__say">
+      <p class="ph__lead" data-rv style="--d:1">Человек ищет стоматологию рядом и&nbsp;сравнивает карточки. В&nbsp;вашей будут услуги с&nbsp;ценами, врачи, фото и&nbsp;ответы на&nbsp;отзывы. Каждый месяц показываем, сколько было звонков и&nbsp;маршрутов.</p>
       <div data-rv style="--d:2"><div class="ph__acts">
   <a href="#start" class="btn btn--light" data-magnetic data-pick="site">Обсудить Карты</a>
-  <a href="#card" class="link link--light">Что входит в упаковку</a>
+  <a href="#card" class="link link--light">Что делаем с карточкой</a>
 </div>
 </div>
     </div>
@@ -316,23 +324,36 @@
 
 
 
-<section class="sec lk-spec-bento" id="card" data-sec="spec">
+
+<section class="sec lk-spec-place" id="card" data-sec="spec">
   <div class="wrap">
     <div class="sh">
   <div>
-    <h2 class="h2" data-rv>Упаковка карточки</h2>
+    <h2 class="h2" data-rv>Что мы&nbsp;делаем с&nbsp;карточкой</h2>
   </div>
-  <p class="sh__note" data-rv style="--d:1">Человек открывает несколько карточек рядом и&nbsp;сравнивает. Выбирает ту, где видно цены, врачей и&nbsp;живые ответы клиники.</p>
+  <p class="sh__note" data-rv style="--d:1">Человек открывает несколько карточек рядом и&nbsp;выбирает ту, где видно цены, врачей и&nbsp;живые ответы клиники.</p>
 </div>
 
-    <ul class="spbn spbn--6">
-      <li class="spbn__i" data-rv style="--d:0"><h3 class="spbn__h">Рубрики и&nbsp;описание</h3><p>Подбираем рубрики под запросы пациентов и&nbsp;пишем описание по&nbsp;делу: услуги, врачи, как добраться.</p></li>
-      <li class="spbn__i" data-rv style="--d:1"><h3 class="spbn__h">Услуги и&nbsp;цены</h3><p>Каталог услуг собран так, как пациенты ищут. Цены те&nbsp;же, что на&nbsp;сайте.</p></li>
-      <li class="spbn__i" data-rv style="--d:2"><h3 class="spbn__h">Врачи</h3><p>Имена, специальности и&nbsp;фото врачей: человек видит, к&nbsp;кому идёт.</p></li>
-      <li class="spbn__i" data-rv style="--d:0"><h3 class="spbn__h">Фото</h3><p>Вход, ресепшен, кабинеты и&nbsp;оборудование. По&nbsp;фото пациент решает, идти&nbsp;ли в&nbsp;клинику.</p></li>
-      <li class="spbn__i" data-rv style="--d:1"><h3 class="spbn__h">Витрина, истории и&nbsp;акции</h3><p>Карточка отвечает на&nbsp;вопросы пациента ещё до&nbsp;звонка.</p></li>
-      <li class="spbn__i" data-rv style="--d:2"><h3 class="spbn__h">Запись из&nbsp;карточки</h3><p>Кнопка записи, звонок и&nbsp;переход на&nbsp;сайт доступны прямо на&nbsp;Картах.</p></li>
-    </ul>
+    <div class="plm" data-look="spec-place" data-rv="scale">
+      <div class="plm__bg" aria-hidden="true"><img src="../assets/img/pages/karty-relief-800.webp" srcset="../assets/img/pages/karty-relief-800.webp 800w, ../assets/img/pages/karty-relief-1500.webp 1500w" sizes="(max-width: 720px) 620px, 100vw" width="1500" height="1000" alt="" loading="lazy" decoding="async"></div>
+      <div class="plm__card" aria-hidden="true">
+        <div class="plm__p plm__ph" data-p="3"><img src="../assets/img/pages/karty-vhod-320.webp" width="320" height="320" alt="" loading="lazy" decoding="async"><img src="../assets/img/pages/karty-holl-320.webp" width="320" height="320" alt="" loading="lazy" decoding="async"><img src="../assets/img/pages/karty-kabinet-320.webp" width="320" height="320" alt="" loading="lazy" decoding="async"></div>
+        <div class="plm__p plm__who" data-p="0"><b>Стоматология «Демо»</b><span>Стоматологическая клиника, зубная имплантация, ортодонтия</span></div>
+        <div class="plm__p plm__go" data-p="5"><span>Записаться</span><span>Позвонить</span><span>Сайт</span></div>
+        <div class="plm__p plm__st" data-p="4"><span>Как проходит имплантация</span><span>Рассрочка на лечение</span><span>Первый визит ребёнка</span></div>
+        <div class="plm__p plm__pr" data-p="1"><span>Имплант под ключ<b>65&nbsp;000&nbsp;₽</b></span><span>Коронка из циркония<b>28&nbsp;000&nbsp;₽</b></span><span>Профгигиена<b>6&nbsp;000&nbsp;₽</b></span></div>
+        <div class="plm__p plm__dr" data-p="2"><span><i>И</i><span>Врач-имплантолог<small>стаж и диплом</small></span></span><span><i>О</i><span>Врач-ортодонт<small>стаж и диплом</small></span></span></div>
+        <small class="plm__tag">Пример: клиника вымышленная, цены условные</small>
+      </div>
+      <ol class="plm__l">
+        <li class="plm__i is-on" data-i="0"><h3 class="plm__h">Рубрики и&nbsp;описание</h3><p>Рубрики подбираем под запросы пациентов. В&nbsp;описании услуги, врачи и&nbsp;как пройти.</p></li>
+        <li class="plm__i" data-i="1"><h3 class="plm__h">Услуги и&nbsp;цены</h3><p>Каталог собран так, как услуги ищут. Цены те&nbsp;же, что на&nbsp;сайте.</p></li>
+        <li class="plm__i" data-i="2"><h3 class="plm__h">Врачи</h3><p>Имя, специальность и&nbsp;фото. Человек видит, к&nbsp;кому идёт.</p></li>
+        <li class="plm__i" data-i="3"><h3 class="plm__h">Фото</h3><p>Вход, ресепшен, кабинеты и&nbsp;оборудование. Клинику узнают ещё с&nbsp;улицы.</p></li>
+        <li class="plm__i" data-i="4"><h3 class="plm__h">Витрина, истории и&nbsp;акции</h3><p>Карточка отвечает на&nbsp;вопросы пациента до&nbsp;звонка. Часть этих блоков Яндекс открывает с&nbsp;рекламной подпиской.</p></li>
+        <li class="plm__i" data-i="5"><h3 class="plm__h">Запись из&nbsp;карточки</h3><p>Записаться, позвонить и&nbsp;открыть сайт можно прямо на&nbsp;Картах.</p></li>
+      </ol>
+    </div>
     
   </div>
 </section>
@@ -792,7 +813,7 @@
       <img src="../assets/img/medvector-logo-inverse.webp" alt="МедВектор" width="720" height="255" loading="lazy" decoding="async">
     </div>
     <div class="ftr__bottom">
-      <p>© 2026 МедВектор</p>
+      <p>© 2027 МедВектор</p>
       <nav aria-label="Документы">
         <a href="../politika/">Политика обработки персональных данных</a>
         <a href="../soglasie/">Согласие на обработку данных</a>
@@ -804,6 +825,6 @@
 <a href="#start" class="mcta" data-magnetic><span>Обсудить Карты</span></a>
 
 <script src="../assets/js/vendor/lenis.min.js" defer></script>
-<script src="../assets/js/pages.js?v=606c90e7" defer></script>
+<script src="../assets/js/pages.js?v=66b84a58" defer></script>
 </body>
 </html>

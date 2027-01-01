@@ -1,0 +1,69 @@
+/* ---------- первый экран «Предмет»: рекламный предмет по теме страницы справа, текст слева. Тона: ночь, свет, кобальт ---------- */
+.pha { position: relative; display: flex; min-height: min(max(640px, 92svh), 940px); padding: clamp(28px, 3vw, 48px) 0 clamp(32px, 3.2vw, 48px); background: var(--bg); overflow: hidden; }
+main > .pha[data-over]:first-child { margin-top: calc(-1 * var(--hdr)); padding-top: calc(var(--hdr) + clamp(20px, 2.2vw, 32px)); border-radius: 0 0 var(--r-lg) var(--r-lg); }
+.pha__bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; container-type: size; }
+/* кадр 16:9 стоит справа, края растворяются в цвет фона */
+.pha__fit { position: absolute; right: -2cqw; top: 45%; width: min(94cqw, 158cqh); aspect-ratio: 16 / 9; translate: 0 -50%; container-type: size; }
+.pha__img { width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.pha:not(.pha--full) .pha__img { -webkit-mask: linear-gradient(90deg, transparent 0, #000 22%), linear-gradient(180deg, transparent 0, #000 7%, #000 88%, transparent 100%); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent 0, #000 22%), linear-gradient(180deg, transparent 0, #000 7%, #000 88%, transparent 100%); mask-composite: intersect; }
+/* сцена во весь экран: город, цветная стена */
+.pha--full .pha__fit { right: 0; top: 50%; width: max(100cqw, 177.78cqh); }
+.pha--full.pha--night .pha__fit::after { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, var(--bg) 12%, transparent 56%), linear-gradient(180deg, transparent 66%, var(--bg) 98%); }
+/* слова поверх картинки */
+.pha__tag { position: absolute; z-index: 2; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: calc(var(--w) * 1%); translate: 0 -50%; font-family: var(--text); font-weight: 400; line-height: 1.15; white-space: nowrap; }
+.pha__tag--bar { font-size: 3.5cqh; letter-spacing: -.01em; color: #fff; }
+.pha__tag--bar > span::after { content: ''; display: inline-block; width: 2px; height: 1.05em; margin-left: .14em; vertical-align: -.16em; background: currentColor; animation: pha-caret 1.1s steps(1) infinite; }
+.pha--cobalt .pha__tag--bar { color: var(--ink); }
+.pha--cobalt .pha__tag--bar > span::after { display: none; }
+.pha__tag--panel { width: auto; font-size: 2.3cqh; font-weight: 500; color: #fff; translate: -50% -50%; transform: rotate(var(--rot, 0deg)) skewX(var(--skew, 0deg)); }
+.pha__tag--pill { width: auto; padding: 1.5cqh 2.8cqh; border: 1px solid rgba(42, 168, 242, .7); border-radius: 99px; background: rgba(0, 10, 36, .72); box-shadow: 0 0 4cqh rgba(0, 140, 216, .35); font-size: 2.9cqh; color: #fff; }
+@keyframes pha-caret { 50% { opacity: 0; } }
+/* текст */
+.pha__grid { flex: 1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto 1fr auto auto 1fr auto; column-gap: 24px; width: 100%; }
+.pha .crumbs { grid-column: 1 / -1; margin-bottom: 20px; }
+.pha__h { grid-column: 1 / 8; grid-row: 3; max-width: 10.4em; font-size: calc(clamp(38px, 4.7vw, 84px) * var(--h-k)); }
+.pha__say { grid-column: 1 / 6; grid-row: 4; margin-top: clamp(20px, 2vw, 30px); }
+.pha__say .ph__lead { max-width: 500px; margin-bottom: clamp(24px, 2.4vw, 34px); }
+.pha.dark .ph__lead { color: rgba(255, 255, 255, .88); }
+.pha .ph__facts { grid-column: 1 / -1; grid-row: 6; margin-top: clamp(32px, 3.4vw, 52px); }
+.pha.dark .terms span, .pha.dark .crumbs { color: rgba(255, 255, 255, .78); }
+.pha--cobalt.dark .ph__lead, .pha--cobalt.dark .terms span, .pha--cobalt.dark .crumbs { color: #fff; }
+.pha--cobalt .terms { border-top-color: rgba(255, 255, 255, .34); }
+@media (min-width: 901px) { .pha--cobalt .ph__facts { max-width: 76%; } }
+@media (max-width: 1100px) and (min-width: 901px) {
+  .pha__h { font-size: calc(46px * var(--h-k)); }
+  .pha__say .ph__lead { font-size: 17px; }
+  .pha--full.pha--night .pha__fit::after { background: linear-gradient(90deg, var(--bg) 34%, transparent 70%), linear-gradient(180deg, transparent 66%, var(--bg) 98%); }
+  .pha--cobalt .pha__fit { right: -5cqw; top: 42%; width: 112cqw; }
+  .pha--cobalt .pha__img { -webkit-mask: linear-gradient(180deg, transparent 0, #000 12%, #000 84%, transparent 100%); mask: linear-gradient(180deg, transparent 0, #000 12%, #000 84%, transparent 100%); }
+}
+/* на узком экране предмет сверху квадратом, текст ниже */
+@media (max-width: 900px) {
+  .pha { display: block; min-height: 0; }
+  main > .pha:first-child, main > .pha[data-over]:first-child { padding-top: 0; }
+  .pha__bg { position: relative; inset: auto; height: min(100vw, 520px); -webkit-mask: linear-gradient(180deg, #000 84%, transparent 100%); mask: linear-gradient(180deg, #000 84%, transparent 100%); }
+  main > .pha[data-over]:first-child .pha__bg { height: calc(min(100vw, 520px) + 8px); }
+  .pha__fit, .pha--full .pha__fit { right: auto; left: 50%; top: 0; width: min(100vw, 520px); height: min(100vw, 520px); aspect-ratio: auto; translate: -50% 0; }
+  main > .pha[data-over]:not(.pha--full):first-child .pha__fit { top: 32px; }
+  .pha:not(.pha--full) .pha__img { -webkit-mask: linear-gradient(180deg, transparent 0, #000 9%); mask: linear-gradient(180deg, transparent 0, #000 9%); }
+  .pha--full .pha__img { -webkit-mask: none; mask: none; }
+  .pha--full.pha--cobalt .pha__img { -webkit-mask: linear-gradient(180deg, transparent 0, #000 9%); mask: linear-gradient(180deg, transparent 0, #000 9%); }
+  .pha--full.pha--night .pha__fit::after { background: linear-gradient(180deg, transparent 74%, var(--bg) 100%); }
+  .pha__grid { display: block; margin-top: 4px; }
+  .pha .crumbs { margin-bottom: 14px; font-size: 13px; }
+  .pha .crumbs li + li::before { margin: 0 9px; }
+  .pha__h { max-width: 13em; }
+  .pha__say .ph__lead { max-width: 620px; }
+  .pha__tag { left: calc(var(--mx) * 1%); top: calc(var(--my) * 1%); width: calc(var(--mw) * 1%); }
+  .pha__tag--panel, .pha__tag--pill { width: auto; }
+  .pha__tag--bar { font-size: max(17px, 4.3cqh); }
+  .pha__tag--panel { font-size: max(12px, 3cqh); }
+  .pha__tag--pill { padding: 9px 16px; font-size: max(15px, 3.6cqh); }
+}
+@media (min-width: 521px) and (max-width: 900px) {
+  .pha:not(.pha--full) .pha__img { -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .pha--full .pha__fit { width: 100vw; height: 100vw; top: -8vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pha__tag--bar > span::after { animation: none; }
+}

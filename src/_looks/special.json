@@ -14,11 +14,13 @@
     "contacts": ["list", "card", "band"]
   },
   "pages": {
-    "/kejsy/": { "report": ["focus", "side", "notes"] }
+    "/kejsy/": { "report": ["focus", "side", "notes"] },
+    "/yandex-direkt/": { "directions": ["object", "pills", "side"] }
   },
   "names": {
     "offer-zero": "Ноль",
     "offer-weeks": "Две недели",
+    "tabs-object": "Предмет",
     "tabs-side": "Боковое меню",
     "tabs-stack": "Все подряд",
     "qrows-cards": "Карточки",

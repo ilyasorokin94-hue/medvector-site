@@ -1,0 +1,47 @@
+/* потери «Утечка»: дыры трубы стоят над серединами пяти колонок (картинка шире ряда на 7,5%) */
+.lk-loss-leak { overflow: clip; }
+.lk-loss-leak .sh { margin-bottom: clamp(20px, 2.4vw, 36px); }
+.lk5 { position: relative; container-type: inline-size; }
+.lk5__pipe { display: block; width: 107.5%; margin-left: -3.75%; pointer-events: none; }
+.lk5__pipe img { width: 100%; height: auto; }
+.lk5__l { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: auto auto 1fr; column-gap: 16px; margin-top: -7cqw; }
+.lk5__i { position: relative; display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 12px; padding: 24px 20px 20px; border-radius: 24px; background: linear-gradient(180deg, #d9f0fd 0, #fff 34%); box-shadow: 0 30px 60px -44px rgba(0, 40, 110, .5); }
+/* навели на пункт: утечка над ним закрывается */
+.lk5__i::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 12.1cqw; background: var(--fog); clip-path: inset(0 0 100% 0); transition: clip-path .7s var(--ease); }
+.lk5__h { font-size: calc(clamp(18px, 1.45vw, 21px) * var(--h3-k, 1)); font-weight: 500; line-height: 1.18; letter-spacing: -.02em; }
+.lk5__ex { color: var(--ink-2); font-size: calc(16px * var(--t-k)); line-height: 1.45; }
+.lk5__fix { align-self: end; display: grid; align-content: start; gap: 4px; height: 100%; margin: 4px -8px -8px; padding: 14px 14px 16px; border-radius: 16px; background: var(--vec-soft); font-size: calc(16px * var(--t-k)); font-weight: 500; line-height: 1.35; transition: background-color .5s var(--ease), color .5s var(--ease); }
+.lk5__fix small { font-size: 13px; font-weight: 400; color: var(--vec-ink); transition: color .5s var(--ease); }
+@media (hover: hover) and (min-width: 1101px) {
+  .lk5__i:hover::before { clip-path: inset(0); }
+  .lk5__i:hover .lk5__fix { background: var(--vec-ink); color: #fff; }
+  .lk5__i:hover .lk5__fix small { color: #cfeafb; }
+}
+@media (max-width: 1100px) {
+  .lk5 { --pw: 190px; container-type: normal; }
+  .lk5__pipe { display: none; }
+  .lk5__l { display: block; margin: 0 0 0 calc(var(--pw) * -.075); padding-top: 20px; }
+  .lk5__i { --cy: 48px; display: grid; grid-template: auto auto / minmax(0, 1fr) minmax(0, 1fr); gap: 14px 24px; padding: 20px 0 44px calc(var(--pw) * .56); border-radius: 0; background: none; box-shadow: none; }
+  /* стенка трубы тянется на высоту пункта, место дыры лежит сверху в настоящем размере */
+  .lk5__i::before, .lk5__i::after { content: ''; position: absolute; left: 0; clip-path: none; background: url(../img/pages/direkt-leak-m-480.webp) no-repeat; transition: none; }
+  .lk5__i::before { top: -46px; bottom: 0; height: auto; -webkit-mask: linear-gradient(180deg, transparent 0, #000 46px); mask: linear-gradient(180deg, transparent 0, #000 46px); width: calc(var(--pw) * .42); right: auto; background-size: var(--pw) 1000%; background-position: 0 var(--wall); }
+  .lk5__i::after { --hh: calc(var(--pw) * .7); top: calc(var(--cy) - var(--hh) / 2); width: var(--pw); height: var(--hh); background-size: var(--pw) auto; background-position: 0 calc(var(--hole) * var(--pw) * -3.419 + var(--hh) / 2); -webkit-mask: linear-gradient(180deg, transparent 0, #000 30%, #000 70%, transparent 100%), linear-gradient(90deg, #000 70%, transparent 100%); -webkit-mask-composite: source-in; mask: linear-gradient(180deg, transparent 0, #000 30%, #000 70%, transparent 100%) intersect, linear-gradient(90deg, #000 70%, transparent 100%); }
+  .lk5__i > * { position: relative; z-index: 1; }
+  .lk5__i:nth-child(1) { --hole: .127; --wall: 17.8%; } .lk5__i:nth-child(2) { --hole: .317; --wall: 39.4%; } .lk5__i:nth-child(3) { --hole: .502; --wall: 60%; } .lk5__i:nth-child(4) { --hole: .686; --wall: 80.5%; } .lk5__i:nth-child(5) { --hole: .872; --wall: 98.4%; }
+  .lk5__i:first-child::before { top: -20px; }
+  .lk5__i:last-child::before { -webkit-mask: linear-gradient(180deg, transparent 0, #000 46px, #000 60%, transparent); mask: linear-gradient(180deg, transparent 0, #000 46px, #000 60%, transparent); }
+  .lk5__i:last-child { padding-bottom: 12px; }
+  .lk5__h { grid-column: 1 / -1; display: flex; align-items: center; min-height: calc((var(--cy) - 20px) * 2); padding-left: calc(var(--pw) * .44); font-size: calc(24px * var(--h3-k, 1)); }
+  .lk5__fix { align-self: start; margin: 0; }
+}
+/* заголовок и текст пункта стоят по одной линии, сразу за струёй */
+@media (min-width: 721px) and (max-width: 1100px) {
+  .lk5__i { padding-left: calc(var(--pw) * .98); }
+  .lk5__h { padding-left: 0; }
+}
+@media (max-width: 720px) {
+  .lk5 { --pw: 118px; }
+  .lk5__i { grid-template: auto / minmax(0, 1fr); padding-left: calc(var(--pw) * .86); padding-bottom: 36px; }
+  .lk5__h { padding-left: 0; font-size: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .lk5__i::before, .lk5__fix, .lk5__fix small { transition: none; } }

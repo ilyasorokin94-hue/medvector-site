@@ -25,19 +25,19 @@
   "pages": {
     "/yandex-direkt/": {
       "loss": [
+        "leak",
         "index",
-        "rows",
-        "strip"
+        "rows"
       ],
       "check": [
+        "xray",
         "sheet",
-        "grid",
-        "sticky"
+        "grid"
       ],
       "work": [
+        "desk",
         "sticky",
-        "bento",
-        "dark"
+        "bento"
       ]
     },
     "/yandex-karty/": {
@@ -47,9 +47,9 @@
         "index"
       ],
       "card": [
+        "place",
         "bento",
-        "sheet",
-        "grid"
+        "sheet"
       ],
       "together": [
         "rows",
@@ -156,9 +156,9 @@
         "dark"
       ],
       "included": [
+        "live",
         "mock",
-        "stage",
-        "phone"
+        "stage"
       ]
     },
     "/seo-dlya-stomatologii/": {
@@ -226,6 +226,10 @@
     }
   },
   "names": {
+    "loss-leak": "Утечка",
+    "spec-xray": "Снимок",
+    "demo-live": "Живой сайт",
+    "spec-place": "На карте", "spec-desk": "Детали",
     "loss-rows": "Строки",
     "loss-deck": "Карточки",
     "loss-dark": "Тёмный список",

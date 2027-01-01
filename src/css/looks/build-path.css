@@ -1,0 +1,58 @@
+/* что собираем «Путь»: четыре стеклянных экрана на одном векторе. Координаты экранов в процентах картинки direkt-path */
+.lk-build-path { background: #000415; overflow: hidden; }
+.lk-build-path .sh { position: relative; z-index: 2; margin-bottom: 0; }
+.bp__scene { position: relative; left: 50%; width: min(100vw, 1640px); aspect-ratio: 16 / 9; margin: -5.5% 0 -3%; translate: -50% 0; container-type: inline-size; }
+.bp__img { width: 100%; height: 100%; object-fit: cover; -webkit-mask: linear-gradient(180deg, transparent 0, #000 16%, #000 90%, transparent 100%); mask: linear-gradient(180deg, transparent 0, #000 16%, #000 90%, transparent 100%); }
+.bp__pane { position: absolute; top: 21.6%; height: 55.4%; width: 20.2%; display: flex; flex-direction: column; gap: clamp(10px, 1.1cqw, 18px); padding: 1.7cqw 1.5cqw; font-size: clamp(12.5px, 1.1cqw, 17px); border-radius: 1.8cqw; transition: box-shadow .6s var(--ease); }
+.bp__pane:nth-of-type(1) { left: 5.3%; } .bp__pane:nth-of-type(2) { left: 28.5%; } .bp__pane:nth-of-type(3) { left: 51.6%; } .bp__pane:nth-of-type(4) { left: 74.7%; }
+.bp__pane > :last-child:not(.bq__page) { margin-top: auto; }
+.js .bp__pane.is-lit { box-shadow: inset 0 0 3.4cqw rgba(42, 168, 242, .34), 0 0 0 .22cqw rgba(150, 215, 255, .9), 0 0 4.6cqw .3cqw rgba(0, 140, 216, .75); }
+.bp__pane .bq__no > span { flex-wrap: nowrap; }
+@media (max-width: 1180px) { .bp__pane .bq__no > span { flex-wrap: wrap; } }
+@media (max-width: 980px) { .bp__pane .bq__w, .bp__pane .bq__no, .bp__pane .bq__more span:nth-last-child(-n+2), .bp__pane .bq__log span:nth-child(2) { display: none; } }
+.bp__list { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.bp__i { display: grid; align-content: start; gap: 12px; cursor: pointer; }
+.bp__bar { position: relative; height: 3px; margin-bottom: 10px; border-radius: 3px; background: var(--line-dark); overflow: hidden; }
+.bp__pane .bq__src { position: relative; z-index: 2; background: #07174a; border-color: rgba(120, 190, 255, .35); }
+.bp__bar i { position: absolute; inset: 0; background: var(--vec-dark); transform: scaleX(0); transform-origin: left; }
+.bp__i.is-on .bp__bar i { transform: none; }
+.bp.is-auto .bp__i.is-on .bp__bar i { animation: bp-fill 6s linear; }
+@keyframes bp-fill { from { transform: scaleX(0); } }
+.bp__h { font-size: calc(clamp(22px, 1.9vw, 28px) * var(--h3-k)); font-weight: 500; line-height: 1.16; letter-spacing: -.025em; color: #fff; }
+.bp__i p { max-width: 400px; color: var(--on-dark-2); font-size: calc(17px * var(--t-k)); line-height: 1.5; transition: color .4s; }
+.bp__i.is-on p, .bp__i:hover p { color: #fff; }
+@media (max-width: 1180px) and (min-width: 861px) {
+  .bp__pane .bq__net, .bp__pane .bq__rows span:last-child { display: none; }
+  .bp__pane { padding: 1.6cqw 1.3cqw; gap: 10px; }
+  .bp__pane .bq__card { padding: .8em; } .bp__pane .bq__page { padding: .4em .4em .6em; }
+  .bp__pane .bq__q { padding: 0 .8em; }
+}
+/* на узком экране экраны стоят столбиком, поток идёт сверху вниз */
+@media (max-width: 860px) {
+  .lk-build-path .sh { margin-bottom: 8px; }
+  .bp__scene { width: min(100vw, 560px); aspect-ratio: 2 / 3; margin: 0 0 12px; }
+  .bp__pane, .bp__pane:nth-of-type(n) { left: 5.7%; width: 88.6%; height: 16.6%; gap: 7px; justify-content: center; padding: 2cqw 5cqw; border-radius: 6cqw; font-size: clamp(14px, 3.6cqw, 18px); }
+  .bp__pane:nth-of-type(1) { top: 11.8%; } .bp__pane:nth-of-type(2) { top: 32.9%; } .bp__pane:nth-of-type(3) { top: 53.8%; } .bp__pane:nth-of-type(4) { top: 74.5%; }
+  .bp__pane > :last-child:not(.bq__page) { margin-top: 0; }
+  .bp__pane .bq__l { font-size: 13px; font-weight: 400; color: #a9b6d8; }
+  .bp__pane .bq__more, .bp__pane .bq__no, .bp__pane .bq__net, .bp__pane .bq__src, .bp__pane .bq__log span:nth-child(2), .bp__pane .bq__rows, .bp__pane .bq__btn, .bp__pane .bq__ad small:first-child, .bp__pane .bq__ad span { display: none; }
+  .bp__pane .bq__q { min-height: 2.5em; width: fit-content; }
+  .bp__pane .bq__card { padding: 0; gap: 3px; background: none; color: #fff; }
+  .bp__pane .bq__ad b { color: #fff; font-size: 1.12em; }
+  .bp__pane:nth-of-type(2) { gap: 5px; }
+  .bp__pane .bq__ad small { font-size: 12px; line-height: 1.3; letter-spacing: -.015em; color: #c6d0ea; }
+  .bp__pane .bq__w { display: none; }
+  .bp__pane .bq__page { display: flex; flex-direction: row-reverse; align-items: center; justify-content: space-between; gap: 12px; }
+  .bp__pane .bq__page b { padding: 0; font-size: 1.12em; }
+  .bp__pane .bq__page img { width: 20cqw; aspect-ratio: 4 / 3; margin-top: -5cqw; flex: none; }
+  .bp__pane .bq__log { gap: 2px; }
+  .bp__pane .bq__log > span { display: flex; align-items: baseline; gap: 8px; padding: 0; font-size: 14px; line-height: 1.3; }
+  .bp__pane .bq__log > span::before, .bp__pane .bq__log > span::after { display: none; }
+  .bp__pane .bq__log .is-goal { color: #fff; font-size: 15px; }
+  .js .bp__pane.is-lit { box-shadow: none; }
+  .bp__list { grid-template-columns: 1fr; gap: 0; }
+  .bp__i { gap: 8px; padding: 20px 0; border-top: 1px solid var(--line-dark); cursor: auto; }
+  .bp__bar { display: none; }
+  .bp__i p { max-width: 560px; color: var(--on-dark-2); }
+}
+@media (prefers-reduced-motion: reduce) { .bp.is-auto .bp__i.is-on .bp__bar i { animation: none; } .bp__pane { transition: none; } }

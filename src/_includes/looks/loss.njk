@@ -105,3 +105,27 @@
   </div>
 </section>
 {% endmacro %}
+
+{# «Утечка»: стеклянная труба с потоком, под каждой дырой своя потеря. На узком экране труба идёт сверху вниз слева от пунктов. Ровно пять пунктов #}
+{% macro leak(s) %}
+<section{{ c.attrs(s, 'lk-loss-leak') }}>
+  <div class="wrap">
+    {{ c.head(s) }}
+    <div class="lk5">
+      <picture class="lk5__pipe" data-rv="fade">
+        <img src="/assets/img/pages/direkt-leak-1000.webp" srcset="/assets/img/pages/direkt-leak-1000.webp 1000w, /assets/img/pages/direkt-leak-1600.webp 1600w" sizes="(max-width: 1520px) 104vw, 1480px" width="1600" height="468" alt="" loading="lazy" decoding="async">
+      </picture>
+      <ol class="lk5__l">
+{% for r in s.items %}
+        <li class="lk5__i" data-rv style="--d:{{ loop.index0 }}">
+          <h3 class="lk5__h">{{ r.title | t | safe }}</h3>
+          <p class="lk5__ex">{{ r.ex | t | safe }}</p>
+          <p class="lk5__fix"><small>{{ s.fixLabel or 'Что делаем' }}</small>{{ r.fix | t | safe }}</p>
+        </li>
+{% endfor %}
+      </ol>
+    </div>
+    {{ c.own(s) }}
+  </div>
+</section>
+{% endmacro %}

@@ -27,9 +27,10 @@
 <!-- шрифт Geologica, как на главной: только нужные начертания и буквы, кириллица и цифры нужны первому экрану -->
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/geologica-cyrillic-text.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/geologica-latin-text.woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/pages.css?v=316299bd">
+<link rel="stylesheet" href="../assets/css/pages.css?v=b54902e6">
 
-<link rel="preload" as="image" href="../assets/img/pages/direkt-hero-1000.webp" imagesrcset="../assets/img/pages/direkt-hero-640.webp 640w, ../assets/img/pages/direkt-hero-1000.webp 1000w, ../assets/img/pages/direkt-hero-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" media="(min-width: 901px)" href="../assets/img/pages/direkt-night-1000.webp" imagesrcset="../assets/img/pages/direkt-night-1000.webp 1000w, ../assets/img/pages/direkt-night-1600.webp 1600w" imagesizes="92vw" fetchpriority="high">
+<link rel="preload" as="image" media="(max-width: 900px)" href="../assets/img/pages/direkt-night-m-480.webp" imagesrcset="../assets/img/pages/direkt-night-m-480.webp 480w, ../assets/img/pages/direkt-night-m-900.webp 900w" imagesizes="(max-width: 520px) 100vw, 520px" fetchpriority="high">
 <!-- блоки появляются по мере прокрутки; если скрипт страницы не загрузился за пять секунд, показываем всё сразу, как без скриптов -->
 <script>document.documentElement.classList.replace('no-js', 'js'); setTimeout(function () { if (!window.MV) document.documentElement.classList.replace('js', 'no-js'); }, 5000);</script>
 
@@ -89,7 +90,15 @@
           "name": "Какой нужен бюджет?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "На первый тест рекомендуем депозит 150 000 ₽, минимум 100 000 ₽. Дальше рекламный бюджет от 100 000 ₽ в месяц. Точную сумму для вашего города и услуги считаем на разборе. Депозит вы вносите Яндексу напрямую, в свой кабинет."
+            "text": "На первый тест рекомендуем 150 000 ₽, минимум 100 000 ₽. Это деньги на показы рекламы, комиссии агентства за первый тест нет. Точную сумму для вашего города и услуги считаем на разборе, а бюджет следующих месяцев по цене заявки, которую показал тест."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Сколько стоит ведение после теста?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Цену называем до старта теста: она зависит от числа услуг и города. Без вашего согласия она не меняется. Если после теста решите не продолжать, платить за ведение не нужно."
           }
         },
         {
@@ -97,7 +106,7 @@
           "name": "Когда оценивать результат?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Показы начинаются в день запуска. За тест, а это примерно две недели, видно качество заявок: кто обращается, о чём спрашивает и записывается ли на консультацию. Пациенты All-on-4 и ортодонтии думают дольше, поэтому записи и визиты по ним приходят и после теста."
+            "text": "За тест, а это примерно две недели, видно качество заявок: кто обращается, о чём спрашивает и записывается ли на консультацию. Пациенты All-on-4 и ортодонтии думают дольше, поэтому часть записей и визитов приходит уже после теста."
           }
         },
         {
@@ -105,7 +114,7 @@
           "name": "Сколько стоит заявка?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Зависит от города, услуги и конкурентов: заявка на All-on-4 в Москве и заявка на брекеты в небольшом городе стоят по-разному. Называть цифру до запуска было бы нечестно. Для этого и нужен тест: за две недели вы видите цену заявки и цену записи в своём кабинете."
+            "text": "Зависит от города, услуги и конкурентов: заявка на All-on-4 в Москве и заявка на брекеты в небольшом городе стоят по-разному. Назвать цифру до запуска было бы нечестно. Для этого и нужен тест: через две недели в отчёте стоят ваша цена заявки и цена записи."
           }
         },
         {
@@ -113,7 +122,7 @@
           "name": "Сколько времени нужно на запуск?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Лендинг под услугу делаем за срок до 7 рабочих дней, каждый этап согласуем с вами. Кампании запускаем за 3 или 4 дня после готового лендинга. Срок считаем с момента, когда получили доступы и согласовали цены и условия."
+            "text": "Лендинг под услугу делаем до 7 рабочих дней, каждый этап согласуем с вами. Кампании запускаем за 3 или 4 дня после него. Срок считаем с дня, когда получили доступы и согласовали цены и условия."
           }
         },
         {
@@ -121,7 +130,7 @@
           "name": "Зачем отдельная страница, если у клиники есть сайт?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Человек из рекламы ищет ответ на один вопрос. На отдельной странице только одна услуга: врач, этапы, цена и запись. Пациент быстрее находит ответ, а вы видите, какая услуга даёт заявки. Основной сайт клиники мы при этом не меняем."
+            "text": "Человек из рекламы ищет ответ на один вопрос. На отдельной странице только одна услуга: врач, этапы, цена и запись. Пациент быстрее находит ответ, а вы видите, какая услуга даёт заявки. Основной сайт клиники при этом не меняем."
           }
         },
         {
@@ -129,7 +138,7 @@
           "name": "Чей рекламный кабинет и страница?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Кабинет Яндекс Директа и счётчик Метрики оформлены на клинику с первого дня. Страницу услуги передаём клинике при переходе на ведение. Если перестанем работать вместе, кампании и статистика останутся у вас."
+            "text": "Кабинет Яндекс Директа оформлен на нас, доступ к нему у вас есть с первого дня: видно кампании, объявления и расход. Страница услуги после теста остаётся у клиники, даже если вы не продолжите работу с нами."
           }
         },
         {
@@ -137,7 +146,7 @@
           "name": "Делаете ли квизы и рекламу в соцсетях?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Квиз ставим на лендинг, если он помогает пациенту оставить заявку, например для расчёта цены лечения. Основной инструмент при этом Яндекс Директ: Поиск и Рекламная сеть. Таргетированную рекламу в соцсетях, или таргет, для стоматологий не ведём: заявки из Директа приходят от людей, которые уже ищут услугу."
+            "text": "Квиз ставим на лендинг, если он помогает оставить заявку, например для расчёта цены лечения. Таргет, то есть рекламу в соцсетях, для стоматологий не ведём: начинаем с людей, которые уже ищут услугу в Яндексе."
           }
         },
         {
@@ -145,7 +154,7 @@
           "name": "Работаете ли с медицинскими центрами?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Да. Яндекс Директ в медицине устроен одинаково: лицензия для модерации, предупреждение о противопоказаниях, отдельная страница под услугу. Для медицинского центра так же начинаем с одной услуги и первого теста. Стоматологии остаются нашей основной специализацией."
+            "text": "Да. Порядок тот же: лицензия для модерации, предупреждение о противопоказаниях, отдельная страница под услугу. Начинаем с одной услуги и первого теста. Основной специализацией остаются стоматологии."
           }
         },
         {
@@ -161,7 +170,7 @@
           "name": "Как проходите модерацию медицинской рекламы?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Загружаем в Директ лицензию клиники, в объявлениях и на лендинге ставим предупреждение о противопоказаниях, рекламу маркируем. Результат лечения не обещаем и с другими клиниками не сравниваем. Тексты согласуем с вами до запуска."
+            "text": "Загружаем в Директ лицензию клиники, в объявлениях и на лендинге ставим предупреждение о противопоказаниях, рекламу маркируем. Результат лечения не обещаем и с другими клиниками не сравниваем."
           }
         },
         {
@@ -169,7 +178,7 @@
           "name": "У нас был плохой опыт с рекламой. Что будет иначе?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Вы видите работу до того, как начинаете за неё платить: первый тест мы проводим без комиссии. Каждую неделю приходит отчёт с заявками, записями и исключёнными запросами. Кабинет оформлен на клинику, поэтому всё видно и без нас."
+            "text": "Вы видите нашу работу до того, как начинаете за неё платить: первый тест идёт без комиссии. Каждую неделю приходит отчёт с заявками, записями и исключёнными запросами. Доступ к кабинету у вас есть, поэтому расход можно проверить и без нас."
           }
         },
         {
@@ -177,7 +186,7 @@
           "name": "Как выйти из договора?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Первый тест ни к чему не обязывает: после него вы решаете, продолжать или нет. Ведение можно остановить, порядок записан в договоре. Кабинет, статистика и страница услуги остаются у клиники."
+            "text": "После первого теста вы сами решаете, продолжать или нет. Ведение тоже можно остановить, порядок записан в договоре. Страница услуги, отчёты и контакты пациентов остаются у клиники."
           }
         }
       ]
@@ -269,11 +278,18 @@
 </div>
 
 <main id="main">
-<section class="ph phf sec--dark dark phf--img" id="intro" data-sec="hero" data-over>
-  <div class="phf__bg">
-    <img class="phf__img" src="../assets/img/pages/direkt-hero-1000.webp" srcset="../assets/img/pages/direkt-hero-640.webp 640w, ../assets/img/pages/direkt-hero-1000.webp 1000w, ../assets/img/pages/direkt-hero-1600.webp 1600w" sizes="100vw" width="1600" height="1067" alt="Женщина в зоне ожидания стоматологии смотрит в телефон" fetchpriority="high" decoding="async">
+
+<section class="ph pha pha--night sec--dark dark" id="intro" data-sec="hero" data-over style="--bg: #000315">
+  <div class="pha__bg">
+    <div class="pha__fit">
+      <picture>
+        <source media="(max-width: 900px)" srcset="../assets/img/pages/direkt-night-m-480.webp 480w, ../assets/img/pages/direkt-night-m-900.webp 900w" sizes="(max-width: 520px) 100vw, 520px" width="900" height="900">
+        <img class="pha__img" src="../assets/img/pages/direkt-night-1000.webp" srcset="../assets/img/pages/direkt-night-1000.webp 1000w, ../assets/img/pages/direkt-night-1600.webp 1600w" sizes="92vw" width="1600" height="900" alt="Зубной имплант с коронкой над стеклянной строкой поиска, к нему сходятся световые потоки запросов" fetchpriority="high" decoding="async">
+      </picture>
+      <span class="pha__tag pha__tag--bar" aria-hidden="true" style="--x:47.6;--y:72.6;--w:38;--mx:20.3;--my:74.3;--mw:62"><span data-look="hero-obj" data-words='["имплантация зубов","all on 4 цена","брекеты взрослым","элайнеры стоимость"]'>имплантация зубов</span></span>
+    </div>
   </div>
-  <div class="wrap phf__grid">
+  <div class="wrap pha__grid">
     <nav class="crumbs" aria-label="Хлебные крошки">
   <ol>
     <li><a href="../">Главная</a></li>
@@ -281,9 +297,9 @@
   </ol>
 </nav>
 
-    <h1 class="ph__h phf__h" data-rv>Контекстная реклама стоматологии в&nbsp;Яндекс Директе</h1>
-    <div class="phf__say">
-      <p class="ph__lead" data-rv style="--d:1">Настраиваем и&nbsp;ведём Яндекс Директ для стоматологий: реклама имплантации, <span class="nw">All-on-4</span>, брекетов и&nbsp;элайнеров на&nbsp;Поиске и&nbsp;в&nbsp;Рекламной сети Яндекса. Под каждую услугу делаем лендинг и&nbsp;считаем заявки до&nbsp;записи к&nbsp;врачу. Первый тест проводим без комиссии агентства: вы&nbsp;вносите только рекламный бюджет Яндексу.</p>
+    <h1 class="ph__h pha__h" data-rv>Контекстная реклама стоматологии в&nbsp;Яндекс Директе</h1>
+    <div class="pha__say">
+      <p class="ph__lead" data-rv style="--d:1">Первый тест проводим без комиссии агентства: вы&nbsp;платите только рекламный бюджет Яндексу. Делаем лендинг под услугу, настраиваем кампании и&nbsp;считаем заявки до&nbsp;записи к&nbsp;врачу.</p>
       <div data-rv style="--d:2"><div class="ph__acts">
   <a href="#start" class="btn btn--light" data-magnetic data-pick="direct">Запустить первый тест</a>
   <a href="#start" class="link link--light" data-pick="direct" data-dir="running">Разобрать текущую рекламу</a>
@@ -291,9 +307,9 @@
 </div>
     </div>
     <ul class="terms ph__facts">
-  <li data-rv style="--d:3"><b class="num">0&nbsp;₽</b><span>комиссия агентства на&nbsp;первом тесте</span></li>
-  <li data-rv style="--d:4"><b class="num">150&nbsp;000&nbsp;₽</b><span>рекламный бюджет теста, вы&nbsp;вносите его Яндексу. Хватает примерно на&nbsp;две недели</span></li>
-  <li data-rv style="--d:5"><b class="num">4&nbsp;дня</b><span>не&nbsp;дольше занимает запуск кампаний после готового лендинга</span></li>
+  <li data-rv style="--d:3"><b class="num">0&nbsp;₽</b><span>комиссия агентства за&nbsp;первый тест</span></li>
+  <li data-rv style="--d:4"><b class="num">150&nbsp;000&nbsp;₽</b><span>рекламный бюджет теста, примерно на&nbsp;две недели</span></li>
+  <li data-rv style="--d:5"><b class="num">до&nbsp;4&nbsp;дней</b><span>запуск кампаний после готового лендинга</span></li>
 </ul>
 
   </div>
@@ -307,12 +323,12 @@
   <div>
     <h2 class="h2" data-rv>На&nbsp;первом тесте вы&nbsp;платите только Яндексу</h2>
   </div>
-  <p class="sh__note" data-rv style="--d:1">Рекламный бюджет 150&nbsp;000&nbsp;₽ вы&nbsp;вносите в&nbsp;свой кабинет Директа. Через нас деньги не&nbsp;проходят, комиссию агентства на&nbsp;тесте мы&nbsp;не&nbsp;берём.</p>
+  <p class="sh__note" data-rv style="--d:1">Рекламный бюджет идёт на&nbsp;показы вашей рекламы. Расход вы&nbsp;видите сами: доступ к&nbsp;кабинету Директа у&nbsp;вас есть.</p>
 </div>
 
     <div class="mo">
   <div class="mo__row" data-rv>
-    <p class="mo__who">Яндексу<small>первый рекламный депозит, напрямую в&nbsp;кабинет клиники. Рекомендуем 150&nbsp;000&nbsp;₽, минимум 100&nbsp;000&nbsp;₽</small></p>
+    <p class="mo__who">Яндексу<small>первый рекламный депозит, весь идёт на&nbsp;показы. Рекомендуем 150&nbsp;000&nbsp;₽, минимум 100&nbsp;000&nbsp;₽</small></p>
     <p class="mo__sum"><span data-count="150000">150&nbsp;000</span>&nbsp;₽</p>
     <span class="mo__bar" aria-hidden="true"><i></i></span>
   </div>
@@ -326,16 +342,16 @@
     <div class="rc-wrap">
       <div class="rc-wrap__head">
         <h3 class="sc__title">Что входит в&nbsp;работу</h3>
-        <p class="lead">Всё это мы&nbsp;делаем на&nbsp;первом тесте без комиссии. Вы&nbsp;видите нашу работу и&nbsp;её&nbsp;результат до&nbsp;того, как начинаете за&nbsp;неё платить.</p>
+        <p class="lead">Всё это делаем на&nbsp;первом тесте без комиссии: вы&nbsp;видите работу и&nbsp;результат до&nbsp;того, как начинаете за&nbsp;них платить.</p>
       </div>
       <div class="rc" data-rv>
   <p class="rc__top"><span>Счёт за первый тест</span><span>МедВектор</span></p>
   <ul>
-    <li><h4>Лендинг под каждую услугу</h4><p>Разрабатываем индивидуально под вашу клинику, каждый этап согласуем</p><b>0&nbsp;₽</b></li>
+    <li><h4>Лендинг под каждую услугу</h4><p>Делаем под вашу клинику, каждый этап согласуем</p><b>0&nbsp;₽</b></li>
     <li><h4>Рекламные кампании</h4><p>Запросы, объявления, модерация медицинской рекламы</p><b>0&nbsp;₽</b></li>
-    <li><h4>Интеграции</h4><p>Метрика и&nbsp;цели, передача заявок в&nbsp;CRM клиники, учёт до&nbsp;записи</p><b>0&nbsp;₽</b></li>
-    <li><h4>Постоянный менеджер</h4><p>Один человек на&nbsp;связи с&nbsp;клиникой по&nbsp;всем вопросам</p><b>0&nbsp;₽</b></li>
-    <li><h4>Полное сопровождение</h4><p>Ведём рекламу весь тест, отчёт и&nbsp;созвон каждую неделю</p><b>0&nbsp;₽</b></li>
+    <li><h4>Учёт заявок</h4><p>Метрика и&nbsp;цели, передача заявок в&nbsp;CRM, учёт до&nbsp;записи</p><b>0&nbsp;₽</b></li>
+    <li><h4>Постоянный менеджер</h4><p>Один человек на&nbsp;связи по&nbsp;всем вопросам</p><b>0&nbsp;₽</b></li>
+    <li><h4>Ведение весь тест</h4><p>Отчёт и&nbsp;созвон каждую неделю</p><b>0&nbsp;₽</b></li>
   </ul>
   <p class="rc__total"><span>Комиссия агентства</span><b>0&nbsp;₽</b></p>
 </div>
@@ -345,22 +361,22 @@
   <h3 class="sc__title">Как проходит тест</h3>
   <ol class="sc__list" data-rv="fade">
     <li class="sc__seg" style="--g: 3; --i: 0">
-      <span class="sc__when"><b>1</b>2&nbsp;рабочих дня</span>
+      <span class="sc__when"><b>1</b>бесплатно</span>
       <span class="sc__bar" aria-hidden="true"><i></i></span>
       <h4>Разбор</h4>
-      <p>Смотрим сайт, карточку на&nbsp;Картах и&nbsp;рекламу, если она уже идёт. Считаем депозит для вашего города.</p>
+      <p>Смотрим сайт, карточку на&nbsp;Картах и&nbsp;рекламу, если она уже идёт. Считаем бюджет для вашего города.</p>
     </li>
     <li class="sc__seg" style="--g: 4; --i: 1">
-      <span class="sc__when"><b>2</b>до&nbsp;7 и&nbsp;ещё 3 или 4&nbsp;дня</span>
+      <span class="sc__when"><b>2</b>до&nbsp;7&nbsp;рабочих дней и&nbsp;ещё 3 или 4</span>
       <span class="sc__bar" aria-hidden="true"><i></i></span>
       <h4>Подготовка</h4>
-      <p>Делаем лендинг под услугу за&nbsp;срок до&nbsp;7&nbsp;рабочих дней и&nbsp;согласуем его с&nbsp;вами. За&nbsp;3 или 4&nbsp;дня после него собираем кампании, проходим модерацию и&nbsp;настраиваем учёт заявок.</p>
+      <p>Делаем лендинг и&nbsp;согласуем его с&nbsp;вами. Затем собираем кампании, проходим модерацию и&nbsp;настраиваем учёт заявок.</p>
     </li>
     <li class="sc__seg" style="--g: 7; --i: 2">
       <span class="sc__when"><b>3</b>около двух недель</span>
       <span class="sc__bar" aria-hidden="true"><i></i></span>
       <h4>Реклама</h4>
-      <p>Ведём кампании и&nbsp;убираем запросы, которые не&nbsp;приводят пациентов. Отчёт и&nbsp;созвон каждую неделю. Бюджета 150&nbsp;000&nbsp;₽ обычно хватает примерно на&nbsp;две недели.</p>
+      <p>Ведём кампании и&nbsp;убираем запросы, которые не&nbsp;приводят пациентов. Отчёт и&nbsp;созвон каждую неделю.</p>
     </li>
     <li class="sc__seg" style="--g: 3; --i: 3">
       <span class="sc__when"><b>4</b>итоговая встреча</span>
@@ -375,22 +391,34 @@
     <div class="af">
   <h3 class="sc__title">После теста решаете вы</h3>
   <div class="af__grid">
-    <div class="af__case af__case--yes" data-rv><h4>Заявки вас устроили</h4><p>Остаёмся на&nbsp;ведении. Его цену обсуждаем до&nbsp;старта теста и&nbsp;записываем в&nbsp;договоре, чтобы вы&nbsp;знали её&nbsp;заранее.</p></div>
+    <div class="af__case af__case--yes" data-rv>
+      <h4>Заявки вас устроили</h4><p>Остаёмся на&nbsp;ведении. Его цену вы&nbsp;знаете ещё до&nbsp;старта теста.</p>
+      <table class="af__own">
+        <caption>Что продолжается на&nbsp;ведении</caption>
+        <tbody>
+          <tr><th scope="row">Рекламные кампании</th><td>идут дальше, не&nbsp;с&nbsp;нуля</td></tr>
+          <tr><th scope="row">Лендинги под услуги</th><td>работают дальше</td></tr>
+          <tr><th scope="row">Менеджер</th><td>тот&nbsp;же, что на&nbsp;тесте</td></tr>
+          <tr><th scope="row">Отчёт и&nbsp;созвон</th><td>каждую неделю</td></tr>
+          <tr><th scope="row">Комиссия агентства</th><td>по&nbsp;цене, названной до&nbsp;теста</td></tr>
+        </tbody>
+      </table>
+    </div>
     <div class="af__case" data-rv style="--d:1">
-      <h4>Не&nbsp;устроили</h4><p>Расходимся, и&nbsp;вы&nbsp;нам ничего не&nbsp;должны.</p>
+      <h4>Не&nbsp;устроили</h4><p>Расходимся, вы&nbsp;нам ничего не&nbsp;должны. Лендинг остаётся у&nbsp;вас.</p>
       <table class="af__own">
         <caption>Что остаётся у&nbsp;клиники, если вы&nbsp;уходите после теста</caption>
         <tbody>
-          <tr><th scope="row">Рекламный кабинет Яндекс Директа</th><td>остаётся у&nbsp;клиники</td></tr>
-          <tr><th scope="row">Кампании, объявления и&nbsp;статистика</th><td>остаются у&nbsp;клиники</td></tr>
-          <tr><th scope="row">Счётчик Метрики и&nbsp;цели</th><td>остаются у&nbsp;клиники</td></tr>
-          <tr><th scope="row">Список запросов, которые мы&nbsp;исключили</th><td>остаётся у&nbsp;клиники</td></tr>
-          <tr class="is-no"><th scope="row">Лендинги под услуги</th><td>передаём клинике, если вы&nbsp;остаётесь на&nbsp;ведении</td></tr>
+          <tr><th scope="row">Лендинги под услуги</th><td>остаются у&nbsp;клиники</td></tr>
+          <tr><th scope="row">Заявки и&nbsp;контакты пациентов</th><td>остаются у&nbsp;клиники</td></tr>
+          <tr><th scope="row">Отчёты с&nbsp;цифрами теста</th><td>остаются у&nbsp;клиники</td></tr>
+          <tr><th scope="row">Список исключённых запросов</th><td>остаётся у&nbsp;клиники</td></tr>
+          <tr class="is-no"><th scope="row">Рекламный кабинет Директа</th><td>оформлен на&nbsp;нас, остаётся у&nbsp;нас</td></tr>
         </tbody>
       </table>
     </div>
   </div>
-  <p class="af__why">Зачем нам проводить первый тест без комиссии? Мы&nbsp;зарабатываем на&nbsp;ведении, поэтому нам нужен тест, после которого вы&nbsp;захотите остаться. Если на&nbsp;разборе видим риски для запуска, говорим о&nbsp;них прямо и&nbsp;предлагаем, что подготовить сначала.</p>
+  <p class="af__why">Зачем нам проводить первый тест без комиссии? Мы&nbsp;зарабатываем на&nbsp;ведении, поэтому нам нужен тест, после которого вы&nbsp;захотите остаться. Если видим риски для запуска, говорим о&nbsp;них на&nbsp;разборе и&nbsp;предлагаем, что подготовить сначала.</p>
   <p class="af__act"><a href="#start" class="btn btn--light" data-magnetic data-pick="direct">Запустить первый тест</a></p>
 </div>
 
@@ -399,43 +427,46 @@
 
 
 
-<section class="sec lk-loss-index sec--fog" id="loss" data-sec="loss">
+<section class="sec lk-loss-leak sec--fog" id="loss" data-sec="loss">
   <div class="wrap">
     <div class="sh">
   <div>
     <h2 class="h2" data-rv>Где клиники теряют рекламный бюджет</h2>
   </div>
-  <p class="sh__note" data-rv style="--d:1">Всё это видно при первом разборе рекламного кабинета. Разбор делаем за&nbsp;2&nbsp;рабочих дня.</p>
+  <p class="sh__note" data-rv style="--d:1">Пять мест, где деньги уходят мимо записи. Их&nbsp;видно при первом разборе рекламного кабинета.</p>
 </div>
 
-    <div class="loix" data-look="loss-index">
-      <div class="loix__panes">
-        <article class="loix__p" data-rv>
-          <h3 class="h3 loix__h">Реклама ведёт на&nbsp;главную страницу сайта</h3>
-          <p class="loix__ex">Человек ищет «all on 4 цена», а&nbsp;попадает на&nbsp;главную, где имплантация, детский приём и&nbsp;отбеливание вперемешку. Ответа на&nbsp;свой вопрос он&nbsp;не&nbsp;находит и&nbsp;уходит.</p>
-          <p class="loix__fix"><small>Что делаем</small>Делаем отдельную страницу под услугу: врач, этапы, полная цена и&nbsp;запись.</p>
-        </article>
-        <article class="loix__p" data-rv>
-          <h3 class="h3 loix__h">Разные услуги в&nbsp;одной кампании</h3>
-          <p class="loix__ex">Бюджет уходит на&nbsp;«имплант зуба цена», хотя клинике нужны пациенты на&nbsp;полное восстановление челюсти. У&nbsp;этих пациентов разный чек и&nbsp;разный срок решения.</p>
-          <p class="loix__fix"><small>Что делаем</small>Ведём каждую услугу своими кампаниями и&nbsp;отдельной строкой в&nbsp;отчёте.</p>
-        </article>
-        <article class="loix__p" data-rv>
-          <h3 class="h3 loix__h">Клиника платит за&nbsp;людей, которые не&nbsp;придут</h3>
-          <p class="loix__ex">В&nbsp;запросах встречаются «имплантация бесплатно», «по&nbsp;ОМС», «обучение имплантологии», «вакансии». Клиника платит за&nbsp;каждый такой переход.</p>
-          <p class="loix__fix"><small>Что делаем</small>Каждую неделю убираем такие запросы и&nbsp;показываем в&nbsp;отчёте, что исключили.</p>
-        </article>
-        <article class="loix__p" data-rv>
-          <h3 class="h3 loix__h">В&nbsp;отчёте есть клики, но&nbsp;нет записей</h3>
-          <p class="loix__ex">Подрядчик показывает сотни переходов и&nbsp;«конверсии», а&nbsp;сколько человек записались на&nbsp;консультацию, не&nbsp;знает никто.</p>
-          <p class="loix__fix"><small>Что делаем</small>Считаем заявки и&nbsp;записи. В&nbsp;каждом отчёте есть цена заявки и&nbsp;цена записи.</p>
-        </article>
-        <article class="loix__p" data-rv>
-          <h3 class="h3 loix__h">Карточка на&nbsp;Картах спорит с&nbsp;рекламой</h3>
-          <p class="loix__ex">В&nbsp;объявлении есть цена и&nbsp;врач, а&nbsp;на&nbsp;Яндекс Картах цен нет, фото мало, отзывы без ответов. Пациент сравнивает и&nbsp;выбирает соседнюю клинику.</p>
-          <p class="loix__fix"><small>Что делаем</small>Проверяем карточку до&nbsp;запуска и&nbsp;говорим, что в&nbsp;ней поправить.</p>
-        </article>
-      </div>
+    <div class="lk5">
+      <picture class="lk5__pipe" data-rv="fade">
+        <img src="../assets/img/pages/direkt-leak-1000.webp" srcset="../assets/img/pages/direkt-leak-1000.webp 1000w, ../assets/img/pages/direkt-leak-1600.webp 1600w" sizes="(max-width: 1520px) 104vw, 1480px" width="1600" height="468" alt="" loading="lazy" decoding="async">
+      </picture>
+      <ol class="lk5__l">
+        <li class="lk5__i" data-rv style="--d:0">
+          <h3 class="lk5__h">Реклама ведёт на&nbsp;главную</h3>
+          <p class="lk5__ex">Человек ищет «all on 4 цена», попадает на&nbsp;главную страницу, не&nbsp;находит ответа и&nbsp;уходит.</p>
+          <p class="lk5__fix"><small>Что делаем</small>Отдельная страница под услугу: врач, этапы, цена, запись.</p>
+        </li>
+        <li class="lk5__i" data-rv style="--d:1">
+          <h3 class="lk5__h">Все услуги в&nbsp;одной кампании</h3>
+          <p class="lk5__ex">Бюджет съедает «имплант зуба цена», хотя клинике нужны пациенты на&nbsp;всю челюсть.</p>
+          <p class="lk5__fix"><small>Что делаем</small>У&nbsp;каждой услуги своя кампания и&nbsp;своя строка в&nbsp;отчёте.</p>
+        </li>
+        <li class="lk5__i" data-rv style="--d:2">
+          <h3 class="lk5__h">Показы тем, кто не&nbsp;придёт</h3>
+          <p class="lk5__ex">«Имплантация бесплатно», «по&nbsp;ОМС», «вакансии»: клиника платит за&nbsp;каждый такой переход.</p>
+          <p class="lk5__fix"><small>Что делаем</small>Исключаем такие запросы каждую неделю и&nbsp;показываем список.</p>
+        </li>
+        <li class="lk5__i" data-rv style="--d:3">
+          <h3 class="lk5__h">Клики есть, записей не&nbsp;видно</h3>
+          <p class="lk5__ex">В&nbsp;отчёте сотни переходов. Сколько человек записалось на&nbsp;консультацию, не&nbsp;знает никто.</p>
+          <p class="lk5__fix"><small>Что делаем</small>Считаем заявки и&nbsp;записи, в&nbsp;отчёте стоит цена каждой.</p>
+        </li>
+        <li class="lk5__i" data-rv style="--d:4">
+          <h3 class="lk5__h">Карточка на&nbsp;Картах спорит с&nbsp;рекламой</h3>
+          <p class="lk5__ex">В&nbsp;объявлении цена и&nbsp;врач, на&nbsp;Картах цен нет и&nbsp;отзывы без ответов.</p>
+          <p class="lk5__fix"><small>Что делаем</small>Проверяем карточку до&nbsp;запуска и&nbsp;говорим, что поправить.</p>
+        </li>
+      </ol>
     </div>
     
   </div>
@@ -443,26 +474,32 @@
 
 
 
-<section class="sec lk-spec-sheet" id="check" data-sec="spec">
+<section class="sec lk-spec-xray" id="check" data-sec="spec">
   <div class="wrap">
     <div class="sh">
   <div>
     <h2 class="h2" data-rv>Проверьте рекламу, которая уже идёт</h2>
   </div>
-  <p class="sh__note" data-rv style="--d:1">Шесть вопросов к&nbsp;подрядчику или к&nbsp;себе, на&nbsp;них уходит минут десять. Если на&nbsp;два вопроса ответа нет, бюджет расходуется вслепую.</p>
+  <p class="sh__note" data-rv style="--d:1">Шесть вопросов к&nbsp;подрядчику или к&nbsp;себе. Если на&nbsp;два из&nbsp;них нет ответа, бюджет расходуется вслепую.</p>
 </div>
 
-    <div class="spck" data-rv="fade">
-      <ul class="spck__list">
-        <li class="spck__i" style="--n:0"><span class="spck__box" aria-hidden="true"></span><div><h3 class="spck__h">На&nbsp;кого оформлен кабинет</h3><p>Кабинет Директа и&nbsp;счётчик Метрики должны принадлежать клинике. Иначе при смене подрядчика кампании и&nbsp;статистика остаются у&nbsp;него.</p></div></li>
-        <li class="spck__i" style="--n:1"><span class="spck__box" aria-hidden="true"></span><div><h3 class="spck__h">Куда ведут объявления</h3><p>Откройте три своих объявления. Каждое должно вести на&nbsp;страницу той услуги, о&nbsp;которой оно написано, а&nbsp;не&nbsp;на&nbsp;главную.</p></div></li>
-        <li class="spck__i" style="--n:2"><span class="spck__box" aria-hidden="true"></span><div><h3 class="spck__h">Разделены&nbsp;ли услуги</h3><p>Имплантация, <span class="nw">All-on-4</span> и&nbsp;брекеты должны идти отдельными кампаниями со&nbsp;своим бюджетом. Иначе деньги уходят на&nbsp;самые дешёвые переходы.</p></div></li>
-        <li class="spck__i" style="--n:3"><span class="spck__box" aria-hidden="true"></span><div><h3 class="spck__h">Есть&nbsp;ли список исключений</h3><p>Попросите показать минус-слова и&nbsp;отчёт по&nbsp;поисковым запросам за&nbsp;месяц. Запросов «бесплатно», «по&nbsp;ОМС» и&nbsp;«вакансии» там быть не&nbsp;должно.</p></div></li>
-        <li class="spck__i" style="--n:4"><span class="spck__box" aria-hidden="true"></span><div><h3 class="spck__h">Что стоит в&nbsp;отчёте</h3><p>В&nbsp;отчёте должны быть заявки, записи и&nbsp;цена каждой. Клики, показы и&nbsp;доля переходов о&nbsp;пациентах ничего не&nbsp;говорят.</p></div></li>
-        <li class="spck__i" style="--n:5"><span class="spck__box" aria-hidden="true"></span><div><h3 class="spck__h">Как быстро клиника отвечает</h3><p>Оставьте заявку на&nbsp;своём сайте в&nbsp;рабочее время и&nbsp;засеките время до&nbsp;звонка. Если прошло больше 15&nbsp;минут, часть записей уже потеряна.</p></div></li>
-      </ul>
+    <div class="xr">
+      <div class="xr__side">
+        <div class="xr__card" data-rv="scale">
+          <div class="xr__pic" aria-hidden="true"><img src="../assets/img/pages/direkt-xray-480.webp" srcset="../assets/img/pages/direkt-xray-480.webp 480w, ../assets/img/pages/direkt-xray-960.webp 960w" sizes="(max-width: 860px) 100vw, 42vw" width="960" height="1200" alt="" loading="lazy" decoding="async"><i class="xr__scan"></i></div>
+          <p class="xr__say">Проверяйте кабинет как снимок: смотрите внутрь, а&nbsp;не&nbsp;на&nbsp;красивые графики</p>
+        </div>
+      </div>
+      <ol class="xr__l">
+        <li class="xr__i" data-rv><h3 class="h3">Есть&nbsp;ли у&nbsp;вас доступ к&nbsp;кабинету</h3><p>Откройте Директ и&nbsp;посмотрите расход за&nbsp;неделю. Если доступа нет, о&nbsp;своей рекламе вы&nbsp;знаете только со&nbsp;слов подрядчика.</p></li>
+        <li class="xr__i" data-rv><h3 class="h3">Куда ведут объявления</h3><p>Откройте три своих объявления. Каждое должно вести на&nbsp;страницу своей услуги, а&nbsp;не&nbsp;на&nbsp;главную.</p></li>
+        <li class="xr__i" data-rv><h3 class="h3">Разделены&nbsp;ли услуги</h3><p>Имплантация, <span class="nw">All-on-4</span> и&nbsp;брекеты идут отдельными кампаниями, у&nbsp;каждой свой бюджет.</p></li>
+        <li class="xr__i" data-rv><h3 class="h3">Есть&nbsp;ли список исключений</h3><p>Попросите минус-слова и&nbsp;отчёт по&nbsp;запросам за&nbsp;месяц. Переходов по&nbsp;«бесплатно», «по&nbsp;ОМС» и&nbsp;«вакансии» там быть не&nbsp;должно.</p></li>
+        <li class="xr__i" data-rv><h3 class="h3">Что стоит в&nbsp;отчёте</h3><p>Заявки, записи и&nbsp;цена каждой. Клики и&nbsp;показы о&nbsp;пациентах ничего не&nbsp;говорят.</p></li>
+        <li class="xr__i" data-rv><h3 class="h3">Как быстро клиника отвечает</h3><p>Оставьте заявку на&nbsp;своём сайте в&nbsp;рабочее время и&nbsp;засеките, через сколько перезвонят. Пока клиника молчит, человек звонит в&nbsp;соседнюю.</p></li>
+      </ol>
     </div>
-    <p class="own" data-rv>Не хотите проверять сами, <a href="#start" data-pick="direct" data-dir="running">оставьте заявку</a>: разберём рекламный кабинет за 2&nbsp;рабочих дня и&nbsp;покажем, где теряется бюджет.</p>
+    <p class="own" data-rv>Не хотите проверять сами, <a href="#start" data-pick="direct" data-dir="running">оставьте заявку</a>: разберём рекламный кабинет бесплатно и&nbsp;покажем, где теряется бюджет.</p>
 
   </div>
 </section>
@@ -470,7 +507,7 @@
 
 
 
-<section class="sec lk-tabs-pills sec--fog" id="directions" data-sec="tabs">
+<section class="sec lk-tabs-object sec--fog" id="directions" data-sec="tabs">
   <div class="wrap">
     <div class="sh">
   <div>
@@ -486,49 +523,61 @@
         <button class="tb__btn" type="button" role="tab" id="tab-ortho" aria-controls="ortho" aria-selected="false">Брекеты и&nbsp;элайнеры</button>
       </div>
       <div class="tb__panel" id="implant" role="tabpanel" aria-labelledby="tab-implant" tabindex="0">
-        <p class="tb__lead">Реклама и&nbsp;продвижение имплантации рассчитаны на&nbsp;пациента, который восстанавливает один или несколько зубов. Он&nbsp;ищет зубные импланты, сравнивает цену «под ключ», марки и&nbsp;сроки и&nbsp;чаще выбирает клинику рядом с&nbsp;домом. Поэтому показываем рекламу вокруг клиники, а&nbsp;на&nbsp;странице даём полную цену по&nbsp;этапам.</p>
+        <div class="tbo">
+          <div class="tbo__say"><p class="tbo__q">Один или несколько зубов: сравнивают цену и&nbsp;ищут рядом с&nbsp;домом</p><p class="tb__lead">Человек ищет зубные импланты, сравнивает цену «под ключ», марки и&nbsp;сроки. Поэтому рекламу имплантации показываем вокруг клиники, а&nbsp;на&nbsp;странице даём цену по&nbsp;этапам.</p></div>
+          <img class="tbo__pic" src="../assets/img/pages/direkt-implant-480.webp" srcset="../assets/img/pages/direkt-implant-480.webp 480w, ../assets/img/pages/direkt-implant-960.webp 960w" sizes="(max-width: 860px) 92vw, 46vw" width="960" height="720" alt="" loading="lazy" decoding="async">
+        </div>
+        
         <h3 class="yn__h tb__gh">Что ищет пациент и что мы с этим делаем</h3>
         <ul class="qr">
-  <li class="qr__i" data-rv><h3 class="qr__h">Цена и&nbsp;«под ключ»</h3><p class="qr__q">«имплантация зуба цена», «имплант под ключ»</p><p class="qr__a">Цена по&nbsp;этапам на&nbsp;странице: имплант, формирователь, коронка.</p></li>
-  <li class="qr__i" data-rv><h3 class="qr__h">Марки имплантов</h3><p class="qr__q">«имплант + марка цена», «какой имплант лучше»</p><p class="qr__a">Отдельные группы объявлений по&nbsp;имплантам, которые ставит клиника.</p></li>
-  <li class="qr__i" data-rv><h3 class="qr__h">Рядом с&nbsp;домом</h3><p class="qr__q">«имплантация рядом», «имплантация у&nbsp;метро»</p><p class="qr__a">Показываем рекламу в&nbsp;радиусе вокруг клиники, без показов на&nbsp;весь город.</p></li>
-  <li class="qr__i" data-rv><h3 class="qr__h">Рассрочка</h3><p class="qr__q">«имплантация в&nbsp;рассрочку»</p><p class="qr__a">Условия рассрочки в&nbsp;объявлении и&nbsp;на&nbsp;странице.</p></li>
+  <li class="qr__i" data-rv><h3 class="qr__h">Цена и&nbsp;«под ключ»</h3><p class="qr__q">«имплантация зуба цена», «имплант под ключ»</p><p class="qr__a">На&nbsp;странице цена по&nbsp;этапам: имплант, формирователь, коронка.</p></li>
+  <li class="qr__i" data-rv><h3 class="qr__h">Марки имплантов</h3><p class="qr__q">«имплант + марка цена», «какой имплант лучше»</p><p class="qr__a">Отдельные объявления по&nbsp;имплантам, которые ставит клиника.</p></li>
+  <li class="qr__i" data-rv><h3 class="qr__h">Рядом с&nbsp;домом</h3><p class="qr__q">«имплантация рядом», «имплантация у&nbsp;метро»</p><p class="qr__a">Показываем рекламу в&nbsp;радиусе вокруг клиники, а&nbsp;не&nbsp;на&nbsp;весь город.</p></li>
+  <li class="qr__i" data-rv><h3 class="qr__h">Рассрочка</h3><p class="qr__q">«имплантация в&nbsp;рассрочку»</p><p class="qr__a">Пишем о&nbsp;рассрочке вместе с&nbsp;её&nbsp;условиями, в&nbsp;объявлении и&nbsp;на&nbsp;странице.</p></li>
   <li class="qr__i" data-rv><h3 class="qr__h">Вопросы без намерения лечиться</h3><p class="qr__q">«больно&nbsp;ли ставить имплант», «сколько служит имплант»</p><p class="qr__a">Исключаем из&nbsp;рекламы или отвечаем статьёй на&nbsp;сайте.</p></li>
 </ul>
 
       </div>
       <div class="tb__panel" id="all-on-4" role="tabpanel" aria-labelledby="tab-all-on-4" tabindex="0" hidden>
-        <p class="tb__lead">Пациент потерял все или почти все зубы на&nbsp;челюсти. Он&nbsp;старше, решает вместе с&nbsp;семьёй и&nbsp;думает неделями. Ему нужна своя страница и&nbsp;свои запросы, а&nbsp;результат первого месяца мы&nbsp;оцениваем по&nbsp;записям на&nbsp;консультацию.</p>
-        <div class="ct-wrap tb__cmp">
-          <table class="ct ct--2">
-            <caption class="sr">Чем пациент All-on-4 отличается от пациента одиночной имплантации</caption>
-            <thead><tr><td></td><th scope="col">Один имплант</th><th scope="col">All-on-4</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Кто пациент</th><td data-label="Один имплант">Восстанавливает один или несколько зубов</td><td data-label="All-on-4">Зубов на&nbsp;челюсти нет или они под удаление, чаще старше 50&nbsp;лет</td></tr>
-              <tr><th scope="row">Как решает</th><td data-label="Один имплант">Сравнивает цену и&nbsp;импланты, решает за&nbsp;дни</td><td data-label="All-on-4">Советуется с&nbsp;семьёй, ходит на&nbsp;несколько консультаций, думает неделями</td></tr>
-              <tr><th scope="row">Чего боится</th><td data-label="Один имплант">Переплатить и&nbsp;попасть на&nbsp;доплаты</td><td data-label="All-on-4">Операции, нехватки кости, того, что импланты не&nbsp;приживутся</td></tr>
-              <tr><th scope="row">Что нужно на&nbsp;странице</th><td data-label="Один имплант">Цена по&nbsp;этапам и&nbsp;клиника рядом</td><td data-label="All-on-4">Врач, метод простыми словами, этапы, полная цена и&nbsp;рассрочка</td></tr>
-            </tbody>
-          </table>
+        <div class="tbo">
+          <div class="tbo__say"><p class="tbo__q">Зубов на&nbsp;челюсти нет: решают неделями и&nbsp;советуются с&nbsp;семьёй</p><p class="tb__lead">Пациенту <span class="nw">All-on-4</span> нужны своя страница и&nbsp;свои запросы. Первый месяц оцениваем по&nbsp;записям на&nbsp;консультацию: до&nbsp;лечения такие пациенты доходят позже.</p></div>
+          <img class="tbo__pic" src="../assets/img/pages/direkt-allon4-480.webp" srcset="../assets/img/pages/direkt-allon4-480.webp 480w, ../assets/img/pages/direkt-allon4-960.webp 960w" sizes="(max-width: 860px) 92vw, 46vw" width="960" height="720" alt="" loading="lazy" decoding="async">
         </div>
+        <div class="ct-wrap tb__cmp">
+  <table class="ct ct--2">
+    <caption class="sr">Чем пациент All-on-4 отличается от пациента одиночной имплантации</caption>
+    <thead><tr><td></td><th scope="col">Один имплант</th><th scope="col">All-on-4</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Кто пациент</th><td data-label="Один имплант">Восстанавливает один или несколько зубов</td><td data-label="All-on-4">Зубов на&nbsp;челюсти нет или они под удаление, чаще старше 50&nbsp;лет</td></tr>
+      <tr><th scope="row">Как решает</th><td data-label="Один имплант">Сравнивает цену и&nbsp;импланты, решает за&nbsp;дни</td><td data-label="All-on-4">Ходит на&nbsp;несколько консультаций, думает неделями</td></tr>
+      <tr><th scope="row">Чего боится</th><td data-label="Один имплант">Переплатить и&nbsp;попасть на&nbsp;доплаты</td><td data-label="All-on-4">Операции, нехватки кости, того, что импланты не&nbsp;приживутся</td></tr>
+      <tr><th scope="row">Что нужно на&nbsp;странице</th><td data-label="Один имплант">Цена по&nbsp;этапам и&nbsp;клиника рядом</td><td data-label="All-on-4">Врач, метод простыми словами, этапы, цена и&nbsp;условия рассрочки</td></tr>
+    </tbody>
+  </table>
+</div>
+
         <h3 class="yn__h tb__gh">Что ищет пациент и что мы с этим делаем</h3>
         <ul class="qr">
-  <li class="qr__i" data-rv><h3 class="qr__h">Цена и&nbsp;«под ключ»</h3><p class="qr__q">«all on 4 цена», «зубы на&nbsp;4 имплантах под ключ»</p><p class="qr__a">Самые горячие запросы. Отдельная кампания, ведём на&nbsp;цену и&nbsp;этапы.</p></li>
+  <li class="qr__i" data-rv><h3 class="qr__h">Цена и&nbsp;«под ключ»</h3><p class="qr__q">«all on 4 цена», «зубы на&nbsp;4 имплантах под ключ»</p><p class="qr__a">Самые горячие запросы. Ведём отдельной кампанией на&nbsp;цену и&nbsp;этапы.</p></li>
   <li class="qr__i" data-rv><h3 class="qr__h">Метод и&nbsp;сравнения</h3><p class="qr__q">«all on 4 или all on 6», «базальная имплантация»</p><p class="qr__a">На&nbsp;странице объясняем, что метод подбирает врач по&nbsp;снимку КТ.</p></li>
   <li class="qr__i" data-rv><h3 class="qr__h">Страхи</h3><p class="qr__q">«если мало кости», «зубы за&nbsp;один день»</p><p class="qr__a">Отвечаем на&nbsp;странице, без обещаний результата лечения.</p></li>
-  <li class="qr__i" data-rv><h3 class="qr__h">Город и&nbsp;район</h3><p class="qr__q">«all on 4» с&nbsp;названием города или района</p><p class="qr__a">География шире, чем у&nbsp;одного импланта: за&nbsp;<span class="nw">All-on-4</span> едут из&nbsp;других районов.</p></li>
+  <li class="qr__i" data-rv><h3 class="qr__h">Город и&nbsp;район</h3><p class="qr__q">«all on 4» с&nbsp;названием города или района</p><p class="qr__a">Показываем шире, чем один имплант: за&nbsp;<span class="nw">All-on-4</span> едут и&nbsp;из&nbsp;других районов.</p></li>
   <li class="qr__i" data-rv><h3 class="qr__h">Отзывы и&nbsp;осложнения</h3><p class="qr__q">«отзывы all on 4», «осложнения»</p><p class="qr__a">Исключаем или ведём отдельно с&nbsp;низкой ставкой.</p></li>
 </ul>
 
       </div>
       <div class="tb__panel" id="ortho" role="tabpanel" aria-labelledby="tab-ortho" tabindex="0" hidden>
-        <p class="tb__lead">Брекеты и&nbsp;элайнеры выбирают взрослые для себя и&nbsp;родители для подростков. Решение небыстрое: человек ищет не&nbsp;установку брекетов саму по&nbsp;себе, а&nbsp;сравнивает системы, сроки и&nbsp;цену всего лечения, а&nbsp;начинается всё с&nbsp;консультации ортодонта. Поэтому ведём рекламу на&nbsp;консультацию и&nbsp;показываем цену лечения целиком.</p>
+        <div class="tbo">
+          <div class="tbo__say"><p class="tbo__q">Взрослые выбирают для себя, родители для подростков</p><p class="tb__lead">Брекеты и&nbsp;элайнеры сравнивают по&nbsp;системе, сроку и&nbsp;цене всего лечения, а&nbsp;начинают с&nbsp;консультации ортодонта. Поэтому рекламу ведём на&nbsp;консультацию, а&nbsp;цену лечения показываем целиком.</p></div>
+          <img class="tbo__pic" src="../assets/img/pages/direkt-ortho-480.webp" srcset="../assets/img/pages/direkt-ortho-480.webp 480w, ../assets/img/pages/direkt-ortho-960.webp 960w" sizes="(max-width: 860px) 92vw, 46vw" width="960" height="720" alt="" loading="lazy" decoding="async">
+        </div>
+        
         <h3 class="yn__h tb__gh">Что ищет пациент и что мы с этим делаем</h3>
         <ul class="qr">
   <li class="qr__i" data-rv><h3 class="qr__h">Цена лечения</h3><p class="qr__q">«брекеты цена», «элайнеры стоимость», «брекеты под ключ»</p><p class="qr__a">На&nbsp;странице цена всего лечения по&nbsp;этапам и&nbsp;условия рассрочки.</p></li>
-  <li class="qr__i" data-rv><h3 class="qr__h">Системы и&nbsp;сравнения</h3><p class="qr__q">«элайнеры или брекеты», «керамические брекеты», «сапфировые брекеты»</p><p class="qr__a">Отдельные группы объявлений по&nbsp;системам, с&nbsp;которыми работает клиника.</p></li>
+  <li class="qr__i" data-rv><h3 class="qr__h">Системы и&nbsp;сравнения</h3><p class="qr__q">«элайнеры или брекеты», «керамические брекеты», «сапфировые брекеты»</p><p class="qr__a">Отдельные объявления по&nbsp;системам, с&nbsp;которыми работает клиника.</p></li>
   <li class="qr__i" data-rv><h3 class="qr__h">Взрослые</h3><p class="qr__q">«брекеты взрослым», «исправление прикуса у&nbsp;взрослых»</p><p class="qr__a">Показываем незаметные системы и&nbsp;сроки, отвечаем на&nbsp;вопрос о&nbsp;возрасте.</p></li>
-  <li class="qr__i" data-rv><h3 class="qr__h">Дети и&nbsp;подростки</h3><p class="qr__q">«брекеты подростку», «детский ортодонт»</p><p class="qr__a">Объявления и&nbsp;страница для родителей: с&nbsp;какого возраста и&nbsp;как проходит лечение.</p></li>
+  <li class="qr__i" data-rv><h3 class="qr__h">Дети и&nbsp;подростки</h3><p class="qr__q">«брекеты подростку», «детский ортодонт»</p><p class="qr__a">Страница для родителей: с&nbsp;какого возраста начинать и&nbsp;как идёт лечение.</p></li>
   <li class="qr__i" data-rv><h3 class="qr__h">Вопросы без намерения лечиться</h3><p class="qr__q">«больно&nbsp;ли носить брекеты», «сколько носить брекеты»</p><p class="qr__a">Исключаем из&nbsp;рекламы или отвечаем статьёй на&nbsp;сайте.</p></li>
 </ul>
 
@@ -541,82 +590,64 @@
 
 
 
-<section class="sec lk-build-cards" id="launch" data-sec="build">
+<section class="sec sec--dark dark lk-build-path" id="launch" data-sec="build">
   <div class="wrap">
     <div class="sh">
   <div>
-    <h2 class="h2" data-rv>Что мы&nbsp;собираем до&nbsp;запуска</h2>
+    <h2 class="h2" data-rv>До&nbsp;запуска собираем весь путь: от&nbsp;запроса до&nbsp;записи</h2>
   </div>
-  <p class="sh__note" data-rv style="--d:1">Лендинг под услугу готов за&nbsp;срок до&nbsp;7&nbsp;рабочих дней, кампании запускаем за&nbsp;3 или 4&nbsp;дня после него. Срок считаем с&nbsp;момента, когда получили доступы и&nbsp;согласовали цены и&nbsp;условия.</p>
+  <p class="sh__note" data-rv style="--d:1">Пример показан на&nbsp;<span class="nw">All-on-4</span>. Под имплантацию, брекеты и&nbsp;элайнеры собираем свой путь: другие запросы, объявления и&nbsp;страница.</p>
 </div>
 
-    <div class="bc">
-      <article class="bc__i" data-rv style="--d:0">
-        <div class="bc__pic"><div class="art art--phone" aria-hidden="true">
-  <div class="pn">
-    <span class="pn__top"><i></i>Стоматология «Демо»</span>
-    <b>Все зубы на 4 имплантах</b>
-    <small>Хирург и ортопед на одной консультации, КТ в клинике</small>
-    <span class="pn__btn">Записаться на консультацию</span>
-    <span class="pn__row">Кому подходит метод</span><span class="pn__row">Врач и его опыт</span><span class="pn__row">Этапы и сроки</span><span class="pn__row">Полная цена и рассрочка</span>
-  </div>
+    <div class="bp" data-look="build-path">
+      <div class="bp__scene bq bq--dark" aria-hidden="true" data-rv="fade">
+        <picture>
+          <source media="(max-width: 860px)" srcset="../assets/img/pages/direkt-path-m-480.webp 480w, ../assets/img/pages/direkt-path-m-900.webp 900w" sizes="(max-width: 600px) 100vw, 560px" width="900" height="1350">
+          <img class="bp__img" src="../assets/img/pages/direkt-path-1000.webp" srcset="../assets/img/pages/direkt-path-1000.webp 1000w, ../assets/img/pages/direkt-path-1600.webp 1600w" sizes="100vw" width="1600" height="900" alt="" loading="lazy" decoding="async">
+        </picture>
+        <div class="bp__pane is-lit" data-i="0"><span class="bq__l">Пациент ищет</span>
+<span class="bq__q"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="m13 13 4.5 4.5" /></svg>all on 4 цена</span>
+<span class="bq__more"><span>all on 4 под ключ</span><span>зубы на 4 имплантах</span><span>протез на 4 имплантах</span><span>all on 4 или all on 6</span><span>имплантация всех зубов</span></span>
 </div>
-
+        <div class="bp__pane is-lit" data-i="0"><span class="bq__l">Видит объявление</span>
+<span class="bq__card bq__ad"><small>Реклама</small><b>All-on-4: цена по этапам</b><span>Консультация хирурга и снимок КТ<i class="bq__w"> в клинике рядом с вами</i></span><small>Есть противопоказания, нужна консультация врача</small></span>
+<span class="bq__net"><img src="../assets/img/pages/direkt-allon4-480.webp" width="480" height="360" alt="" loading="lazy" decoding="async"><span><small>В Рекламной сети</small>Возврат тех, кто смотрел страницу</span></span>
+<span class="bq__no"><small>Показы исключены</small><span><s>бесплатно</s><s>по ОМС</s><s>вакансии</s></span></span>
 </div>
-        <h3 class="h3">Лендинг под услугу</h3>
-        <p>Отдельная страница про одну услугу, сделанная под вашу клинику. На&nbsp;ней врач с&nbsp;фото и&nbsp;стажем, этапы лечения, полная цена, рассрочка, ответы на&nbsp;страхи пациента и&nbsp;запись на&nbsp;консультацию. Гарантий результата лечения и&nbsp;выдуманных отзывов на&nbsp;ней нет.</p>
-      </article>
-      <article class="bc__i" data-rv style="--d:1">
-        <div class="bc__pic"><div class="art art--tree" aria-hidden="true">
-  <b>Услуга: All-on-4</b>
-  <span class="tr">Поиск: цена<small>«под ключ», «цена», «стоимость»</small></span>
-  <span class="tr">Поиск: метод<small>сравнения и вопросы о методе</small></span>
-  <span class="tr">Поиск: город и район<small>свой район и соседние города</small></span>
-  <span class="tr">Возврат посетителей<small>были на странице 7 и 30 дней назад</small></span>
-  <span class="tr tr--off">Один имплант<small>другая услуга, свои кампании</small></span>
+        <div class="bp__pane" data-i="1"><span class="bq__l">Читает страницу</span>
+<span class="bq__card bq__page"><img src="../assets/img/pages/direkt-allon4-480.webp" width="480" height="360" alt="" loading="lazy" decoding="async"><b>Все зубы на 4 имплантах</b><span class="bq__rows"><span>Цена по этапам</span><span>Врач и документы</span><span>Если мало кости</span></span><span class="bq__btn">Записаться</span></span>
 </div>
+        <div class="bp__pane" data-i="2"><span class="bq__l">Записывается</span>
+<span class="bq__log"><span><small>12:04</small>Заявка с лендинга</span><span><small>12:10</small>Клиника перезвонила</span><span class="is-goal"><small>Четверг, 11:00</small>Консультация хирурга</span></span>
+<span class="bq__src"><small>Откуда заявка</small><span>Поиск Яндекса, запрос «all on 4 цена»</span></span>
 </div>
-        <h3 class="h3">Кампании</h3>
-        <p>Настройка Яндекс Директа: Поиск, Рекламная сеть Яндекса и&nbsp;возврат посетителей идут отдельными кампаниями, у&nbsp;каждой группы запросов своя ставка. Какие инструменты включать, решаем по&nbsp;бюджету и&nbsp;городу.</p>
-      </article>
-      <article class="bc__i" data-rv style="--d:2">
-        <div class="bc__pic"><div class="art art--flow" aria-hidden="true">
-  <span class="art__top">Заявка № 128<span>страница All-on-4</span></span>
-  <span class="lf"><span class="is-done">Заявка<small>12:04</small></span><span class="is-done">Звонок<small>через 6 мин</small></span><span class="is-goal">Запись<small>на четверг</small></span><span>Визит<small>отметит клиника</small></span></span>
-  <span class="art__txt">Поиск, кампания «Цена», запрос «all on 4 цена»</span>
-</div>
-</div>
-        <h3 class="h3">Учёт заявок</h3>
-        <p>У&nbsp;каждой заявки видно, по&nbsp;какому запросу человек пришёл, как быстро ему перезвонили и&nbsp;записался&nbsp;ли он&nbsp;на&nbsp;консультацию.</p>
-      </article>
+      </div>
+      <ol class="bp__list">
+        <li class="bp__i is-on" data-i="0">
+          <span class="bp__bar" aria-hidden="true"><i></i></span>
+          <h3 class="bp__h">Кампании</h3>
+          <p>Поиск, Рекламная сеть и&nbsp;возврат посетителей идут отдельно, у&nbsp;каждой группы запросов своя ставка. Запросы без намерения лечиться исключаем до&nbsp;запуска.</p>
+        </li>
+        <li class="bp__i" data-i="1">
+          <span class="bp__bar" aria-hidden="true"><i></i></span>
+          <h3 class="bp__h">Лендинг под услугу</h3>
+          <p>Страница про одну услугу: врач с&nbsp;опытом и&nbsp;документами, этапы, цена и&nbsp;запись. Рассрочку показываем вместе с&nbsp;её&nbsp;условиями, результат лечения не&nbsp;обещаем.</p>
+        </li>
+        <li class="bp__i" data-i="2">
+          <span class="bp__bar" aria-hidden="true"><i></i></span>
+          <h3 class="bp__h">Учёт заявок</h3>
+          <p>Видно, сколько пришло заявок, как быстро клиника перезвонила и&nbsp;кто записался. У&nbsp;заявок с&nbsp;Поиска видно и&nbsp;запрос, с&nbsp;которого человек пришёл.</p>
+        </li>
+      </ol>
     </div>
-    <ol class="sl sl--4 bc__days" data-rv="fade">
-      <li class="sl__i" style="--i:0">
-        <span class="sl__top"><b class="sl__n">1</b><span class="sl__when">До&nbsp;старта</span></span>
-        <span class="sl__bar" aria-hidden="true"><i></i></span>
-        <h3 class="sl__h">Доступы, цены и&nbsp;условия</h3>
-        <p>Получаем доступы к&nbsp;Директу, Метрике и&nbsp;сайту. Согласуем с&nbsp;вами цены, врача и&nbsp;условия для рекламы.</p>
-      </li>
-      <li class="sl__i" style="--i:1">
-        <span class="sl__top"><b class="sl__n">2</b><span class="sl__when">До&nbsp;7&nbsp;рабочих дней</span></span>
-        <span class="sl__bar" aria-hidden="true"><i></i></span>
-        <h3 class="sl__h">Лендинг под услугу</h3>
-        <p>Структура, тексты, дизайн и&nbsp;вёрстка страницы. Каждый этап вы&nbsp;смотрите и&nbsp;утверждаете.</p>
-      </li>
-      <li class="sl__i" style="--i:2">
-        <span class="sl__top"><b class="sl__n">3</b><span class="sl__when">Ещё 3 или 4&nbsp;дня</span></span>
-        <span class="sl__bar" aria-hidden="true"><i></i></span>
-        <h3 class="sl__h">Кампании</h3>
-        <p>Запросы и&nbsp;объявления, модерация медицинской рекламы, цели в&nbsp;Метрике, тестовая заявка.</p>
-      </li>
-      <li class="sl__i" style="--i:3">
-        <span class="sl__top"><b class="sl__n">4</b><span class="sl__when">Запуск</span></span>
-        <span class="sl__bar" aria-hidden="true"><i></i></span>
-        <h3 class="sl__h">Реклама работает</h3>
-        <p>Включаем показы. Первый отчёт и&nbsp;созвон через неделю.</p>
-      </li>
-    </ol>
-    <p class="own"><span class="stub">Лендинг, кампании и заявка на картинках сделаны для вымышленной клиники</span></p>
+    <ol class="bqd">
+  <li data-rv style="--d:0"><b>До&nbsp;старта</b><span>Доступы, цены, врач и&nbsp;условия, которые можно показать в&nbsp;рекламе</span></li>
+  <li data-rv style="--d:1"><b>До&nbsp;7&nbsp;рабочих дней</b><span>Лендинг. Структуру, тексты и&nbsp;дизайн вы&nbsp;утверждаете по&nbsp;шагам</span></li>
+  <li data-rv style="--d:2"><b>Ещё 3 или 4&nbsp;дня</b><span>Кампании, модерация, цели в&nbsp;Метрике и&nbsp;тестовая заявка</span></li>
+  <li data-rv style="--d:3"><b>Запуск</b><span>Реклама показывается. Первый отчёт и&nbsp;созвон через неделю</span></li>
+</ol>
+
+    <p class="own"><span class="stub">Пример: клиника, объявление и заявка вымышленные</span></p>
 
   </div>
 </section>
@@ -634,27 +665,27 @@
 
     <div class="rp">
       <div data-rv="scale"><div class="rep">
-  <div class="rep__head"><b>Отчёт за неделю, имплантация</b><span class="tag">образец, клиника вымышленная</span></div>
+  <div class="rep__head"><b>Отчёт за неделю, имплантация</b><span class="tag">пример, цифры условные</span></div>
   <dl class="rep__kpis">
-    <div><dt>заявок</dt><dd>9</dd></div>
-    <div><dt>записей на консультацию</dt><dd>4</dd></div>
-    <div><dt>цена записи</dt><dd>9&nbsp;375&nbsp;₽</dd></div>
+    <div><dt>за заявку, их 24</dt><dd>2&nbsp;500&nbsp;₽</dd></div>
+    <div><dt>за запись, их 5</dt><dd>12&nbsp;000&nbsp;₽</dd></div>
+    <div><dt>за визит, их 3</dt><dd>20&nbsp;000&nbsp;₽</dd></div>
   </dl>
   <section class="rep__scroll" tabindex="0" aria-label="Таблица отчёта">
     <table class="rep__table">
-      <caption class="sr">Образец недельного отчёта, клиника вымышленная</caption>
-      <thead><tr><th scope="col">Канал</th><th scope="col">Расход</th><th scope="col">Переходы</th><th scope="col">Заявки</th><th scope="col">Цена заявки</th><th scope="col">Записи</th></tr></thead>
+      <caption class="sr">Пример недельного отчёта, клиника вымышленная, цифры условные</caption>
+      <thead><tr><th scope="col">Канал</th><th scope="col">Расход</th><th scope="col">Заявки</th><th scope="col">Цена заявки</th><th scope="col">Записи</th><th scope="col">Визиты</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Поиск</th><td>27&nbsp;300&nbsp;₽</td><td>105</td><td>7</td><td>3&nbsp;900&nbsp;₽</td><td>3</td></tr>
-        <tr><th scope="row">Рекламная сеть</th><td>10&nbsp;200&nbsp;₽</td><td>290</td><td>2</td><td>5&nbsp;100&nbsp;₽</td><td>1</td></tr>
+        <tr><th scope="row">Поиск</th><td data-l="Расход">46&nbsp;800&nbsp;₽</td><td data-l="Заявки">18</td><td data-l="Цена заявки">2&nbsp;600&nbsp;₽</td><td data-l="Записи">4</td><td data-l="Визиты">2</td></tr>
+        <tr><th scope="row">Рекламная сеть</th><td data-l="Расход">13&nbsp;200&nbsp;₽</td><td data-l="Заявки">6</td><td data-l="Цена заявки">2&nbsp;200&nbsp;₽</td><td data-l="Записи">1</td><td data-l="Визиты">1</td></tr>
       </tbody>
-      <tfoot><tr><th scope="row">Итого</th><td>37&nbsp;500&nbsp;₽</td><td>395</td><td>9</td><td>4&nbsp;167&nbsp;₽</td><td>4</td></tr></tfoot>
+      <tfoot><tr><th scope="row">Итого</th><td data-l="Расход">60&nbsp;000&nbsp;₽</td><td data-l="Заявки">24</td><td data-l="Цена заявки">2&nbsp;500&nbsp;₽</td><td data-l="Записи">5</td><td data-l="Визиты">3</td></tr></tfoot>
     </table>
   </section>
   <ul class="rep__notes">
     <li><b>Что сделали.</b> Убрали 23 запроса без намерения лечиться: «бесплатно», «по ОМС», «обучение», «вакансии».</li>
     <li><b>Что дальше.</b> Проверяем второй вариант первого экрана на странице услуги.</li>
-    <li><b>От клиники.</b> Отметки записей из CRM, за неделю 2 визита.</li>
+    <li><b>От клиники.</b> Отметки о записях и визитах из CRM.</li>
   </ul>
 </div>
 </div>
@@ -662,7 +693,7 @@
         <h3 class="yn__h">Слова в отчёте значат одно и то же каждую неделю</h3>
         <dl class="rp__gloss">
           <div><dt>Заявка</dt><dd>Форма, звонок или сообщение с&nbsp;рекламы.</dd></div>
-          <div><dt>Целевая заявка</dt><dd>Человек спрашивает про услугу, которую рекламируем. Вакансии и&nbsp;реклама сюда не&nbsp;входят.</dd></div>
+          <div><dt>Целевая заявка</dt><dd>Человек спрашивает про услугу, которую рекламируем. Вакансии и&nbsp;чужая реклама сюда не&nbsp;входят.</dd></div>
           <div><dt>Запись</dt><dd>Назначена консультация. Отмечает администратор.</dd></div>
           <div><dt>Визит</dt><dd>Пациент пришёл. Отмечает клиника в&nbsp;CRM.</dd></div>
         </dl>
@@ -674,56 +705,90 @@
 
 
 
-<section class="sec lk-spec-sticky" id="work" data-sec="spec">
-  <div class="wrap spst">
-    <div class="spst__head">
-      <div class="spst__stick">
-        <h2 class="h2" data-rv>Что ещё входит в&nbsp;работу</h2>
-        <p class="spst__note" data-rv style="--d:1">Всё это есть и&nbsp;на&nbsp;первом тесте, и&nbsp;на&nbsp;ведении после него.</p>
-        <div class="spst__own"><p class="own" data-rv>Что закон требует от&nbsp;рекламы клиники, разобрали в&nbsp;статье <a href="../blog/zakon-o-reklame-medicinskih-uslug/">о&nbsp;рекламе медицинских услуг</a>. Как реклама работает в&nbsp;разных городах, смотрите в&nbsp;<a href="../kejsy/">кейсах</a>. Как описать предложение и&nbsp;что отвечать на&nbsp;звонки, читайте в&nbsp;статьях <a href="../blog/akcii-dlya-stomatologii/">об&nbsp;акциях для стоматологии</a> и&nbsp;<a href="../blog/skripty-administratora-stomatologii/">о&nbsp;скриптах администратора</a>.</p>
+<section class="sec lk-spec-desk" id="work" data-sec="spec">
+  <div class="wrap">
+    <div class="sh">
+  <div>
+    <h2 class="h2" data-rv>Что ещё входит в&nbsp;работу</h2>
+  </div>
+  <p class="sh__note" data-rv style="--d:1">Всё это есть на&nbsp;первом тесте и&nbsp;дальше, на&nbsp;ведении.</p>
 </div>
-      </div>
-    </div>
-    <ul class="spst__list">
-      <li class="spst__i" data-rv><h3 class="spst__h">Поиск и&nbsp;РСЯ</h3><p>На&nbsp;Поиске показываем рекламу тем, кто уже ищет услугу. В&nbsp;Рекламной сети Яндекса возвращаем посетителей лендинга и&nbsp;находим похожую аудиторию. Бюджет между ними делим по&nbsp;цене заявки.</p></li>
-      <li class="spst__i" data-rv><h3 class="spst__h">Модерация медицинской рекламы</h3><p>Загружаем в&nbsp;Директ лицензию клиники, ставим предупреждение о&nbsp;противопоказаниях и&nbsp;маркировку рекламы. Результат лечения в&nbsp;текстах не&nbsp;обещаем.</p></li>
-      <li class="spst__i" data-rv><h3 class="spst__h">Интеграция с&nbsp;CRM</h3><p>Заявки с&nbsp;лендинга уходят в&nbsp;CRM клиники или в&nbsp;мессенджер администратора. Подключаем любую систему, с&nbsp;которой работает клиника.</p></li>
-      <li class="spst__i" data-rv><h3 class="spst__h">Постоянный менеджер</h3><p>Один человек ведёт клинику с&nbsp;первого дня и&nbsp;знает её&nbsp;цены, врачей и&nbsp;условия.</p></li>
-      <li class="spst__i" data-rv><h3 class="spst__h">Отчёт и&nbsp;созвон каждую неделю</h3><p>Раз в&nbsp;неделю присылаем отчёт и&nbsp;созваниваемся: что сделали, что видим в&nbsp;заявках и&nbsp;что меняем.</p></li>
-      <li class="spst__i" data-rv><h3 class="spst__h">Согласование на&nbsp;каждом этапе</h3><p>Структуру лендинга, тексты, дизайн и&nbsp;объявления вы&nbsp;утверждаете до&nbsp;запуска.</p></li>
+
+    <ul class="dk">
+      <li class="dk__i" data-rv style="--d:0">
+        <div class="dk__pic" aria-hidden="true"><div class="dk__two">
+  <span class="dk__tile"><small>Поиск</small><b>2 600 ₽</b><small>за заявку</small></span>
+  <span class="dk__tile"><small>Рекламная сеть</small><b>2 200 ₽</b><small>за заявку</small></span>
+</div>
+<span class="dk__bar"><i style="--w:78%"><em>78% бюджета</em></i><i style="--w:22%"><em>22%</em></i></span>
+</div>
+        <div class="dk__t"><h3 class="h3">Поиск и&nbsp;РСЯ</h3><p>На&nbsp;Поиске показываем рекламу тем, кто уже ищет услугу. В&nbsp;Рекламной сети Яндекса возвращаем посетителей лендинга и&nbsp;ищем похожих на&nbsp;них. Бюджет делим по&nbsp;цене заявки.</p></div>
+      </li>
+      <li class="dk__i" data-rv style="--d:1">
+        <div class="dk__pic" aria-hidden="true"><span class="dk__rows"><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5 8.3 14l7.2-7.5" /></svg>Лицензия клиники</span><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5 8.3 14l7.2-7.5" /></svg>Предупреждение</span><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5 8.3 14l7.2-7.5" /></svg>Маркировка</span></span>
+</div>
+        <div class="dk__t"><h3 class="h3">Модерация медицинской рекламы</h3><p>Загружаем в&nbsp;Директ лицензию клиники, ставим предупреждение о&nbsp;противопоказаниях и&nbsp;маркировку рекламы.</p></div>
+      </li>
+      <li class="dk__i" data-rv style="--d:2">
+        <div class="dk__pic" aria-hidden="true"><span class="dk__note dk__note--b">Заявка, 11:32<b>Брекеты</b></span>
+<span class="dk__note">Новая заявка, 12:04<b>Имплантация, с лендинга</b></span>
+</div>
+        <div class="dk__t"><h3 class="h3">Заявки в&nbsp;CRM</h3><p>Заявки с&nbsp;лендинга сразу уходят в&nbsp;CRM клиники или в&nbsp;мессенджер администратора.</p></div>
+      </li>
+      <li class="dk__i" data-rv style="--d:0">
+        <div class="dk__pic" aria-hidden="true"><span class="dk__say">Меняем цену на All-on-4</span>
+<span class="dk__say dk__say--us">Принял, обновлю лендинг и объявления</span>
+</div>
+        <div class="dk__t"><h3 class="h3">Постоянный менеджер</h3><p>Один человек ведёт клинику с&nbsp;первого дня и&nbsp;знает её&nbsp;цены, врачей и&nbsp;условия.</p></div>
+      </li>
+      <li class="dk__i" data-rv style="--d:1">
+        <div class="dk__pic" aria-hidden="true"><span class="dk__week"><span>пн</span><span>вт</span><span>ср</span><span class="is-on">чт</span><span>пт</span></span>
+<span class="dk__call"><b>11:00</b>Созвон по отчёту</span>
+</div>
+        <div class="dk__t"><h3 class="h3">Созвон каждую неделю</h3><p>Разбираем отчёт вместе: что сделали, что видно по&nbsp;заявкам и&nbsp;что меняем.</p></div>
+      </li>
+      <li class="dk__i" data-rv style="--d:2">
+        <div class="dk__pic" aria-hidden="true"><span class="dk__rows dk__rows--w"><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5 8.3 14l7.2-7.5" /></svg>Тексты</span><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5 8.3 14l7.2-7.5" /></svg>Дизайн лендинга</span><span class="is-wait"><i></i>Объявления</span></span>
+<span class="dk__yes">Да, запускаем</span>
+</div>
+        <div class="dk__t"><h3 class="h3">Согласование до&nbsp;запуска</h3><p>Тексты, дизайн лендинга и&nbsp;объявления выходят только после вашего «да».</p></div>
+      </li>
     </ul>
+    <p class="own" data-rv>Что закон требует от&nbsp;рекламы клиники, разобрали в&nbsp;статье <a href="../blog/zakon-o-reklame-medicinskih-uslug/">о&nbsp;рекламе медицинских услуг</a>. Как реклама работает в&nbsp;разных городах, смотрите в&nbsp;<a href="../kejsy/">кейсах</a>. Как описать предложение и&nbsp;что отвечать на&nbsp;звонки, читайте в&nbsp;статьях <a href="../blog/akcii-dlya-stomatologii/">об&nbsp;акциях для стоматологии</a> и&nbsp;<a href="../blog/skripty-administratora-stomatologii/">о&nbsp;скриптах администратора</a>.</p>
+<p class="own"><span class="stub">Рисунки показывают пример, цифры условные</span></p>
+
   </div>
 </section>
 
 
 
-<section class="sec lk-yesno-sheet sec--fog" id="promise" data-sec="yesno">
+<section class="sec lk-yesno-split sec--fog" id="promise" data-sec="yesno">
   <div class="wrap">
     <div class="sh">
   <div>
     <h2 class="h2" data-rv>Что записано в&nbsp;договоре и&nbsp;чего мы&nbsp;не&nbsp;обещаем</h2>
   </div>
-  <p class="sh__note" data-rv style="--d:1">Число заявок зависит от&nbsp;города, услуги, цены и&nbsp;того, как быстро клиника отвечает. Поэтому обещаем только то, что зависит от&nbsp;нас.</p>
+  <p class="sh__note" data-rv style="--d:1">Число заявок зависит от&nbsp;города, услуги, цены и&nbsp;того, как быстро клиника отвечает. Обещаем то, что зависит от&nbsp;нас.</p>
 </div>
 
-    <div class="yl" data-rv>
-      <div class="yl__part yl--no">
-        <h3 class="yl__h">Чего не&nbsp;обещаем</h3>
-        <ul class="yl__list">
+    <div class="ys" data-rv="scale">
+      <div class="ys__half ys--no">
+        <h3 class="ys__h">Чего не&nbsp;обещаем</h3>
+        <ul class="ys__list">
           <li>Не&nbsp;называем число заявок и&nbsp;записей до&nbsp;запуска</li>
-          <li>Не&nbsp;обещаем цену заявки, пока нет своих цифр клиники</li>
+          <li>Не&nbsp;обещаем цену заявки, пока нет цифр вашей клиники</li>
           <li>Не&nbsp;пишем в&nbsp;объявлениях того, что клиника не&nbsp;выполнит</li>
           <li>Не&nbsp;привязываем оплату к&nbsp;числу записей: записывает администратор клиники</li>
         </ul>
       </div>
-      <div class="yl__part yl--yes">
-        <h3 class="yl__h">Что записано в&nbsp;договоре</h3>
-        <ul class="yl__list">
-          <li>Кабинет, кампании и&nbsp;статистика оформлены на&nbsp;клинику</li>
-          <li>Цена ведения записана в&nbsp;договоре до&nbsp;старта</li>
+      <div class="ys__half ys--yes dark">
+        <h3 class="ys__h">Что записано в&nbsp;договоре</h3>
+        <ul class="ys__list">
+          <li>Доступ к&nbsp;рекламному кабинету есть у&nbsp;вас с&nbsp;первого дня</li>
+          <li>Цену ведения называем до&nbsp;теста, без вашего согласия она не&nbsp;меняется</li>
           <li>Отчёт и&nbsp;созвон каждую неделю</li>
           <li>Тексты, цены и&nbsp;условия согласуем с&nbsp;вами до&nbsp;запуска</li>
-          <li>Порядок выхода из&nbsp;договора записан в&nbsp;нём самом</li>
+          <li>Лендинг после теста остаётся у&nbsp;клиники</li>
         </ul>
       </div>
     </div>
@@ -739,7 +804,7 @@
   <div>
     <h2 class="h2" data-rv>Что нужно, чтобы запустить тест</h2>
   </div>
-  <p class="sh__note" data-rv style="--d:1">Без этого реклама приведёт людей, которых некому принять, и&nbsp;месяц ничего не&nbsp;покажет.</p>
+  <p class="sh__note" data-rv style="--d:1">Без этого реклама приведёт людей, которых некому принять, и&nbsp;тест ничего не&nbsp;покажет.</p>
 </div>
 
     <div class="pk">
@@ -747,9 +812,9 @@
         <h3 class="yn__h">От&nbsp;клиники</h3>
         <ul class="ticks">
           <li>Лицензия на&nbsp;услугу, которую рекламируем</li>
-          <li>Хирург и&nbsp;ортопед со&nbsp;свободным временем для консультаций</li>
-          <li>Ответ на&nbsp;заявку в&nbsp;течение 15&nbsp;минут в&nbsp;рабочее время</li>
-          <li>Первый депозит 150&nbsp;000&nbsp;₽, дальше рекламный бюджет от&nbsp;100&nbsp;000&nbsp;₽ в&nbsp;месяц</li>
+          <li>Врач, у&nbsp;которого есть время на&nbsp;консультации</li>
+          <li>Администратор, который перезванивает сразу, в&nbsp;рабочее время</li>
+          <li>Рекламный бюджет теста 150&nbsp;000&nbsp;₽, минимум 100&nbsp;000&nbsp;₽</li>
           <li>Отметки о&nbsp;записях в&nbsp;CRM или в&nbsp;общей таблице</li>
         </ul>
         <p class="pk__note">Если чего-то из этого пока нет, начните с&nbsp;основы: <a href="../kompleksnyj-marketing/">сайт, Яндекс Карты и&nbsp;отзывы</a>. Если сравниваете свою рекламу с&nbsp;покупкой лидов, посмотрите страницу <a href="../lidy-dlya-stomatologii/">о&nbsp;заявках для стоматологии</a>.</p>
@@ -760,9 +825,9 @@
           <div><dt>Комиссия агентства</dt><dd>0&nbsp;₽</dd></div>
           <div><dt>Срок</dt><dd>пока расходуется бюджет теста, обычно около двух недель</dd></div>
           <div><dt>Услуги</dt><dd>имплантация, <span class="nw">All-on-4</span>, брекеты и&nbsp;элайнеры, под каждую свой лендинг</dd></div>
-          <div><dt>Кабинет и&nbsp;данные</dt><dd>оформлены на&nbsp;клинику</dd></div>
-          <div><dt>Лендинг</dt><dd>переходит клинике вместе с&nbsp;ведением</dd></div>
-          <div><dt>После теста</dt><dd>ведение, цена записана в&nbsp;договоре до&nbsp;старта</dd></div>
+          <div><dt>Кабинет Директа</dt><dd>оформлен на&nbsp;нас, у&nbsp;вас есть доступ</dd></div>
+          <div><dt>Лендинг</dt><dd>после теста остаётся у&nbsp;клиники</dd></div>
+          <div><dt>После теста</dt><dd>продолжать или нет, решаете вы; цену ведения знаете ещё до&nbsp;теста</dd></div>
         </dl>
         <a href="#start" class="btn" data-magnetic data-pick="direct">Запустить первый тест</a>
       </div>
@@ -786,35 +851,39 @@
       <div class="qa" data-rv>
         <details class="qa__item" open>
           <summary><span class="qa__q">Какой нужен бюджет?</span><span class="qa__ic" aria-hidden="true"></span></summary>
-          <div class="qa__a"><p>На&nbsp;первый тест рекомендуем депозит 150&nbsp;000&nbsp;₽, минимум 100&nbsp;000&nbsp;₽. Дальше рекламный бюджет от&nbsp;100&nbsp;000&nbsp;₽ в&nbsp;месяц. Точную сумму для вашего города и&nbsp;услуги считаем на&nbsp;разборе. Депозит вы&nbsp;вносите Яндексу напрямую, в&nbsp;свой кабинет.</p></div>
+          <div class="qa__a"><p>На&nbsp;первый тест рекомендуем 150&nbsp;000&nbsp;₽, минимум 100&nbsp;000&nbsp;₽. Это деньги на&nbsp;показы рекламы, комиссии агентства за&nbsp;первый тест нет. Точную сумму для вашего города и&nbsp;услуги считаем на&nbsp;разборе, а&nbsp;бюджет следующих месяцев по&nbsp;цене заявки, которую показал тест.</p></div>
+        </details>
+        <details class="qa__item">
+          <summary><span class="qa__q">Сколько стоит ведение после теста?</span><span class="qa__ic" aria-hidden="true"></span></summary>
+          <div class="qa__a"><p>Цену называем до&nbsp;старта теста: она зависит от&nbsp;числа услуг и&nbsp;города. Без вашего согласия она не&nbsp;меняется. Если после теста решите не&nbsp;продолжать, платить за&nbsp;ведение не&nbsp;нужно.</p></div>
         </details>
         <details class="qa__item">
           <summary><span class="qa__q">Когда оценивать результат?</span><span class="qa__ic" aria-hidden="true"></span></summary>
-          <div class="qa__a"><p>Показы начинаются в&nbsp;день запуска. За&nbsp;тест, а&nbsp;это примерно две недели, видно качество заявок: кто обращается, о&nbsp;чём спрашивает и&nbsp;записывается&nbsp;ли на&nbsp;консультацию. Пациенты <span class="nw">All-on-4</span> и&nbsp;ортодонтии думают дольше, поэтому записи и&nbsp;визиты по&nbsp;ним приходят и&nbsp;после теста.</p></div>
+          <div class="qa__a"><p>За&nbsp;тест, а&nbsp;это примерно две недели, видно качество заявок: кто обращается, о&nbsp;чём спрашивает и&nbsp;записывается&nbsp;ли на&nbsp;консультацию. Пациенты <span class="nw">All-on-4</span> и&nbsp;ортодонтии думают дольше, поэтому часть записей и&nbsp;визитов приходит уже после теста.</p></div>
         </details>
         <details class="qa__item">
           <summary><span class="qa__q">Сколько стоит заявка?</span><span class="qa__ic" aria-hidden="true"></span></summary>
-          <div class="qa__a"><p>Зависит от&nbsp;города, услуги и&nbsp;конкурентов: заявка на&nbsp;<span class="nw">All-on-4</span> в&nbsp;Москве и&nbsp;заявка на&nbsp;брекеты в&nbsp;небольшом городе стоят по-разному. Называть цифру до&nbsp;запуска было&nbsp;бы нечестно. Для этого и&nbsp;нужен тест: за&nbsp;две недели вы&nbsp;видите цену заявки и&nbsp;цену записи в&nbsp;своём кабинете.</p></div>
+          <div class="qa__a"><p>Зависит от&nbsp;города, услуги и&nbsp;конкурентов: заявка на&nbsp;<span class="nw">All-on-4</span> в&nbsp;Москве и&nbsp;заявка на&nbsp;брекеты в&nbsp;небольшом городе стоят по-разному. Назвать цифру до&nbsp;запуска было&nbsp;бы нечестно. Для этого и&nbsp;нужен тест: через две недели в&nbsp;отчёте стоят ваша цена заявки и&nbsp;цена записи.</p></div>
         </details>
         <details class="qa__item">
           <summary><span class="qa__q">Сколько времени нужно на&nbsp;запуск?</span><span class="qa__ic" aria-hidden="true"></span></summary>
-          <div class="qa__a"><p>Лендинг под услугу делаем за&nbsp;срок до&nbsp;7&nbsp;рабочих дней, каждый этап согласуем с&nbsp;вами. Кампании запускаем за&nbsp;3 или 4&nbsp;дня после готового лендинга. Срок считаем с&nbsp;момента, когда получили доступы и&nbsp;согласовали цены и&nbsp;условия.</p></div>
+          <div class="qa__a"><p>Лендинг под услугу делаем до&nbsp;7&nbsp;рабочих дней, каждый этап согласуем с&nbsp;вами. Кампании запускаем за&nbsp;3 или 4&nbsp;дня после него. Срок считаем с&nbsp;дня, когда получили доступы и&nbsp;согласовали цены и&nbsp;условия.</p></div>
         </details>
         <details class="qa__item">
           <summary><span class="qa__q">Зачем отдельная страница, если у&nbsp;клиники есть сайт?</span><span class="qa__ic" aria-hidden="true"></span></summary>
-          <div class="qa__a"><p>Человек из&nbsp;рекламы ищет ответ на&nbsp;один вопрос. На&nbsp;отдельной странице только одна услуга: врач, этапы, цена и&nbsp;запись. Пациент быстрее находит ответ, а&nbsp;вы&nbsp;видите, какая услуга даёт заявки. Основной сайт клиники мы&nbsp;при этом не&nbsp;меняем.</p></div>
+          <div class="qa__a"><p>Человек из&nbsp;рекламы ищет ответ на&nbsp;один вопрос. На&nbsp;отдельной странице только одна услуга: врач, этапы, цена и&nbsp;запись. Пациент быстрее находит ответ, а&nbsp;вы&nbsp;видите, какая услуга даёт заявки. Основной сайт клиники при этом не&nbsp;меняем.</p></div>
         </details>
         <details class="qa__item">
           <summary><span class="qa__q">Чей рекламный кабинет и&nbsp;страница?</span><span class="qa__ic" aria-hidden="true"></span></summary>
-          <div class="qa__a"><p>Кабинет Яндекс Директа и&nbsp;счётчик Метрики оформлены на&nbsp;клинику с&nbsp;первого дня. Страницу услуги передаём клинике при переходе на&nbsp;ведение. Если перестанем работать вместе, кампании и&nbsp;статистика останутся у&nbsp;вас.</p></div>
+          <div class="qa__a"><p>Кабинет Яндекс Директа оформлен на&nbsp;нас, доступ к&nbsp;нему у&nbsp;вас есть с&nbsp;первого дня: видно кампании, объявления и&nbsp;расход. Страница услуги после теста остаётся у&nbsp;клиники, даже если вы&nbsp;не&nbsp;продолжите работу с&nbsp;нами.</p></div>
         </details>
         <details class="qa__item">
           <summary><span class="qa__q">Делаете&nbsp;ли квизы и&nbsp;рекламу в&nbsp;соцсетях?</span><span class="qa__ic" aria-hidden="true"></span></summary>
-          <div class="qa__a"><p>Квиз ставим на&nbsp;лендинг, если он&nbsp;помогает пациенту оставить заявку, например для расчёта цены лечения. Основной инструмент при этом Яндекс Директ: Поиск и&nbsp;Рекламная сеть. Таргетированную рекламу в&nbsp;соцсетях, или таргет, для стоматологий не&nbsp;ведём: заявки из&nbsp;Директа приходят от&nbsp;людей, которые уже ищут услугу.</p></div>
+          <div class="qa__a"><p>Квиз ставим на&nbsp;лендинг, если он&nbsp;помогает оставить заявку, например для расчёта цены лечения. Таргет, то&nbsp;есть рекламу в&nbsp;соцсетях, для стоматологий не&nbsp;ведём: начинаем с&nbsp;людей, которые уже ищут услугу в&nbsp;Яндексе.</p></div>
         </details>
         <details class="qa__item">
           <summary><span class="qa__q">Работаете&nbsp;ли с&nbsp;медицинскими центрами?</span><span class="qa__ic" aria-hidden="true"></span></summary>
-          <div class="qa__a"><p>Да. Яндекс Директ в&nbsp;медицине устроен одинаково: лицензия для модерации, предупреждение о&nbsp;противопоказаниях, отдельная страница под услугу. Для медицинского центра так&nbsp;же начинаем с&nbsp;одной услуги и&nbsp;первого теста. Стоматологии остаются нашей основной специализацией.</p></div>
+          <div class="qa__a"><p>Да. Порядок тот&nbsp;же: лицензия для модерации, предупреждение о&nbsp;противопоказаниях, отдельная страница под услугу. Начинаем с&nbsp;одной услуги и&nbsp;первого теста. Основной специализацией остаются стоматологии.</p></div>
         </details>
         <details class="qa__item">
           <summary><span class="qa__q">Что делать с&nbsp;нецелевыми заявками?</span><span class="qa__ic" aria-hidden="true"></span></summary>
@@ -822,15 +891,15 @@
         </details>
         <details class="qa__item">
           <summary><span class="qa__q">Как проходите модерацию медицинской рекламы?</span><span class="qa__ic" aria-hidden="true"></span></summary>
-          <div class="qa__a"><p>Загружаем в&nbsp;Директ лицензию клиники, в&nbsp;объявлениях и&nbsp;на&nbsp;лендинге ставим предупреждение о&nbsp;противопоказаниях, рекламу маркируем. Результат лечения не&nbsp;обещаем и&nbsp;с&nbsp;другими клиниками не&nbsp;сравниваем. Тексты согласуем с&nbsp;вами до&nbsp;запуска.</p></div>
+          <div class="qa__a"><p>Загружаем в&nbsp;Директ лицензию клиники, в&nbsp;объявлениях и&nbsp;на&nbsp;лендинге ставим предупреждение о&nbsp;противопоказаниях, рекламу маркируем. Результат лечения не&nbsp;обещаем и&nbsp;с&nbsp;другими клиниками не&nbsp;сравниваем.</p></div>
         </details>
         <details class="qa__item">
           <summary><span class="qa__q">У&nbsp;нас был плохой опыт с&nbsp;рекламой. Что будет иначе?</span><span class="qa__ic" aria-hidden="true"></span></summary>
-          <div class="qa__a"><p>Вы&nbsp;видите работу до&nbsp;того, как начинаете за&nbsp;неё платить: первый тест мы&nbsp;проводим без комиссии. Каждую неделю приходит отчёт с&nbsp;заявками, записями и&nbsp;исключёнными запросами. Кабинет оформлен на&nbsp;клинику, поэтому всё видно и&nbsp;без нас.</p></div>
+          <div class="qa__a"><p>Вы&nbsp;видите нашу работу до&nbsp;того, как начинаете за&nbsp;неё платить: первый тест идёт без комиссии. Каждую неделю приходит отчёт с&nbsp;заявками, записями и&nbsp;исключёнными запросами. Доступ к&nbsp;кабинету у&nbsp;вас есть, поэтому расход можно проверить и&nbsp;без нас.</p></div>
         </details>
         <details class="qa__item">
           <summary><span class="qa__q">Как выйти из&nbsp;договора?</span><span class="qa__ic" aria-hidden="true"></span></summary>
-          <div class="qa__a"><p>Первый тест ни&nbsp;к&nbsp;чему не&nbsp;обязывает: после него вы&nbsp;решаете, продолжать или нет. Ведение можно остановить, порядок записан в&nbsp;договоре. Кабинет, статистика и&nbsp;страница услуги остаются у&nbsp;клиники.</p></div>
+          <div class="qa__a"><p>После первого теста вы&nbsp;сами решаете, продолжать или нет. Ведение тоже можно остановить, порядок записан в&nbsp;договоре. Страница услуги, отчёты и&nbsp;контакты пациентов остаются у&nbsp;клиники.</p></div>
         </details>
       </div>
     </div>
@@ -844,10 +913,10 @@
     <p class="label" data-rv="fade">Заявка</p>
     <h2 class="h2 st__h" data-rv>Запустим первый тест. Комиссия агентства в&nbsp;нём 0&nbsp;₽</h2>
     <div class="st__grid">
-      <div class="st__text" data-rv><p class="st__lead">Оставьте заявку. За&nbsp;2&nbsp;рабочих дня разберём сайт, карточку на&nbsp;Картах и&nbsp;рекламу, если она уже идёт, и&nbsp;посчитаем бюджет для вашего города.</p>
+      <div class="st__text" data-rv><p class="st__lead">Оставьте заявку. Бесплатно разберём сайт, карточку на&nbsp;Картах и&nbsp;рекламу, если она уже идёт, и&nbsp;посчитаем бюджет для вашего города.</p>
 <ul class="ticks st__items">
-  <li>Лендинг под услугу до&nbsp;7&nbsp;рабочих дней, кампании за&nbsp;3 или 4&nbsp;дня после него</li>
-  <li>Рекламный бюджет 150&nbsp;000&nbsp;₽ вы&nbsp;вносите Яндексу напрямую</li>
+  <li>Лендинг до&nbsp;7&nbsp;рабочих дней, кампании за&nbsp;3 или 4&nbsp;дня после него</li>
+  <li>Рекламный бюджет от&nbsp;100&nbsp;000&nbsp;₽, рекомендуем 150&nbsp;000&nbsp;₽</li>
   <li>Если видим риски для запуска, скажем о&nbsp;них на&nbsp;разборе</li>
 </ul>
 <p class="st__promise">Заявка ни&nbsp;к&nbsp;чему не&nbsp;обязывает. Ответим в&nbsp;рабочее время по&nbsp;Москве и&nbsp;назовём день, когда разбор будет готов.</p>
@@ -928,7 +997,7 @@
       <img src="../assets/img/medvector-logo-inverse.webp" alt="МедВектор" width="720" height="255" loading="lazy" decoding="async">
     </div>
     <div class="ftr__bottom">
-      <p>© 2026 МедВектор</p>
+      <p>© 2027 МедВектор</p>
       <nav aria-label="Документы">
         <a href="../politika/">Политика обработки персональных данных</a>
         <a href="../soglasie/">Согласие на обработку данных</a>
@@ -940,6 +1009,6 @@
 <a href="#start" class="mcta" data-magnetic><span>Запустить первый тест</span></a>
 
 <script src="../assets/js/vendor/lenis.min.js" defer></script>
-<script src="../assets/js/pages.js?v=606c90e7" defer></script>
+<script src="../assets/js/pages.js?v=66b84a58" defer></script>
 </body>
 </html>

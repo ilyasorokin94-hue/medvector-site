@@ -305,6 +305,50 @@
   MV.boot = boot;
 })();
 
+/* что собираем «Путь»: пункты по очереди подсвечивают свой участок пути. Навёл или нажал: показ останавливается на выбранном */
+MV.looks['build-path'] = function (el) {
+  var panes = [].slice.call(el.querySelectorAll('.bp__pane')), items = [].slice.call(el.querySelectorAll('.bp__i'));
+  var cur = 0, auto = !MV.reduce, seen = false, timer = 0, wide = matchMedia('(min-width: 861px)');
+  var set = function (i) {
+    cur = i;
+    panes.forEach(function (p) { p.classList.toggle('is-lit', +p.dataset.i === i); });
+    items.forEach(function (p) { p.classList.toggle('is-on', +p.dataset.i === i); });
+  };
+  var plan = function () {
+    clearTimeout(timer); timer = 0;
+    var go = auto && seen && wide.matches;
+    el.classList.toggle('is-auto', go);
+    if (go) timer = setTimeout(function () { set((cur + 1) % items.length); plan(); }, 6000);
+  };
+  var pick = function (i) { auto = false; set(i); plan(); };
+  items.concat(panes).forEach(function (n) {
+    n.addEventListener('click', function () { pick(+n.dataset.i); });
+    if (MV.fine) n.addEventListener('mouseenter', function () { pick(+n.dataset.i); });
+  });
+  if (!window.IntersectionObserver) return;
+  new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; plan(); }, { threshold: .25 }).observe(el);
+};
+
+/* первый экран «Предмет»: слова в строке поиска печатаются и сменяют друг друга. Пока экран не виден, стоит на месте */
+MV.looks['hero-obj'] = function (el) {
+  var words; try { words = JSON.parse(el.getAttribute('data-words')); } catch (e) { return; }
+  if (MV.reduce || !words || words.length < 2 || !window.IntersectionObserver) return;
+  var i = 0, n = words[0].length, dir = -1, on = false, timer = 0;
+  var tick = function () {
+    timer = 0; if (!on) return;
+    var w = words[i], wait;
+    n += dir; el.textContent = w.slice(0, n) || '\u200b';
+    if (dir < 0 && n <= 0) { i = (i + 1) % words.length; dir = 1; wait = 350; }
+    else if (dir > 0 && n >= w.length) { dir = -1; wait = 2600; }
+    else wait = dir > 0 ? 75 : 28;
+    timer = setTimeout(tick, wait);
+  };
+  new IntersectionObserver(function (es) {
+    on = es[es.length - 1].isIntersecting;
+    if (on && !timer) timer = setTimeout(tick, 2600);
+  }).observe(el);
+};
+
 /* потери «Указатель»: на широком экране строит слева список проблем, справа показывает разбор выбранной */
 MV.looks['loss-index'] = function (el) {
   var panes = [].slice.call(el.querySelectorAll('.loix__p'));
@@ -338,6 +382,34 @@ MV.looks['loss-index'] = function (el) {
   function sync() { if (mq.matches) { if (!nav) on(); } else off(); }
   sync();
   if (mq.addEventListener) mq.addEventListener('change', sync);
+};
+
+/* пункты по очереди подсвечивают свою часть образца: [data-i] пункт, [data-p] часть. Внутри [data-roll] образец ещё и прокручивается к ней. Навёл или нажал: показ останавливается */
+MV.looks['spec-place'] = function (el) {
+  var all = function (q) { return [].slice.call(el.querySelectorAll(q)); };
+  var parts = all('[data-p]'), items = all('[data-i]'), roll = el.querySelector('[data-roll]');
+  var cur = 0, auto = !MV.reduce, seen = false, timer = 0;
+  var set = function (i) {
+    cur = i; el.dataset.on = i;
+    parts.forEach(function (p) { p.classList.toggle('is-lit', +p.dataset.p === i); });
+    items.forEach(function (p) { p.classList.toggle('is-on', +p.dataset.i === i); });
+    if (!roll) return;
+    var p = roll.querySelector('[data-p="' + i + '"]'), h = roll.parentNode.clientHeight;
+    if (p) roll.style.transform = 'translateY(' + -Math.round(Math.max(0, Math.min(p.offsetTop - Math.max(0, (h - p.offsetHeight) / 2), roll.scrollHeight - h))) + 'px)';
+  };
+  var plan = function () {
+    clearTimeout(timer); timer = 0;
+    if (auto && seen) timer = setTimeout(function () { set((cur + 1) % items.length); plan(); }, 4200);
+  };
+  var pick = function (i) { auto = false; set(i); plan(); };
+  items.concat(parts).forEach(function (n) {
+    var i = +(n.dataset.i || n.dataset.p);
+    n.addEventListener('click', function () { pick(i); });
+    if (MV.fine && n.dataset.i) n.addEventListener('mouseenter', function () { pick(i); });
+  });
+  set(0);
+  if (!window.IntersectionObserver) return;
+  new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; plan(); }, { threshold: .2 }).observe(el);
 };
 
 /* шаги «Рельс»: линия заполняется до строки чтения, пройденные шаги отмечаются */

@@ -1,0 +1,16 @@
+/* что собираем «Слои»: слева конструкция из трёх плит, справа пункты напротив своей плиты */
+.bly { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; border-radius: var(--r-lg); background: #eef2f9; overflow: hidden; }
+.bly__pic { grid-column: 1 / 8; }
+.bly__pic img { width: 100%; height: 100%; min-height: 100%; object-fit: cover; }
+.bly__list { grid-column: 8 / 13; display: grid; grid-template-rows: 1.15fr 1fr 1fr; padding: clamp(20px, 2.4vw, 36px) clamp(24px, 3vw, 44px) clamp(20px, 2.4vw, 36px) 0; }
+.bly__i { position: relative; display: grid; align-content: center; gap: 10px; }
+.bly__i::before { content: ''; position: absolute; right: calc(100% + 18px); top: 50%; width: clamp(60px, 7.6vw, 116px); height: 2px; background: linear-gradient(90deg, transparent, var(--vec)); }
+.bly__i + .bly__i { border-top: 1px solid var(--line); }
+.bly__i p { color: var(--ink-2); font-size: calc(17px * var(--t-k)); line-height: 1.5; }
+@media (max-width: 1100px) { .bly__i::before { width: 46px; } .bly__i { padding: 18px 0; } .bly__i p { font-size: 16px; } .bly__pic { grid-column: 1 / 7; } .bly__list { grid-column: 7 / 13; grid-template-rows: none; grid-auto-rows: auto; } }
+@media (max-width: 900px) {
+  .bly { display: block; }
+  .bly__list { grid-template-rows: none; padding: 0 20px 12px; }
+  .bly__i { padding: 20px 0; }
+  .bly__i::before { display: none; }
+}

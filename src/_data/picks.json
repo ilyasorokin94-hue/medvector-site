@@ -1,10 +1,10 @@
 {
   "_note": "Выбранный вариант каждой секции: номер 1, 2 или 3 по списку из looks.json. Секции, которых здесь нет, идут первым вариантом.",
   "/yandex-direkt/": {
-    "intro": 2
+    "intro": 1
   },
   "/yandex-karty/": {
-    "intro": 3
+    "intro": 1
   },
   "/2gis/": {
     "intro": 2
@@ -13,7 +13,7 @@
     "intro": 2
   },
   "/sajt-dlya-stomatologii/": {
-    "intro": 3
+    "intro": 1
   },
   "/seo-dlya-stomatologii/": {
     "intro": 3

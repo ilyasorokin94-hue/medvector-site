@@ -68,3 +68,51 @@
   </div>
 </section>
 {% endmacro %}
+
+{# «Живой сайт»: окно с сайтом вымышленной клиники прокручивается к той части, о которой говорит пункт. Шесть пунктов по порядку: структура, услуга, врачи и цены, отзывы и работы, запись, телефон #}
+{% macro live(s) %}
+{{ useLook('spec', 'place') }}
+<section{{ c.attrs(s, 'lk-demo-live') }}>
+  <div class="wrap">
+    {{ c.head(s) }}
+    <div class="dv" data-look="spec-place">
+      <div class="dv__show" aria-hidden="true" data-rv="scale">
+        <div class="dv__win">
+          <div class="dv__bar"><i></i><i></i><i></i><span>demo-klinika.ru/implantaciya</span></div>
+          <div class="dv__view"><div class="dv__roll" data-roll>
+            <div class="dv__p dv__nav" data-p="0">
+              <div class="dv__top"><b>Демо</b><span>Услуги</span><span>Врачи</span><span>Цены</span><span>Отзывы</span><span>Контакты</span><em>Записаться</em></div>
+              <div class="dv__chips"><span>Имплантация</span><span>All-on-4</span><span>Брекеты</span><span>Элайнеры</span><span>Коронки</span><span>Виниры</span><span>Детям</span></div>
+            </div>
+            <div class="dv__p dv__hero" data-p="1">
+              <div><b class="dv__h1">Имплантация зубов</b><span>Ставим имплант и коронку под ключ. Врач, этапы и цена на одной странице.</span><div class="dv__sum"><strong>65&nbsp;000&nbsp;₽</strong><small>имплант, формирователь, коронка</small></div><em>Записаться на консультацию</em></div>
+              <img src="/assets/img/pages/direkt-implant-480.webp" srcset="/assets/img/pages/direkt-implant-480.webp 480w, /assets/img/pages/direkt-implant-960.webp 960w" sizes="(max-width: 720px) 320px, 420px" width="960" height="720" alt="" loading="lazy" decoding="async">
+            </div>
+            <div class="dv__p dv__two" data-p="2">
+              <div><b class="dv__h2">Врачи</b><div class="dv__dr"><i>И</i><span>Врач-имплантолог<small>Образование, стаж, диплом</small></span></div><div class="dv__dr"><i>О</i><span>Врач-ортодонт<small>Образование, стаж, диплом</small></span></div></div>
+              <div><b class="dv__h2">Цены</b><div class="dv__row"><span>Имплант под ключ</span><b>65&nbsp;000&nbsp;₽</b></div><div class="dv__row"><span>Коронка</span><b>28&nbsp;000&nbsp;₽</b></div><div class="dv__row"><span>Консультация</span><b>1&nbsp;500&nbsp;₽</b></div></div>
+            </div>
+            <div class="dv__p dv__work" data-p="3">
+              <div><img src="/assets/img/pages/direkt-allon4-480.webp" width="480" height="360" alt="" loading="lazy" decoding="async"><span>Работа: All-on-4<small>Фото с согласия пациента</small></span></div>
+              <div><img src="/assets/img/pages/direkt-ortho-480.webp" width="480" height="360" alt="" loading="lazy" decoding="async"><span>Работа: элайнеры<small>Фото с согласия пациента</small></span></div>
+              <div class="dv__rev"><b>Отзыв с Яндекс Карт</b><i></i><i></i><i></i><small>Ссылка на отзыв на площадке</small></div>
+            </div>
+            <div class="dv__p dv__form" data-p="4">
+              <div><b class="dv__h1">Запишитесь на консультацию</b><span>Администратор перезвонит и предложит время.</span></div>
+              <div class="dv__f"><span>Имя</span><span>Телефон</span><em>Отправить</em><small>или напишите в MAX или Telegram</small></div>
+              <p class="dv__toast"><b>Новая заявка, 12:04</b>Имплантация, пришла администратору</p>
+            </div>
+          </div></div>
+        </div>
+        <div class="dv__ph" data-p="5"><div><span class="dv__phb">Демо</span><img src="/assets/img/pages/direkt-implant-480.webp" width="480" height="360" alt="" loading="lazy" decoding="async"><b>Имплантация зубов</b><span>65&nbsp;000&nbsp;₽ под ключ</span><em>Записаться</em><em class="dv__call">Позвонить</em></div></div>
+      </div>
+      <ol class="dv__l">
+{% for r in s.items %}
+        <li class="dv__i{% if loop.first %} is-on{% endif %}" data-i="{{ loop.index0 }}"><h3 class="dv__t">{{ r[0] | t | safe }}</h3><p>{{ r[1] | t | safe }}</p></li>
+{% endfor %}
+      </ol>
+    </div>
+    {{ c.own(s) }}
+  </div>
+</section>
+{% endmacro %}

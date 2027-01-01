@@ -14,7 +14,7 @@
     "/sajt-dlya-stomatologii/": { "compare": ["cards", "switch", "table"] },
     "/seo-dlya-stomatologii/": { "demand": ["focus", "table", "versus"], "terms": ["mosaic", "cols", "sheet"] },
     "/yandex-karty/": { "paid": ["switch", "versus", "cards"], "subscription": ["fold", "zigzag", "side"], "reviews": ["cols", "mosaic", "split"] },
-    "/yandex-direkt/": { "promise": ["sheet", "split", "cols"] },
+    "/yandex-direkt/": { "promise": ["split", "sheet", "cols"] },
     "/kompleksnyj-marketing/": { "compare": ["cards", "focus", "versus"], "reviews": ["mosaic", "split", "cols"], "fit": ["accent", "cols", "sheet"] },
     "/kontakty/": { "principles": ["cols", "accent", "sheet"] }
   },
