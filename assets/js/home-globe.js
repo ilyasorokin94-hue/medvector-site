@@ -320,7 +320,7 @@
     raf = 0; if (lost || !W) return;
     /* на телефоне, когда камера стоит, хватает половины кадров: бережём батарею */
     if (phone && !reduce && rise >= 1 && prog >= 1 && Math.abs(vel.lon) + Math.abs(vel.lat) < 0.2 && (odd ^= 1) && seen && shown) { raf = requestAnimationFrame(draw); return; }
-    var real = now - (last || now), dt = Math.min(64, real); last = now;
+    var real = Math.max(0, now - (last || now)), dt = Math.min(64, real); last = Math.max(last, now);
     if (!reduce && mapOn) {
       clock += dt;
       if (began) rise = Math.min(1, rise + dt / 2600);
