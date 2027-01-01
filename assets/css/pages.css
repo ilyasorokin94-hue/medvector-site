@@ -555,8 +555,9 @@ main h1[class] { font-size: calc(min(36px, 10vw) * var(--h-k)); }
 .rep__notes { display: grid; gap: 8px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 15px; color: var(--ink-2); }
 .rep__notes b { color: var(--ink); font-weight: 500; }
 @media (max-width: 560px) {
-.rep__kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.rep__kpis { grid-template-columns: auto auto; gap: 16px 28px; }
 .rep__kpis dd { font-size: 32px; }
+.rep__kpis div:last-child { grid-column: 1 / -1; }
 }
 .bc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-bottom: clamp(56px, 6vw, 96px); }
 .bc__i { display: grid; align-content: start; gap: 12px; }
@@ -1079,7 +1080,6 @@ main > .phf:first-child { padding-top: calc(var(--hdr) + 16px); }
 }
 @media (max-width: 640px) {
 #cities ~ #report .rep__kpis div { justify-content: flex-end; }
-#cities ~ #report .rep__kpis dd { font-size: 27px; }
 #cities ~ #report .rep__scroll { overflow: visible; }
 #cities ~ #report .rep__table { display: block; min-width: 0; white-space: normal; text-align: left; }
 #cities ~ #report .rep__table thead { display: none; }
@@ -1260,6 +1260,10 @@ html:has(.is-obrazec) { scroll-padding-top: calc(var(--hdr) + 52px); }
 .km__g span { display: block; margin: 2px 0 0; }
 .km td { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 48px; font-size: 17px; line-height: 1.1; }
 .km td small { display: block; font-size: 11px; opacity: .8; }
+}
+@media (max-width: 359px) {
+.kt th, .kt td { padding-left: 3px; font-size: 13px; letter-spacing: -.01em; }
+.kt thead th { font-size: 11px; }
 }
 .likb { border-top: 1px solid var(--line); }
 .likb__i { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end; padding: clamp(24px, 2.8vw, 40px) 0; border-bottom: 1px solid var(--line); }
