@@ -18,20 +18,6 @@
   .mnav__sub--all { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-/* ---------- подвал: три колонки ссылок ---------- */
-.ftr__top--3 { grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); }
-.ftr__top--3 .ftr__say { grid-column: auto; padding-right: 24px; font-size: calc(clamp(22px, 2vw, 30px) * var(--h-k)); }
-.ftr__top--3 .ftr__col { grid-column: auto; }
-@media (max-width: 1100px) {
-  .ftr__top--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 48px; }
-  .ftr__top--3 .ftr__say { grid-column: 1 / -1; padding-right: 0; max-width: 720px; }
-}
-@media (max-width: 640px) {
-  .ftr__top--3 { grid-template-columns: 1fr 1fr; }
-}
-@media (max-width: 420px) {
-  .ftr__top--3 { grid-template-columns: 1fr; }
-}
 /* ---------- нижняя кнопка на телефоне: появляется после первого экрана, прячется у формы ---------- */
 .mcta { display: none; }
 @media (max-width: 720px) {
@@ -288,16 +274,15 @@
 /* подвал на телефоне: ссылки высотой не меньше 44 px, две колонки ссылок на узком телефоне, снизу без пустого поля */
 @media (max-width: 720px) {
   .ftr { padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px)); }
-  .ftr__top { padding: 56px 0 40px; gap: 36px 20px; }
+  .ftr__top { padding: 52px 0 32px; gap: 32px 20px; }
+  .ftr__id { gap: 18px; }
+  .ftr__logo { width: 210px; }
   .ftr__col { gap: 0; }
   .ftr__col h2 { margin-bottom: 4px; }
-  .ftr__col a { display: flex; align-items: center; min-height: 44px; line-height: 1.3; }
-  .ftr__bottom { gap: 0 28px; margin-top: 28px; padding-top: 12px; }
+  .ftr__col a { display: flex; align-items: center; min-height: 44px; padding: 6px 0; line-height: 1.3; }
+  .ftr__bottom { gap: 0 28px; padding-top: 12px; }
   .ftr__bottom p { padding: 12px 0 4px; }
   .ftr__bottom a { display: inline-flex; align-items: center; min-height: 44px; }
-}
-@media (min-width: 360px) and (max-width: 480px) {
-  .ftr__top--3 { grid-template-columns: 1fr 1fr; }
 }
 /* под палец: логотип в шапке, ссылки-подчёркивания и строка согласия получают зону нажатия не меньше 44 px; вид не меняется */
 @media (hover: none) {

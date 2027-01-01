@@ -26,7 +26,7 @@
 <!-- шрифт Geologica, как на главной: только нужные начертания и буквы, кириллица и цифры нужны первому экрану -->
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/geologica-cyrillic-text.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/geologica-latin-text.woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/pages.css?v=991557d7">
+<link rel="stylesheet" href="../assets/css/pages.css?v=429875b8">
 
 <!-- блоки появляются по мере прокрутки; если скрипт страницы не загрузился за пять секунд, показываем всё сразу, как без скриптов -->
 <script>document.documentElement.classList.replace('no-js', 'js'); setTimeout(function () { if (!window.MV) document.documentElement.classList.replace('js', 'no-js'); }, 5000);</script>
@@ -55,6 +55,7 @@
 <body class="pg">
 <a class="skip" href="#main">К содержимому</a>
 <!-- ============ ШАПКА, общая для главной и внутренних страниц: логотип, «Услуги» с выпадающим списком всех услуг, кейсы, блог, агентство, контакты, одна кнопка ============ -->
+
 
 <header class="hdr" id="top">
   <div class="hdr__in">
@@ -101,7 +102,7 @@
       <a href="../kontakty/">Об агентстве</a>
       <a href="../kontakty/#contacts">Контакты</a>
     </nav>
-    <a href="../#start" class="btn btn--sm hdr__cta" data-magnetic>Разобрать клинику</a>
+    <a href="../#start" class="btn btn--sm hdr__cta" data-magnetic>Бесплатный разбор</a>
     <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
   </div>
 </header>
@@ -129,7 +130,7 @@
     <a href="../kontakty/#contacts">Контакты</a>
   </nav>
   <div class="mnav__foot">
-    <a href="../#start" class="btn btn--light">Разобрать клинику</a>
+    <a href="../#start" class="btn btn--light">Бесплатный разбор</a>
     <p>Санкт-Петербург. Работаем с&nbsp;клиниками по&nbsp;всей России.</p>
   </div>
 </div>
@@ -148,27 +149,33 @@
 </section>
 </main>
 
-<!-- ============ ПОДВАЛ, общий для главной и внутренних страниц: тёмный, три колонки ссылок, знак во всю ширину ============ -->
+<!-- ============ ПОДВАЛ, общий для главной и внутренних страниц: знак и четыре группы ссылок, те же, что в шапке ============ -->
 <footer class="ftr">
   <div class="wrap">
-    <div class="ftr__top ftr__top--3">
-      <p class="ftr__say">Агентство маркетинга для стоматологий. <span class="nw">Санкт-Петербург,</span> работаем по&nbsp;всей России.</p>
-      <nav class="ftr__col" aria-label="Услуги">
-        <h2>Услуги</h2>
+    <div class="ftr__top">
+      <div class="ftr__id">
+        <img class="ftr__logo" src="../assets/img/medvector-logo-footer.webp" alt="МедВектор" width="1000" height="212" loading="lazy" decoding="async">
+        <p class="ftr__say">Агентство маркетинга для стоматологий. <span class="nw">Санкт-Петербург,</span> работаем по&nbsp;всей России.</p>
+      </div>
+      <nav class="ftr__col" aria-label="Реклама и пациенты">
+        <h2>Реклама и пациенты</h2>
         <a href="../yandex-direkt/">Яндекс Директ для стоматологии</a>
         <a href="../lidy-dlya-stomatologii/">Заявки для стоматологии</a>
         <a href="../kompleksnyj-marketing/">Комплексный маркетинг</a>
+        <a href="../medicinskij-marketing/">Медицинский маркетинг</a>
+      </nav>
+      <nav class="ftr__col" aria-label="Сайт и поиск">
+        <h2>Сайт и поиск</h2>
         <a href="../sajt-dlya-stomatologii/">Сайт для стоматологии</a>
         <a href="../seo-dlya-stomatologii/">SEO для стоматологии</a>
-        <a href="../yandex-karty/">Яндекс Карты</a>
+        <a href="../geo-prodvizhenie/">Продвижение в&nbsp;нейросетях</a>
       </nav>
-      <nav class="ftr__col" aria-label="Площадки и репутация">
-        <h2>Площадки и репутация</h2>
-        <a href="../medicinskij-marketing/">Медицинский маркетинг</a>
-        <a href="../otzyvy-i-reputaciya/">Отзывы и репутация</a>
-        <a href="../prodoktorov/">ПроДокторов</a>
+      <nav class="ftr__col" aria-label="Карты и репутация">
+        <h2>Карты и репутация</h2>
+        <a href="../yandex-karty/">Яндекс Карты</a>
         <a href="../2gis/">2ГИС</a>
-        <a href="../geo-prodvizhenie/">Продвижение в нейросетях</a>
+        <a href="../prodoktorov/">ПроДокторов</a>
+        <a href="../otzyvy-i-reputaciya/">Отзывы и&nbsp;репутация</a>
       </nav>
       <nav class="ftr__col" aria-label="Агентство">
         <h2>Агентство</h2>
@@ -176,11 +183,8 @@
         <a href="../blog/">Блог</a>
         <a href="../kontakty/">Об агентстве</a>
         <a href="../kontakty/#contacts">Контакты</a>
-        <a href="../#start">Оставить заявку</a>
+        <a href="../#start">Бесплатный разбор</a>
       </nav>
-    </div>
-    <div class="ftr__mark">
-      <img src="../assets/img/medvector-logo-inverse.webp" alt="МедВектор" width="720" height="255" loading="lazy" decoding="async">
     </div>
     <div class="ftr__bottom">
       <p>© 2027 МедВектор</p>

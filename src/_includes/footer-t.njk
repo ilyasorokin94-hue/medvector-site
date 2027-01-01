@@ -1,36 +1,26 @@
-<!-- ============ ПОДВАЛ, общий для главной и внутренних страниц: тёмный, три колонки ссылок, знак во всю ширину ============ -->
+<!-- ============ ПОДВАЛ, общий для главной и внутренних страниц: знак и четыре группы ссылок, те же, что в шапке ============ -->
 <footer class="ftr">
   <div class="wrap">
-    <div class="ftr__top ftr__top--3">
-      <p class="ftr__say">Агентство маркетинга для стоматологий. <span class="nw">Санкт-Петербург,</span> работаем по&nbsp;всей России.</p>
-      <nav class="ftr__col" aria-label="Услуги">
-        <h2>Услуги</h2>
-        <a href="{{ href('direct') }}">Яндекс Директ для стоматологии</a>
-        <a href="{{ href('leads') }}">Заявки для стоматологии</a>
-        <a href="{{ href('complex') }}">Комплексный маркетинг</a>
-        <a href="{{ href('sites') }}">Сайт для стоматологии</a>
-        <a href="{{ href('seo') }}">SEO для стоматологии</a>
-        <a href="{{ href('maps') }}">Яндекс Карты</a>
+    <div class="ftr__top">
+      <div class="ftr__id">
+        <img class="ftr__logo" src="/assets/img/medvector-logo-footer.webp" alt="МедВектор" width="1000" height="212" loading="lazy" decoding="async">
+        <p class="ftr__say">Агентство маркетинга для стоматологий. <span class="nw">Санкт-Петербург,</span> работаем по&nbsp;всей России.</p>
+      </div>
+{% for g in menu.services %}
+      <nav class="ftr__col" aria-label="{{ g.h }}">
+        <h2>{{ g.h }}</h2>
+{% for i in g.items %}
+        <a href="{{ href(i.k) }}">{{ (i.f or i.t) | t | safe }}</a>
+{% endfor %}
       </nav>
-      <nav class="ftr__col" aria-label="Площадки и репутация">
-        <h2>Площадки и репутация</h2>
-        <a href="{{ href('med') }}">Медицинский маркетинг</a>
-        <a href="{{ href('reviews') }}">Отзывы и репутация</a>
-        <a href="{{ href('prodoc') }}">ПроДокторов</a>
-        <a href="{{ href('gis') }}">2ГИС</a>
-        <a href="{{ href('geo') }}">Продвижение в нейросетях</a>
-      </nav>
+{% endfor %}
       <nav class="ftr__col" aria-label="Агентство">
         <h2>Агентство</h2>
-        <a href="{{ href('cases') }}">Кейсы</a>
-        <a href="{{ href('blog') }}">Блог</a>
-        <a href="{{ href('about') }}">Об агентстве</a>
-        <a href="{{ href('about') }}#contacts">Контакты</a>
-        <a href="{{ '#start' if form != false else '/#start' }}">Оставить заявку</a>
+{% for i in menu.agency %}
+        <a href="{{ href(i.k) }}{{ i.a }}">{{ i.t }}</a>
+{% endfor %}
+        <a href="{{ '#start' if form != false else '/#start' }}">Бесплатный разбор</a>
       </nav>
-    </div>
-    <div class="ftr__mark">
-      <img src="/assets/img/medvector-logo-inverse.webp" alt="МедВектор" width="720" height="255" loading="lazy" decoding="async">
     </div>
     <div class="ftr__bottom">
       <p>© {{ year }} МедВектор</p>
