@@ -371,7 +371,7 @@ html { scroll-behavior: auto !important; }
 .prose__rel li { border-bottom: 1px solid var(--line); }
 .prose__rel a { display: block; padding: 16px 0; font-size: calc(clamp(18px, 1.5vw, 21px) * var(--t-k)); font-weight: 500; letter-spacing: -.015em; text-decoration: none; transition: color .3s, padding .5s var(--ease); }
 .prose__rel a:hover { color: var(--vec-ink); padding-left: 10px; }
-.doc__warn { margin: 22px 0 30px; padding: 16px 20px; border-radius: var(--r); background: var(--vec-soft); font-size: calc(15px * var(--t-k)); }
+.prose .doc__warn { margin: 22px 0 30px; padding: 16px 20px; border-radius: var(--r); background: var(--vec-soft); font-size: calc(15px * var(--t-k)); }
 .fill { padding: 0 4px; border-radius: 4px; background: var(--vec-soft); }
 .solo { padding: clamp(36px, 5vw, 84px) 0 clamp(56px, 7vw, 112px); }
 .solo__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; gap: clamp(32px, 6vw, 96px); }

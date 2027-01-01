@@ -167,7 +167,7 @@
     $$('form[data-form]', scope).forEach(function (form) {
       if (form.__f) return; form.__f = 1;
       var dir = $('.fm__dir', form);
-      var sync = function () { var v = (form.querySelector('input[name="service"]:checked') || {}).value; if (dir) dir.hidden = v === 'site' || (v === 'unsure' && !dir.hasAttribute('data-any')); };
+      var sync = function () { var v = (form.querySelector('input[name="service"]:checked') || {}).value; if (dir) dir.hidden = v !== 'direct' && !dir.hasAttribute('data-any'); };
       $$('input[name="service"]', form).forEach(function (r) { r.addEventListener('change', sync); });
       sync();
       form.addEventListener('submit', function (e) {
@@ -187,7 +187,9 @@
   document.addEventListener('click', function (e) {
     var a = e.target.closest('[data-pick]');
     if (!a) return;
-    $$('#start input[name="service"][value="' + a.dataset.pick + '"]').forEach(function (r) { r.checked = true; r.dispatchEvent(new Event('change')); });
+    // на странице своей услуги (отзывы, 2ГИС и другие) кнопка оставляет выбранной её, а не общий ответ
+    var own = $$('#start input[data-own="' + a.dataset.pick + '"]');
+    (own.length ? own : $$('#start input[name="service"][value="' + a.dataset.pick + '"]')).forEach(function (r) { r.checked = true; r.dispatchEvent(new Event('change')); });
     if (a.dataset.dir) $$('#start select[name="direction"]').forEach(function (d) { d.value = a.dataset.dir; });
   });
 

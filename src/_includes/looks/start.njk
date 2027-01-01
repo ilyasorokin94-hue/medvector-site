@@ -1,13 +1,27 @@
 {# Заявка. Данные: s.d (title, lead, items, pick, button). Одна форма на странице, id="start". #}
 {% import "looks/_c.njk" as c %}
 
-{% macro fields(d) %}
+{# страницы услуг, которых нет среди общих ответов: своя услуга стоит первой и уже выбрана. В статье то же задаёт start.own: ['значение', 'Название'] #}
+{% set ownByPage = {
+  '/seo-dlya-stomatologii/': ['seo', 'SEO сайта'],
+  '/geo-prodvizhenie/': ['geo', 'Ответы нейросетей'],
+  '/2gis/': ['gis', '2ГИС'],
+  '/prodoktorov/': ['prodoc', 'ПроДокторов'],
+  '/otzyvy-i-reputaciya/': ['reviews', 'Отзывы']
+} %}
+
+{% macro fields(d, url) %}
+{% set own = d.own or ownByPage[url] %}
+{% set pick = d.pick or 'direct' %}
 <fieldset class="fm__choice">
-  <legend>Что хотите запустить</legend>
+  <legend>С чего хотите начать</legend>
   <div class="fm__opts">
-    <label class="fm__opt"><input type="radio" name="service" value="direct"{% if not d.pick or d.pick == 'direct' %} checked{% endif %}><span>Тест Директа</span></label>
-    <label class="fm__opt"><input type="radio" name="service" value="site"{% if d.pick == 'site' %} checked{% endif %}><span>Сайт и&nbsp;Карты</span></label>
-    <label class="fm__opt"><input type="radio" name="service" value="unsure"{% if d.pick == 'unsure' %} checked{% endif %}><span>Пока не&nbsp;знаю</span></label>
+{% if own %}
+    <label class="fm__opt"><input type="radio" name="service" value="{{ own[0] }}" data-own="{{ pick }}" checked><span>{{ own[1] | t | safe }}</span></label>
+{% endif %}
+    <label class="fm__opt"><input type="radio" name="service" value="direct"{% if not own and pick == 'direct' %} checked{% endif %}><span>Тест Директа</span></label>
+    <label class="fm__opt"><input type="radio" name="service" value="site"{% if not own and pick == 'site' %} checked{% endif %}><span>Сайт и&nbsp;Карты</span></label>
+    <label class="fm__opt"><input type="radio" name="service" value="unsure"{% if not own and pick == 'unsure' %} checked{% endif %}><span>Пока не&nbsp;знаю</span></label>
   </div>
 </fieldset>
 <label class="fld fm__dir"{% if d.dirs %} data-any{% endif %}><span>{{ d.dirLabel or 'Услуга для рекламы' }}</span>
@@ -61,7 +75,7 @@
     <h2 class="h2 st__h" data-rv>{{ (d.title or 'Оставьте заявку. Разберём клинику и посчитаем запуск.') | nodot | t | safe }}</h2>
     <div class="st__grid">
       <div class="st__text" data-rv>{{ text(d) }}</div>
-      <form class="fm st__form" novalidate action="#" aria-label="Заявка" data-form data-rv style="--d:1">{{ fields(d) }}</form>
+      <form class="fm st__form" novalidate action="#" aria-label="Заявка" data-form data-rv style="--d:1">{{ fields(d, s.url) }}</form>
     </div>
   </div>
 </section>
@@ -77,7 +91,7 @@
       <h2 class="h2 stc__h" data-rv>{{ (d.title or 'Оставьте заявку. Разберём клинику и посчитаем запуск.') | nodot | t | safe }}</h2>
       <div data-rv style="--d:1">{{ text(d) }}</div>
     </div>
-    <form class="fm stc__form" novalidate action="#" aria-label="Заявка" data-form data-rv style="--d:1">{{ fields(d) }}</form>
+    <form class="fm stc__form" novalidate action="#" aria-label="Заявка" data-form data-rv style="--d:1">{{ fields(d, s.url) }}</form>
   </div>
 </section>
 {% endmacro %}
@@ -93,7 +107,7 @@
       <h2 class="h2 sth__h" data-rv>{{ (d.title or 'Оставьте заявку. Разберём клинику и посчитаем запуск.') | nodot | t | safe }}</h2>
     </div>
     <div class="sth__text" data-rv style="--d:1">{{ text(d) }}</div>
-    <form class="fm sth__form" novalidate action="#" aria-label="Заявка" data-form data-rv style="--d:2">{{ fields(d) }}</form>
+    <form class="fm sth__form" novalidate action="#" aria-label="Заявка" data-form data-rv style="--d:2">{{ fields(d, s.url) }}</form>
    </div>
   </div>
 </section>
