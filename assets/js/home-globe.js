@@ -36,14 +36,14 @@
     'float sq(float x) { return x * x; } ' +
     'float lab(vec4 b) { vec2 q = (gl_FragCoord.xy - b.xy) / b.zw; return exp(-dot(q * q, q * q)); }' +
     'float rnd(vec2 v) { vec3 q = fract(vec3(v.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }' +
-    'float star(vec2 v, float cell, float rare, float size) { vec2 i = floor(v / cell), c = vec2(rnd(i), rnd(i + 17.7)) * .7 + .15; float k = rnd(i + 5.1), b = rnd(i + 31.3);' +
-    '  vec2 q = v - (i + c) * cell; return step(rare, k) * (.18 + .82 * b * b * b) * exp(-dot(q, q) / (size * size * (.45 + .75 * b))) * (.86 + .14 * sin(uTime * (.5 + b) + k * 40.)); }' +
+    'float star(vec2 v, float cell, float rare, float size) { vec2 i = floor(v / cell); float k = rnd(i + 5.1); if (k < rare) return 0.;' +
+    '  vec2 c = vec2(rnd(i), rnd(i + 17.7)) * .7 + .15, q = v - (i + c) * cell; if (dot(q, q) > size * size * 7.) return 0.; float b = rnd(i + 31.3); return (.18 + .82 * b * b * b) * exp(-dot(q, q) / (size * size * (.45 + .75 * b))) * (.86 + .14 * sin(uTime * (.5 + b) + k * 40.)); }' +
     'void main() {' +
     '  vec2 p = (gl_FragCoord.xy - uC) / uRad; float d = length(p), h = max(d - 1., 0.); vec3 col; vec2 dir = p / max(d, 1e-4), s2 = normalize(uSun.xy);' +
     /* сколько рассвета в этом месте кромки */
     '  float sd = .5 + .5 * dot(dir, s2), lim = .17 + uDawn * (.55 * pow(sd, 9.) + .9 * pow(sd, 90.));' +
     '  float clear = 1. - .72 * max(lab(uLabA), lab(uLabB));' +
-    '  vec3 rim = (vec3(.80, .94, 1.) * exp(-h * 210.) * 1.3 + vec3(.07, .46, 1.) * exp(-h * 52.) * .95 + vec3(.015, .14, .50) * exp(-h * 15.) * .62) * lim + vec3(.01, .08, .30) * exp(-h * 30.) * .35;' +
+    '  vec3 rim = vec3(0.); if (d > 1. - 3. / uRad) rim = (vec3(.80, .94, 1.) * exp(-h * 210.) * 1.3 + vec3(.07, .46, 1.) * exp(-h * 52.) * .95 + vec3(.015, .14, .50) * exp(-h * 15.) * .62) * lim + vec3(.01, .08, .30) * exp(-h * 30.) * .35;' +
     '  if (d < 1.) {' +
     '    vec3 n = vec3(p, sqrt(1. - d * d)), m = vec3(dot(uM0, n), dot(uM1, n), dot(uM2, n));' +
     '    vec2 q = m.xy * sqrt(2. / (1.02 + m.z)), uv = vec2(q.x - uEx.x, uEx.y - q.y) * uEx.zw;' +
@@ -53,30 +53,31 @@
     '    float land = smoothstep(.29, .37, g), tone = clamp((g - .34) / .66, 0., 1.), moon = clamp(dot(n, vec3(-.42, .36, .83)), 0., 1.);' +
     '    float s = dot(n, uSun), day = smoothstep(.34, .92, s) * uDawn;' +
     /* вода: глубина дна и холодный отблеск луны; суша: рельеф */
-    '    vec3 sea = mix(vec3(.002, .010, .040), vec3(.010, .060, .190), smoothstep(.08, .30, g)) + vec3(.03, .12, .30) * pow(moon, 14.) * .55;' +
-    '    vec3 soil = mix(vec3(.006, .024, .085), vec3(.085, .270, .660), tone * (.35 + 1.25 * tone));' +
+    '    float m2 = moon * moon; vec3 sea = mix(vec3(.002, .010, .040), vec3(.010, .060, .190), smoothstep(.08, .30, g)) + vec3(.03, .12, .30) * m2 * m2 * m2 * m2 * m2 * m2 * m2 * .55;' +
+    '    vec3 soil = mix(vec3(.009, .042, .150), vec3(.095, .310, .740), tone * (.55 + 1.25 * tone));' +
     '    col = mix(sea, soil, land) * (.30 + .95 * moon);' +
     '    col += mix(vec3(.02, .13, .36), vec3(.26, .56, .95) * (.25 + 1.5 * tone), land) * day;' +
     /* облака тонкие: ночью едва видны, у рассвета белеют */
     '    float c = sky.g * sky.g * 1.25 + sky.g * .12; if (uRich > .5) { float cs = texture2D(uA, uv + vec2(.006, .008)).g; col *= 1. - .5 * cs * cs; }' +
     '    col = mix(col, vec3(.16, .30, .62) * (.25 + .55 * moon) + vec3(.62, .84, 1.) * day * 1.15, clamp(c * (.55 + .4 * day), 0., .9));' +
     /* огни просыпаются волной от Петербурга */
-    '    float dh = distance(m, uHome), dc = distance(m, uCity), wake = smoothstep(uWake, uWake - .22, dh), front = exp(-sq((dh - uWake) / .05)) * step(uWake, 1.6);' +
-    '    float near = exp(-dc * dc / .0016) * uHit, hm = exp(-dh * dh / .0012);' +
+    '    float dh = distance(m, uHome), dc = distance(m, uCity), wake = 1., front = 0.; if (uWake < 1.6) { wake = smoothstep(uWake, uWake - .22, dh); front = exp(-sq((dh - uWake) / .05)); }' +
+    '    float near = dc < .12 ? exp(-dc * dc / .0016) * uHit : 0.;' +
     '    float dim = (1. - .8 * day) * (1. - .72 * sky.g) * wake * clear;' +
     '    col *= mix(1., clear, .55);' +
     '    vec3 li = (vec3(.50, .78, 1.) * l * 1.5 + vec3(1.) * l * l * 1.1) * (1. + 1.6 * near + .6 * front) + vec3(.020, .200, .560) * halo * (1.15 + 1.4 * near + 1.2 * front);' +
-    '    col += li * dim;' +
+    /* на маленьком шаре телефона огни сжимаются и тускнеют, поэтому там они ярче */
+    '    col += li * dim * mix(2.1, 1.3, uRich);' +
     /* след дуги на земле, вспышка города и расходящееся кольцо, импульс из Петербурга */
-    '    float gt = exp(-sq(dot(m, uTr) / .0075)) * smoothstep(uArc.x, uArc.x + .004, dot(m, uHome)) * smoothstep(uArc.x, uArc.x + .004, dot(m, uCity)) * step(dh, uArc.y);' +
-    '    col += vec3(.02, .22, .55) * gt * .8 * (exp(-dh * 9.) + exp(-dc * 9.));' +
-    '    float rr = uRing * .105, ring = exp(-sq((dc - rr) / (.0018 + .004 * uRing))) * (1. - uRing) * (1. - uRing) * step(.001, uRing);' +
-    '    col += (vec3(.05, .42, .95) * exp(-dc * dc / .0011) * .75 + vec3(.45, .80, 1.) * ring * 1.1) * uHit;' +
-    '    float pr = uPulse * .075; col += vec3(.05, .36, .85) * hm * .55 + vec3(.35, .72, 1.) * exp(-sq((dh - pr) / .0022)) * (1. - uPulse) * (1. - uPulse) * .55;' +
+    '    float tr = abs(dot(m, uTr)); if (tr < .025) { float gt = exp(-sq(tr / .0075)) * smoothstep(uArc.x, uArc.x + .004, dot(m, uHome)) * smoothstep(uArc.x, uArc.x + .004, dot(m, uCity)) * step(dh, uArc.y);' +
+    '    col += vec3(.02, .22, .55) * gt * .8 * (exp(-dh * 9.) + exp(-dc * 9.)); }' +
+    '    if (dc < .14) { float rr = uRing * .105, ring = exp(-sq((dc - rr) / (.0018 + .004 * uRing))) * (1. - uRing) * (1. - uRing) * step(.001, uRing);' +
+    '    col += (vec3(.05, .42, .95) * exp(-dc * dc / .0011) * .75 + vec3(.45, .80, 1.) * ring * 1.1) * uHit; }' +
+    '    if (dh < .12) { float pr = uPulse * .075; col += vec3(.05, .36, .85) * exp(-dh * dh / .0012) * .55 + vec3(.35, .72, 1.) * exp(-sq((dh - pr) / .0022)) * (1. - uPulse) * (1. - uPulse) * .55; }' +
     '    col *= mix(.0, 1., uOn);' +
     /* воздух: к кромке земля тонет в голубой дымке */
     '    float f = 1. - n.z; vec3 air = mix(vec3(.010, .085, .310), vec3(.22, .62, 1.), clamp(lim * 1.1, 0., 1.));' +
-    '    col = mix(col, air * (.35 + 1.1 * lim), smoothstep(.50, 1., f) * .78); col += air * pow(f, 7.) * (.35 + 1.5 * lim) + vec3(.75, .92, 1.) * pow(f, 26.) * lim * 1.3;' +
+    '    col = mix(col, air * (.35 + 1.1 * lim), smoothstep(.50, 1., f) * .78); float f2 = f * f, f4 = f2 * f2, f8 = f4 * f4; col += air * f4 * f2 * f * (.35 + 1.5 * lim) + vec3(.75, .92, 1.) * f8 * f8 * f8 * f2 * lim * 1.3;' +
     '    col = mix(col, rim, smoothstep(1. - 2.2 / uRad, 1., d));' +
     '  } else {' +
     /* космос: размытая дымка Млечного Пути из картинки, звёзды считает сам шейдер, поэтому они резкие на любом экране */
@@ -85,12 +86,14 @@
     '    col = vec3(.0015, .006, .024) + (haze * .72 + vec3(.78, .88, 1.) * st) * (1. - exp(-h * 26.)) * (1. - .9 * clamp(lim - .17, 0., 1.)) * uOn + rim;' +
     '  }' +
     /* солнце за кромкой: мягкое зарево без бликов */
-    '  vec2 sp = p - s2 * .998; float sg = dot(sp, sp); col += uDawn * (vec3(.10, .42, .95) * exp(-sg / .020) * .34 + vec3(.75, .91, 1.) * exp(-sg / .0011) * .55);' +
+    '  vec2 sp = p - s2 * .998; float sg = dot(sp, sp); if (sg < .16) col += uDawn * (vec3(.10, .42, .95) * exp(-sg / .020) * .34 + vec3(.75, .91, 1.) * exp(-sg / .0011) * .55);' +
     '  col = 1. - exp(-col * 1.45);' +
     /* мелкое зерно вместо полос на тёмных переходах */
     '  float gr = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))); col += (gr - .5) / 200.;' +
     '  gl_FragColor = vec4(col, 1.);' +
     '}';
+  /* камера стоит: кладём на экран готовый кадр, заново считаем только живые места */
+  var FS_COPY = 'precision highp float; uniform vec2 uRes; uniform sampler2D uT; void main() { gl_FragColor = vec4(texture2D(uT, gl_FragCoord.xy / uRes).rgb, 1.); }';
   /* дуги: остальные тонкие и тихие, выбранная втрое шире и с бегущим светом */
   var VS_ARC = 'precision highp float; attribute vec3 aP, aA, aB, aK;' + ROT +
     'uniform vec2 uC, uRes; uniform float uRad, uHalf, uAct, uEvery; varying vec3 vW; varying vec4 vK;' +
@@ -136,12 +139,13 @@
     if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
     var u = {}; names.forEach(function (n) { u[n] = gl.getUniformLocation(p, n); }); return { p: p, u: u };
   };
-  var ball, arc, pts, quadBuf, arcBuf, ptBuf, arcCount = 0;
+  var ball, arc, pts, copy, quadBuf, arcBuf, ptBuf, arcCount = 0;
   var SEG = 56, STRIDE = 12;
   try {
     ball = program(VS_QUAD, FS_BALL, ['uM0', 'uM1', 'uM2', 'uSun', 'uHome', 'uCity', 'uTr', 'uC', 'uRes', 'uArc', 'uEx', 'uLabA', 'uLabB', 'uRad', 'uOn', 'uWake', 'uTime', 'uHit', 'uRing', 'uPulse', 'uDawn', 'uRich', 'uPx', 'uL', 'uG', 'uA', 'uS']);
     arc = program(VS_ARC, FS_ARC, ['uR0', 'uR1', 'uR2', 'uC', 'uRes', 'uRad', 'uHalf', 'uAct', 'uProg', 'uTime', 'uAll', 'uRun', 'uEvery', 'uShow', 'uSgn', 'uLabA', 'uLabB']);
     pts = program(VS_PT, FS_PT, ['uR0', 'uR1', 'uR2', 'uC', 'uRes', 'uRad', 'uSize', 'uAct', 'uTime', 'uFlash', 'uShow', 'uLabA', 'uLabB']);
+    copy = program(VS_QUAD, FS_COPY, ['uRes', 'uT']);
   } catch (e) { flat(); return; }
 
   quadBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
@@ -196,10 +200,10 @@
 
   /* ---------- размеры и вид ---------- */
   var W = 0, H = 0, dpr = 1, phone = false, R = 1, Rb = 1, cy0 = 0, fyPx = 0, elev = 0, sinE = 0, quality = 1, SHARP = fig.hasAttribute('data-sharp');
-  var hubP = hub.querySelector('p'), tagP = tag.querySelector('p'), boxHub = null, boxTag = null;
+  var hubP = hub.querySelector('p'), tagP = tag.querySelector('p'), boxHub = null, boxTag = null, upX = 0;
   var size = function () {
     var r = stage.getBoundingClientRect(); W = r.width; H = r.height; if (!W || !H) return;
-    phone = W < 620;
+    phone = matchMedia('(max-width: 660px)').matches;
     dpr = Math.min(window.devicePixelRatio || 1, phone ? 2 : 1.5) * quality;
     var w = Math.round(W * dpr), h = Math.round(H * dpr); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
     /* шар больше окна: видна верхняя шапка. Точка внимания стоит на высоте fy окна */
@@ -287,6 +291,31 @@
     gl.uniform4f(u, (p.x + (dx === undefined ? b.x : dx)) * dpr, (H - p.y - b.y) * dpr, (b.w + 22) * dpr, (b.h + 15) * dpr);
   };
 
+  /* запас: снимок неподвижной планеты. Полоса за полосой он тихо обновляется, чтобы плыли облака и мерцали звёзды */
+  var still = false, spare = null, spareKey = '', strip = 0, STRIPS = 24, noSpare = false;
+  var quad = function (pr) { gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf); attr(pr, 'aP', 2, 2, 0); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
+  var part = function (x, y, w, h) { gl.scissor(Math.floor(x), Math.floor(y), Math.ceil(w), Math.ceil(h)); quad(ball); };
+  var waves = function (a, b) { gl.uniform1f(ball.u.uRing, a); gl.uniform1f(ball.u.uPulse, b); };
+  /* волна: квадрат вокруг точки ровно под её нынешний размер */
+  var wave = function (p, r) { var k = R * (r + 0.014); if (p.z > 0 && p.x > -k && p.x < W + k) part((p.x - k) * dpr, (H - p.y - k) * dpr, 2 * k * dpr + 1, 2 * k * dpr + 1); };
+  var planet = function (key, home_, city, ring, pulse) {
+    var w = cv.width, h = cv.height;
+    if (noSpare || key !== spareKey) { waves(ring, pulse); quad(ball); spareKey = key; if (spare) spare.full = false; return false; }
+    gl.activeTexture(gl.TEXTURE4);
+    if (!spare) { spare = { t: gl.createTexture(), full: false }; gl.bindTexture(gl.TEXTURE_2D, spare.t);
+      [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(function (o) { gl.texParameteri(gl.TEXTURE_2D, o[0], o[1]); }); }
+    gl.bindTexture(gl.TEXTURE_2D, spare.t);
+    waves(0, 1);
+    if (!spare.full) { while (gl.getError()); quad(ball); gl.copyTexImage2D(gl.TEXTURE_2D, 0, gl.RGB, 0, 0, w, h, 0); spare.full = true; if (gl.getError()) noSpare = true; gl.enable(gl.SCISSOR_TEST); }
+    else { gl.useProgram(copy.p); gl.uniform1i(copy.u.uT, 4); gl.uniform2f(copy.u.uRes, w, h); quad(copy); gl.useProgram(ball.p);
+    gl.enable(gl.SCISSOR_TEST);
+    var sh = Math.ceil(h / STRIPS), y = strip * sh, left2 = Math.min(sh, h - y); strip = (strip + 1) % STRIPS;
+    if (left2 > 0) { part(0, y, w, left2); gl.copyTexSubImage2D(gl.TEXTURE_2D, 0, 0, y, 0, y, w, left2); } }
+    waves(ring, pulse); if (ring > 0.001 && ring < 0.9) wave(city, ring * 0.105); if (pulse < 0.9) wave(home_, pulse * 0.075);
+    gl.disable(gl.SCISSOR_TEST);
+    return true;
+  };
+
   var draw = function (now) {
     raf = 0; if (lost || !W) return;
     /* на телефоне, когда камера стоит, хватает половины кадров: бережём батарею */
@@ -301,9 +330,11 @@
         vel.lat += (w * w * (tgt.lat + look.y - cur.lat) - 2 * w * vel.lat) * h; cur.lat += vel.lat * h;
         vel.lon += (w * w * (tgt.lon + look.x - cur.lon) - 2 * w * vel.lon) * h; cur.lon += vel.lon * h;
         var zt = every || act < 0 ? 1 : picked ? opt('zoom', 1.05) : 1.02; vel.z += (w * w * (zt - zoom) - 2 * w * vel.z) * h; zoom += vel.z * h; }
+      /* хвост пружины меньше трети точки: камеру ставим на место */
+      if (Math.abs(vel.lat) + Math.abs(vel.lon) < 0.04 && Math.abs(vel.z) < 0.0006 && Math.abs(tgt.lat + look.y - cur.lat) + Math.abs(tgt.lon + look.x - cur.lon) < 0.03 && Math.abs(zt - zoom) < 0.0005) { cur.lat = tgt.lat + look.y; cur.lon = tgt.lon + look.x; zoom = zt; vel.lat = vel.lon = vel.z = 0; }
       if (since > STEP && now > hold && !over && !(STICK && picked)) next(1, 'auto');
       /* слабой видеокарте уменьшаем число точек, а не плавность */
-      if (!SHARP && rise >= 1 && quality > 0.6 && ++frames > 24) { slow += real; if (frames === 54) { if (slow / 30 > 27 * (phone ? 1.6 : 1)) { quality *= 0.78; size(); } slow = frames = 0; } }
+      if (!SHARP && !still && rise > 0.15 && quality > 0.6 && ++frames > 6) { slow += real; var got = frames - 6; if (got === 30 || got > 5 && slow > 900) { if (slow / got > 27 * (phone ? 1.6 : 1)) { quality = Math.max(0.6, quality * (slow / got > 90 ? 0.6 : 0.78)); size(); } slow = frames = 0; } }
     }
     if (mapOn && mapFade < 1) mapFade = reduce ? 1 : Math.min(1, mapFade + dt / 700);
     target();
@@ -313,9 +344,11 @@
     var ph = proj(home.v, cy), pc = act < 0 ? { x: W * 2, y: 0, z: -1 } : proj(cities[act].v, cy), dx; cyNow = cy;
     place(hub, ph, show > 0.6); place(tag, pc, prog > 0.82);
     /* на телефоне подпись города стоит под точкой, а Петербурга над точкой: так они не налезают друг на друга */
-    var hl = phone ? ph.x > W - 150 : ph.x > 190, tl = !phone && pc.x > W - 300;
+    var hl = phone ? ph.x > W - 150 : ph.x > (boxHub ? boxHub.w * 2 : 150) + 24, tl = !phone && pc.x > W - 300;
     if (hub.classList.contains('is-left') !== hl) { hub.classList.toggle('is-left', hl); boxHub = null; }
+    if (hub.classList.contains('is-up') !== (!phone && !hl)) { hub.classList.toggle('is-up', !phone && !hl); boxHub = null; }
     if (tag.classList.contains('is-left') !== tl) { tag.classList.toggle('is-left', tl); boxTag = null; }
+    if (!phone && !hl) { var ux = Math.round(Math.max(-75, 14 - ph.x)); if (ux !== upX) { upX = ux; hub.style.setProperty('--ux', ux + 'px'); boxHub = null; } }
     if (!boxHub) boxHub = box(hubP); if (!boxTag && act >= 0) boxTag = box(tagP);
     if (phone && boxTag) { var mx = boxTag.w + 14; dx = Math.max(mx, Math.min(W - mx, pc.x)) - pc.x; tag.style.setProperty('--gx', dx.toFixed(0) + 'px'); }
 
@@ -329,10 +362,10 @@
     var sx = opt('sun', 0.36), sy = Math.sqrt(1 - sx * sx), sz = 0.62 + (1 - dawn) * 0.5, sl = Math.sqrt(0.64 + sz * sz); gl.uniform3f(u.uSun, 0.8 * sx / sl, 0.8 * sy / sl, -sz / sl);
     gl.uniform3fv(u.uHome, homeM); gl.uniform3fv(u.uCity, cityM); gl.uniform3fv(u.uTr, trM); gl.uniform2f(u.uArc, arcCos, arcLen * prog + 0.002);
     gl.uniform1f(u.uOn, mapFade); gl.uniform1f(u.uWake, rise >= 1 ? 2 : soft((rise - 0.3) / 0.7) * 1.55); gl.uniform1f(u.uTime, clock / 1000); gl.uniform1f(u.uDawn, dawn); gl.uniform1f(u.uRich, phone ? 0 : 1); gl.uniform1f(u.uPx, dpr);
-    gl.uniform1f(u.uHit, hit); gl.uniform1f(u.uRing, reduce ? 0 : beat); gl.uniform1f(u.uPulse, reduce || prog < 1 ? 1 : beat);
+    gl.uniform1f(u.uHit, hit);
     var calm = function (u) { quiet(u.uLabA, hub, ph, boxHub); quiet(u.uLabB, tag, pc, boxTag, phone ? dx : undefined); }; calm(u);
     gl.uniform1i(u.uL, 0); gl.uniform1i(u.uG, 1); gl.uniform1i(u.uA, 2); gl.uniform1i(u.uS, 3);
-    gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf); attr(ball, 'aP', 2, 2, 0); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    still = planet([cur.lat, cur.lon, zoom, rise, prog, hit, mapFade, act, cv.width, cv.height, reduce ? now : 0, hub.className, tag.className, boxHub && boxHub.x, boxTag && boxTag.x, boxTag && boxTag.w].join(), ph, pc, reduce || act < 0 ? 0 : beat, reduce || prog < 1 ? 1 : beat);
 
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
     bind(arc, cy); calm(arc.u); gl.uniform1f(arc.u.uHalf, (phone ? 5.5 : 7.5) * dpr); gl.uniform1f(arc.u.uAct, act); gl.uniform1f(arc.u.uProg, prog); gl.uniform1f(arc.u.uShow, show);
@@ -380,6 +413,6 @@
   size(); act = -1; next(1, 'auto'); cur.lat = tgt.lat; cur.lon = tgt.lon;
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { var x = es[es.length - 1]; seen = x.isIntersecting; if (x.intersectionRatio > 0.22) began = true; kick(); }, { threshold: [0, 0.24] }).observe(stage);
   else { seen = began = true; kick(); }
-  fig.__globeState = function () { return { act: act, prog: prog, lon: cur.lon, rise: rise, quality: quality, map: mapOn, running: !!raf, lost: lost, picked: picked }; };
+  fig.__globeState = function () { return { act: act, prog: prog, lon: cur.lon, rise: rise, quality: quality, map: mapOn, running: !!raf, lost: lost, picked: picked, still: still, spare: !noSpare }; };
   fig.dispatchEvent(new CustomEvent('gp:ready'));
 })();
