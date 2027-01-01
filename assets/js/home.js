@@ -666,33 +666,12 @@
     });
   }
 
-  /* сайты: появление образцов, пауза за экраном и просмотр образца целиком */
+  /* сайты: лента выезжает при появлении и едет, только пока секция рядом с экраном */
   function sites1(sec) {
-    var show = one('.w5__show', sec), dlg = one('.ob', sec), body = one('.ob__body', sec), from = null;
+    var show = one('.w5__show', sec);
     seen(show, function () { sec.classList.add('v-go'); }, .2);
     if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { sec.classList.toggle('is-near', e[e.length - 1].isIntersecting); }, { rootMargin: '10% 0px' }).observe(show);
     else sec.classList.add('is-near');
-    // следующий образец начинает грузиться, когда навели на вкладку: к нажатию снимок уже готов
-    show.addEventListener('pointerover', function (e) {
-      var t = e.target.closest('[data-tab]'), pane = t && document.getElementById(t.getAttribute('aria-controls')); if (!pane || pane.__warm) return;
-      pane.__warm = true; qa('img[loading="lazy"]', pane).forEach(function (i) { new Image().src = i.currentSrc || i.src; });
-    });
-    if (!dlg.showModal) return;
-    var size = function (v) { dlg.classList.toggle('is-tel', v === 'tel'); qa('[data-ob-size]', dlg).forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.obSize === v); }); };
-    sec.addEventListener('click', function (e) {
-      var a = e.target.closest('a[data-obrazec]'), b = e.target.closest('[data-ob-size]');
-      if (b) return size(b.dataset.obSize);
-      if (e.target === dlg || e.target.closest('[data-ob-close]')) return dlg.close();
-      // на телефоне и с нажатой клавишей это обычная ссылка на страницу образца
-      if (!a || innerWidth < 861 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-      e.preventDefault(); from = a; size('pc');
-      one('[data-ob-name]', dlg).textContent = a.dataset.obrazec;
-      var f = document.createElement('iframe'); f.title = 'Образец лендинга: ' + a.dataset.obrazec; f.src = a.href; body.appendChild(f);
-      if (MV.lenis) MV.lenis.stop(); document.documentElement.style.overflow = 'hidden';
-      dlg.showModal();
-    });
-    dlg.addEventListener('close', function () { body.textContent = ''; document.documentElement.style.overflow = ''; if (MV.lenis) MV.lenis.start(); if (from) from.focus({ preventScroll: true }); });
-    addEventListener('message', function (e) { if (e.data === 'mv-obrazec-close' && dlg.open) dlg.close(); });
   }
 
   /* письмо: «Чтение» */

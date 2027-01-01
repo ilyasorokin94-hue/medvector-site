@@ -1,4 +1,4 @@
-<!-- Образцы лендингов: данные в src/_data/obrazcy.js, сами страницы в src/obrazcy, подачи в home/sites -->
+<!-- Образцы лендингов в ленте: список в src/_data/obrazcy.js, вёрстка в _tools/obrazcy, снимки делает _tools/snap-obrazcy.js. Образцы только видны, открыть их нельзя -->
 <section class="sec sec--dark dark" id="sites" data-line="dark">
   <div class="sec__body w5">
     <div class="wrap w5__grid">
@@ -6,7 +6,7 @@
       <div class="w5__text">
         <p class="label" data-rv="fade">Сайты и лендинги</p>
         <h2 class="h2 rvh"><span class="ln" style="--l:0"><span>Сайты</span></span> <span class="ln" style="--l:1"><span>и лендинги</span></span> <span class="ln" style="--l:2"><span>без шаблонов</span></span></h2>
-        <p class="lead w5__lead" data-rv style="--d:3">Делаем страницу под одну услугу для рекламы или весь сайт клиники. Вот шесть образцов: откройте любой и посмотрите, как мы подаём цену и запись. Этот сайт мы тоже собрали сами.</p>
+        <p class="lead w5__lead" data-rv style="--d:3">Делаем страницу под одну услугу для рекламы или весь сайт клиники. В&nbsp;ленте образцы по&nbsp;четырём услугам: имплантация одного зуба, All-on-4, брекеты и&nbsp;элайнеры. Этот сайт мы тоже собрали сами.</p>
         <dl class="w5__spec" data-rv style="--d:4">
           <div><dt>Предложение</dt><dd>цена, её состав и&nbsp;ответ на&nbsp;страх пациента</dd></div>
           <div><dt>Структура</dt><dd>под запросы вашего города</dd></div>
@@ -19,20 +19,17 @@
         </div>
       </div>
       <div class="w5__show">
-      {% if sitesShow == 'vse' %}{% include "home/sites/vybor.njk" %}{% endif %}
-      {% if sitesShow == 'vitrina' or sitesShow == 'vse' %}{% include "home/sites/vitrina.njk" %}{% endif %}
-      {% if sitesShow == 'lenty' or sitesShow == 'vse' %}{% include "home/sites/lenty.njk" %}{% endif %}
-      {% if sitesShow == 'razbor' or sitesShow == 'vse' %}{% include "home/sites/razbor.njk" %}{% endif %}
+        <div class="w5__box"><div class="w5__wall">
+          {%- for col in obrazcy %}
+          <div class="w5__col{% if col.tel %} w5__col--b{% endif %}"><div>
+            {%- for lap in [0, 1] %}{% for o in col.list %}
+            <figure class="w5__i{% if col.tel %} w5__i--tel{% endif %}"{% if lap %} aria-hidden="true"{% endif %}><img src="/assets/img/obrazcy/{{ o.slug }}.webp" width="{{ col.w }}" height="{{ col.h }}" loading="lazy" decoding="async" draggable="false" alt="{{ '' if lap else 'Образец лендинга: ' + o.offer }}"><figcaption>Образец, {{ o.usluga }}</figcaption></figure>
+            {%- endfor %}{% endfor %}
+          </div></div>{% endfor %}
+        </div></div>
+        <p class="w5__note">Клиники, цены и&nbsp;условия на&nbsp;образцах вымышлены.</p>
       </div>
       <i data-vp class="vp vp--lb"></i>
     </div>
   </div>
-  <dialog class="ob" aria-label="Образец лендинга">
-    <div class="ob__bar">
-      <p><b data-ob-name></b></p>
-      <div class="ob__size" role="group" aria-label="Размер экрана"><button type="button" data-ob-size="pc" aria-pressed="true">Компьютер</button><button type="button" data-ob-size="tel" aria-pressed="false">Телефон</button></div>
-      <button type="button" class="ob__x" data-ob-close>Закрыть</button>
-    </div>
-    <div class="ob__body"></div>
-  </dialog>
 </section>
