@@ -269,31 +269,22 @@
     </div>
   </div>
 </section>
-<!-- «Планета», «Ваш город»: человек находит свой город, заголовок и кнопка говорят уже про его клинику, город уходит в заявку. Шар рисует assets/js/home-globe.js, выбор города в assets/js/home.js. Остальные три варианта: ветка geo-koncept -->
+<!-- «Планета», города в небе: двадцать городов сменяются сами, название восходит над горизонтом, в ту же секунду город вспыхивает на карте. Шар и названия рисует assets/js/home-globe.js. Прежний вид с выбором города: коммит 208f7a3, остальные варианты: ветка geo-koncept -->
 <section class="sec" id="geo" data-line="light">
   <div class="sec__body g2 gv gv1">
     <div class="wrap g2__grid">
       <i data-vp class="vp vp--xl"></i>
       <div class="g2__head">
-        <h2 class="h2 rvh"><span class="sr">Ваша клиника в любом городе, команда в Петербурге</span><span aria-hidden="true"><span class="ln" style="--l:0"><span>Ваша клиника</span></span> <span class="ln" style="--l:1"><span class="gv1__where" data-gv-where>в любом городе,</span></span> <span class="ln" style="--l:2"><span data-gv-team>команда в Петербурге</span></span></span></h2>
+        <h2 class="h2 rvh"><span class="sr">Ваша клиника в любом городе, команда в Петербурге</span><span aria-hidden="true"><span class="ln" style="--l:0"><span>Ваша клиника</span></span> <span class="ln" style="--l:1"><span class="gv1__where">в любом городе,</span></span> <span class="ln" style="--l:2"><span>команда в Петербурге</span></span></span></h2>
       </div>
       <p class="lead g2__lead" data-rv style="--d:2">Занимаемся только медициной, и в первую очередь стоматологиями. Клиники ведём удалённо: доступ к рекламным кабинетам у вас, отчёт и созвон каждую неделю.</p>
-      <figure class="g2__map gp" data-rv="fade" style="--d:2" data-globe data-stick data-step="3400" data-lat="59.94" data-lon="30.31">
+      <figure class="g2__map gp" data-rv="fade" style="--d:2" data-globe data-step="1050" data-lat="59.94" data-lon="30.31">
         <div class="gp__stage" role="group" aria-label="Планета ночью: из Санкт-Петербурга светящиеся дуги расходятся по городам России">
           <canvas class="gp__cv" aria-hidden="true"></canvas>
           <div class="gp__mark gp__hub" aria-hidden="true"><i></i><p><strong>Санкт-Петербург</strong></p></div>
-          <div class="gp__mark gp__tag" aria-hidden="true"><i></i><p><strong data-gp-name></strong><span data-gv-yours hidden>ваша клиника</span></p></div>
-          <p class="gp__from" aria-hidden="true">из&nbsp;Петербурга</p>
-          <div class="gv1__rail">
-            <p class="gv1__q" id="gv1-q">Где ваша клиника?</p>
-            <ul class="gp__list gv1__lane" aria-labelledby="gv1-q">
-              <li><button type="button" class="gp__city" data-gv-home aria-pressed="false">Санкт-Петербург</button></li>              <li><button type="button" class="gp__city" data-lat="55.75" data-lon="37.62" data-v="в Москве">Москва</button></li>              <li><button type="button" class="gp__city" data-lat="45.04" data-lon="38.98" data-v="в Краснодаре">Краснодар</button></li>              <li><button type="button" class="gp__city" data-lat="51.67" data-lon="39.2" data-v="в Воронеже">Воронеж</button></li>              <li><button type="button" class="gp__city" data-lat="47.23" data-lon="39.72" data-v="в Ростове-на-Дону">Ростов-на-Дону</button></li>              <li><button type="button" class="gp__city" data-lat="54.63" data-lon="39.74" data-v="в Рязани">Рязань</button></li>              <li><button type="button" class="gp__city" data-lat="56.33" data-lon="44" data-v="в Нижнем Новгороде">Нижний Новгород</button></li>              <li><button type="button" class="gp__city" data-lat="48.71" data-lon="44.51" data-v="в Волгограде">Волгоград</button></li>              <li><button type="button" class="gp__city" data-lat="51.53" data-lon="46.03" data-v="в Саратове">Саратов</button></li>              <li><button type="button" class="gp__city" data-lat="55.79" data-lon="49.12" data-v="в Казани">Казань</button></li>              <li><button type="button" class="gp__city" data-lat="53.2" data-lon="50.15" data-v="в Самаре">Самара</button></li>              <li><button type="button" class="gp__city" data-lat="54.74" data-lon="55.97" data-v="в Уфе">Уфа</button></li>              <li><button type="button" class="gp__city" data-lat="58.01" data-lon="56.25" data-v="в Перми">Пермь</button></li>              <li><button type="button" class="gp__city" data-lat="56.84" data-lon="60.61" data-v="в Екатеринбурге">Екатеринбург</button></li>              <li><button type="button" class="gp__city" data-lat="55.16" data-lon="61.4" data-v="в Челябинске">Челябинск</button></li>              <li><button type="button" class="gp__city" data-lat="57.15" data-lon="65.53" data-v="в Тюмени">Тюмень</button></li>              <li><button type="button" class="gp__city" data-lat="54.99" data-lon="73.37" data-v="в Омске">Омск</button></li>              <li><button type="button" class="gp__city" data-lat="55.03" data-lon="82.92" data-v="в Новосибирске">Новосибирск</button></li>              <li><button type="button" class="gp__city" data-lat="56.01" data-lon="92.87" data-v="в Красноярске">Красноярск</button></li>              <li><button type="button" class="gp__city" data-lat="52.29" data-lon="104.28" data-v="в Иркутске">Иркутск</button></li>            </ul>
-            <span class="gv1__arr gv1__arr--l is-off" data-gv-arr="-1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.5 6 8.5 12l6 6"/></svg></span>
-            <span class="gv1__arr gv1__arr--r is-off" data-gv-arr="1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg></span>
-            <button type="button" class="gp__city gv1__other" data-gv-other aria-pressed="false">Другой город</button>
-          </div>
+          <div class="gp__sky" aria-hidden="true"></div>
+          <ul class="gp__all" aria-label="Города на карте">            <li data-city data-lat="55.75" data-lon="37.62">Москва</li>            <li data-city data-lat="56.33" data-lon="44">Нижний Новгород</li>            <li data-city data-lat="55.79" data-lon="49.12">Казань</li>            <li data-city data-lat="58.01" data-lon="56.25">Пермь</li>            <li data-city data-lat="56.84" data-lon="60.61">Екатеринбург</li>            <li data-city data-lat="57.15" data-lon="65.53">Тюмень</li>            <li data-city data-lat="55.03" data-lon="82.92">Новосибирск</li>            <li data-city data-lat="56.01" data-lon="92.87">Красноярск</li>            <li data-city data-lat="52.29" data-lon="104.28">Иркутск</li>            <li data-city data-lat="54.99" data-lon="73.37">Омск</li>            <li data-city data-lat="55.16" data-lon="61.4">Челябинск</li>            <li data-city data-lat="54.74" data-lon="55.97">Уфа</li>            <li data-city data-lat="51.77" data-lon="55.1">Оренбург</li>            <li data-city data-lat="53.2" data-lon="50.15">Самара</li>            <li data-city data-lat="51.53" data-lon="46.03">Саратов</li>            <li data-city data-lat="48.71" data-lon="44.51">Волгоград</li>            <li data-city data-lat="45.04" data-lon="38.98">Краснодар</li>            <li data-city data-lat="47.23" data-lon="39.72">Ростов-на-Дону</li>            <li data-city data-lat="51.67" data-lon="39.2">Воронеж</li>            <li data-city data-lat="54.63" data-lon="39.74">Рязань</li>          </ul>
         </div>
-        <p class="sr" role="status" data-gv-say></p>
         <figcaption class="gp__src">Ночные огни: снимок NASA Earth Observatory</figcaption>
       </figure>
       <div class="gv__foot">
@@ -301,7 +292,7 @@
           <div data-rv style="--d:3"><dt class="num"><span data-count="40">40</span>+</dt><dd>клиник на&nbsp;ведении</dd></div>
           <div data-rv style="--d:4"><dt class="num"><span data-count="6">6</span> лет</dt><dd>в&nbsp;медицинском маркетинге</dd></div>
         </dl>
-        <a class="btn gv1__go" href="#start" data-rv style="--d:3" data-gv-go>Разобрать клинику</a>
+        <a class="btn gv1__go" href="#start" data-rv style="--d:3">Разобрать клинику</a>
       </div>
       <i data-vp class="vp vp--lb"></i>
     </div>
