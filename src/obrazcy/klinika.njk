@@ -1,0 +1,98 @@
+---
+title: "Образец сайта стоматологии: план и цена по каждому зубу за один визит"
+description: "Образец сайта клиники целиком от МедВектор. Клиника вымышленная, цены условные."
+permalink: /obrazcy/klinika/
+fonts:
+  - { file: madefor, name: Madefor, w: "400 700" }
+css: |
+  body { background: #fff; color: #17212b; font: 400 18px/1.5 Madefor, Arial, sans-serif; }
+  h1, h2, h3 { font-weight: 600; letter-spacing: -.025em; text-wrap: balance; }
+  h2 { font-size: clamp(34px, 4vw, 58px); line-height: 1.06; }
+  .n { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .w { max-width: 1400px; }
+  .top .w { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 48px; padding-top: 18px; padding-bottom: 18px; }
+  .logo { display: flex; align-items: center; gap: 12px; font-size: 20px; line-height: 1.05; font-weight: 700; letter-spacing: -.02em; }
+  .logo i { display: grid; grid-template-columns: repeat(4, 7px); gap: 3px; } .logo i b { height: 11px; border-radius: 4px 4px 0 0; background: #2465a8; } .logo i b:nth-child(3), .logo i b:nth-child(6) { background: #f0b23c; }
+  .top nav { display: flex; gap: 28px; } .top nav a { white-space: nowrap; text-decoration: none; font-size: 17px; } .top nav a:hover { color: #2465a8; }
+  .top p:last-child { font-size: 16px; line-height: 1.3; text-align: right; } .top p:last-child a { font-weight: 600; text-underline-offset: 4px; }
+  .hero .w { position: relative; padding-bottom: 72px; }
+  .hero figure { border-radius: 14px; overflow: hidden; } .hero figure img { width: 100%; height: min(660px, calc(100vh - 190px)); min-height: 500px; object-fit: cover; object-position: 50% 62%; }
+  .card { position: absolute; left: 80px; bottom: 0; width: min(640px, 60%); padding: 42px 44px 38px; border-radius: 14px; background: #2465a8; color: #fff; }
+  h1 { font-size: clamp(36px, 3.9vw, 56px); line-height: 1.04; }
+  .card__go { display: flex; align-items: center; gap: 24px; margin-top: 28px; } .card__go p { font-size: 17px; line-height: 1.35; } .card .warn { margin-top: 20px; font-size: 14px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 62px; padding: 12px 28px; border: 0; border-radius: 10px; background: #f0b23c; color: #17212b; font-size: 19px; font-weight: 600; line-height: 1.2; text-decoration: none; white-space: nowrap; transition: background .2s; }
+  .btn:hover { background: #ffc95d; }
+  .win .w { display: grid; grid-template-columns: 1fr 400px; gap: 34px 70px; align-items: center; padding-top: 110px; padding-bottom: 110px; }
+  .win__h { grid-column: 1 / -1; }
+  .win__h p { margin-top: 18px; max-width: 560px; }
+  .jaw { grid-column: 1; display: grid; gap: 14px; }
+  .jaw div { display: grid; grid-template-columns: repeat(16, 1fr); gap: 7px; }
+  .jaw button { position: relative; aspect-ratio: 1 / 2.7; padding: 0; border: 0; background: #dde6ee; color: #3d5266; font-size: 14px; line-height: 1; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 9px; transition: background .2s, transform .2s; }
+  .jaw div:first-child button { border-radius: 40px 40px 3px 3px; } .jaw div:last-child button { border-radius: 3px 3px 40px 40px; align-items: flex-start; padding: 9px 0 0; }
+  .jaw button[data-k] { background: #f0b23c; color: #17212b; font-weight: 600; } .jaw button:hover { background: #b9cddf; } .jaw button[data-k]:hover { background: #ffc95d; }
+  .jaw button[aria-pressed="true"] { background: #2465a8; color: #fff; }
+  .plan { padding: 28px; border-radius: 14px; background: #eef3f7; }
+  .plan li { display: flex; justify-content: space-between; gap: 18px; padding: 13px 0; border-bottom: 1px solid #c3d0dc; font-size: 17px; line-height: 1.35; } .plan li.on { color: #1c5796; font-weight: 600; }
+  .plan p { display: flex; justify-content: space-between; align-items: baseline; margin-top: 18px; font-weight: 600; } .plan p .n { font-size: 32px; letter-spacing: -.03em; } .plan small { display: block; margin-top: 10px; font-size: 15px; line-height: 1.4; }
+  .srv .w { padding-bottom: 110px; } .srv ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 44px; margin-top: 40px; border-top: 2px solid #17212b; }
+  .srv li { display: flex; flex-direction: column; min-height: 176px; padding: 22px 0 26px; border-bottom: 1px solid #c3d0dc; } .srv h3 { font-size: 26px; line-height: 1.15; } .srv li p { margin-top: 8px; font-size: 17px; line-height: 1.4; color: #45586a; } .srv li .n { margin-top: auto; padding-top: 16px; color: #17212b; font-size: 19px; font-weight: 600; }
+  .xray { background: #dfe8ef; } .xray .w { display: grid; grid-template-columns: 7fr 5fr; gap: 64px; align-items: center; padding-top: 90px; padding-bottom: 90px; } .xray figure { border-radius: 14px; overflow: hidden; } .xray p { margin-top: 18px; }
+  .come .w { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; padding-top: 110px; padding-bottom: 110px; }
+  .come table { width: 100%; margin-top: 30px; border-collapse: collapse; } .come td, .come th { padding: 13px 0; border-bottom: 1px solid #c3d0dc; text-align: left; font-weight: 400; } .come td { text-align: right; font-weight: 600; }
+  form { display: grid; gap: 12px; align-content: start; padding: 34px; border-radius: 14px; background: #2465a8; color: #fff; } form h3 { margin-bottom: 8px; font-size: 30px; line-height: 1.12; }
+  form input, form select { width: 100%; height: 62px; padding: 0 20px; border: 0; border-radius: 10px; background: #fff; color: #17212b; font: inherit; } form [data-note] { font-size: 15px; line-height: 1.4; }
+  footer { background: #17212b; color: #d4dde5; } footer .w { display: flex; justify-content: space-between; gap: 40px; padding-top: 32px; padding-bottom: 38px; font-size: 15px; line-height: 1.45; }
+  @media (max-width: 1100px) { .top .w { gap: 30px; } .top p:last-child span { display: none; } .top nav { gap: 18px; } .top nav a { font-size: 16px; } .card { left: 64px; width: 560px; padding: 34px; } .win .w { grid-template-columns: 1fr; } .jaw button { font-size: 13px; } .srv ul { gap: 0 28px; } .come .w, .xray .w { gap: 40px; } }
+  @media (max-width: 720px) {
+    .top .w { grid-template-columns: 1fr auto; padding-top: 12px; padding-bottom: 12px; } .top nav { display: none; } .logo { font-size: 18px; } .top p:last-child { font-size: 15px; } .top p:last-child span { display: none; }
+    .hero .w { padding: 0; } .hero figure { border-radius: 0; } .hero figure img { height: 270px; min-height: 0; object-position: 62% 70%; }
+    .card { position: relative; left: 0; width: auto; margin: -22px 0 0; padding: 28px 20px 26px; border-radius: 18px 18px 0 0; } h1 { font-size: 36px; } .card__go { flex-direction: column; align-items: stretch; gap: 14px; margin-top: 20px; } .card__go p { order: -1; } .card .warn { margin-top: 14px; }
+    .win .w, .come .w, .xray .w { padding-top: 64px; padding-bottom: 64px; } .jaw { gap: 8px; } .jaw div { gap: 3px; } .jaw button { aspect-ratio: auto; height: 74px; font-size: 12px; padding-bottom: 7px; } .jaw div:last-child button { padding-top: 7px; } .plan { margin: 0 -8px; padding: 22px 18px; }
+    .srv .w { padding-bottom: 64px; } .srv ul { grid-template-columns: 1fr; margin-top: 26px; } .srv li { min-height: 0; padding: 18px 0; } .srv h3 { font-size: 23px; } .srv li .n { padding-top: 10px; }
+    .xray .w, .come .w { grid-template-columns: minmax(0, 1fr); gap: 30px; } form { margin: 0 -8px; padding: 26px 18px; } footer .w { flex-direction: column; gap: 12px; }
+  }
+---
+<header class="top"><div class="w">
+  <p class="logo"><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>Тридцать<br>два окна</p>
+  <nav aria-label="Разделы образца"><a href="#uslugi">Услуги и&nbsp;цены</a><a href="#plan">План лечения</a><a href="#snimok">Снимки</a><a href="#kontakty">Часы и&nbsp;адрес</a></nav>
+  <p><span>Каждый день до&nbsp;21:00<br></span><a href="#kontakty">Записаться</a></p>
+</div></header>
+<main>
+  <section class="hero"><div class="w">
+    <figure><img src="/assets/img/obrazcy/klinika-hero-1536.webp" srcset="/assets/img/obrazcy/klinika-hero-900.webp 900w, /assets/img/obrazcy/klinika-hero-1536.webp 1536w" sizes="(max-width: 720px) 100vw, 1320px" width="1536" height="1024" alt="Светлый стоматологический кабинет с большим арочным окном" fetchpriority="high"></figure>
+    <div class="card"><h1 data-r="offer">Один визит, и&nbsp;вы знаете план и&nbsp;цену по&nbsp;каждому зубу</h1><div class="card__go"><a class="btn" href="#kontakty" data-r="go">Записаться на осмотр</a><p data-r="proof">Осмотр, снимок и&nbsp;смета на&nbsp;руки, <b class="n">3 900 ₽</b></p></div><p class="warn">Имеются противопоказания. Необходима консультация специалиста.</p></div>
+  </div></section>
+  <section class="win" id="plan"><div class="w">
+    <div class="win__h"><h2>У&nbsp;каждого зуба своё окно и&nbsp;своя цена</h2><p>Так выглядит смета после осмотра. Жёлтые окна требуют внимания, остальные трогать не&nbsp;нужно. Нажмите на&nbsp;любое.</p></div>
+    <div class="jaw" role="group" aria-label="Схема зубов, пример сметы">
+      {% set need = { '16': 0, '24': 1, '36': 2, '45': 3 } %}
+      <div>{% for n in [18,17,16,15,14,13,12,11,21,22,23,24,25,26,27,28] %}<button type="button" aria-pressed="false" aria-label="Зуб {{ n }}"{% if need[n] !== undefined %} data-k="{{ need[n] }}"{% endif %}>{{ n }}</button>{% endfor %}</div>
+      <div>{% for n in [48,47,46,45,44,43,42,41,31,32,33,34,35,36,37,38] %}<button type="button" aria-pressed="false" aria-label="Зуб {{ n }}"{% if need[n] !== undefined %} data-k="{{ need[n] }}"{% endif %}>{{ n }}</button>{% endfor %}</div>
+    </div>
+    <div class="plan"><ol><li><span>Зуб 16, заменить пломбу</span><span class="n">7 800 ₽</span></li><li><span>Зуб 24, вылечить каналы и&nbsp;закрыть коронкой</span><span class="n">46 500 ₽</span></li><li><span>Зуб 36, пломба</span><span class="n">6 900 ₽</span></li><li><span>Зуб 45, наблюдать полгода</span><span class="n">0 ₽</span></li></ol><p><span>Весь план</span><span class="n">61 200 ₽</span></p><small role="status" data-tooth>Можно лечить по&nbsp;частям, начиная со&nbsp;срочного. Пример сметы, цены условные.</small></div>
+  </div></section>
+  <section class="srv" id="uslugi"><div class="w"><h2>Услуги и&nbsp;цены</h2><ul>
+    <li><h3>Осмотр со&nbsp;снимком</h3><p>План и&nbsp;смета на&nbsp;руки</p><p class="n">3 900 ₽</p></li>
+    <li><h3>Лечение кариеса</h3><p>С&nbsp;анестезией и&nbsp;пломбой</p><p class="n">от 6 900 ₽</p></li>
+    <li><h3>Чистка</h3><p>Камень, налёт и&nbsp;полировка</p><p class="n">5 600 ₽</p></li>
+    <li><h3>Лечение каналов</h3><p>Под микроскопом, за&nbsp;один или два приёма</p><p class="n">от 14 000 ₽</p></li>
+    <li><h3>Имплантация под&nbsp;ключ</h3><p>Имплант, абатмент и&nbsp;коронка</p><p class="n">от 74 000 ₽</p></li>
+    <li><h3>Элайнеры</h3><p>Цена известна до&nbsp;первой капы</p><p class="n">от 198 000 ₽</p></li>
+  </ul></div></section>
+  <section class="xray" id="snimok"><div class="w"><figure><img src="/assets/img/obrazcy/klinika-snimok-1200.webp" srcset="/assets/img/obrazcy/klinika-snimok-700.webp 700w, /assets/img/obrazcy/klinika-snimok-1200.webp 1200w" sizes="(max-width: 720px) 92vw, 760px" width="1200" height="800" alt="Панорамный снимок зубов на световом столе" loading="lazy"></figure><div><h2>Снимок остаётся у&nbsp;вас</h2><p>Отправляем файл на&nbsp;почту в&nbsp;день визита. С&nbsp;ним можно спросить второе мнение в&nbsp;любой клинике, и&nbsp;мы сами это советуем, если лечение большое.</p></div></div></section>
+  <section class="come" id="kontakty"><div class="w">
+    <div><h2>Можно до&nbsp;работы и&nbsp;после</h2><table><tr><th scope="row">Будни</th><td>8:00–21:00</td></tr><tr><th scope="row">Суббота и&nbsp;воскресенье</th><td>9:00–21:00</td></tr><tr><th scope="row">Острая боль</th><td>примем в&nbsp;тот&nbsp;же день</td></tr><tr><th scope="row">Адрес</th><td>здесь будет ваш адрес</td></tr></table></div>
+    <form action="#kontakty" autocomplete="off"><h3>Запишем на&nbsp;осмотр со&nbsp;сметой</h3><label><span class="sr">Имя</span><input type="text" placeholder="Имя"></label><label><span class="sr">Телефон</span><input type="tel" placeholder="Телефон"></label><label><span class="sr">Когда удобно</span><select><option>Утром до&nbsp;работы</option><option>Днём</option><option>Вечером</option><option>В выходные</option></select></label><button class="btn">Записаться на осмотр</button><p data-note role="status">Форма показана для&nbsp;примера, заявки не&nbsp;отправляются.</p></form>
+  </div></section>
+</main>
+<footer><div class="w"><p>Здесь будут название юрлица, номер лицензии и&nbsp;адрес вашей клиники.</p><p>Имеются противопоказания. Необходима консультация специалиста.</p></div></footer>
+<script>
+(function () {
+  var b = [].slice.call(document.querySelectorAll('.jaw button')), li = [].slice.call(document.querySelectorAll('.plan li')), note = document.querySelector('[data-tooth]');
+  b.forEach(function (x) { x.addEventListener('click', function () {
+    b.forEach(function (y) { y.setAttribute('aria-pressed', y === x); });
+    li.forEach(function (l, i) { l.classList.toggle('on', x.dataset.k === String(i)); });
+    note.textContent = x.dataset.k ? 'Зуб ' + x.textContent + ' есть в смете, строка выделена.' : 'Зуб ' + x.textContent + ' здоров, лечить не нужно.';
+  }); });
+})();
+</script>
