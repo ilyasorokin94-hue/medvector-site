@@ -58,7 +58,8 @@
 </section>
 {% endmacro %}
 
-{# «Колода»: каждый шаг на своей карточке, карточки закрепляются и ложатся друг на друга; последняя тёмная, это итог #}
+{# «Колода»: каждый шаг на своей карточке, карточки закрепляются и ложатся друг на друга; последняя тёмная, это итог.
+   Четвёртое поле шага необязательное: список того, что остаётся у клиники на руках, он встаёт справа отдельным листом #}
 {% macro deck(s) %}
 <section{{ c.attrs(s, 'lk-steps-deck') }}>
   <div class="wrap">
@@ -66,7 +67,7 @@
     <ol class="stpd" style="--n:{{ s.items.length }}">
 {% for r in s.items %}
       <li class="stpd__i{% if loop.last %} stpd__i--end{% endif %}" style="--i:{{ loop.index0 }}">
-        <div class="stpd__card" data-rv="scale">
+        <div class="stpd__card{% if r[3] %} stpd__card--out{% endif %}" data-rv="scale">
           {% if r[2] %}<p class="stpd__big">{{ r[0] | t | safe }}</p>{% else %}<h3 class="stpd__big">{{ r[0] | t | safe }}</h3>{% endif %}
           <div class="stpd__body">
 {% if r[2] %}
@@ -74,6 +75,12 @@
 {% endif %}
             <p class="stpd__p">{{ text(r) }}</p>
           </div>
+{% if r[3] %}
+          <div class="stpd__out">
+            <p class="stpd__cap">У вас на руках</p>
+            <ul>{% for o in r[3] %}<li>{{ o | t | safe }}</li>{% endfor %}</ul>
+          </div>
+{% endif %}
         </div>
       </li>
 {% endfor %}
