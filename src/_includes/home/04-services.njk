@@ -48,7 +48,18 @@
       </div>
       <div class="solo" data-rv>
         <p class="solo__h">Можно по отдельности</p>
-        <ul class="chips chips--nav"><li><a href="{{ href('direct') }}">Яндекс Директ</a></li><li><a href="{{ href('sites') }}">Сайт клиники</a></li><li><a href="{{ href('sites') }}">Лендинг под услугу</a></li><li><a href="{{ href('maps') }}">Яндекс Карты</a></li><li><a href="{{ href('gis') }}">2ГИС</a></li><li><a href="{{ href('prodoc') }}">ПроДокторов</a></li><li><a href="{{ href('seo') }}">SEO</a></li><li><a href="{{ href('reviews') }}">Ответы на отзывы</a></li></ul>
+        {# на телефоне это строка плиток, листается пальцем: рисунок и подпись видны до 720 px, шире стоят прежние метки #}
+        {% set solo = [
+          { k: 'direct', art: 'direct', n: 'Яндекс Директ', t: 'Заявки из рекламы' },
+          { k: 'sites', art: 'site', n: 'Сайт клиники', t: 'Услуги, врачи, цены и запись' },
+          { k: 'sites', art: 'landing', n: 'Лендинг под услугу', t: 'Одна страница под рекламу' },
+          { k: 'maps', art: 'maps', n: 'Яндекс Карты', t: 'Звонки и маршруты' },
+          { k: 'gis', art: 'gis', n: '2ГИС', t: 'Услуги и цены в карточке' },
+          { k: 'prodoc', art: 'prodoc', n: 'ПроДокторов', t: 'Профиль клиники и врачей' },
+          { k: 'seo', art: 'seo', n: 'SEO', t: 'Поиск без платы за клик' },
+          { k: 'reviews', art: 'reviews', n: 'Ответы на отзывы', t: 'С учётом врачебной тайны' }
+        ] %}
+        <ul class="chips chips--nav solo__row">{% for s in solo %}<li style="--i:{{ loop.index0 }}"><a href="{{ href(s.k) }}"><span class="solo__n">{{ s.n }}</span><span class="solo__t">{{ s.t }}</span>{% include "home/solo/" + s.art + ".svg" %}</a></li>{% endfor %}</ul>
       </div>
       <i data-vp class="vp vp--lb"></i>
     </div>

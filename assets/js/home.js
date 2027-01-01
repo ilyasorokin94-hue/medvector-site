@@ -640,6 +640,12 @@
 
   /* услуги: «Стопка» */
   function services3(sec) {
+    // строка «Можно по отдельности» на телефоне: при переходе клавишей Tab плитка встаёт на экран целиком
+    var row = sec.querySelector('.solo__row');
+    if (row) row.addEventListener('focusin', function (e) {
+      var li = e.target.closest('li'); if (!li || row.scrollWidth <= row.clientWidth + 1 || !e.target.matches(':focus-visible')) return;
+      requestAnimationFrame(function () { row.scrollTo({ left: li.offsetLeft - row.firstElementChild.offsetLeft, behavior: 'auto' }); });
+    });
     var ps = qa('.s1__p', sec);
     onScroll(function () {
       if (!wide()) return;
