@@ -101,7 +101,7 @@
   };
   MV.teeth = function () { return teeth; };
 
-  /* ---------- шар из точек в центре колеса вопросов, как в первом варианте сайта ----------
+  /* ---------- шар из точек в центре круга вопросов, как в первом варианте сайта ----------
      Точки лежат на сфере по спирали Фибоначчи и медленно вращаются, часть точек синие. Рисуем только пока шар виден. */
   var makeOrb = function (cv) {
     var ctx = cv.getContext('2d'), N = +cv.dataset.orb || 360, pts = [], gold = Math.PI * (3 - Math.sqrt(5));
@@ -551,49 +551,6 @@
   }
   $$('.mock[data-mock]').forEach(function (el) { el.setAttribute('aria-hidden', 'true'); el.innerHTML = mockHTML(el.dataset.mock); });
 
-  /* колесо вопросов из первого варианта сайта: на широком экране заменяет раскрывающийся список (переключают стили).
-     Кольцо с делениями поворачивается целиком, выбранный вопрос встаёт против указателя, ответ меняется справа.
-     Колесо замкнуто: после последнего вопроса идёт первый, кольцо продолжает вращаться в ту же сторону. */
-  $$('[data-wheel]').forEach(function (qa) {
-    var box = qa.parentElement, wheel = box.querySelector('.wheel'); if (!wheel) return;
-    var items = $$('.qa__item', qa).map(function (d) { return { q: d.querySelector('.qa__q').innerHTML, a: d.querySelector('.qa__a').innerHTML }; });
-    var N = items.length, STEP = 26, half = N >> 1;
-    var ring = wheel.querySelector('.wheel__ring'), tabs = $$('.wheel__q', wheel), panel = wheel.querySelector('.wheel__panel');
-    var title = wheel.querySelector('.wheel__title'), ans = wheel.querySelector('.wheel__a'), count = wheel.querySelector('.wheel__count b');
-    var hub = wheel.querySelector('.wheel__hub canvas');
-    if (!N || tabs.length !== N) return;
-    var near = function (k) { return ((k % N) + N + half) % N - half; }; // смещение по кругу от -half до half - 1
-    var cur = -1, pos = 0, swap;
-    var pick = function (i, focus) {
-      i = ((i % N) + N) % N;
-      if (i === cur) return;
-      var first = cur < 0;
-      pos += first ? i : near(i - cur); cur = i;
-      ring.style.setProperty('--rot', (-pos * STEP) + 'deg');
-      tabs.forEach(function (t, k) {
-        var o = near(k - cur), on = k === cur;
-        t.style.setProperty('--a', ((pos + o) * STEP) + 'deg');
-        t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; t.classList.toggle('is-far', Math.abs(o) > 2);
-      });
-      panel.setAttribute('aria-labelledby', tabs[cur].id);
-      count.textContent = cur + 1;
-      var fill = function () { title.innerHTML = items[cur].q; ans.innerHTML = items[cur].a; panel.classList.remove('is-swap'); };
-      clearTimeout(swap);
-      if (first || MV.reduce) fill(); else { panel.classList.add('is-swap'); swap = setTimeout(fill, 220); }
-      if (focus) tabs[cur].focus({ preventScroll: true });
-    };
-    tabs.forEach(function (t, k) { t.addEventListener('click', function () { pick(k); }); });
-    $$('.wheel__btn', wheel).forEach(function (b) { b.addEventListener('click', function () { pick(cur + +b.dataset.step); }); });
-    wheel.querySelector('.wheel__tabs').addEventListener('keydown', function (e) {
-      var step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-      if (step) { e.preventDefault(); pick(cur + step, true); }
-      else if (e.key === 'Home') { e.preventDefault(); pick(0, true); }
-      else if (e.key === 'End') { e.preventDefault(); pick(N - 1, true); }
-    });
-    pick(0);
-    // зуб в середине доворачивается вслед за колесом
-    MV.frames.push(function () { var t = hub && hub.__tooth; if (!t || !t.state) return false; t.state.extraYaw += (pos * 0.7 - t.state.extraYaw) * 0.06; });
-  });
   /* стрелки на клавиатуре переключают вкладки */
   document.addEventListener('keydown', function (e) {
     var k = e.key, d = k === 'ArrowDown' || k === 'ArrowRight' ? 1 : k === 'ArrowUp' || k === 'ArrowLeft' ? -1 : 0;
@@ -708,12 +665,36 @@
     });
   }
 
-  /* вопросы: «Прокрутка» */
+  /* вопросы: «Прокрутка». Список раскрывается сам; здесь стрелка круга идёт к открытому вопросу, на широком экране открыт один,
+     а прокрутка открывает их по очереди */
   function faq1(sec) {
-    var wheel = one('.wheel', sec), tabs = qa('.wheel__q', sec), auto = false;
-    var p = pin(sec, tabs.length, function (i) { if (selected(tabs) !== i) { auto = true; tabs[i].click(); auto = false; } });
-    var onClick = function (e) { if (auto || !wide() || !e.target.closest('.wheel__q, .wheel__btn')) return; setTimeout(function () { p.go(selected(tabs)); }, 0); };
-    wheel.addEventListener('click', onClick);
+    var dial = one('.dial', sec); if (!dial) return;
+    var list = one('.qa', sec), items = qa('.qa__item', list), cur = 0, ang = null, len = 0, raf = 0, till = 0, was = 0;
+    var two = matchMedia('(min-width: 1021px)'), still = matchMedia('(min-width: 1101px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)');
+    // стрелка догоняет строку: пока ответ раскрывается, строки двигаются. Счёт по времени, а не по кадрам, поэтому на слабом устройстве она приходит так же быстро
+    var aim = function (now) {
+      raf = 0;
+      if (!two.matches) return;
+      var d = dial.getBoundingClientRect(), s = items[cur].firstElementChild.getBoundingClientRect();
+      var x = s.left - 16 - (d.left + d.width / 2), y = s.top + s.height / 2 - (d.top + d.height / 2);
+      var a = Math.atan2(y, x) * 180 / Math.PI, l = Math.sqrt(x * x + y * y), k = ang === null || reduce ? 1 : 1 - Math.exp(-Math.max(0, now - was) / 95);
+      was = now;
+      ang = k === 1 ? a : ang + (a - ang) * k; len = k === 1 ? l : len + (l - len) * k;
+      dial.style.setProperty('--na', ang.toFixed(2) + 'deg'); dial.style.setProperty('--nl', len.toFixed(1) + 'px');
+      if (now < till || Math.abs(a - ang) > .05 || Math.abs(l - len) > .3) raf = requestAnimationFrame(aim);
+    };
+    var turn = function () { till = performance.now() + 700; if (!raf) was = performance.now(), raf = requestAnimationFrame(aim); };
+    var show = function (i) { cur = i; items.forEach(function (d, k) { if (d.open !== (k === i)) d.open = k === i; }); turn(); };
+    var p = pin(sec, items.length, function (i) { if (still.matches) show(i); });
+    list.addEventListener('click', function (e) {
+      var s = e.target.closest('summary'), i = s ? items.indexOf(s.parentNode) : -1;
+      if (i < 0 || !two.matches || items[i].open) return;
+      e.preventDefault(); show(i);
+      if (still.matches) p.go(i);
+    });
+    list.addEventListener('toggle', turn, true);
+    addEventListener('resize', turn);
+    turn();
   }
 
   /* заявка: «Контур» */

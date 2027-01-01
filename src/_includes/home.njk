@@ -32,7 +32,7 @@
 <script>document.documentElement.classList.replace('no-js', 'js'); setTimeout(function () { if (!window.MV) document.documentElement.classList.replace('js', 'no-js'); }, 5000);</script>
 
 <script type="application/ld+json">
-{{ jsonld(site, page, title, description, crumbs, service, faq) | safe }}
+{{ jsonld(site, page, title, description, crumbs, service, faq | ready) | safe }}
 </script>
 </head>
 <body>
