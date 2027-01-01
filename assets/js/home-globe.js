@@ -1,6 +1,6 @@
 /* МедВектор, главная: планета в блоке «Ваша клиника в любом городе».
-   Города сменяются сами: название восходит из-за горизонта и ложится по его дуге, в ту же секунду к городу приходит дуга из Петербурга и город вспыхивает.
-   Шар, дуги и вспышки рисует видеокарта (WebGL без библиотек), названия обычный текст (SVG). Всё считается от одних часов, поэтому слово и вспышка не расходятся.
+   Города сменяются сами: название поднимается от горизонта и ложится по его дуге, в ту же секунду к городу приходит дуга из Петербурга и город вспыхивает.
+   Шар, дуги и вспышки рисует видеокарта (WebGL без библиотек), названия стоят на отдельных прозрачных холстах. Всё считается от одних часов, поэтому слово и вспышка не расходятся.
    Подгружается из home.js, когда блок близко к экрану. Карты огней, рельефа и неба: assets/img/globe-*.webp (собирает _tools/gen-globe.mjs, там же источники).
    Пока блок за экраном или вкладка скрыта, кадры не рисуются. При отключённой анимации города не сменяются, а стоят списком под картой.
    Порядок обхода это порядок строк в src/_data/goroda.json: кольцо по стране, конец рядом с началом. Темп: data-step у figure */
@@ -217,14 +217,15 @@
   /* насколько далеко от середины кадра (в долях радиуса) окажутся крайние точки, если смотреть на долготу lon: x самая левая, y самая правая */
   var all = [home].concat(cities), sides = function (lon) { var a = 0, b = 0; all.forEach(function (c) { var x = Math.cos(c.lat * RAD) * Math.sin((c.lon - lon) * RAD); a = Math.max(a, -x); b = Math.max(b, x); }); return { x: a, y: b }; };
   var EVEN = (function () { var a = 30, b = 105, m = 62; for (var i = 0; i < 24; i++) { m = (a + b) / 2; var s = sides(m); if (s.x < s.y) a = m; else b = m; } return { lon: m, k: sides(m).x }; })();   // отсюда все города видны разом
-  var gap = 0, rName = 1, skyH = 1;
+  var fs = 34, gap = 0, rName = 1, skyH = 1;
   var size = function () {
     var r = stage.getBoundingClientRect(); W = r.width; H = r.height; if (!W || !H) return;
     phone = matchMedia('(max-width: 660px)').matches;
     dpr = Math.min(window.devicePixelRatio || 1, phone ? 2 : 1.5) * quality;
     var w = Math.round(W * dpr), h = Math.round(H * dpr); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
     /* над горизонтом небо под название: поле сверху, строка, зазор до кромки */
-    var fs = parseFloat(getComputedStyle(sky).fontSize) || 34, top = Math.round((phone ? 26 : 30) + fs * 1.02 + (gap = Math.round(fs * (phone ? 0.5 : 0.42))));
+    var long = longest(); fs = parseFloat(getComputedStyle(sky).fontSize) || 34; fs = Math.min(fs, (W - (phone ? 32 : 80)) / long);   // самое длинное название помещается всегда
+    var top = Math.round((phone ? 26 : 30) + fs * 1.02 + (gap = Math.round(fs * (phone ? 0.5 : 0.42))));
     /* шар больше окна: видна верхняя шапка. Камера стоит, поэтому Петербург и все города должны помещаться в кадр вместе */
     var half = W / 2 - (phone ? 17 : 40);
     Rb = Math.min(phone ? W * 1.72 : Math.max(H * 1.78, W * 0.74), half / EVEN.k);
@@ -232,32 +233,44 @@
     fyPx = top + (H - top) * (phone ? 0.5 : 0.47); cy0 = top + Rb; sinE = Math.min(0.98, (cy0 - fyPx) / Rb); elev = Math.asin(sinE); R = Rb;
     cur.lon = MID.lon + look.x; cur.lat = MID.lat + look.y;
     boxHub = null; rName = Rb + gap; skyH = top + Math.ceil(Rb - Math.sqrt(Math.max(0, Rb * Rb - W * W / 4))) + 2;
+    var line = top - gap, half2 = long * fs / 2 + fs, sag = rName - Math.sqrt(Math.max(0, rName * rName - half2 * half2));   // строка, полширины холста и насколько дуга опускается к его краям
+    pad.x = Math.floor(W / 2 - half2); pad.y = Math.floor(line - fs * 1.9); pad.w = Math.ceil(W / 2 + half2) - pad.x; pad.h = Math.ceil(line + sag + fs * 1.2) - pad.y; pad.k = Math.min(window.devicePixelRatio || 1, phone ? 3 : 2);
     layers.forEach(function (l) { l.fit(); });
-    sky.style.height = skyH + 'px'; sky.style.setProperty('--cy', cy0 + 'px'); sky.style.setProperty('--r', (Rb + 1) + 'px');
     gl.viewport(0, 0, cv.width, cv.height);
   };
 
-  /* ---------- названия: два слоя по очереди. Строка лежит на дуге, общей с горизонтом ---------- */
-  var NS = 'http://www.w3.org/2000/svg';
-  var layers = [0, 1].map(function (k) {
-    var el = document.createElement('div'), svgs = ['gp__halo', 'gp__word'].map(function (cls, j) {
-      var v = document.createElementNS(NS, 'svg'), id = 'gp' + k + j; v.setAttribute('class', cls); v.setAttribute('aria-hidden', 'true');
-      v.innerHTML = '<defs><path id="' + id + 'p" fill="none"/>' + (j ? '<radialGradient id="' + id + 'g" gradientUnits="userSpaceOnUse"><stop/><stop/><stop/></radialGradient>' : '<filter id="' + id + 'f" filterUnits="userSpaceOnUse" x="0" y="0"><feGaussianBlur/></filter>') + '</defs><text text-anchor="middle"><textPath href="#' + id + 'p" startOffset="50%"></textPath></text>';
-      el.appendChild(v); return v;
-    });
+  /* ---------- названия: два слоя по очереди. Строка лежит на дуге, общей с горизонтом ----------
+     Буквы стоят на прозрачном холсте по одной, сплошным цветом, вокруг самого длинного названия поле в целую букву.
+     Не SVG с градиентом: Safari на айфоне красит такой текст через прямоугольник вокруг каждой буквы и срезает её край («Саратов» без конца «в») */
+  var font = function (px) { return '600 ' + px.toFixed(2) + 'px ' + getComputedStyle(sky).fontFamily; };
+  var ruler = document.createElement('canvas').getContext('2d'), SP = -0.005;   // промежуток между буквами, в долях кегля
+  /* ширина строки и середина каждой буквы при кегле 1, с учётом пар вроде «Ту» */
+  var spell = function (name) {
+    ruler.font = font(100); var at = [], w = 0;
+    for (var i = 0; i < name.length; i++) { var full = ruler.measureText(name.slice(0, i + 1)).width / 100 + SP * i, own = ruler.measureText(name[i]).width / 100; at.push(full - own / 2); w = full; }
+    return { at: at, w: w };
+  };
+  var longest = function () { return Math.max.apply(0, cities.map(function (c) { return spell(c.name).w; })); };
+  var pad = { x: 0, y: 0, w: 0, h: 0, k: 1 };   // холст названия: место в окне, размер, точек на пиксель
+  var layers = [0, 1].map(function () {
+    var el = document.createElement('div'), cvs = ['gp__halo', 'gp__word'].map(function (cls) { var c = document.createElement('canvas'); c.className = cls; el.appendChild(c); return c; });
     el.className = 'gp__name'; sky.appendChild(el);
-    var halo = svgs[0], word = svgs[1], q = function (v, t) { return v.querySelector(t); };
+    var halo = cvs[0], word = cvs[1];
     return { el: el, halo: halo, word: word, i: -1, wide: 0.3,
-      set: function (i) { this.i = i; var s = this; svgs.forEach(function (v) { q(v, 'textPath').textContent = cities[i].name; }); var b = q(word, 'text').getBBox(); s.wide = Math.max(0.12, b.width / 2 / rName * 0.95); },
-      fit: function () {
-        var x = rName * 0.72, y = cy0 - Math.sqrt(rName * rName - x * x), fs = parseFloat(getComputedStyle(sky).fontSize);
-        svgs.forEach(function (v) { v.setAttribute('width', W); v.setAttribute('height', skyH); q(v, 'path').setAttribute('d', 'M' + (W / 2 - x).toFixed(1) + ' ' + y.toFixed(1) + 'A' + rName + ' ' + rName + ' 0 0 1 ' + (W / 2 + x).toFixed(1) + ' ' + y.toFixed(1)); });
-        /* буквы освещены кромкой: снизу голубые, кверху белые */
-        var g = q(word, 'radialGradient'), r2 = rName + fs * 0.8, st = g.querySelectorAll('stop'); g.setAttribute('cx', W / 2); g.setAttribute('cy', cy0); g.setAttribute('r', r2);
-        [[(rName - fs * 0.1) / r2, '#86ceff'], [(rName + fs * 0.3) / r2, '#e6f5ff'], [1, '#ffffff']].forEach(function (o, n) { st[n].setAttribute('offset', o[0].toFixed(4)); st[n].setAttribute('stop-color', o[1]); });
-        q(word, 'text').setAttribute('fill', 'url(#' + g.id + ')');
-        var f = q(halo, 'filter'); f.setAttribute('width', W); f.setAttribute('height', skyH); q(f, 'feGaussianBlur').setAttribute('stdDeviation', (fs * 0.2).toFixed(1)); q(halo, 'text').setAttribute('filter', 'url(#' + f.id + ')'); q(halo, 'text').setAttribute('fill', '#3aa6ff');
-      } };
+      set: function (i) {
+        this.i = i; var name = cities[i].name, s = spell(name), k = pad.k, x = word.getContext('2d'), g = halo.getContext('2d'), w = word.width, h = word.height;
+        el.setAttribute('data-name', name); this.wide = Math.max(0.12, s.w * fs / 2 / rName * 0.95); if (!w || !h) return;
+        var cx = (W / 2 - pad.x) * k, cy = (cy0 - pad.y) * k, r = rName * k;
+        x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, w, h);
+        x.font = font(fs * k); x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.fillStyle = '#fff';
+        for (var n = 0; n < name.length; n++) { var t = (s.at[n] - s.w / 2) * fs / rName; x.setTransform(Math.cos(t), Math.sin(t), -Math.sin(t), Math.cos(t), cx + r * Math.sin(t), cy - r * Math.cos(t)); x.fillText(name[n], 0, 0); }
+        /* свет от кромки: красим весь холст разом, краска остаётся только на готовых буквах. Снизу голубые, кверху белые */
+        x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'source-atop';
+        var c = x.createRadialGradient(cx, cy, r - fs * k * 0.1, cx, cy, r + fs * k * 0.8); c.addColorStop(0, '#86ceff'); c.addColorStop(0.44, '#e6f5ff'); c.addColorStop(1, '#fff'); x.fillStyle = c; x.fillRect(0, 0, w, h);
+        /* сияние: тень от готового слова */
+        g.clearRect(0, 0, w, h); g.shadowColor = '#3aa6ff'; g.shadowBlur = fs * k * 0.42; g.drawImage(word, 0, 0);
+      },
+      fit: function () { cvs.forEach(function (c) { c.width = Math.round(pad.w * pad.k); c.height = Math.round(pad.h * pad.k); c.style.cssText = 'left:' + pad.x + 'px;top:' + pad.y + 'px;width:' + pad.w + 'px;height:' + pad.h + 'px'; }); if (this.i >= 0) this.set(this.i); } };
   });
 
   /* вращение: сначала долгота точки внимания к зрителю, потом наклон, чтобы её широта встала на нужную высоту */
@@ -272,16 +285,17 @@
   var cur = { lat: MID.lat, lon: MID.lon }, vel = { lat: 0, lon: 0 }, look = { x: 0, y: 0 };   // шар чуть поворачивается вслед за мышью
   var act = -1, front = 0, began = false, slow = 0, frames = 0, odd = 0, cyNow = 0;
   var rise = reduce ? 1 : 0, last = 0, clock = 0, raf = 0, seen = false, shown = !document.hidden, lost = false, posed = false;
+  var extra = 3;   // при отключённой анимации рисуем три кадра подряд и стоим: одиночный кадр Safari может не показать, окно остаётся чёрным
   var clamp = function (x) { return Math.max(0, Math.min(1, x)); }, soft = function (x) { x = clamp(x); return x * x * (3 - 2 * x); };
 
   /* ---------- один город, мс от начала его очереди ----------
-     0 из Петербурга выходит дуга, прежнее название уходит вверх; HIT дуга дошла, город вспыхнул, название встало на место; STEP очередь следующего */
-  var STEP = opt('step', 1050), HIT = Math.min(360, STEP * 0.4);
+     0 из Петербурга выходит дуга, прежнее название уходит вверх, за ним поднимается новое; HIT дуга дошла, город вспыхнул, название встало на место; STEP очередь следующего */
+  var STEP = opt('step', 2000), HIT = Math.min(560, STEP * 0.3);
   var go = function (age) { var x = clamp(age / HIT); return x * x * (2 - x); };
   var lit = function (age) { return age < 0 ? 0 : age < STEP ? 1 : Math.exp(-(age - STEP) / 300) - 0.02; };
   var hit = function (age) { return age < HIT - 70 ? 0 : soft((age - HIT + 70) / 130) * (0.5 + 0.5 * (1 - soft((age - HIT - 90) / 420))) * (age < STEP ? 1 : Math.exp(-(age - STEP) / 240)); };
-  var ember = function (age) { return age < HIT ? 0 : Math.exp(-(age - HIT) / 7000); };
-  var ring = function (age) { return clamp((age - HIT) / 1150); };
+  var ember = function (age) { return age < HIT ? 0 : Math.exp(-(age - HIT) / (STEP * 6.7)); };
+  var ring = function (age) { return clamp((age - HIT) / 1400); };
 
   var next = function () {
     act = (act + 1) % N; cities[act].born = act0 = act0 + STEP > clock - 400 ? act0 + STEP : clock;   // от часов, а не от кадра: темп ровный и на слабом телефоне
@@ -289,10 +303,9 @@
   }, act0 = 0;
   /* прозрачность и сдвиг: эти свойства меняет видеокарта, страница не пересчитывается */
   var words = function () {
-    var fs = gap * 2.2;
     layers.forEach(function (l) {
-      if (l.i < 0) return; var age = clock - cities[l.i].born, a = clamp((age - 40) / (HIT - 10)), e = 1 - Math.pow(1 - a, 3), b = clamp((age - STEP) / 190);
-      var y = (1 - e) * fs * 1.25 - b * b * fs * 0.5, o = clamp(a * 2.5) * (1 - b) * (1 - b);
+      if (l.i < 0) return; var age = clock - cities[l.i].born, a = clamp((age - 200) / (HIT - 200)), e = 1 - Math.pow(1 - a, 3), b = clamp((age - STEP) / 260);
+      var y = (1 - e) * gap * 0.5 - b * b * fs * 0.2, o = clamp(a * 2) * (1 - b) * (1 - b);   // ход короче зазора до кромки: слово всегда видно целиком, маска не нужна
       l.el.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0)'; l.el.style.opacity = o.toFixed(3); l.halo.style.opacity = (0.45 + 0.55 * hit(age)).toFixed(3);
     });
   };
@@ -383,7 +396,7 @@
       var big = phone ? 1.35 : 1.1, amp = phone ? 2.1 : 1.3;
       cities.forEach(function (c) { var a = clock - c.born, k = hit(a), q = ring(a); if (k > 0.01 || q > 0 && q < 1) flash(c.v, k, q, big, amp); });
       age = clock - act0; if (age < 900) flash(home.v, 0.35 * (1 - age / 900), age / 900, 0.72 * big, 0.001);
-      var top = layers[front], k = hit(age), old = layers[front ^ 1]; if (age < 250 && old.i >= 0) { top = old; k = hit(age + STEP); }
+      var top = layers[front], k = hit(age), old = layers[front ^ 1]; if (age < HIT - 70 && old.i >= 0) { top = old; k = hit(age + STEP); }
       if (k > 0.01) {
         gl.useProgram(rim.p); gl.uniform2f(rim.u.uC, W / 2 * dpr, (H - cy) * dpr); gl.uniform1f(rim.u.uRad, R * dpr); gl.uniform1f(rim.u.uHit, k); gl.uniform1f(rim.u.uWide, top.wide);
         gl.enable(gl.SCISSOR_TEST); var low = Math.min(H, skyH + 24); gl.scissor(0, Math.floor((H - low) * dpr), cv.width, Math.ceil(low * dpr)); quad(rim); gl.disable(gl.SCISSOR_TEST);
@@ -398,9 +411,9 @@
     gl.bindBuffer(gl.ARRAY_BUFFER, ptBuf); attr(pts, 'aP', 3, 4, 0); attr(pts, 'aI', 1, 4, 3); gl.drawArrays(gl.POINTS, 0, N);
 
     if (mapOn && !fig.classList.contains('is-live')) fig.classList.add('is-live');
-    if (!reduce && !posed && seen && shown) raf = requestAnimationFrame(draw);
+    if (!posed && seen && shown && (!reduce || --extra > 0)) raf = requestAnimationFrame(draw);
   };
-  var kick = function () { if (!raf && seen && shown && !lost) { last = 0; raf = requestAnimationFrame(draw); } };
+  var kick = function () { if (!raf && seen && shown && !lost) { last = 0; extra = 3; raf = requestAnimationFrame(draw); } };
   var homeM = toMap(home.v);
 
   /* ---------- события ---------- */
@@ -411,11 +424,13 @@
   cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); lost = true; flat(); });
   document.addEventListener('visibilitychange', function () { shown = !document.hidden; kick(); });
   /* размер сменился: холст очистился, поэтому рисуем сразу, не дожидаясь следующего кадра. За экраном тоже, если планету уже видели: иначе первый кадр при возврате был бы чёрным */
-  var onSize = function () { size(); if (raf) { cancelAnimationFrame(raf); raf = 0; } if ((seen || began) && shown && !lost) { odd = 1; draw(performance.now()); } };
+  var onSize = function () { size(); if (raf) { cancelAnimationFrame(raf); raf = 0; } if ((seen || began) && shown && !lost) { odd = 1; extra = 3; draw(performance.now()); } };
   if ('ResizeObserver' in window) new ResizeObserver(onSize).observe(stage); else addEventListener('resize', onSize);
   if (reduce) fig.classList.add('is-calm');
   size();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { boxHub = null; });
+  /* названия меряются и рисуются шрифтом сайта: пришёл шрифт, пересчитали */
+  if (document.fonts && document.fonts.load) document.fonts.load(font(40), cities.map(function (c) { return c.name; }).join('')).then(function () { onSize(); }, function () {});
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { var x = es[es.length - 1]; seen = x.isIntersecting; if (x.intersectionRatio > 0.22) began = true; kick(); }, { threshold: [0, 0.24] }).observe(stage);
   else { seen = began = true; kick(); }
   /* для проверок: состояние, место города на экране и застывший кадр: город i через age мс от начала его очереди */

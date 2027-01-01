@@ -315,12 +315,12 @@ main { position: relative; display: block; }
 .gp__mark p { position: absolute; margin: 0; white-space: nowrap; text-shadow: 0 0 3px rgba(0, 5, 26, .85), 0 0 16px rgba(0, 5, 26, .8); }
 .gp__mark strong { display: block; font: 500 calc(clamp(16px, 1.25vw, 18px) * var(--t-k))/1.25 var(--text); color: #e9f0ff; }
 .gp__hub p { left: var(--ux, -6px); bottom: 16px; }
-/* названия городов в небе: строка лежит на дуге горизонта, маска прячет её за краем планеты, поэтому название восходит, как солнце.
+/* названия городов в небе: строка лежит на дуге горизонта и поднимается от него. Буквы рисует home-globe.js на холсте с запасом по краям: ни маски, ни градиента на тексте, в Safari они срезали буквы.
    Сдвиг и яркость ведёт home-globe.js от тех же часов, что и вспышку города */
-.gp__sky { position: absolute; z-index: 1; inset: 0 0 auto; height: 0; overflow: hidden; pointer-events: none; opacity: 0; font: 600 calc(clamp(56px, 5.3vw, 76px) * var(--t-k))/1 var(--text); letter-spacing: -.005em; -webkit-mask: radial-gradient(circle at 50% var(--cy, 0), transparent var(--r, 0), #000 calc(var(--r, 0px) + 2px)); mask: radial-gradient(circle at 50% var(--cy, 0), transparent var(--r, 0), #000 calc(var(--r, 0px) + 2px)); }
+.gp__sky { position: absolute; z-index: 1; inset: 0; pointer-events: none; opacity: 0; font: 600 calc(clamp(56px, 5.3vw, 76px) * var(--t-k))/1 var(--text); }
 .gp.is-live .gp__sky { opacity: 1; }
 .gp__name { position: absolute; inset: 0; opacity: 0; will-change: transform, opacity; }
-.gp__name svg { position: absolute; left: 0; top: 0; display: block; }
+.gp__name canvas { position: absolute; display: block; max-width: none; }
 .gp__halo { will-change: opacity; }
 /* список городов: его читают программы чтения с экрана, а глазами он виден, когда города не сменяются (анимация отключена, нет скриптов или видеокарты) */
 .gp__all { list-style: none; position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); }
