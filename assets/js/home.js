@@ -225,8 +225,8 @@
   (function () {
     var box = $('[data-hero-film]'); if (!box) return;
     var v = $('video', box), conn = navigator.connection || {};
-    var wide = fine && innerWidth > 1020, small = innerWidth < 601;
-    if (reduce || !(wide || small) || conn.saveData || /2g|3g/.test(conn.effectiveType || '') || !v.canPlayType || !('IntersectionObserver' in window)) return;
+    var small = innerWidth < 601;
+    if (reduce || conn.saveData || !v.canPlayType || !('IntersectionObserver' in window)) return;
     var me = document.currentScript || $('script[src*="home.js"]'), src = me && me.getAttribute('src');
     var base = src ? src.replace(/js\/[^/]*$/, 'video/') : 'assets/video/';
     var name = base + box.getAttribute('data-hero-film') + (small ? '-m' : ''), seen = true, loaded = false, shown = false;
@@ -257,7 +257,11 @@
     }, { threshold: 0.15 }).observe(box);
     document.addEventListener('visibilitychange', function () { if (!loaded) return; if (document.hidden) v.pause(); else if (seen) play(); });
     var later = function () { (window.requestIdleCallback || function (f) { setTimeout(f, 400); })(start, { timeout: 1500 }); };
-    if (has) return;
+    if (has) {
+      var mp4 = function () { if (/\.webm/.test(v.src)) { v.src = name + '.mp4'; if (seen) play(); } };
+      if (v.error) mp4(); else v.addEventListener('error', mp4, { once: true });
+      return;
+    }
     if (document.readyState === 'complete') later(); else addEventListener('load', later);
   })();
 
