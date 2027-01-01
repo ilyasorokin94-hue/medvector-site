@@ -15,7 +15,7 @@
 {% set pick = d.pick or 'direct' %}
 <fieldset class="fm__choice">
   <legend>С чего хотите начать</legend>
-  <div class="fm__opts">
+  <div class="fm__opts{% if own %} fm__opts--own{% endif %}">
 {% if own %}
     <label class="fm__opt"><input type="radio" name="service" value="{{ own[0] }}" data-own="{{ pick }}" checked><span>{{ own[1] | t | safe }}</span></label>
 {% endif %}
@@ -63,7 +63,8 @@
   <li>{{ i | t | safe }}</li>
 {% endfor %}
 </ul>
-<p class="st__promise">Заявка ни&nbsp;к&nbsp;чему не&nbsp;обязывает. Ответим в&nbsp;рабочее время по&nbsp;Москве и&nbsp;назовём день, когда разбор будет готов.</p>
+{# срок разбора пока назван не на всех страницах одинаково: если он уже есть в тексте рядом, второй раз про день не говорим #}
+<p class="st__promise">Заявка ни&nbsp;к&nbsp;чему не&nbsp;обязывает. Ответим в&nbsp;рабочее время по&nbsp;Москве{% if 'рабочих дня' not in (d.lead or '') %} и&nbsp;назовём день, когда разбор будет готов{% endif %}.</p>
 {% endmacro %}
 
 {# «Форма»: синий блок, слева заголовок и что будет после заявки, справа белая форма #}
