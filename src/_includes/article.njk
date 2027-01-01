@@ -47,11 +47,25 @@
 {% endif %}
     <div class="prose prose--article">
       {{ content | h2ids | tlabels | safe }}
-{% if legal %}
-      <p class="prose__note">Статья описывает общие требования и не заменяет консультацию юриста. Документы меняются: перед запуском сверяйтесь с действующей редакцией.</p>
-{% endif %}
 {% if next %}
       <p class="prose__next">{{ next.text | t | safe }} <a href="{{ next.url }}">{{ next.link | t | safe }}</a>.</p>
+{% endif %}
+{% if sources or legal %}
+      <section class="prose__src" aria-labelledby="istochniki">
+        <h2 id="istochniki">{{ 'Источники' if sources else 'Важно' }}</h2>
+{% if legal %}
+        <p>Статья описывает общие требования и не заменяет консультацию юриста. Документы меняются: перед запуском сверяйтесь с действующей редакцией.{% if checked %} Мы сверяли тексты {{ checked }}.{% endif %}</p>
+{% elif checked %}
+        <p>Данные сверены {{ checked }}.</p>
+{% endif %}
+{% if sources %}
+        <ul>
+{% for s in sources %}
+          <li><a href="{{ s.u }}" target="_blank" rel="noopener">{{ s.t | t | safe }}</a></li>
+{% endfor %}
+        </ul>
+{% endif %}
+      </section>
 {% endif %}
 {% set rel = related(collections.all, page.url, topic) %}
 {% if rel.length %}

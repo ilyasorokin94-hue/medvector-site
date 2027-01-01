@@ -232,7 +232,9 @@
       var cur = hs[0];
       hs.forEach(function (h) { if (h.getBoundingClientRect().top < innerHeight * .5) cur = h; });
       links.forEach(function (a) { a.classList.toggle('is-here', a === byId[cur.id]); });
-    }, { rootMargin: '0px 0px -50% 0px', threshold: [0, 1] });
+    // запас сверху большой: заголовок считается пройденным, пока он выше середины экрана,
+    // поэтому отметка верна и после прыжка по ссылке или клавише Home
+    }, { rootMargin: '200000px 0px -50% 0px' });
     hs.forEach(function (h) { io.observe(h); });
   };
 

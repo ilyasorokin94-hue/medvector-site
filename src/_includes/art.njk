@@ -1,0 +1,75 @@
+{# Блоки для статей блога. В статье: {% import "art.njk" as A %}, дальше {{ A.chk([...]) }} или {{ A.vrn({...}) }}. #}
+
+{# Список для проверки: галочки настоящие, отмечать можно прямо на странице. #}
+{% macro chk(items) %}
+<ul class="chk">
+{% for i in items %}
+  <li><label><input type="checkbox"><span>{{ i | safe }}</span></label></li>
+{% endfor %}
+</ul>
+{% endmacro %}
+
+{# Условный расчёт от бюджета до визита. rows: [{ n, what, cost }], длина полосы считается от первой строки. #}
+{% macro vrn(d) %}
+<figure class="vrn">
+  <p class="vrn__top"><b>{{ d.sum }}</b> {{ d.say }}</p>
+  <ul>
+{% for r in d.rows %}
+    <li style="--w:{{ (r.n / d.rows[0].n * 100) | round(1) }}%"><span class="vrn__n"><b>{{ r.n }}</b> {{ r.what }}</span><i aria-hidden="true"></i><span class="vrn__c">{{ r.cost }}</span></li>
+{% endfor %}
+  </ul>
+  <figcaption>{{ d.note or 'Цифры условные. Это пример расчёта, а не обещание цены.' }}</figcaption>
+</figure>
+{% endmacro %}
+
+{# Перемножение: из каких величин складывается итог. parts: [{ n, w }], more: что даёт сдвиг одной величины { t, sum, say }. #}
+{% macro umn(d) %}
+<figure class="umn">
+  <ul>
+{% for r in d.parts %}
+    <li>{% if not loop.first %}<span class="sr">умножить на </span>{% endif %}<b>{{ r.n }}</b><span>{{ r.w }}</span></li>
+{% endfor %}
+  </ul>
+  <p class="umn__sum"><b>{{ d.sum }}</b> {{ d.say }}</p>
+{% if d.more %}
+  <p class="umn__more"><span>{{ d.more.t }}</span><b>{{ d.more.sum }}</b><span>{{ d.more.say }}</span></p>
+{% endif %}
+  <figcaption>{{ d.note or 'Цифры условные, подставьте свои.' }}</figcaption>
+</figure>
+{% endmacro %}
+
+{# Образец объявления: слева само объявление, справа коротко, за счёт чего оно работает. why: [строки] #}
+{% macro adv(d) %}
+<figure class="obr">
+  <div class="obr__card">
+    <p class="obr__u"><span>Реклама</span> {{ d.site or 'сайт клиники' }}</p>
+    <p class="obr__t">{{ d.t }}</p>
+    <p class="obr__p">{{ d.p }}</p>
+    <p class="obr__w">{{ d.w or 'Имеются противопоказания, необходима консультация специалиста' }}</p>
+  </div>
+  <div class="obr__why">
+    <p>{{ d.h or 'Почему так' }}</p>
+    <ul>
+{% for i in d.why %}
+      <li>{{ i }}</li>
+{% endfor %}
+    </ul>
+  </div>
+  <figcaption>{{ d.note or 'Образец: клиника и условия вымышлены.' }}</figcaption>
+</figure>
+{% endmacro %}
+
+{# Разговор или отзыв с ответом. rows: [{ who, say, me }], me: true значит говорит клиника (справа). #}
+{% macro dlg(rows, note) %}
+<figure class="dlg">
+{% for r in rows %}
+  <div class="dlg__m{% if r.me %} dlg__m--me{% endif %}">
+    <p class="dlg__w">{{ r.who }}</p>
+    <p class="dlg__p">{{ r.say | safe }}</p>
+  </div>
+{% endfor %}
+{% if note %}
+  <figcaption>{{ note }}</figcaption>
+{% endif %}
+</figure>
+{% endmacro %}
