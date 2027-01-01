@@ -1083,8 +1083,6 @@ main > .phf:first-child { padding-top: calc(var(--hdr) + 16px); }
 .kfl { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--gut) * -1); padding-inline: var(--gut); scrollbar-width: none; }
 .kfl button { flex: none; }
 }
-@media (max-width: 640px) {
-}
 .is-kejs.is-obrazec { --obr: 44px; }
 html:has(.is-obrazec) { scroll-padding-top: calc(var(--hdr) + 64px); }
 .kh { padding: clamp(28px, 3vw, 48px) 0 var(--sec); }

@@ -56,6 +56,3 @@
   .kfl { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--gut) * -1); padding-inline: var(--gut); scrollbar-width: none; }
   .kfl button { flex: none; }
 }
-/* недельный отчёт на телефоне: строки таблицы столбиком, вбок ничего не уезжает */
-@media (max-width: 640px) {
-}
