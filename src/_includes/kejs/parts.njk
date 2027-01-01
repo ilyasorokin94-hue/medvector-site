@@ -23,12 +23,12 @@
 {% endmacro %}
 
 {# столбики: один показатель, одна шкала; число стоит над столбиком #}
-{% macro chart(c, unit) %}
+{% macro chart(c) %}
 <figure class="kc{% if c.bars.length > 7 %} kc--many{% endif %}">
   <figcaption>{{ c.title }}</figcaption>
   <ol class="kc__b">
 {% for b in c.bars %}
-    <li class="{% if b.last %}is-last{% endif %}{% if b.edge %} is-edge{% endif %}" title="{{ b.m }}{{ unit }}: {{ b.t }}"><span class="kc__v">{{ b.t }}</span><i style="--hn:{{ b.h / 100 }}"></i><small>{{ b.m }}</small></li>
+    <li class="{% if b.last %}is-last{% endif %}{% if b.edge %} is-edge{% endif %}" title="{{ b.l }}: {{ b.t }}"><span class="kc__v">{{ b.t }}</span><i style="--hn:{{ b.h / 100 }}"></i><small>{{ b.m }}</small></li>
 {% endfor %}
   </ol>
 </figure>
@@ -58,7 +58,7 @@
 
 {# карточка кейса в разделе и в «Других кейсах»: big — на всю ширину, с графиком или местами в Картах #}
 {% macro card(k, label, big) %}
-<li class="kl__i{% if big %} kl__i--big{% endif %}" data-nums data-t="all {{ k.channel }} {{ k.span }}" data-rv>
+<li class="kl__i{% if big %} kl__i--big{% endif %}" data-nums{% if not k.sample %}="real"{% endif %} data-t="all {{ k.channel }} {{ k.span }}" data-rv>
   <div class="kl__main">
     <p class="kl__top"><span>{{ k.channelName }}, {{ k.term[1] | t | safe }}</span>{{ tag(k, label) }}</p>
     <h3 class="kl__h"><a href="{{ k.url }}">{{ k.city }}<small>{{ k.service | t | safe }}</small></a></h3>

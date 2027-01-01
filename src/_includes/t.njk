@@ -104,9 +104,9 @@
 {% endmacro %}
 
 {# недельный отчёт: образец для вымышленной клиники, депозит 150 000 ₽ в месяц #}
-{% macro a_report() %}
+{% macro a_report(tag) %}
 <div class="rep">
-  <div class="rep__head"><b>Отчёт за неделю, имплантация</b><span class="tag">образец, клиника вымышленная</span></div>
+  <div class="rep__head"><b>Отчёт за неделю, имплантация</b><span class="tag">{{ tag or 'образец, клиника вымышленная' }}</span></div>
   <dl class="rep__kpis">
     <div><dt>заявок</dt><dd>9</dd></div>
     <div><dt>записей на консультацию</dt><dd>4</dd></div>

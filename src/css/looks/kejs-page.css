@@ -31,7 +31,7 @@ html:has(.is-obrazec) { scroll-padding-top: calc(var(--hdr) + 64px); }
 
 /* с чего начинали */
 .ks { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: clamp(28px, 3vw, 44px); }
-.ks > .h2 { grid-column: 1 / 6; }
+.ks__head { grid-column: 1 / 6; display: grid; gap: 18px; justify-items: start; align-content: start; }
 .ks__text { grid-column: 7 / 13; display: grid; gap: 16px; font-size: calc(18px * var(--t-k)); line-height: 1.55; color: var(--ink-2); }
 .ks__limits { grid-column: 1 / 13; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; padding-top: 24px; border-top: 1px solid var(--line); }
 .ks__limits--three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 24px; }
@@ -164,7 +164,7 @@ html:has(.is-obrazec) { scroll-padding-top: calc(var(--hdr) + 64px); }
   html:has(.is-obrazec) { scroll-padding-top: calc(var(--hdr) + 52px); }
   .kh__facts dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; }
   .kh__facts dd { font-size: clamp(25px, 7.4vw, 34px); }
-  .ks > .h2, .ks__text { grid-column: 1 / -1; }
+  .ks__head, .ks__text { grid-column: 1 / -1; }
   .ks__limits, .ks__limits--three { grid-template-columns: 1fr; gap: 18px; }
   .kcs__grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .kt th, .kt td { padding: 10px 0 10px 6px; font-size: 15px; }
