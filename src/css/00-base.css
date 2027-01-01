@@ -186,7 +186,7 @@ main { position: relative; display: block; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto !important; }
   .js [data-rv], .js .ln > span { opacity: 1 !important; transform: none !important; clip-path: none !important; transition: none !important; }
-  *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; }
+  *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition: none !important; }
 }
 @media print {
   .hdr, .mnav, .mcta, .burger { display: none !important; }
