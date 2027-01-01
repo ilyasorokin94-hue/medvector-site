@@ -84,16 +84,6 @@ const plain = s => s.replace(/\s+/g, ' ').replace(/ /g, ' ').trim();
 (async () => {
   const chromium = await pw.chromium.launch(chromeOpts);
 
-  /* ---------- 0. Образцы лендингов: открываются, закрыты от поиска, помечены, не вылезают за экран ---------- */
-  for (const o of require('../src/_data/obrazcy.js')) for (const w of [1440, 1020, 390]) {
-    const ctx = await chromium.newContext({ viewport: { width: w, height: 844 } }), page = await ctx.newPage(), bad = [];
-    page.on('pageerror', e => bad.push(e.message)); page.on('response', r => { if (r.status() >= 400) bad.push(r.status() + ' ' + r.url()); });
-    await page.goto(new URL('obrazcy/' + o.slug + '/', base).href, { waitUntil: 'load' }); await page.waitForTimeout(300);
-    const r = await page.evaluate(() => ({ noindex: /noindex/.test(document.querySelector('meta[name="robots"]').content), mark: /клиника вымышленная/.test(document.querySelector('.mvo').textContent) && document.querySelector('.mvo').offsetHeight > 20, wide: document.documentElement.scrollWidth > innerWidth, h1: document.querySelectorAll('h1').length, warn: /противопоказания/i.test(document.body.textContent) }));
-    log('Образцы', `${o.slug}, ${w} px: без ошибок, пометка, предупреждение, noindex, без вылета`, !bad.length && r.noindex && r.mark && r.warn && !r.wide && r.h1 === 1, bad.join('; '));
-    await ctx.close();
-  }
-
   /* ---------- 1. Каждая страница: ошибки, файлы, SEO, разметка ---------- */
   for (const p of PAGES) {
     const ctx = await chromium.newContext({ viewport: { width: 1440, height: 900 } });
@@ -184,7 +174,8 @@ const plain = s => s.replace(/\s+/g, ' ').replace(/ /g, ' ').trim();
       await page.goto(root + p.url);
       const r = await page.evaluate(() => ({
         // значения других колонок в переключателе сравнения (вид «Переключатель») скрыты так же, как вкладки, и открываются кнопками без скрипта
-        hidden: [...document.querySelectorAll('main h2, main h3, main p, main li')].filter(e => { const s = getComputedStyle(e); return (s.opacity === '0' || s.visibility === 'hidden') && !e.closest('.cs__vals'); }).length,
+        // «из Петербурга» подписывает точку на шаре, а шар рисует скрипт: нет шара, нет и подписи
+        hidden: [...document.querySelectorAll('main h2, main h3, main p, main li')].filter(e => { const s = getComputedStyle(e); return (s.opacity === '0' || s.visibility === 'hidden') && !e.closest('.cs__vals') && !e.matches('.gp__from'); }).length,
         panels: [...document.querySelectorAll('.tabs__panel, [data-pane]')].filter(e => getComputedStyle(e).display === 'none').length,
       }));
       log('Без JavaScript', `${p.url}: текст и вкладки видны`, r.hidden === 0 && r.panels === 0, `скрыто: ${r.hidden}, вкладок скрыто: ${r.panels}`);
@@ -258,18 +249,18 @@ const plain = s => s.replace(/\s+/g, ' ').replace(/ /g, ' ').trim();
     await page.evaluate(() => { const p = document.querySelectorAll('#services .s1__p')[1]; scrollTo(0, p.getBoundingClientRect().top + scrollY - 300); });
     log('Интерактив', 'услуги: вторая панель наезжает на первую', await stal(page, () => { const [a, b] = document.querySelectorAll('#services .s1__p'), ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); return rb.top < ra.bottom - 40 && +a.style.getPropertyValue('--q') > 0.1; }));
     await page.evaluate(() => document.querySelector('#sites .w5__wall').scrollIntoView({ block: 'center' }));
-    log('Интерактив', 'сайты: ленты стоят под наклоном, снимки загружены', await dozhdis(page, () => { const w = document.querySelector('#sites .w5__wall'), i = [...w.querySelectorAll('.w5__col > div > a:first-child img')]; return document.getElementById('sites').classList.contains('v-go') && getComputedStyle(w).transform.startsWith('matrix3d') && i.length === 3 && i.every(x => x.complete && x.naturalWidth >= 500); }));
-    // ленты едут: наводим мышь, они останавливаются, и нажимаем на то, что под курсором
-    const stena = await page.evaluate(() => { const r = document.querySelector('#sites .w5__wall').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
-    await page.mouse.move(...stena); await page.waitForTimeout(1700); await page.mouse.move(stena[0] + 4, stena[1]); await page.mouse.click(stena[0] + 4, stena[1]);
-    log('Интерактив', 'сайты: образец открывается целиком в окне', await dozhdis(page, () => { const d = document.querySelector('#sites .ob'), f = d.querySelector('iframe'); return d.open && /obrazcy\/[a-z0-9-]+\//.test(f.src) && !!f.contentDocument.querySelector('h1'); }));
-    await page.keyboard.press('Escape');
-    log('Интерактив', 'сайты: окно образца закрывается, страница снова листается', await dozhdis(page, () => !document.querySelector('#sites .ob').open && !document.querySelector('#sites .ob iframe') && !document.documentElement.style.overflow));
+    log('Интерактив', 'сайты: лента стоит под наклоном, снимки образцов загружены', await dozhdis(page, () => { const w = document.querySelector('#sites .w5__wall'), i = [...w.querySelectorAll('.w5__col > div > figure:first-child img')]; return document.getElementById('sites').classList.contains('v-go') && getComputedStyle(w).transform.startsWith('matrix3d') && i.length === 3 && i.every(x => x.naturalWidth >= 400); }, 20000));
+    const edut = (v, ms) => dozhdis(page, v ? () => [...document.querySelectorAll('#sites .w5__col > div')].map(e => e.getAnimations()[0]).every((a, i) => a && a.playState === 'running' && a.effect.getTiming().direction === (i === 1 ? 'reverse' : 'normal')) : () => [...document.querySelectorAll('#sites .w5__col > div')].every(e => e.getAnimations()[0].playState === 'paused'), ms);
+    await page.mouse.move(2, 2); const edet = await edut(true, 20000);
+    const stena = await page.evaluate(() => { const r = document.querySelector('#sites .w5__box').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+    await page.mouse.move(...stena); log('Интерактив', 'сайты: колонки едут навстречу друг другу, под мышью стоят', edet && await edut(false, 20000));
+    const adres = page.url(), okon = ctx.pages().length; await page.mouse.click(...stena); await page.waitForTimeout(400);
+    log('Интерактив', 'сайты: образец нельзя открыть ни в окне, ни страницей', page.url() === adres && ctx.pages().length === okon && await page.evaluate(() => !document.querySelector('#sites .w5__show :is(a, button, iframe, [tabindex]), #sites dialog, a[href*="obrazcy"]')) && (await ctx.request.get(new URL('obrazcy/i1-chek/', base).href)).status() === 404);
     await page.evaluate(() => { const e = document.querySelector('#team .t5__sheet'); scrollTo(0, e.getBoundingClientRect().top + scrollY - innerHeight * .9); }); await page.waitForTimeout(400); await kadry(page, 3);
     const dim = await page.evaluate(() => document.querySelectorAll('#team .t5__w:not(.on)').length);
     await page.evaluate(() => { const e = document.querySelector('#team .t5__sheet'); scrollTo(0, e.getBoundingClientRect().top + scrollY - 90); });
     log('Интерактив', 'письмо: текст проявляется по мере прокрутки, в конце подпись', dim > 40 && await stal(page, () => { const w = [...document.querySelectorAll('#team .t5__w')], e = document.querySelector('#team .t5__sheet'); return w.length > 60 && w.every(x => x.classList.contains('on')) && e.classList.contains('is-signed') && e.textContent.includes('Мне важна репутация'); }), 'бледных слов до прокрутки: ' + dim);
-    log('Интерактив', 'сайты: шесть образцов, на каждом пометка, две первые колонки показывают все шесть', await page.evaluate(() => { const a = [...document.querySelectorAll('#sites .ln5__i')], n = l => new Set(l.map(x => x.getAttribute('href'))).size; return n(a) === 6 && a.every(x => /^Образец/.test(x.textContent.trim())) && n(a.filter(x => !x.closest('.w5__col:nth-child(3)'))) === 6 && /клиники вымышленные/.test(document.querySelector('#sites .ln5__note').textContent); }));
+    log('Интерактив', 'сайты: двенадцать образцов по четырём услугам, на каждом пометка, все четыре услуги есть в двух первых колонках', await page.evaluate(() => { const cols = [...document.querySelectorAll('#sites .w5__col')].map(c => [...c.querySelectorAll('.w5__i:not([aria-hidden])')]), vse = cols.flat(), usl = l => new Set(l.map(x => x.textContent.trim())).size; return vse.length === 12 && new Set(vse.map(x => x.querySelector('img').src)).size === 12 && vse.every(x => /^Образец, (имплантация|All-on-4|брекеты|элайнеры)$/.test(x.textContent.trim()) && x.querySelector('img').alt.length > 30) && usl(cols[0]) === 4 && usl(cols[1]) === 4 && /вымышлены/.test(document.querySelector('#sites .w5__note').textContent); }));
     log('Интерактив', 'в кнопках и ссылках нет стрелок', await page.evaluate(() => ![...document.querySelectorAll('a, button')].some(e => /[→←]/.test(e.textContent))));
     // вопросы: все стоят списком, круг показывает стрелкой на открытый
     const faqN = await page.evaluate(() => document.querySelectorAll('#faq .qa__item').length);

@@ -101,7 +101,7 @@ const smPath = path.join(root, 'sitemap.xml');
 if (fs.existsSync(smPath)) {
   const locs = [...fs.readFileSync(smPath, 'utf8').matchAll(/<loc>https?:\/\/[^/]+(\/[^<]*)<\/loc>/g)].map(m => m[1]);
   const service = new Set(['/spasibo/', '/politika/', '/soglasie/']);
-  for (const p of pages) if (!service.has(p) && !p.startsWith('/obrazcy/') && !locs.includes(p)) err('/sitemap.xml', `нет страницы ${p}`);
+  for (const p of pages) if (!service.has(p) && !locs.includes(p)) err('/sitemap.xml', `нет страницы ${p}`);
   for (const l of locs) if (!pages.includes(l)) err('/sitemap.xml', `адрес без страницы: ${l}`);
 } else err('/sitemap.xml', 'нет файла');
 
