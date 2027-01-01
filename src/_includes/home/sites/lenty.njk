@@ -1,10 +1,11 @@
-{# «Ленты»: первые экраны образцов едут тремя колонками под наклоном, под курсором останавливаются #}
+{# «Ленты»: первые экраны образцов едут тремя колонками под наклоном, под курсором останавливаются.
+   На телефоне третьей колонки нет, поэтому первые две вместе показывают все шесть образцов #}
 <div class="ln5" data-sites="lenty">
   <div class="w5__wall">
-    {%- for col in [['all-on-4', 'detskaya', 'viniry'], ['viniry', 'klinika', 'elajnery'], ['elajnery', 'implantaciya', 'klinika']] %}{% set mid = loop.index0 == 1 %}
+    {%- for col in [['all-on-4', 'detskaya', 'viniry'], ['implantaciya', 'klinika', 'elajnery'], ['elajnery', 'implantaciya', 'klinika']] %}{% set mid = loop.index0 == 1 %}
     <div class="w5__col{% if mid %} w5__col--b{% endif %}"><div>
       {%- for lap in [0, 1] %}{% for s in col %}{% for o in obrazcy %}{% if o.slug == s %}{% set m = obrazcyMesta[s] %}
-      <a class="ln5__i{% if mid %} ln5__i--tel{% endif %}" href="/obrazcy/{{ s }}/" data-obrazec="{{ o.tab }}, «{{ o.clinic }}»"{% if lap %} tabindex="-1" aria-hidden="true"{% endif %}><img src="/assets/img/obrazcy/snimki/{{ s }}-{{ 'tel' if mid else 'kadr' }}.webp" width="{{ m.tel[0] if mid else m.kadr[0] }}" height="{{ m.tel[1] if mid else m.kadr[1] }}" loading="lazy" decoding="async" alt="{{ '' if lap else 'Образец лендинга: ' + o.offer }}"><span>Образец, {{ o.tab | lower if o.slug != 'all-on-4' else o.tab }}</span></a>
+      <a class="ln5__i{% if mid %} ln5__i--tel{% endif %}" href="/obrazcy/{{ s }}/" data-obrazec="{{ o.tab }}, «{{ o.clinic }}»"{% if lap %} tabindex="-1" aria-hidden="true"{% endif %}><img src="/assets/img/obrazcy/snimki/{{ s }}-{{ 'plitka' if mid else 'kadr' }}.webp" width="{{ m.plitka[0] if mid else m.kadr[0] }}" height="{{ m.plitka[1] if mid else m.kadr[1] }}" loading="lazy" decoding="async" alt="{{ '' if lap else 'Образец лендинга: ' + o.offer }}"><span>Образец, {{ o.tab | lower if o.slug != 'all-on-4' else o.tab }}</span></a>
       {%- endif %}{% endfor %}{% endfor %}{% endfor %}
     </div></div>{% endfor %}
   </div>

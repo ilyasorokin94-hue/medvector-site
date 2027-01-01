@@ -6,10 +6,10 @@ const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), OUT = path.join(ROOT, 'assets/img/obrazcy/snimki');
 const LIST = require(path.join(ROOT, 'src/_data/obrazcy.js')).map(o => o.slug);
 const TYPE = { '.html': 'text/html; charset=utf-8', '.webp': 'image/webp', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
-// pc: весь лендинг для окна; kadr: верх страницы для плитки; tel: телефон
+// pc: весь лендинг для окна; kadr: верх страницы для плитки; tel: телефон целиком; plitka: первый экран телефона для «Лент»
 const VIEW = {
   pc: { w: 1440, h: 900, shots: [{ name: 'pc', height: 3100, width: 1080, q: 74 }, { name: 'kadr', height: 1900, width: 520, q: 72 }] },
-  tel: { w: 390, h: 800, shots: [{ name: 'tel', height: 2500, width: 546, q: 72 }] },
+  tel: { w: 390, h: 800, shots: [{ name: 'tel', height: 2500, width: 546, q: 72 }, { name: 'plitka', height: 800, width: 500, q: 70 }] },
 };
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });

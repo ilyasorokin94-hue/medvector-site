@@ -15,6 +15,6 @@ document.addEventListener('DOMContentLoaded', function () {
     show(x.dataset.vy); history.replaceState(null, '', '?v=' + x.dataset.vy + '#sites');
     var w = document.querySelector('.w5__show').getBoundingClientRect(); if (w.top > innerHeight * .5 || w.bottom < innerHeight * .4) { var y = (innerWidth > 860 ? sec : document.querySelector('.w5__show')).getBoundingClientRect().top + scrollY - 20; if (window.MV && MV.lenis) MV.lenis.scrollTo(y); else scrollTo(0, y); }
   }); });
-  var v = new URLSearchParams(location.search).get('v'); show(/^(vitrina|lenty|razbor)$/.test(v) ? v : 'vitrina');
+  var v = new URLSearchParams(location.search).get('v'); show(/^(vitrina|lenty|razbor)$/.test(v) ? v : 'lenty');
 });
 </script>
