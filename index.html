@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- сайт в разработке: убрать noindex при запуске на боевом домене -->
+
 <meta name="robots" content="noindex, nofollow">
 <title>МедВектор: маркетинг для стоматологий. Яндекс Директ, сайт и Карты</title>
 <meta name="description" content="Агентство маркетинга для стоматологий. Яндекс Директ на имплантацию, All-on-4 и ортодонтию: первый тест без комиссии агентства. Сайт, Яндекс Карты, 2ГИС и ПроДокторов.">
 <meta name="theme-color" content="#000f40">
 <meta name="format-detection" content="telephone=no">
 <link rel="canonical" href="https://medvector.pro/">
+<link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 
@@ -24,11 +25,9 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 
-<!-- свой шрифт Geologica, только нужные начертания и буквы: кириллица и цифры нужны первому экрану, грузятся заранее -->
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/geologica-cyrillic-text.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/geologica-latin-text.woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/home.css">
-<!-- блоки появляются по мере прокрутки; если скрипт страницы не загрузился за пять секунд, показываем всё сразу, как без скриптов -->
+<link rel="stylesheet" href="assets/css/home.css?v=eac105fc">
 <script>document.documentElement.classList.replace('no-js', 'js'); setTimeout(function () { if (!window.MV) document.documentElement.classList.replace('js', 'no-js'); }, 5000);</script>
 
 <script type="application/ld+json">
@@ -154,8 +153,6 @@
 </head>
 <body>
 <a class="skip" href="#main">К содержимому</a>
-<!-- шапка и мобильное меню общие со всеми страницами: пункты ведут на страницы услуг, а не к блокам главной -->
-<!-- ============ ШАПКА, общая для главной и внутренних страниц: логотип, «Услуги» с выпадающим списком всех услуг, кейсы, блог, агентство, контакты, одна кнопка ============ -->
 
 
 <header class="hdr hdr--over" id="top">
@@ -208,7 +205,6 @@
   </div>
 </header>
 
-<!-- мобильное меню: тёмный экран, услуги списком, разделы крупно -->
 <div class="mnav" id="mnav" inert>
   <nav class="mnav__nav" aria-label="Мобильное меню">
     <p class="mnav__h">Услуги</p>
@@ -238,13 +234,9 @@
 
 <main id="main">
 
-<!-- «Ночная витрина»: тёмный экран, имя агентства во всю ширину, стеклянный зуб поверх букв -->
 <section class="sec sec--dark sec--top dark" id="hero" data-line="dark">
   <div class="sec__body hv hv2 dark">
-    <!-- фон первого экрана: врачи за работой. На компьютере широкий ролик, на телефоне вертикальный, только при обычной связи -->
     <div class="hv2__film" data-hero-film="hero" aria-hidden="true"><video class="hv2__v" muted playsinline loop preload="none" tabindex="-1"></video></div>
-    <!-- на компьютере ролик ставится сразу, ещё до первой отрисовки: экран открывается уже с врачами, без задержки.
-         На телефоне сразу ставится только лёгкий кадр-заставка, сам ролик догружается после страницы -->
     <script>(function () { var b = document.querySelector('[data-hero-film]'), v = b && b.firstChild, c = navigator.connection || {}, m = function (q) { return matchMedia(q).matches; }, l = document.querySelector('link[href*="home.css"]');
       var wide = innerWidth > 1020 && m('(hover: hover) and (pointer: fine)'), small = innerWidth < 601;
       if (!v || !v.canPlayType || !(wide || small) || m('(prefers-reduced-motion: reduce)') || c.saveData || /2g|3g/.test(c.effectiveType || '')) return;
@@ -263,14 +255,13 @@
       </h1>
       <ul class="terms hv2__terms" data-rv style="--d:5">
         <li><b class="num">0&nbsp;₽</b><span>агентству на&nbsp;первом тесте Директа</span></li>
-        <li><b class="num">4&nbsp;дня</b><span>максимум от&nbsp;доступов до&nbsp;запуска рекламы</span></li>
+        <li><b class="num">4&nbsp;дня</b><span>максимум на&nbsp;запуск рекламы, когда лендинг готов</span></li>
         <li><b class="num">Каждую неделю</b><span>отчёт и&nbsp;созвон с&nbsp;менеджером</span></li>
       </ul>
       <i data-vp data-vp-r="z" data-vp-f="0.04" class="vp vp--rb"></i>
     </div>
   </div>
 </section>
-<!-- «Планета»: ночной шар, из Петербурга к городам идут светящиеся дуги; город выбирается сам по очереди или кнопкой под шаром. Рисует assets/js/home-globe.js -->
 <section class="sec" id="geo" data-line="light">
   <div class="sec__body g2">
     <div class="wrap g2__grid">
@@ -296,7 +287,6 @@
     </div>
   </div>
 </section>
-<!-- «Указатель»: города списком, справа карточка выбранного кейса -->
 <section class="sec" id="cases" data-line="light">
   <div class="sec__body c3">
     <div class="wrap">
@@ -358,7 +348,6 @@
     </div>
   </div>
 </section>
-<!-- «Стопка»: одна страница поиска в двух положениях. Директ показывает клинику в рекламе сверху, комплекс ниже: на картах, в поиске и в отзывах. Под панелями услуги по отдельности -->
 <section class="sec" id="services" data-line="light">
   <div class="sec__body s1">
     <div class="wrap">
@@ -415,7 +404,7 @@
               <li>Отчёт и&nbsp;созвон с&nbsp;менеджером каждую неделю</li>
               <li>Записи отмечает ваш администратор, мы&nbsp;сводим их&nbsp;с&nbsp;рекламой</li>
             </ul>
-            <p class="s1__terms"><b>Платите только Яндексу: 150&nbsp;000&nbsp;₽ на&nbsp;рекламу.</b> Продолжать или нет, решаете сами по&nbsp;итогам теста.</p>
+            <p class="s1__terms"><b>Платите только Яндексу: 150&nbsp;000&nbsp;₽ на&nbsp;рекламу.</b> Цену ведения назовём до&nbsp;старта теста, лендинг останется у&nbsp;вас.</p>
             <div class="s1__acts">
               <a href="#start" class="btn" data-magnetic>Обсудить тест</a>
               <a href="yandex-direkt/" class="link">Подробнее о&nbsp;Директе</a>
@@ -467,7 +456,7 @@
               <li>Яндекс Карты с&nbsp;каталогом услуг, 2ГИС и&nbsp;ПроДокторов</li>
               <li>Ответы на&nbsp;отзывы и&nbsp;SEO в&nbsp;вашем городе</li>
             </ul>
-            <p class="s1__terms"><b>Вернём деньги, пока сайт не&nbsp;опубликован.</b> Первый этап 80&nbsp;000&nbsp;₽ двумя платежами. <span class="stub">Заглушка: сумма на&nbsp;согласовании</span></p>
+            <p class="s1__terms"><b>Пока сайт не&nbsp;опубликован, вернём всю оплату первого этапа.</b> Это условие записываем в&nbsp;договор. Первый этап 80&nbsp;000&nbsp;₽ двумя платежами. <span class="stub">Заглушка: сумма на&nbsp;согласовании</span></p>
             <div class="s1__acts">
               <a href="#start" class="btn btn--light" data-magnetic>Обсудить комплекс</a>
               <a href="kompleksnyj-marketing/" class="link">Подробнее о&nbsp;комплексе</a>
@@ -483,7 +472,6 @@
     </div>
   </div>
 </section>
-<!-- «Как идёт работа»: каждую пятницу видно, во что обошлись заявка, запись и визит и что с этим делаем. Телефон с живой перепиской и сам отчёт -->
 <section class="sec sec--fog pr" id="process" data-line="fog">
   <div class="sec__body">
     <div class="wrap">
@@ -506,7 +494,7 @@
 </div>
   <div class="pr__vis">
     <figure class="rs" data-rv="sheet" aria-label="Пример недельного отчёта, цифры условные">
-      <figcaption class="rs__top"><b>Отчёт за&nbsp;неделю</b><i>Пример</i><span>с&nbsp;15 по&nbsp;21 января, Яндекс Директ</span></figcaption>
+      <figcaption class="rs__top"><b>Отчёт за&nbsp;неделю</b><i>Пример</i><span>с&nbsp;15 по&nbsp;21&nbsp;января, Яндекс Директ</span></figcaption>
       <p class="rs__sum"><span>Потратили</span> <b>61&nbsp;300&nbsp;₽</b></p>
       <ol class="rs__way" aria-label="Во что обошлись заявка, запись и визит">
         <li><span>25&nbsp;заявок</span><b class="num">2&nbsp;452&nbsp;₽</b><small>за&nbsp;заявку</small></li>
@@ -534,7 +522,7 @@
         <div class="cx__sb" aria-hidden="true"><span class="cx__clock">10:18</span><i class="cx__island"></i><svg class="cx__ico" viewBox="0 0 68 12" aria-hidden="true" focusable="false"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.6" y="6" width="3" height="6" rx="1"/><rect x="9.2" y="3.5" width="3" height="8.5" rx="1"/><rect x="13.8" y="1" width="3" height="11" rx="1"/><path d="M29 11.6l2.6-2.8a3.6 3.6 0 0 0-5.2 0zM24.5 6.9l1.2 1.3a4.6 4.6 0 0 1 6.6 0l1.2-1.3a6.4 6.4 0 0 0-9 0zM22 4.2l1.2 1.3a8.1 8.1 0 0 1 11.6 0L36 4.2a9.9 9.9 0 0 0-14 0z"/><rect x="42.5" y=".5" width="22" height="11" rx="3.4" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="44.5" y="2.5" width="15" height="7" rx="1.8"/><path d="M66 4.2v3.6a1.9 1.9 0 0 0 0-3.6z" fill-opacity=".45"/></svg></div>
         <div class="cx__top"><i class="cx__back" aria-hidden="true"></i><i class="cx__ava" aria-hidden="true">МВ</i><p><b>Менеджер МедВектора</b><span class="cx__status">в&nbsp;сети</span></p></div>
         <div class="cx__view">
-          <div class="cx__feed"><p class="cx__day">пятница, 22 января</p><p class="cx__m"><span class="sr">Менеджер: </span><span class="cx__t">Добрый день! Вот отчёт за&nbsp;неделю. Запись обошлась в&nbsp;12 260 ₽, визит в&nbsp;20 433 ₽.</span><time>10:02</time></p><p class="cx__m cx__m--file"><span class="sr">Менеджер: </span><b class="cx__t">Отчёт за&nbsp;неделю</b><span class="cx__s">с&nbsp;15 по&nbsp;21 января</span><time>10:02</time></p><p class="cx__m"><span class="sr">Менеджер: </span><span class="cx__t">Слабее всего <span class="nw">All-on-4</span>: 6 заявок, а запись одна.</span><time>10:03</time></p><p class="cx__m cx__m--me"><span class="sr">Клиника: </span><span class="cx__t">Почему?</span><time>10:15</time></p><p class="cx__m"><span class="sr">Менеджер: </span><span class="cx__t">Троим не&nbsp;дозвонились, двое думают. Попросили администратора набрать их&nbsp;сегодня ещё раз.</span><time>10:16</time></p><p class="cx__m cx__m--me"><span class="sr">Клиника: </span><span class="cx__t">Хорошо, прослежу.</span><time>10:18</time></p></div>
+          <div class="cx__feed"><p class="cx__day">пятница, 22&nbsp;января</p><p class="cx__m"><span class="sr">Менеджер: </span><span class="cx__t">Добрый день! Вот отчёт за&nbsp;неделю. Запись обошлась в&nbsp;12 260 ₽, визит в&nbsp;20 433 ₽.</span><time>10:02</time></p><p class="cx__m cx__m--file"><span class="sr">Менеджер: </span><b class="cx__t">Отчёт за&nbsp;неделю</b><span class="cx__s">с&nbsp;15 по&nbsp;21&nbsp;января</span><time>10:02</time></p><p class="cx__m"><span class="sr">Менеджер: </span><span class="cx__t">Слабее всего <span class="nw">All-on-4</span>: 6 заявок, а запись одна.</span><time>10:03</time></p><p class="cx__m cx__m--me"><span class="sr">Клиника: </span><span class="cx__t">Почему?</span><time>10:15</time></p><p class="cx__m"><span class="sr">Менеджер: </span><span class="cx__t">Троим не&nbsp;дозвонились, двое думают. Попросили администратора набрать их&nbsp;сегодня ещё раз.</span><time>10:16</time></p><p class="cx__m cx__m--me"><span class="sr">Клиника: </span><span class="cx__t">Хорошо, прослежу.</span><time>10:18</time></p></div>
           <div class="cx__typing" aria-hidden="true"><i></i><i></i><i></i></div>
         </div>
         <div class="cx__bar" aria-hidden="true"><span class="cx__field">Сообщение</span><i class="cx__send"></i></div>
@@ -552,7 +540,6 @@
     </div>
   </div>
 </section>
-<!-- «Стена»: макеты едут тремя колонками вверх и вниз -->
 <section class="sec sec--dark dark" id="sites" data-line="dark">
   <div class="sec__body w5">
     <div class="wrap w5__grid">
@@ -582,7 +569,6 @@
     </div>
   </div>
 </section>
-<!-- «Письмо»: лист с письмом основателя владельцу клиники -->
 <section class="sec sec--azure" id="team" data-line="azure">
   <div class="sec__body t5">
     <div class="wrap t5__grid">
@@ -591,8 +577,8 @@
         <p class="label" data-rv="fade">От&nbsp;основателя</p>
         <h2 class="h2 rvh"><span class="ln" style="--l:0"><span>Письмо</span></span> <span class="ln" style="--l:1"><span>владельцу</span></span> <span class="ln" style="--l:2"><span>клиники</span></span></h2>
         <ul class="t5__facts" data-rv style="--d:3">
-          <li><b class="num">8&nbsp;лет</b><span>в&nbsp;маркетинге</span></li>
-          <li><b class="num">6&nbsp;лет</b><span>в&nbsp;медицинском</span></li>
+          <li><b class="num">6&nbsp;лет</b><span>в&nbsp;медицинском маркетинге</span></li>
+          <li><b class="num">40+</b><span>клиник на&nbsp;ведении</span></li>
         </ul>
       </div>
       <article class="t5__sheet" data-rv="scale" data-prog data-prog-min="861">
@@ -610,7 +596,6 @@
     </div>
   </div>
 </section>
-<!-- «Круг-указатель»: все вопросы стоят ровным списком, круг из первого варианта сайта показывает стрелкой на открытый. Список работает без скрипта; круг появляется на широком экране -->
 <section class="sec" id="faq" data-line="light" style="--n:10">
   <div class="sec__body fq fq--krug">
     <div class="wrap">
@@ -646,7 +631,6 @@
     </div>
   </div>
 </section>
-<!-- «Одна строка»: надпись во всю ширину, справа одно поле, слева образец самого разбора. Клиника условная, поэтому без сумм и сроков -->
 <section class="sec sec--azure" id="start" data-line="azure">
   <div class="sec__body f2"><div class="wrap">
       <i data-vp class="vp vp--xr"></i>
@@ -692,13 +676,12 @@
 </main>
 
 
-<!-- ============ ПОДВАЛ, общий для главной и внутренних страниц: знак и четыре группы ссылок, те же, что в шапке ============ -->
 <footer class="ftr">
   <div class="wrap">
     <div class="ftr__top">
       <div class="ftr__id">
         <img class="ftr__logo" src="assets/img/medvector-logo-footer.webp" alt="МедВектор" width="1000" height="212" loading="lazy" decoding="async">
-        <p class="ftr__say">Агентство маркетинга для стоматологий. <span class="nw">Санкт-Петербург,</span> работаем по&nbsp;всей России.</p>
+        <p class="ftr__say">Агентство маркетинга для&nbsp;стоматологий. <span class="nw">Санкт-Петербург,</span> работаем по&nbsp;всей России.</p>
       </div>
       <nav class="ftr__col" aria-label="Реклама и пациенты">
         <h2>Реклама и пациенты</h2>
@@ -740,6 +723,6 @@
 </footer>
 
 <script src="assets/js/vendor/lenis.min.js" defer></script>
-<script src="assets/js/home.js" defer></script>
+<script src="assets/js/home.js?v=133f33a9" defer></script>
 </body>
 </html>
