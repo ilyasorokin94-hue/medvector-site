@@ -18,14 +18,21 @@
 .gv1 .gp__stage::after, .gv4 .gp__stage::after { height: 210px; background: linear-gradient(transparent, rgba(1, 6, 26, .8) 58%, rgba(1, 6, 26, .94)); }
 .gv1__rail { position: absolute; left: 36px; right: 24px; bottom: 22px; z-index: 3; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 28px; }
 .gv1__q { font: 500 calc(clamp(18px, 1.5vw, 22px) * var(--t-k))/1.2 var(--text); white-space: nowrap; }
-.gv1__rail .gp__city { position: relative; min-height: 48px; padding: 0 15px; border: 0; border-radius: 0; background: none; color: #93a4d0; font-size: calc(17px * var(--t-k)); transition: color .3s var(--ease); }
+.gv1__rail .gp__city { position: relative; min-height: 48px; padding: 0 15px; border: 0; border-radius: 0; background: none; color: #b3c2e8; font-size: calc(17px * var(--t-k)); transition: color .3s var(--ease), opacity .3s var(--ease); }
 .gv1__rail .gp__city::after { content: ''; position: absolute; left: 15px; right: 15px; bottom: 8px; height: 2px; border-radius: 2px; background: #5cc0ff; transform: scaleX(0); transition: transform .5s var(--ease); }
 .gv1__rail .gp__city:hover, .gv1__rail .gp__city.is-at { color: #fff; }
 .gv1__rail .gp__city[aria-pressed="true"] { background: none; color: #fff; font-weight: 500; }
 .gv1__rail .gp__city[aria-pressed="true"]::after { transform: none; }
 .gv1__rail .gp__city:focus-visible { outline: 2px solid var(--vec-dark); outline-offset: -4px; border-radius: 10px; color: #fff; }
-.gv1__rail .gv1__lane { display: flex; flex-wrap: nowrap; gap: 0; margin: 0; padding: 0 60px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; cursor: grab; -webkit-mask: linear-gradient(90deg, transparent, #000 26px calc(100% - 26px), transparent); mask: linear-gradient(90deg, transparent, #000 26px calc(100% - 26px), transparent); }
+.gv1__rail .gv1__lane { display: flex; flex-wrap: nowrap; gap: 0; grid-column: 2; grid-row: 1; padding: 0; margin: 0 34px; scroll-padding: 0 8px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; cursor: grab; }
 .gv1__lane::-webkit-scrollbar { display: none; }
+/* название видно только целиком: то, что не поместилось, гаснет, о продолжении говорят стрелки по краям */
+.gv1__rail .gp__city.is-cut:not(:focus-visible) { opacity: 0; }
+.gv1__rail .gv1__arr { grid-column: 2; grid-row: 1; justify-self: start; display: grid; place-items: center; width: 34px; height: 48px; padding: 0; border: 0; background: none; color: #cfdcf7; cursor: pointer; transition: color .3s var(--ease), opacity .3s var(--ease); }
+.gv1__rail .gv1__arr--r { justify-self: end; }
+.gv1__rail .gv1__arr:hover { color: #fff; }
+.gv1__rail .gv1__arr.is-off { opacity: 0; pointer-events: none; }
+.gv1__rail .gv1__arr svg { width: 20px; height: 20px; }
 .gv1__lane.is-drag { cursor: grabbing; user-select: none; }
 .gv1__lane.is-drag .gp__city { pointer-events: none; }
 .gv1__rail .gv1__other { padding-left: 24px; color: #cfdcf7; }
@@ -40,7 +47,8 @@
   /* на планшете и телефоне вопрос и «Другой город» стоят строкой, под ними лента во всю ширину окна */
   .gv1__rail { left: 0; right: 0; bottom: 10px; grid-template-columns: 1fr auto; column-gap: 8px; }
   .gv1__q { padding-left: 18px; font-size: calc(17px * var(--t-k)); }
-  .gv1__rail .gv1__lane { grid-column: 1 / 3; grid-row: 2; padding: 0 40px; -webkit-mask: linear-gradient(90deg, transparent, #000 20px calc(100% - 20px), transparent); mask: linear-gradient(90deg, transparent, #000 20px calc(100% - 20px), transparent); }
+  .gv1__rail .gv1__lane { grid-column: 1 / 3; grid-row: 2; margin: 0 26px; }
+  .gv1__rail .gv1__arr { grid-column: 1 / 3; grid-row: 2; width: 30px; height: 46px; }
   .gv1__rail .gp__city { min-height: 46px; padding: 0 12px; }
   .gv1__rail .gp__city::after { left: 12px; right: 12px; }
   .gv1__rail .gv1__other { padding: 0 18px 0 14px; font-size: calc(15px * var(--t-k)); }

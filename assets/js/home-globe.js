@@ -42,7 +42,7 @@
     '  vec2 p = (gl_FragCoord.xy - uC) / uRad; float d = length(p), h = max(d - 1., 0.); vec3 col; vec2 dir = p / max(d, 1e-4), s2 = normalize(uSun.xy);' +
     /* сколько рассвета в этом месте кромки */
     '  float sd = .5 + .5 * dot(dir, s2), lim = .17 + uDawn * (.55 * pow(sd, 9.) + .9 * pow(sd, 90.));' +
-    '  float clear = 1. - .72 * max(lab(uLabA), lab(uLabB));' +
+    '  float clear = 1. - .84 * max(lab(uLabA), lab(uLabB));' +
     '  vec3 rim = vec3(0.); if (d > 1. - 3. / uRad) rim = (vec3(.80, .94, 1.) * exp(-h * 210.) * 1.3 + vec3(.07, .46, 1.) * exp(-h * 52.) * .95 + vec3(.015, .14, .50) * exp(-h * 15.) * .62) * lim + vec3(.01, .08, .30) * exp(-h * 30.) * .35;' +
     '  if (d < 1.) {' +
     '    vec3 n = vec3(p, sqrt(1. - d * d)), m = vec3(dot(uM0, n), dot(uM1, n), dot(uM2, n));' +
@@ -55,8 +55,8 @@
     /* вода: глубина дна и холодный отблеск луны; суша: рельеф */
     '    float m2 = moon * moon; vec3 sea = mix(vec3(.002, .010, .040), vec3(.010, .060, .190), smoothstep(.08, .30, g)) + vec3(.03, .12, .30) * m2 * m2 * m2 * m2 * m2 * m2 * m2 * .55;' +
     '    vec3 soil = mix(vec3(.009, .042, .150), vec3(.095, .310, .740), tone * (.55 + 1.25 * tone));' +
-    '    soil *= mix(1.75, 1.30, uRich); col = mix(sea, soil, land) * mix(.52 + .72 * moon, .36 + .90 * moon, uRich);' +
-    '    col += vec3(.030, .130, .300) * exp(-sq((g - .335) / .022)) * ins * mix(.50, .34, uRich) * (.4 + .6 * moon);' +
+    '    soil *= mix(2.15, 1.55, uRich); col = mix(sea, soil, land) * mix(.66 + .62 * moon, .50 + .80 * moon, uRich);' +
+    '    col += vec3(.030, .130, .300) * exp(-sq((g - .335) / .022)) * ins * mix(.95, .68, uRich) * (.5 + .5 * moon);' +
     '    col += mix(vec3(.02, .13, .36), vec3(.26, .56, .95) * (.25 + 1.5 * tone), land) * day;' +
     /* облака тонкие: ночью едва видны, у рассвета белеют */
     '    float c = sky.g * sky.g * 1.25 + sky.g * .12; if (uRich > .5) { float cs = texture2D(uA, uv + vec2(.006, .008)).g; col *= 1. - .5 * cs * cs; }' +
@@ -251,7 +251,7 @@
     /* нажатой показываем кнопку города: обычно того, что сейчас на планете, а с data-stick только выбранного человеком */
     var on = STICK ? (picked && !picked.all ? picked.i : -1) : act;
     cities.forEach(function (c, k) { if (c.el.tagName !== 'BUTTON') return; c.el.setAttribute('aria-pressed', k === on ? 'true' : 'false'); c.el.classList.toggle('is-at', k === act); });
-    if (how !== 'look' && list && i >= 0 && list.scrollWidth > list.clientWidth + 4) { var b = cities[i].el, x = b.offsetLeft - list.offsetLeft - (list.clientWidth - b.offsetWidth) / 2; try { list.scrollTo({ left: x, behavior: reduce ? 'auto' : 'smooth' }); } catch (e) { list.scrollLeft = x; } }
+    if (how !== 'look' && list && i >= 0 && list.scrollWidth > list.clientWidth + 4) { var b = cities[i].el, room = list.clientWidth - b.offsetWidth, x = b.offsetLeft - list.offsetLeft - (list.clientWidth < 420 ? 0 : room / 2); try { list.scrollTo({ left: x, behavior: reduce ? 'auto' : 'smooth' }); } catch (e) { list.scrollLeft = x; } }
     fig.dispatchEvent(new CustomEvent('gp:city', { detail: { i: i, name: i < 0 ? '' : cities[i].name, where: i < 0 ? '' : cities[i].where, how: how, all: !!all } }));
     kick();
   };
@@ -289,7 +289,7 @@
   var box = function (pEl) { return { x: pEl.offsetLeft + pEl.offsetWidth / 2, y: pEl.offsetTop + pEl.offsetHeight / 2, w: pEl.offsetWidth / 2, h: pEl.offsetHeight / 2 }; };
   var quiet = function (u, el, p, b, dx) {
     if (!b || !el.classList.contains('is-on')) { gl.uniform4f(u, -9999, -9999, 1, 1); return; }
-    gl.uniform4f(u, (p.x + (dx === undefined ? b.x : dx)) * dpr, (H - p.y - b.y) * dpr, (b.w + 22) * dpr, (b.h + 15) * dpr);
+    gl.uniform4f(u, (p.x + (dx === undefined ? b.x : dx)) * dpr, (H - p.y - b.y) * dpr, (b.w + 30) * dpr, (b.h + 24) * dpr);
   };
 
   /* запас: снимок неподвижной планеты. Полоса за полосой он тихо обновляется, чтобы плыли облака и мерцали звёзды */
@@ -408,8 +408,8 @@
   }
   cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); lost = true; flat(); });
   document.addEventListener('visibilitychange', function () { shown = !document.hidden; kick(); });
-  /* размер сменился: холст очистился, поэтому рисуем сразу, не дожидаясь следующего кадра */
-  var onSize = function () { size(); aim(); if (reduce) { cur.lat = tgt.lat; cur.lon = tgt.lon; } if (raf) { cancelAnimationFrame(raf); raf = 0; } if (seen && shown && !lost) { odd = 1; draw(performance.now()); } };
+  /* размер сменился: холст очистился, поэтому рисуем сразу, не дожидаясь следующего кадра. За экраном тоже, если планету уже видели: иначе первый кадр при возврате был бы чёрным */
+  var onSize = function () { size(); aim(); if (reduce) { cur.lat = tgt.lat; cur.lon = tgt.lon; } if (raf) { cancelAnimationFrame(raf); raf = 0; } if ((seen || began) && shown && !lost) { odd = 1; draw(performance.now()); } };
   if ('ResizeObserver' in window) new ResizeObserver(onSize).observe(stage); else addEventListener('resize', onSize);
   size(); act = -1; next(1, 'auto'); cur.lat = tgt.lat; cur.lon = tgt.lon;
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { var x = es[es.length - 1]; seen = x.isIntersecting; if (x.intersectionRatio > 0.22) began = true; kick(); }, { threshold: [0, 0.24] }).observe(stage);

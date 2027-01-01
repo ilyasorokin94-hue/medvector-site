@@ -19,6 +19,8 @@
               {%- for g in goroda | sort(false, false, 'lon') %}
               <li><button type="button" class="gp__city" data-lat="{{ g.lat }}" data-lon="{{ g.lon }}" data-v="в {{ g.v }}">{{ g.n }}</button></li>{% endfor %}
             </ul>
+            <span class="gv1__arr gv1__arr--l is-off" data-gv-arr="-1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.5 6 8.5 12l6 6"/></svg></span>
+            <span class="gv1__arr gv1__arr--r is-off" data-gv-arr="1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg></span>
             <button type="button" class="gp__city gv1__other" data-gv-other aria-pressed="false">Другой город</button>
           </div>
         </div>
