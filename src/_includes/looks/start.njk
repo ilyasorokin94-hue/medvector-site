@@ -10,7 +10,7 @@
     <label class="fm__opt"><input type="radio" name="service" value="unsure"{% if d.pick == 'unsure' %} checked{% endif %}><span>Пока не&nbsp;знаю</span></label>
   </div>
 </fieldset>
-<label class="fld fm__dir"><span>{{ d.dirLabel or 'Услуга для рекламы' }}</span>
+<label class="fld fm__dir"{% if d.dirs %} data-any{% endif %}><span>{{ d.dirLabel or 'Услуга для рекламы' }}</span>
   <select name="direction">
 {% if d.dirs %}
 {% for o in d.dirs %}

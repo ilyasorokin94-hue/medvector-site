@@ -167,7 +167,7 @@
     $$('form[data-form]', scope).forEach(function (form) {
       if (form.__f) return; form.__f = 1;
       var dir = $('.fm__dir', form);
-      var sync = function () { var v = (form.querySelector('input[name="service"]:checked') || {}).value; if (dir) dir.hidden = v === 'site'; };
+      var sync = function () { var v = (form.querySelector('input[name="service"]:checked') || {}).value; if (dir) dir.hidden = v === 'site' || (v === 'unsure' && !dir.hasAttribute('data-any')); };
       $$('input[name="service"]', form).forEach(function (r) { r.addEventListener('change', sync); });
       sync();
       form.addEventListener('submit', function (e) {
