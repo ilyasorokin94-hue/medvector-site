@@ -1,0 +1,8 @@
+<svg class="solo__art" viewBox="0 0 150 108" aria-hidden="true" focusable="false">
+<rect class="sh" x="41" y="9" width="68" height="130" rx="15"/><rect class="n" x="41" y="5" width="68" height="130" rx="15"/><rect class="p" x="45" y="9" width="60" height="126" rx="11"/>
+<rect class="f" x="50" y="14" width="50" height="36" rx="7"/>
+<g transform="translate(66.5 16) scale(.85)"><path class="tt" d="M3.2 2.4C5.6 1.2 7.8 2.6 10 2.6s4.4-1.4 6.8-.2c2.6 1.4 2.2 5.8.9 9.6H2.3C1 8.2.6 3.8 3.2 2.4Z"/><path class="ln" d="M6.5 16h7M6 20.5h8M6.5 25h7M7.5 29.5h5M10 12v21.5"/></g>
+<rect class="n" x="50" y="57" width="44" height="6" rx="3"/><rect class="n" x="50" y="67" width="30" height="6" rx="3"/>
+<rect class="v" x="50" y="80" width="50" height="17" rx="8.5"/><rect class="m" x="50" y="103" width="50" height="5" rx="2.5"/>
+<path class="lv" d="M0 31h22m-6-6 6 6-6 6M0 66h22m-6-6 6 6-6 6"/>
+</svg>
