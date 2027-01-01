@@ -1020,7 +1020,7 @@ button.link { border: 0; cursor: pointer; }
 #start .f2__big span::before { color: var(--vec); }
 #start .f2__big span::after { color: #fff; -webkit-text-stroke: max(1px, .014em) #fff; clip-path: inset(-.2em calc(100% - var(--f, 0) * 1%) -.3em 0); }
 #start.v-full .f2__row { animation: s3ring 1.5s ease-out 2; }
-@keyframes s3ring { from { box-shadow: 0 0 0 0 rgba(255, 255, 255, .75); } to { box-shadow: 0 0 0 26px rgba(255, 255, 255, 0); } }
+@keyframes s3ring { from { box-shadow: 0 0 0 0 rgba(255, 255, 255, .75); } to { box-shadow: 0 0 0 14px rgba(255, 255, 255, 0); } }
 @media (prefers-reduced-motion: reduce) {
   #team .t5__w { opacity: 1 !important; }
   #start .f2__big { --f: 100 !important; }
