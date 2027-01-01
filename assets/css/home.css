@@ -309,16 +309,17 @@ main { position: relative; display: block; }
 .gp__mark { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; pointer-events: none; will-change: transform; transition: opacity .6s var(--ease); }
 .gp.is-live .gp__mark.is-on { opacity: 1; }
 .gp__mark i { position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%; background: #fff; }
+.gp__tag i { left: -4px; top: -4px; width: 8px; height: 8px; box-shadow: 0 0 0 5px rgba(92, 192, 255, .28), 0 0 0 6px rgba(190, 228, 255, .75), 0 0 22px 6px rgba(70, 170, 255, .55); }
 .gp__mark p { position: absolute; margin: 0; white-space: nowrap; text-shadow: 0 0 3px rgba(0, 5, 26, .85), 0 0 16px rgba(0, 5, 26, .8); }
 .gp__mark strong { display: block; font: 400 calc(clamp(15px, 1.15vw, 17px) * var(--t-k))/1.25 var(--text); color: #c6d3f2; }
-.gp__mark span { display: block; margin-top: 3px; font-size: calc(clamp(14px, 1.05vw, 16px) * var(--t-k)); line-height: 1.3; color: #9fd6fb; }
+.gp__mark span { display: block; margin-top: 3px; font-size: calc(clamp(14px, 1.05vw, 16px) * var(--t-k)); line-height: 1.3; color: #c4e6ff; }
 .gp__hub p { left: 16px; top: -11px; }
 .gp__hub.is-left p { left: auto; right: 16px; text-align: right; }
 .gp__hub.is-up p { left: var(--ux, -6px); top: auto; bottom: 16px; }
-.gp__tag p { left: 46px; bottom: 30px; }
+.gp__tag p { left: 38px; bottom: 22px; }
 .gp__tag strong { font: 500 calc(clamp(24px, 2.1vw, 30px) * var(--t-k))/1.1 var(--text); letter-spacing: -.015em; color: #fff; }
-.gp__tag::before { content: ''; position: absolute; left: 5px; bottom: 5px; width: 34px; height: 34px; background: linear-gradient(to bottom right, transparent calc(50% - .8px), rgba(190, 226, 255, .9) 50%, transparent calc(50% + .8px)); -webkit-mask: linear-gradient(to top right, transparent 4%, #000 40%); mask: linear-gradient(to top right, transparent 4%, #000 40%); }
-.gp__tag.is-left p { left: auto; right: 46px; text-align: right; }
+.gp__tag::before { content: ''; position: absolute; left: 4px; bottom: 4px; width: 28px; height: 28px; background: linear-gradient(to bottom right, transparent calc(50% - .8px), rgba(190, 226, 255, .9) 50%, transparent calc(50% + .8px)); -webkit-mask: linear-gradient(to top right, transparent 12%, #000 34%); mask: linear-gradient(to top right, transparent 12%, #000 34%); }
+.gp__tag.is-left p { left: auto; right: 38px; text-align: right; }
 .gp__tag.is-left::before { left: auto; right: 5px; transform: scaleX(-1); }
 .gp__list { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; }
 .gp__city { min-height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: 99px; background: none; color: var(--ink-2); font: 400 calc(15px * var(--t-k))/1.2 var(--text); white-space: nowrap; cursor: pointer; transition: background-color .35s var(--ease), color .35s var(--ease), border-color .35s var(--ease); }
@@ -351,9 +352,9 @@ main { position: relative; display: block; }
   .no-js .gp__stage, .gp.is-flat .gp__stage { background-image: url(../img/globe-poster-m.webp); background-position: 50% 0; }
   .gp__hub p { left: -6px; top: auto; bottom: 12px; }
   .gp__hub.is-left p { right: -6px; }
-  .gp__tag p, .gp__tag.is-left p { left: 0; right: auto; top: 30px; bottom: auto; text-align: center; transform: translateX(calc(-50% + var(--gx, 0px))); }
+  .gp__tag p, .gp__tag.is-left p { left: 0; right: auto; top: 25px; bottom: auto; text-align: center; transform: translateX(calc(-50% + var(--gx, 0px))); }
   .gp__tag strong { font-size: calc(22px * var(--t-k)); }
-  .gp__tag::before, .gp__tag.is-left::before { left: -.5px; right: auto; top: 7px; bottom: auto; width: 1px; height: 20px; background: linear-gradient(rgba(190, 226, 255, .15), rgba(190, 226, 255, .9)); -webkit-mask: none; mask: none; transform: none; }
+  .gp__tag::before, .gp__tag.is-left::before { left: -.5px; right: auto; top: 11px; bottom: auto; width: 1px; height: 13px; background: linear-gradient(rgba(190, 226, 255, .15), rgba(190, 226, 255, .9)); -webkit-mask: none; mask: none; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .gp__cv, .gp__mark { transition: none; }

@@ -55,7 +55,8 @@
     /* вода: глубина дна и холодный отблеск луны; суша: рельеф */
     '    float m2 = moon * moon; vec3 sea = mix(vec3(.002, .010, .040), vec3(.010, .060, .190), smoothstep(.08, .30, g)) + vec3(.03, .12, .30) * m2 * m2 * m2 * m2 * m2 * m2 * m2 * .55;' +
     '    vec3 soil = mix(vec3(.009, .042, .150), vec3(.095, .310, .740), tone * (.55 + 1.25 * tone));' +
-    '    col = mix(sea, soil, land) * (.30 + .95 * moon);' +
+    '    soil *= mix(1.75, 1.30, uRich); col = mix(sea, soil, land) * mix(.52 + .72 * moon, .36 + .90 * moon, uRich);' +
+    '    col += vec3(.030, .130, .300) * exp(-sq((g - .335) / .022)) * ins * mix(.50, .34, uRich) * (.4 + .6 * moon);' +
     '    col += mix(vec3(.02, .13, .36), vec3(.26, .56, .95) * (.25 + 1.5 * tone), land) * day;' +
     /* облака тонкие: ночью едва видны, у рассвета белеют */
     '    float c = sky.g * sky.g * 1.25 + sky.g * .12; if (uRich > .5) { float cs = texture2D(uA, uv + vec2(.006, .008)).g; col *= 1. - .5 * cs * cs; }' +
@@ -105,20 +106,20 @@
     '  vW = w; vK = vec4(aK.x, aK.y, aK.z, on);' +
     '  gl_Position = vec4(px / uRes * 2. - 1., 0., 1.);' +
     '}';
-  var FS_ARC = 'precision highp float; varying vec3 vW; varying vec4 vK; uniform float uProg, uTime, uAll, uRun, uEvery, uShow, uSgn; uniform vec4 uLabA, uLabB;' +
+  var FS_ARC = 'precision highp float; varying vec3 vW; varying vec4 vK; uniform float uProg, uTime, uAll, uRun, uEvery, uShow, uSgn, uAct; uniform vec4 uLabA, uLabB;' +
     'float sq(float x) { return x * x; } float lab(vec4 b) { vec2 q = (gl_FragCoord.xy - b.xy) / b.zw; return exp(-dot(q * q, q * q)); }' +
     'void main() {' +
     '  float behind = dot(vW.xy, vW.xy); if (vW.z < 0. && behind < 1.) discard;' +
     '  float x = vK.x, e = 1. - x * x, t = vK.y, on = vK.w;' +
     /* тихая дуга: тонкая нить, ярче у Петербурга, раз в несколько секунд по ней проходит слабый свет */
     '  float h0 = fract(uTime * .11 + vK.z * .377), spark = exp(-sq((t - h0) / .07)) * uAll;' +
-    '  float thin = exp(-x * x * 9.); vec3 dim = vec3(.10, .42, .88) * thin * (.10 + .30 * exp(-t * 3.2) + .16 * t * t + .42 * spark) * smoothstep(t - .08, t, uShow * 1.1 - .05);' +
+    '  float thin = exp(-x * x * 9.); vec3 dim = vec3(.10, .42, .88) * thin * (.10 + .30 * exp(-t * 3.2) + .16 * t * t + .42 * spark) * smoothstep(t - .08, t, uShow * 1.1 - .05) * (1. - .15 * step(-.5, uAct) * (1. - uEvery) * uProg);' +
     /* выбранная: белая жила, голубое сияние, за импульсом тянется хвост */
     '  float drawn = 1. - smoothstep(uProg - .015, uProg + .01, t), core = exp(-x * x * 95.), glow = exp(-x * x * 7.) * e;' +
     '  float back = (uRun - t) * uSgn, head = uSgn > 0. ? uRun : 1. - uRun, tail = (back > 0. ? exp(-back * 7.) : exp(-sq(back / .012))) * step(.999, uProg) * uAll * (1. - uEvery) * smoothstep(0., .06, head) * smoothstep(1.14, 1., head);' +
     '  float tip = exp(-sq((t - uProg) / .035)) * (1. - step(.999, uProg));' +
-    '  float k = drawn * .62 + tail * 1.5 + tip * 2.2;' +
-    '  vec3 lit = vec3(.80, .93, 1.) * core * k + vec3(.03, .34, .92) * glow * (drawn * .42 + tail * .75 + tip * 1.2);' +
+    '  float k = drawn * .95 + tail * 1.5 + tip * 2.2;' +
+    '  vec3 lit = vec3(.80, .93, 1.) * core * k + vec3(.03, .34, .92) * glow * (drawn * .66 + tail * .75 + tip * 1.2);' +
     '  vec3 c = mix(dim, lit, on) * smoothstep(0., .025, t) * smoothstep(1., .985, t) * smoothstep(-.12, .10, vW.z + max(0., behind - 1.) * 3.);' +
     '  gl_FragColor = vec4(c * (1. - .8 * max(lab(uLabA), lab(uLabB))), 1.);' +
     '}';
