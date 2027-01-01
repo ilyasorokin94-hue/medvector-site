@@ -416,6 +416,16 @@ main { position: relative; display: block; }
   .c3__row { padding: clamp(12px, 1.15vw, 18px) 0; }
   .c3__row b { font-size: calc(clamp(28px, 2.9vw, 44px) * var(--h-k)); }
 }
+/* низкий экран ноутбука: карточка плотнее, чтобы помещаться под шапкой целиком */
+@media (min-width: 1101px) and (max-height: 760px) {
+  .c3__view { top: calc(var(--hdr) + 12px); gap: 10px; padding: 18px 28px; }
+  .c3__pane .c3__tag { margin-bottom: 8px; }
+  #cases .c3__big { margin: 8px 0 4px; font-size: calc(52px * var(--h-k)); }
+  .c3__cap, .c3__pane .cnums { margin-bottom: 10px; }
+  .c3__txt { font-size: calc(15px * var(--t-k)); line-height: 1.4; }
+  .c3__more { margin-top: 10px; }
+  #cases .c3__pane .ba { gap: 4px; padding: 8px 0; }
+}
 @media (max-width: 860px) {
   .cnums { gap: 14px 22px; }
   .c3__row { grid-template-columns: 1fr; }
