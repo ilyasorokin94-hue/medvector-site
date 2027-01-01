@@ -743,12 +743,26 @@
       if (to) row.after(view); else grid.appendChild(view);
       if (MV.line) MV.line.rebuild();
     };
-    dock(); stacked.addEventListener('change', dock);
+    // на компьютере у нижних строк список кончается и конец секции уводит липкую карточку вверх:
+    // добавляем под списком ровно столько места, чтобы карточка осталась под шапкой целиком
+    var list = one('.c3__list', cases);
+    var fit = function () {
+      var old = parseFloat(list.style.paddingBottom) || 0, need = 0;
+      if (!stacked.matches) {
+        var end = list.getBoundingClientRect().bottom - old;
+        if (end > 0) need = Math.max(0, Math.ceil((parseFloat(getComputedStyle(view).top) || 0) + view.offsetHeight - end));
+      }
+      if (Math.abs(need - old) < 2) return;
+      list.style.paddingBottom = need ? need + 'px' : '';
+      if (MV.line) MV.line.rebuild();
+    };
+    list.addEventListener('pointermove', fit); addEventListener('resize', fit);
+    dock(); stacked.addEventListener('change', function () { dock(); fit(); });
     document.addEventListener('click', function (e) { var r = e.target.closest('#cases .c3__row'); if (r) was = r.getBoundingClientRect().top; }, true);
     // общий обработчик вкладок стоит на document раньше этого: кейс к этому моменту уже переключён
     document.addEventListener('click', function (e) {
       var row = e.target.closest('#cases .c3__row'); if (!row) return;
-      dock(); if (!stacked.matches) return;
+      dock(); fit(); if (!stacked.matches) return;
       scrollBy({ top: row.getBoundingClientRect().top - was, behavior: 'instant' });
       var v = view.getBoundingClientRect(), by = Math.min(v.bottom - innerHeight + 16, row.getBoundingClientRect().top - 56);
       if (by > 4) scrollBy({ top: by, behavior: MV.reduce ? 'auto' : 'smooth' });
