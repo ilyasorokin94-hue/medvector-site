@@ -490,7 +490,8 @@
       var pdi = on ? pd : '0 ' + (total + 20).toFixed(0);
       if (pulses[i].__da !== pdi) { pulses[i].__da = pdi; pulses[i].style.strokeDasharray = pdi; }
     }
-    if (cur > 14) {
+    // линия дошла до последнего узла: стрелку поверх точки не рисуем
+    if (cur > 14 && !(cur >= total - 1 && dots.length && dots[dots.length - 1].len > total - 16)) {
       var a = pointAt(cur), b = pointAt(cur - 4), ang = Math.atan2(a.y - b.y, a.x - b.x) * 180 / Math.PI;
       var tf = 'translate(' + a.x.toFixed(1) + ' ' + a.y.toFixed(1) + ') rotate(' + ang.toFixed(1) + ')', hc = head.__band(a.y).col;
       if (head.__tf !== tf) { head.__tf = tf; head.setAttribute('transform', tf); }
@@ -701,15 +702,16 @@
     turn();
   }
 
-  /* заявка: «Контур» */
+  /* заявка: «Контур» и образец разбора: правки на листе появляются, когда лист виден целиком */
   function start3(sec) {
-    var h = one('.f2__big', sec), last = '';
+    var h = one('.f2__big', sec), rz = one('.rz', sec), last = '';
     h.firstElementChild.setAttribute('data-t', h.textContent.trim());
     onScroll(function () {
       var r = h.getBoundingClientRect(), vh = innerHeight, max = document.documentElement.scrollHeight - vh;
       var end = Math.max(r.top + scrollY - max + vh * .12, vh * .42), f = reduce ? 1 : clamp((vh * .96 - r.top) / Math.max(1, vh * .96 - end), 0, 1), v = (f * 100).toFixed(1);
       if (v !== last) { last = v; h.style.setProperty('--f', v); }
       if (f >= 1) sec.classList.add('v-full'); else if (f < .6) sec.classList.remove('v-full');
+      if (rz && (reduce || rz.getBoundingClientRect().top < vh * .62 || scrollY >= max - 6)) { rz.classList.add('is-ready'); rz = null; }
     });
   }
 

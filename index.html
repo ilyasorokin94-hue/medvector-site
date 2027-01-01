@@ -646,28 +646,47 @@
     </div>
   </div>
 </section>
-<!-- «Одна строка»: надпись во всю ширину и форма из одного поля -->
+<!-- «Одна строка»: надпись во всю ширину, справа одно поле, слева образец самого разбора. Клиника условная, поэтому без сумм и сроков -->
 <section class="sec sec--azure" id="start" data-line="azure">
-  <div class="sec__body f2">
-    <div class="wrap">
+  <div class="sec__body f2"><div class="wrap">
       <i data-vp class="vp vp--xr"></i>
       <p class="label" data-rv="fade">Заявка</p>
       <h2 class="f2__big" data-fit data-fit-max="26"><span>Начнём с&nbsp;разбора</span></h2>
       <div class="f2__grid">
-        <p class="f2__note" data-rv>Оставьте телефон. Перезвоним, спросим про клинику и&nbsp;город и&nbsp;договоримся о&nbsp;бесплатном разборе.</p>
-        <form class="f2__form" data-demo-form data-rv style="--d:1">
-          <div class="f2__row">
-            <label><span class="sr">Телефон</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="Ваш телефон" required></label>
-            <button class="btn" type="submit" data-magnetic>Жду звонка</button>
-            <i data-vp data-vp-node data-vp-r="vh"></i>
+        <div class="f2__side">
+          <p class="f2__note" data-rv>Посмотрим сайт, карточки на&nbsp;картах и&nbsp;рекламу. Покажем, где клиника теряет пациентов и&nbsp;что исправить первым. Бесплатно.</p>
+          <form class="f2__form" data-demo-form data-rv style="--d:1">
+            <div class="f2__row">
+              <label><span class="sr">Телефон</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="Ваш телефон" required></label>
+              <button class="btn" type="submit" data-magnetic>Жду звонка</button>
+              <i data-vp data-vp-node data-vp-r="vh"></i>
+            </div>
+            <label class="fm__c"><input type="checkbox" name="agree" required><span>Даю <a href="soglasie/">согласие</a> на&nbsp;обработку персональных данных по <a href="politika/">политике</a></span></label>
+            <p class="f2__hint">Перезвоним в&nbsp;рабочее время по&nbsp;Москве. Спросим город, услуги, которые хотите усилить, и&nbsp;адрес сайта.</p>
+            <p class="fm__ok" data-form-ok hidden tabindex="-1" role="status">Это макет: заявка никуда не&nbsp;ушла. Когда подключим приём заявок, здесь будет подтверждение.</p>
+            <p class="stub fm__stub">Заглушка: форма пока не&nbsp;отправляет заявки</p>
+          </form>
+        </div>
+        <div class="rz" aria-hidden="true">
+          <p class="rz__cap">Образец разбора, клиника условная</p>
+          <div class="rz__w rz__w--ad"><p class="rz__h"><b>Реклама</b><span>Объявление об&nbsp;имплантации ведёт на&nbsp;главную страницу</span></p></div>
+          <div class="rz__w rz__w--map"><p class="rz__h"><b>Карты</b><span>В&nbsp;карточке нет цен и&nbsp;ответов на&nbsp;отзывы</span></p></div>
+          <div class="rz__w rz__w--site">
+            <p class="rz__h"><b>Сайт</b><span>На&nbsp;первом экране нет цены, врача и&nbsp;записи</span><em>Исправить первым</em></p>
+            <div class="rz__page">
+              <div class="rz__nav"><i></i><i></i><i></i><i></i></div>
+              <div class="rz__t">
+                <p class="rz__old"><s>Добро пожаловать в&nbsp;нашу клинику</s></p>
+                <p class="rz__new">Имплантация зубов под&nbsp;ключ</p>
+              </div>
+              <div class="rz__s rz__s--price" style="--n:1"><em>Показать цену и&nbsp;срок</em><p><span>Цена под ключ<i></i></span><span>Срок лечения<i></i></span></p></div>
+              <div class="rz__s rz__s--btn" style="--n:2"><em>Добавить запись</em><p><b>Записаться</b></p></div>
+              <img class="rz__img" src="assets/img/uslugi/duga.webp" alt="" width="720" height="418" loading="lazy" decoding="async">
+              <div class="rz__s rz__s--doc" style="--n:3"><em>Показать врача</em><p><svg viewBox="0 0 96 92" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="48" cy="27" r="16"/><path d="M12 91v-6c0-16 13-27 36-27s36 11 36 27v6M35 60l13 16 13-16M48 76v15"/></svg><span>Имя, стаж<i></i></span></p></div>
+            </div>
           </div>
-          <label class="fm__c"><input type="checkbox" name="agree" required><span>Даю <a href="soglasie/">согласие</a> на&nbsp;обработку персональных данных по <a href="politika/">политике</a></span></label>
-          <p class="fm__ok" data-form-ok hidden tabindex="-1" role="status">Это макет: заявка никуда не&nbsp;ушла. Когда подключим приём заявок, здесь будет подтверждение.</p>
-          <p class="stub fm__stub">Заглушка: форма пока не&nbsp;отправляет заявки</p>
-        </form>
-      </div>
-    </div>
-  </div>
+        </div>
+      </div></div></div>
 </section>
 
 </main>
