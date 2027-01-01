@@ -58,6 +58,8 @@ const WIDTHS = [320, 375, 390, 768, 1024, 1280, 1440, 1920];
 
 const results = [], skipped = [];
 const log = (group, name, ok, detail = '') => { results.push({ group, name, ok, detail }); console.log(`${ok ? 'OK  ' : 'FAIL'} [${group}] ${name}${detail ? ' — ' + detail : ''}`); };
+// ждём результат, а не фиксированное время: на загруженном сервере ответ приходит позже
+const dozhdis = (page, fn, ms = 8000) => page.waitForFunction(fn, null, { timeout: ms }).then(() => true, () => false);
 const settle = async page => {
   const h = await page.evaluate(() => document.documentElement.scrollHeight);
   const vh = page.viewportSize().height;
@@ -245,12 +247,12 @@ const plain = s => s.replace(/\s+/g, ' ').replace(/ /g, ' ').trim();
     await page.evaluate(() => { const p = document.querySelectorAll('#services .s1__p')[1]; scrollTo(0, p.getBoundingClientRect().top + scrollY - 300); }); await page.waitForTimeout(500);
     log('Интерактив', 'услуги: вторая панель наезжает на первую', await page.evaluate(() => { const [a, b] = document.querySelectorAll('#services .s1__p'), ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); return rb.top < ra.bottom - 40 && +a.style.getPropertyValue('--q') > 0.1; }));
     await page.evaluate(() => document.querySelector('#sites .vt').scrollIntoView({ block: 'center' })); await page.waitForTimeout(2000);
-    await page.click('#sites [data-tab="viniry"]'); await page.waitForTimeout(1500);
-    log('Интерактив', 'сайты: вкладка меняет образец, снимок страницы загружен', await page.evaluate(() => { const p = document.querySelector('#sites [data-pane="viniry"]'), i = p.querySelector('.vt__scr img'); return document.getElementById('sites').classList.contains('v-go') && !p.hidden && document.querySelector('#sites [data-pane="all-on-4"]').hidden && i.complete && i.naturalWidth > 1000; }));
-    await page.click('#sites [data-pane="viniry"] .vt__stage'); await page.waitForTimeout(1500);
-    log('Интерактив', 'сайты: образец открывается целиком в окне', await page.evaluate(() => { const d = document.querySelector('#sites .ob'), f = d.querySelector('iframe'); return d.open && /obrazcy\/viniry/.test(f.src) && !!f.contentDocument.querySelector('h1'); }));
-    await page.keyboard.press('Escape'); await page.waitForTimeout(400);
-    log('Интерактив', 'сайты: окно образца закрывается, страница снова листается', await page.evaluate(() => !document.querySelector('#sites .ob').open && !document.querySelector('#sites .ob iframe') && !document.documentElement.style.overflow));
+    await page.click('#sites [data-tab="viniry"]');
+    log('Интерактив', 'сайты: вкладка меняет образец, снимок страницы загружен', await dozhdis(page, () => { const p = document.querySelector('#sites [data-pane="viniry"]'), i = p.querySelector('.vt__scr img'); return document.getElementById('sites').classList.contains('v-go') && !p.hidden && document.querySelector('#sites [data-pane="all-on-4"]').hidden && i.complete && i.naturalWidth > 1000; }));
+    await page.click('#sites [data-pane="viniry"] .vt__stage');
+    log('Интерактив', 'сайты: образец открывается целиком в окне', await dozhdis(page, () => { const d = document.querySelector('#sites .ob'), f = d.querySelector('iframe'); return d.open && /obrazcy\/viniry/.test(f.src) && !!f.contentDocument.querySelector('h1'); }));
+    await page.keyboard.press('Escape');
+    log('Интерактив', 'сайты: окно образца закрывается, страница снова листается', await dozhdis(page, () => !document.querySelector('#sites .ob').open && !document.querySelector('#sites .ob iframe') && !document.documentElement.style.overflow));
     await page.evaluate(() => { const e = document.querySelector('#team .t5__sheet'); scrollTo(0, e.getBoundingClientRect().top + scrollY - innerHeight * .9); }); await page.waitForTimeout(400);
     const dim = await page.evaluate(() => document.querySelectorAll('#team .t5__w:not(.on)').length);
     await page.evaluate(() => { const e = document.querySelector('#team .t5__sheet'); scrollTo(0, e.getBoundingClientRect().top + scrollY - 90); }); await page.waitForTimeout(500);
