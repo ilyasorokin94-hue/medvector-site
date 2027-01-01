@@ -27,7 +27,7 @@
 <!-- шрифт Geologica, как на главной: только нужные начертания и буквы, кириллица и цифры нужны первому экрану -->
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/geologica-cyrillic-text.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/geologica-latin-text.woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/pages.css?v=316299bd">
+<link rel="stylesheet" href="../assets/css/pages.css?v=71dbd434">
 
 <link rel="preload" as="image" href="../assets/img/pages/med-hero-1000.webp" imagesrcset="../assets/img/pages/med-hero-640.webp 640w, ../assets/img/pages/med-hero-1000.webp 1000w, ../assets/img/pages/med-hero-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
 <!-- блоки появляются по мере прокрутки; если скрипт страницы не загрузился за пять секунд, показываем всё сразу, как без скриптов -->
@@ -266,7 +266,7 @@
 </div>
 
     <div class="loix" data-look="loss-index">
-      <div class="loix__panes">
+      <div class="loix__panes" data-stack>
         <article class="loix__p" data-rv>
           <h3 class="h3 loix__h">Врачи есть, свободные часы тоже</h3>
           <p class="loix__ex">Расписание заполнено наполовину, а&nbsp;откуда должны прийти новые пациенты, непонятно: реклама клиники идёт на&nbsp;все услуги сразу.</p>
@@ -305,12 +305,12 @@
 </div>
 
     <ul class="spdk spdk--6">
-      <li class="spdk__i" data-rv style="--d:0"><span class="spdk__dot" aria-hidden="true"></span><h3 class="spdk__h">Стоматологии</h3><p>Наша главная специализация: имплантация, <span class="nw">All-on-4</span>, ортодонтия, лечение и&nbsp;детский приём.</p></li>
-      <li class="spdk__i" data-rv style="--d:1"><span class="spdk__dot" aria-hidden="true"></span><h3 class="spdk__h">Многопрофильные медицинские центры</h3><p>Выбираем несколько направлений с&nbsp;понятным спросом и&nbsp;продвигаем каждое отдельно, а&nbsp;не&nbsp;клинику в&nbsp;целом.</p></li>
-      <li class="spdk__i" data-rv style="--d:2"><span class="spdk__dot" aria-hidden="true"></span><h3 class="spdk__h">Частные клиники и&nbsp;кабинеты врачей</h3><p>Пациент выбирает врача. Поэтому в&nbsp;центре страницы врачей, отзывы и&nbsp;запись на&nbsp;приём.</p></li>
-      <li class="spdk__i" data-rv style="--d:0"><span class="spdk__dot" aria-hidden="true"></span><h3 class="spdk__h">Диагностические центры</h3><p>Запросы короткие и&nbsp;привязаны к&nbsp;месту: МРТ, КТ, УЗИ рядом. Важны адреса, цены и&nbsp;ближайшее время.</p></li>
-      <li class="spdk__i" data-rv style="--d:1"><span class="spdk__dot" aria-hidden="true"></span><h3 class="spdk__h">Косметология и&nbsp;эстетическая медицина</h3><p>Клиники косметологии и&nbsp;дерматологии с&nbsp;медицинской лицензией: реклама строже, чем у&nbsp;салонов, и&nbsp;это нужно учитывать с&nbsp;первого объявления.</p></li>
-      <li class="spdk__i" data-rv style="--d:2"><span class="spdk__dot" aria-hidden="true"></span><h3 class="spdk__h">Узкие клиники и&nbsp;новые клиники</h3><p>Флебология, офтальмология, реабилитация. Маркетинг для новой клиники начинаем с&nbsp;сайта, карточек и&nbsp;одной услуги в&nbsp;рекламе.</p></li>
+      <li class="spdk__i" data-rv style="--d:0"><h3 class="spdk__h">Стоматологии</h3><p>Наша главная специализация: имплантация, <span class="nw">All-on-4</span>, ортодонтия, лечение и&nbsp;детский приём.</p></li>
+      <li class="spdk__i" data-rv style="--d:1"><h3 class="spdk__h">Многопрофильные медицинские центры</h3><p>Выбираем несколько направлений с&nbsp;понятным спросом и&nbsp;продвигаем каждое отдельно, а&nbsp;не&nbsp;клинику в&nbsp;целом.</p></li>
+      <li class="spdk__i" data-rv style="--d:2"><h3 class="spdk__h">Частные клиники и&nbsp;кабинеты врачей</h3><p>Пациент выбирает врача. Поэтому в&nbsp;центре страницы врачей, отзывы и&nbsp;запись на&nbsp;приём.</p></li>
+      <li class="spdk__i" data-rv style="--d:0"><h3 class="spdk__h">Диагностические центры</h3><p>Запросы короткие и&nbsp;привязаны к&nbsp;месту: МРТ, КТ, УЗИ рядом. Важны адреса, цены и&nbsp;ближайшее время.</p></li>
+      <li class="spdk__i" data-rv style="--d:1"><h3 class="spdk__h">Косметология и&nbsp;эстетическая медицина</h3><p>Клиники косметологии и&nbsp;дерматологии с&nbsp;медицинской лицензией: реклама строже, чем у&nbsp;салонов, и&nbsp;это нужно учитывать с&nbsp;первого объявления.</p></li>
+      <li class="spdk__i" data-rv style="--d:2"><h3 class="spdk__h">Узкие клиники и&nbsp;новые клиники</h3><p>Флебология, офтальмология, реабилитация. Маркетинг для новой клиники начинаем с&nbsp;сайта, карточек и&nbsp;одной услуги в&nbsp;рекламе.</p></li>
     </ul>
     
   </div>
@@ -459,7 +459,7 @@
   <p class="sh__note" data-rv style="--d:1">Запуск без подготовки чаще всего и&nbsp;приводит к&nbsp;тому, что бюджет потрачен, а&nbsp;записей нет.</p>
 </div>
 
-    <ol class="stpd" style="--n:4">
+    <ol class="stpd" data-stack style="--n:4">
       <li class="stpd__i" style="--i:0">
         <div class="stpd__card" data-rv="scale">
 <p class="stpd__big">Разбор</p>          <div class="stpd__body">
@@ -710,7 +710,7 @@
       <img src="../assets/img/medvector-logo-inverse.webp" alt="МедВектор" width="720" height="255" loading="lazy" decoding="async">
     </div>
     <div class="ftr__bottom">
-      <p>© 2026 МедВектор</p>
+      <p>© 2027 МедВектор</p>
       <nav aria-label="Документы">
         <a href="../politika/">Политика обработки персональных данных</a>
         <a href="../soglasie/">Согласие на обработку данных</a>
@@ -722,6 +722,6 @@
 <a href="#start" class="mcta" data-magnetic><span>Разобрать клинику</span></a>
 
 <script src="../assets/js/vendor/lenis.min.js" defer></script>
-<script src="../assets/js/pages.js?v=606c90e7" defer></script>
+<script src="../assets/js/pages.js?v=15df29f0" defer></script>
 </body>
 </html>

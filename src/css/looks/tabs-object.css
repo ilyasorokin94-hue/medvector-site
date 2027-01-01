@@ -1,0 +1,9 @@
+/* вкладки «Предмет»: справа от текста предмет услуги без подложки, его фон совпадает с фоном секции */
+.tbo { margin-top: clamp(-40px, -2vw, 0px); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: center; margin-bottom: clamp(20px, 2.4vw, 36px); }
+.tbo__say { grid-column: 1 / 7; }
+.tbo__q { margin-bottom: 18px; font: var(--h-w) calc(clamp(24px, 2.5vw, 36px) * var(--h-k))/1.14 var(--disp); letter-spacing: -.03em; }
+.tbo .tb__lead { margin-bottom: 0; }
+.tbo__pic { grid-column: 7 / 13; width: 100%; height: auto; }
+@media (max-width: 860px) {
+  .tbo { display: flex; flex-direction: column-reverse; align-items: stretch; gap: 12px; }
+}

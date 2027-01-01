@@ -294,16 +294,98 @@
     $('[data-reset]', bar).addEventListener('click', function () { try { localStorage.removeItem(key); } catch (e) {} location.reload(); });
   };
 
+  /* ---------- карточки стопкой на телефоне: список с data-stack ---------- */
+  var stacks = function () {
+    var lists = $$('[data-stack]'), narrow = matchMedia('(max-width: 760px)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+    if (!lists.length) return;
+    var gapTop = 12, step = 10, w = 0, h = 0;
+    var fit = function () {
+      w = root.clientWidth; h = innerHeight;
+      var hh = hdr ? hdr.offsetHeight : 0;
+      var low = mcta && mcta.offsetHeight ? mcta.offsetHeight + (parseFloat(getComputedStyle(mcta).bottom) || 0) + 12 : 16;
+      lists.forEach(function (list) {
+        var items = [].slice.call(list.children), n = items.length;
+        list.classList.remove('is-stack');
+        if (!narrow.matches || calm.matches || n < 3 || n > 6) return;
+        var x = items[0].offsetLeft, tall = 0;
+        if (items.some(function (el) { tall = Math.max(tall, el.offsetHeight); return el.offsetLeft !== x; })) return;
+        if (!tall || hh + gapTop + (n - 1) * step + tall > h - low) return;
+        items.forEach(function (el, i) { el.style.setProperty('--k', i); });
+        list.classList.add('is-stack');
+      });
+    };
+    fit();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    addEventListener('load', fit);
+    // адресная строка телефона меняет высоту на ходу: из-за неё стопку не пересчитываем
+    addEventListener('resize', function () { if (root.clientWidth !== w || Math.abs(innerHeight - h) > 120) fit(); });
+    [narrow, calm].forEach(function (m) { m.addEventListener('change', fit); });
+    // переход с клавиатуры: прокручиваем туда, где карточка с этой ссылкой лежит сверху и открыта
+    document.addEventListener('focusin', function (e) {
+      var list = e.target.closest('.is-stack'); if (!list || !e.target.matches(':focus-visible')) return;
+      requestAnimationFrame(function () {
+        var items = [].slice.call(list.children), i = items.findIndex(function (el) { return el.contains(e.target); });
+        var y = list.getBoundingClientRect().top + scrollY + i * (items[0].offsetHeight + (parseFloat(getComputedStyle(list).rowGap) || 0));
+        scrollTo({ top: y - (hdr ? hdr.offsetHeight : 0) - gapTop - i * step, behavior: 'instant' });
+      });
+    });
+  };
+
   /* ---------- запуск ---------- */
   var boot = function () {
     pickUI();
     tocSpy();
     mount(document);
+    stacks();
     onHeader();
     requestAnimationFrame(loop);
   };
   MV.boot = boot;
 })();
+
+/* что собираем «Путь»: пункты по очереди подсвечивают свой участок пути. Навёл или нажал: показ останавливается на выбранном */
+MV.looks['build-path'] = function (el) {
+  var panes = [].slice.call(el.querySelectorAll('.bp__pane')), items = [].slice.call(el.querySelectorAll('.bp__i'));
+  var cur = 0, auto = !MV.reduce, seen = false, timer = 0, wide = matchMedia('(min-width: 861px)');
+  var set = function (i) {
+    cur = i;
+    panes.forEach(function (p) { p.classList.toggle('is-lit', +p.dataset.i === i); });
+    items.forEach(function (p) { p.classList.toggle('is-on', +p.dataset.i === i); });
+  };
+  var plan = function () {
+    clearTimeout(timer); timer = 0;
+    var go = auto && seen && wide.matches;
+    el.classList.toggle('is-auto', go);
+    if (go) timer = setTimeout(function () { set((cur + 1) % items.length); plan(); }, 6000);
+  };
+  var pick = function (i) { auto = false; set(i); plan(); };
+  items.concat(panes).forEach(function (n) {
+    n.addEventListener('click', function () { pick(+n.dataset.i); });
+    if (MV.fine) n.addEventListener('mouseenter', function () { pick(+n.dataset.i); });
+  });
+  if (!window.IntersectionObserver) return;
+  new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; plan(); }, { threshold: .25 }).observe(el);
+};
+
+/* первый экран «Предмет»: слова в строке поиска печатаются и сменяют друг друга. Пока экран не виден, стоит на месте */
+MV.looks['hero-obj'] = function (el) {
+  var words; try { words = JSON.parse(el.getAttribute('data-words')); } catch (e) { return; }
+  if (MV.reduce || !words || words.length < 2 || !window.IntersectionObserver) return;
+  var i = 0, n = words[0].length, dir = -1, on = false, timer = 0;
+  var tick = function () {
+    timer = 0; if (!on) return;
+    var w = words[i], wait;
+    n += dir; el.textContent = w.slice(0, n) || '\u200b';
+    if (dir < 0 && n <= 0) { i = (i + 1) % words.length; dir = 1; wait = 350; }
+    else if (dir > 0 && n >= w.length) { dir = -1; wait = 2600; }
+    else wait = dir > 0 ? 75 : 28;
+    timer = setTimeout(tick, wait);
+  };
+  new IntersectionObserver(function (es) {
+    on = es[es.length - 1].isIntersecting;
+    if (on && !timer) timer = setTimeout(tick, 2600);
+  }).observe(el);
+};
 
 /* потери «Указатель»: на широком экране строит слева список проблем, справа показывает разбор выбранной */
 MV.looks['loss-index'] = function (el) {
@@ -338,6 +420,34 @@ MV.looks['loss-index'] = function (el) {
   function sync() { if (mq.matches) { if (!nav) on(); } else off(); }
   sync();
   if (mq.addEventListener) mq.addEventListener('change', sync);
+};
+
+/* пункты по очереди подсвечивают свою часть образца: [data-i] пункт, [data-p] часть. Внутри [data-roll] образец ещё и прокручивается к ней. Навёл или нажал: показ останавливается */
+MV.looks['spec-place'] = function (el) {
+  var all = function (q) { return [].slice.call(el.querySelectorAll(q)); };
+  var parts = all('[data-p]'), items = all('[data-i]'), roll = el.querySelector('[data-roll]');
+  var cur = 0, auto = !MV.reduce, seen = false, timer = 0;
+  var set = function (i) {
+    cur = i; el.dataset.on = i;
+    parts.forEach(function (p) { p.classList.toggle('is-lit', +p.dataset.p === i); });
+    items.forEach(function (p) { p.classList.toggle('is-on', +p.dataset.i === i); });
+    if (!roll) return;
+    var p = roll.querySelector('[data-p="' + i + '"]'), h = roll.parentNode.clientHeight;
+    if (p) roll.style.transform = 'translateY(' + -Math.round(Math.max(0, Math.min(p.offsetTop - Math.max(0, (h - p.offsetHeight) / 2), roll.scrollHeight - h))) + 'px)';
+  };
+  var plan = function () {
+    clearTimeout(timer); timer = 0;
+    if (auto && seen) timer = setTimeout(function () { set((cur + 1) % items.length); plan(); }, 4200);
+  };
+  var pick = function (i) { auto = false; set(i); plan(); };
+  items.concat(parts).forEach(function (n) {
+    var i = +(n.dataset.i || n.dataset.p);
+    n.addEventListener('click', function () { pick(i); });
+    if (MV.fine && n.dataset.i) n.addEventListener('mouseenter', function () { pick(i); });
+  });
+  set(0);
+  if (!window.IntersectionObserver) return;
+  new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; plan(); }, { threshold: .2 }).observe(el);
 };
 
 /* шаги «Рельс»: линия заполняется до строки чтения, пройденные шаги отмечаются */
