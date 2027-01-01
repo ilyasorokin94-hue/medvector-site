@@ -41,7 +41,7 @@
     'void main() {' +
     '  vec2 p = (gl_FragCoord.xy - uC) / uRad; float d = length(p), h = max(d - 1., 0.); vec3 col; vec2 dir = p / max(d, 1e-4), s2 = normalize(uSun.xy);' +
     /* сколько рассвета в этом месте кромки */
-    '  float sd = .5 + .5 * dot(dir, s2), lim = .17 + uDawn * (.55 * pow(sd, 9.) + .9 * pow(sd, 90.));' +
+    '  float sd = .5 + .5 * dot(dir, s2), lim = .19 + uDawn * (.50 * pow(sd, 9.) + .58 * pow(sd, 90.));' +
     '  float clear = 1. - .84 * max(lab(uLabA), lab(uLabB));' +
     '  vec3 rim = vec3(0.); if (d > 1. - 3. / uRad) rim = (vec3(.80, .94, 1.) * exp(-h * 210.) * 1.3 + vec3(.07, .46, 1.) * exp(-h * 52.) * .95 + vec3(.015, .14, .50) * exp(-h * 15.) * .62) * lim + vec3(.01, .08, .30) * exp(-h * 30.) * .35;' +
     '  if (d < 1.) {' +
@@ -51,7 +51,7 @@
     '    float g = mix(.2, texture2D(uG, uv).r, ins), l = texture2D(uL, uv).r * ins; vec3 sky = texture2D(uA, uv + n.xy * .010 + vec2(uTime * .00016, 0.)).rgb * ins;' +
     '    float halo = texture2D(uA, uv).r * ins; halo *= halo;' +
     '    float land = smoothstep(.29, .37, g), tone = clamp((g - .34) / .66, 0., 1.), moon = clamp(dot(n, vec3(-.42, .36, .83)), 0., 1.);' +
-    '    float s = dot(n, uSun), day = smoothstep(.34, .92, s) * uDawn;' +
+    '    float s = dot(n, uSun), day = smoothstep(.34, .92, s) * uDawn * .74;' +
     /* вода: глубина дна и холодный отблеск луны; суша: рельеф */
     '    float m2 = moon * moon; vec3 sea = mix(vec3(.002, .010, .040), vec3(.010, .060, .190), smoothstep(.08, .30, g)) + vec3(.03, .12, .30) * m2 * m2 * m2 * m2 * m2 * m2 * m2 * .55;' +
     '    vec3 soil = mix(vec3(.009, .042, .150), vec3(.095, .310, .740), tone * (.55 + 1.25 * tone));' +
@@ -101,7 +101,7 @@
     'void main() {' +
     '  vec3 w = rot(aP); float on = max(uEvery * .6, 1. - step(.5, abs(aK.z - uAct)));' +
     '  vec2 dir = rot(aB).xy - rot(aA).xy; float l = length(dir); dir = l > 1e-6 ? dir / l : vec2(1., 0.);' +
-    '  float half_ = uHalf * mix(.5 + .22 * fract(aK.z * .618), 2.3, on);' +
+    '  float half_ = uHalf * mix(.60 + .24 * fract(aK.z * .618), 2.3, on);' +
     '  vec2 px = uC + w.xy * uRad + vec2(-dir.y, dir.x) * aK.x * half_;' +
     '  vW = w; vK = vec4(aK.x, aK.y, aK.z, on);' +
     '  gl_Position = vec4(px / uRes * 2. - 1., 0., 1.);' +
@@ -113,7 +113,7 @@
     '  float x = vK.x, e = 1. - x * x, t = vK.y, on = vK.w;' +
     /* тихая дуга: тонкая нить, ярче у Петербурга, раз в несколько секунд по ней проходит слабый свет */
     '  float h0 = fract(uTime * .11 + vK.z * .377), spark = exp(-sq((t - h0) / .07)) * uAll;' +
-    '  float thin = exp(-x * x * 9.); vec3 dim = vec3(.10, .42, .88) * thin * (.10 + .30 * exp(-t * 3.2) + .16 * t * t + .42 * spark) * smoothstep(t - .08, t, uShow * 1.1 - .05) * (1. - .15 * step(-.5, uAct) * (1. - uEvery) * uProg);' +
+    '  float thin = exp(-x * x * 9.); vec3 dim = vec3(.16, .52, .98) * thin * (.25 + .32 * exp(-t * 3.2) + .36 * t * t + .45 * spark) * smoothstep(t - .08, t, uShow * 1.1 - .05) * (1. - .15 * step(-.5, uAct) * (1. - uEvery) * uProg);' +
     /* выбранная: белая жила, голубое сияние, за импульсом тянется хвост */
     '  float drawn = 1. - smoothstep(uProg - .015, uProg + .01, t), core = exp(-x * x * 95.), glow = exp(-x * x * 7.) * e;' +
     '  float back = (uRun - t) * uSgn, head = uSgn > 0. ? uRun : 1. - uRun, tail = (back > 0. ? exp(-back * 7.) : exp(-sq(back / .012))) * step(.999, uProg) * uAll * (1. - uEvery) * smoothstep(0., .06, head) * smoothstep(1.14, 1., head);' +
@@ -132,7 +132,7 @@
     'float lab(vec4 b) { vec2 q = (gl_FragCoord.xy - b.xy) / b.zw; q *= q; return exp(-dot(q, q)); }' +
     'void main() { if (vHide > .5) discard; float d = length(gl_PointCoord - .5) * 2.;' +
     '  float dot_ = exp(-d * d * (26. + 40. * vHit)), haze = exp(-d * d * 5.) * (1. - d);' +
-    '  gl_FragColor = vec4((vec3(.85, .95, 1.) * dot_ * .95 + vec3(.05, .38, .92) * haze * (.55 + 1.6 * vHit)) * (1. - vOn) * uShow * (1. - .85 * max(lab(uLabA), lab(uLabB))), 1.); }';
+    '  gl_FragColor = vec4((vec3(.85, .95, 1.) * dot_ * .95 + vec3(.05, .38, .92) * haze * (.95 + 1.6 * vHit)) * (1. - vOn) * uShow * (1. - .85 * max(lab(uLabA), lab(uLabB))), 1.); }';
 
   var compile = function (type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
   var program = function (vs, fs, names) {
@@ -251,7 +251,7 @@
     /* нажатой показываем кнопку города: обычно того, что сейчас на планете, а с data-stick только выбранного человеком */
     var on = STICK ? (picked && !picked.all ? picked.i : -1) : act;
     cities.forEach(function (c, k) { if (c.el.tagName !== 'BUTTON') return; c.el.setAttribute('aria-pressed', k === on ? 'true' : 'false'); c.el.classList.toggle('is-at', k === act); });
-    if (how !== 'look' && list && i >= 0 && list.scrollWidth > list.clientWidth + 4) { var b = cities[i].el, room = list.clientWidth - b.offsetWidth, x = b.offsetLeft - list.offsetLeft - (list.clientWidth < 420 ? 0 : room / 2); try { list.scrollTo({ left: x, behavior: reduce ? 'auto' : 'smooth' }); } catch (e) { list.scrollLeft = x; } }
+    if (how !== 'look' && list && i >= 0 && list.scrollWidth > list.clientWidth + 4) { var b = cities[i].el, room = list.clientWidth - b.offsetWidth, x = b.offsetLeft - list.offsetLeft - (list.clientWidth < 420 ? 0 : room / 2); /* слева лента начинается с целого названия, без пустоты */ var lefts = cities.filter(function (c) { return c.el.tagName === 'BUTTON'; }).map(function (c) { return c.el.offsetLeft - list.offsetLeft; }).filter(function (l) { return l <= x + 1; }); x = lefts.length ? Math.max.apply(null, lefts) : 0; try { list.scrollTo({ left: x, behavior: reduce ? 'auto' : 'smooth' }); } catch (e) { list.scrollLeft = x; } }
     fig.dispatchEvent(new CustomEvent('gp:city', { detail: { i: i, name: i < 0 ? '' : cities[i].name, where: i < 0 ? '' : cities[i].where, how: how, all: !!all } }));
     kick();
   };
@@ -374,7 +374,7 @@
     gl.bindBuffer(gl.ARRAY_BUFFER, arcBuf); attr(arc, 'aP', 3, STRIDE, 0); attr(arc, 'aA', 3, STRIDE, 3); attr(arc, 'aB', 3, STRIDE, 6); attr(arc, 'aK', 3, STRIDE, 9);
     gl.drawArrays(gl.TRIANGLES, 0, arcCount);
 
-    bind(pts, cy); calm(pts.u); gl.uniform1f(pts.u.uSize, (phone ? 15 : 18) * dpr); gl.uniform1f(pts.u.uAct, act); gl.uniform1f(pts.u.uTime, clock / 1000); gl.uniform1f(pts.u.uFlash, reduce ? 0 : FLASH); gl.uniform1f(pts.u.uShow, show);
+    bind(pts, cy); calm(pts.u); gl.uniform1f(pts.u.uSize, (phone ? 18 : 22) * dpr); gl.uniform1f(pts.u.uAct, act); gl.uniform1f(pts.u.uTime, clock / 1000); gl.uniform1f(pts.u.uFlash, reduce ? 0 : FLASH); gl.uniform1f(pts.u.uShow, show);
     gl.bindBuffer(gl.ARRAY_BUFFER, ptBuf); attr(pts, 'aP', 3, 4, 0); attr(pts, 'aI', 1, 4, 3); gl.drawArrays(gl.POINTS, 0, N);
 
     if (api.onframe) api.onframe(since, act);
