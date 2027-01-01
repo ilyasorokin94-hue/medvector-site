@@ -4,6 +4,7 @@ description: "Такой страницы нет. Перейдите на гла
 permalink: /404.html
 form: false
 noCanonical: true
+noindex: true
 design: trajectory
 ---
 {% extends "base.njk" %}
@@ -17,10 +18,24 @@ design: trajectory
 {% block main %}
 <section class="solo">
   <div class="wrap">
-    <p class="solo__big" aria-hidden="true">404</p>
-    <h1 class="h2">Такой страницы нет</h1>
-    <p class="lead">Возможно, адрес изменился. Начните с&nbsp;главной или выберите услугу.</p>
-    <div class="solo__acts"><a class="btn" href="./">На главную</a><a class="link" href="yandex-direkt/">Яндекс Директ</a><a class="link" href="kompleksnyj-marketing/">Сайт и&nbsp;Карты</a></div>
+    <div class="solo__grid">
+      <div>
+        <p class="solo__code">Ошибка 404</p>
+        <h1 class="h1 h1--page">Такой страницы нет</h1>
+        <p class="lead">Возможно, адрес изменился или в&nbsp;нём опечатка. Начните с&nbsp;главной или выберите раздел ниже.</p>
+        <div class="solo__acts"><a class="btn" href="/" data-magnetic>На главную</a></div>
+      </div>
+      <div class="solo__pic"><img src="/assets/img/pages/404-1000.webp" srcset="/assets/img/pages/404-640.webp 640w, /assets/img/pages/404-1000.webp 1000w" sizes="(max-width: 860px) 100vw, 42vw" width="1000" height="667" alt="Ряд фарфоровых зубов, на месте одного пусто" decoding="async"></div>
+    </div>
+    <nav class="solo__nav" aria-label="Разделы сайта">
+      <ul>
+        <li><a href="{{ href('direct') }}"><b>Яндекс Директ</b>Реклама на&nbsp;дорогие услуги</a></li>
+        <li><a href="{{ href('complex') }}"><b>Комплексный маркетинг</b>Сайт, карты, отзывы и&nbsp;SEO</a></li>
+        <li><a href="{{ href('cases') }}"><b>Кейсы</b>Как мы показываем результат</a></li>
+        <li><a href="{{ href('blog') }}"><b>Блог</b>17&nbsp;статей для владельцев клиник</a></li>
+        <li><a href="{{ href('about') }}"><b>Об&nbsp;агентстве</b>Команда, принципы и&nbsp;контакты</a></li>
+      </ul>
+    </nav>
   </div>
 </section>
 {% endblock %}

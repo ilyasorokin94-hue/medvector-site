@@ -1,22 +1,41 @@
 ---
 title: "Спасибо за заявку | МедВектор"
-description: "Заявка отправлена. Что будет дальше: ответим в рабочее время и за 2 рабочих дня подготовим разбор клиники."
+description: "Заявка отправлена. Ответим в рабочее время по Москве, посмотрим сайт, карточки на картах и рекламу и скажем, с чего начать. Что подготовить к разбору."
 permalink: /spasibo/
 form: false
 noCanonical: true
+noindex: true
 design: trajectory
 ---
 {% extends "base.njk" %}
 {% block main %}
+{% import "sec.njk" as S %}
 <section class="solo">
-  <div class="wrap">
-    <h1 class="h1 h1--page">Спасибо! Скоро свяжемся.</h1>
-    <ol class="solo__list">
-      <li>Ответим в&nbsp;рабочее время по&nbsp;Москве и&nbsp;уточним задачу.</li>
-      <li>За&nbsp;2&nbsp;рабочих дня посмотрим сайт, карточку на&nbsp;Картах и&nbsp;рекламу, если она идёт.</li>
-      <li>Покажем разбор и&nbsp;скажем, с&nbsp;чего начать: с&nbsp;первого теста в&nbsp;Директе или с&nbsp;сайта и&nbsp;Карт.</li>
-    </ol>
-    <div class="solo__acts"><a class="btn" href="/" data-magnetic>На главную</a><a class="link" href="{{ href('cases') }}">Посмотреть примеры</a></div>
+  <div class="wrap solo__grid solo__grid--top">
+    <div>
+      <h1 class="h1 h1--page">Спасибо! Скоро&nbsp;свяжемся</h1>
+      <ol class="solo__list">
+        <li><b>Ответим в&nbsp;рабочее время по&nbsp;Москве</b>Уточним, какую услугу хотите усилить и&nbsp;в&nbsp;каком городе клиника.</li>
+        <li><b>Посмотрим клинику глазами пациента</b>Сайт, карточки на&nbsp;картах, отзывы и&nbsp;рекламу, если она уже идёт.</li>
+        <li><b>Покажем разбор и&nbsp;скажем, с&nbsp;чего начать</b>С&nbsp;первого теста в&nbsp;Директе или с&nbsp;сайта и&nbsp;карт. Это бесплатно.</li>
+      </ol>
+      <div class="solo__acts"><a class="btn" href="/" data-magnetic>На главную</a><a class="link" href="{{ href('cases') }}">Посмотреть примеры</a></div>
+    </div>
+    <aside class="solo__prep" aria-labelledby="prep">
+      <h2 class="h3" id="prep">Что пригодится для разбора</h2>
+      <ul>
+        <li><b>Услуга и&nbsp;цена под ключ</b>Та, на&nbsp;которую нужны пациенты в&nbsp;первую очередь.</li>
+        <li><b>Запас у&nbsp;врачей</b>Сколько консультаций в&nbsp;неделю готовы принять.</li>
+        <li><b>Ссылки</b>Сайт и&nbsp;карточки в&nbsp;Яндекс Картах и&nbsp;2ГИС.</li>
+        <li><b>Звонки</b>Кто отвечает пациентам и&nbsp;до&nbsp;которого часа.</li>
+      </ul>
+      <p>Если чего-то нет под рукой, разберём и&nbsp;без этого.</p>
+    </aside>
   </div>
 </section>
+{{ S.section({ type: 'links', id: 'read', tone: 'fog', title: 'Что почитать, пока готовим разбор', items: [
+  ['Реклама стоматологии: каналы, примеры, тексты', 'Какие каналы приводят пациентов и что писать в объявлениях.', '/blog/reklama-stomatologii/'],
+  ['Воронка пациентов и показатели', 'Какие цифры считать от заявки до визита.', '/blog/voronka-i-pokazateli-kliniki/'],
+  ['Закон о рекламе медицинских услуг', 'Что проверить в объявлениях до запуска.', '/blog/zakon-o-reklame-medicinskih-uslug/']
+] }, page.url) }}
 {% endblock %}
