@@ -485,21 +485,24 @@ main { position: relative; display: block; }
 
 /* лист отчёта: выезжает из-за телефона и остаётся рядом */
 .pr--b .pr__vis { grid-template-columns: minmax(0, 1fr) 343px; }
-.rs { position: relative; z-index: 1; margin: 0 -34px 0 0; padding: 30px 62px 28px 30px; border-radius: 28px; background: var(--paper); box-shadow: 0 0 0 1px rgba(0, 15, 64, .07), 0 50px 90px -56px rgba(0, 15, 64, .55); }
+.rs { position: relative; z-index: 1; container-type: inline-size; margin: 0 -34px 0 0; padding: 30px 62px 28px 30px; border-radius: 28px; background: var(--paper); box-shadow: 0 0 0 1px rgba(0, 15, 64, .07), 0 50px 90px -56px rgba(0, 15, 64, .55); }
 .js .rs[data-rv="sheet"] { transform: translateX(34%) scale(.95); transition: opacity .6s ease .2s, transform 1.3s var(--ease) .2s; }
 .js .rs[data-rv="sheet"].is-in { transform: none; }
 .rs__top { display: grid; gap: 2px; position: relative; }
 .rs__top i { position: absolute; right: 0; top: 0; padding: 4px 11px 5px; border-radius: 99px; background: var(--fog); font-size: 13px; font-style: normal; line-height: 1.3; color: var(--ink-2); }
 .rs__top b { padding-right: 84px; font-size: 17px; line-height: 1.3; }
 .rs__top span { font-size: 14px; line-height: 1.4; color: var(--ink-3); }
-.rs__big { margin-top: 22px; }
-.rs__big .num { display: block; font-size: calc(clamp(50px, 4.6vw, 66px) * var(--h-k)); white-space: nowrap; }
-.rs__big span { display: block; margin-top: 10px; font-size: 15px; line-height: 1.4; color: var(--ink-2); }
-.rs__sum { display: flex; flex-wrap: wrap; gap: 10px 30px; margin-top: 20px; }
-.rs__sum div { display: flex; flex-direction: column-reverse; }
-.rs__sum dd { font-weight: 500; font-size: 19px; line-height: 1.3; white-space: nowrap; }
-.rs__sum dt { font-size: 13px; line-height: 1.4; color: var(--ink-3); }
-.rs__t { width: 100%; margin-top: 18px; border-collapse: collapse; font-size: 15px; line-height: 1.3; text-align: right; white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; }
+/* цепочка: заявка, запись, визит. Размер цифр идёт от ширины листа, линия над шагом к визиту становится ярче */
+.rs__sum { display: flex; align-items: baseline; gap: 10px; margin-top: 18px; font-size: 15px; line-height: 1.3; color: var(--ink-2); }
+.rs__sum b { font-size: 19px; color: var(--ink); white-space: nowrap; }
+.rs__way { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin: 16px 0 0; padding: 0; list-style: none; }
+.rs__way li { display: grid; align-content: start; padding-top: 14px; border-top: 3px solid rgba(0, 140, 216, .28); }
+.rs__way li:nth-child(2) { border-color: rgba(0, 140, 216, .6); }
+.rs__way li:nth-child(3) { border-color: var(--vec); }
+.rs__way span { font-size: 15px; line-height: 1.3; }
+.rs__way .num { margin-top: 8px; font-size: clamp(19px, 7.4cqi, 40px); line-height: 1; white-space: nowrap; }
+.rs__way small { margin-top: 6px; font-size: 13px; line-height: 1.4; color: var(--ink-3); }
+.rs__t { width: 100%; margin-top: 24px; border-collapse: collapse; font-size: 15px; line-height: 1.3; text-align: right; white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; }
 .rs__t th, .rs__t td { padding: 10px 0 10px 8px; border-bottom: 1px solid var(--line); font-weight: 400; }
 .rs__t th:first-child { padding-left: 0; text-align: left; }
 .rs__t thead th { padding-top: 0; font-size: 13px; color: var(--ink-3); }
@@ -510,6 +513,21 @@ main { position: relative; display: block; }
 .js .rs__weak:not(.on) th, .js .rs__weak:not(.on) td { background: transparent; box-shadow: none; }
 .rs__note { margin-top: 10px; font-size: 14px; line-height: 1.45; color: var(--ink-2); }
 .rs__t + .rs__note { margin-top: 18px; }
+/* узкий лист: таблица плотнее, на телефоне без цены записи по услугам: цены уже стоят в цепочке */
+@container (max-width: 360px) {
+  .rs__t { font-size: 14px; }
+  .rs__t th, .rs__t td { padding-left: 5px; }
+  .rs__t th:first-child { padding-left: 0; }
+  .rs__t thead th { font-size: 12px; white-space: normal; vertical-align: bottom; }
+}
+@container (max-width: 300px) {
+  .rs__t { font-size: 15px; }
+  .rs__t thead th { font-size: 13px; }
+  .rs__t :is(th, td):nth-child(5) { display: none; }
+  .rs__weak td:nth-child(4) { box-shadow: 10px 0 0 var(--vec-soft); }
+  .js .rs__weak:not(.on) td:nth-child(4) { box-shadow: none; }
+}
+@container (max-width: 260px) { .rs__t { font-size: 14px; } .rs__t thead th { font-size: 12px; } }
 .rs__note b { color: var(--ink); }
 
 /* телефон */
@@ -601,22 +619,13 @@ html:not(.js) .cx__view { height: auto; }
   .pr .cx { margin: 0 auto; width: calc(100% - 9px); }
   .pr .cx__view { height: 492px; }
   .pr--b .cx__view { height: 373px; }
-  .rs__big { margin-top: 18px; }
-  .rs__sum { margin-top: 16px; }
 }
 @media (max-width: 380px) {
   .rs { padding: 22px 16px 20px; }
-  .rs__t { font-size: 14px; }
-  .rs__t thead th { font-size: 12px; }
-  .rs__sum { gap: 10px 22px; }
   .pr--a .cx__view, .pr--c .cx__view { height: 522px; }
   .pr .cx__island { width: 84px; margin-left: -42px; }
 }
 @media (max-width: 340px) {
-  .rs__t { font-size: 13px; }
-  .rs__t th, .rs__t td { padding-left: 4px; }
-  .rs__t thead th { white-space: normal; vertical-align: bottom; }
-  .rs__big .num { font-size: 42px; }
   .pr--b .cx__view { height: 436px; }
   .pr .cx__sb { padding: 4px 18px 0 24px; }
   .pr .cx__island { width: 72px; margin-left: -36px; }
