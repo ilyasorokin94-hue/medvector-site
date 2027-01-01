@@ -3,13 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- сайт в разработке: убрать noindex при запуске на боевом домене -->
+{# весь сайт закрыт от поиска, пока в src/_data/site.json стоит "closed": true; служебную страницу закрывает поле noindex #}
+{% if site.closed or noindex %}
 <meta name="robots" content="noindex, nofollow">
+{% endif %}
 <title>{{ title }}</title>
 <meta name="description" content="{{ description }}">
 <meta name="theme-color" content="#000f40">
 <meta name="format-detection" content="telephone=no">
 <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 

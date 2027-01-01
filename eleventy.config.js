@@ -40,14 +40,14 @@ const href = key => {
 const esc = s => String(s).replace(/&(?!(?:[a-z]+|#\d+);)/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const glue = s => s
   .replace(/(\d) (?=\d{3}(?!\d))/g, '$1&nbsp;')
-  .replace(/(\d) (₽|%|рабоч|дн|мес|недел|минут|час|страниц|счёт|счета|этап|оффер|клиник|лет|год)/g, '$1&nbsp;$2')
+  .replace(/(\d) (₽|%|м²|рабоч|дн|мес|недел|минут|секунд|час|страниц|счёт|счета|этап|оффер|клиник|лет|год|млн|млрд|тыс|январ|феврал|март|апрел|ма[йя]|июн|июл|август|сентябр|октябр|ноябр|декабр)/g, '$1&nbsp;$2')
   // частицы «ли», «же», «бы» держатся за предыдущее слово, остальные короткие слова за следующее
   .replace(/ (ли|же|бы|б|ж)(?=[\s,.!?:;»)]|$)/g, '&nbsp;$1')
   .replace(/(?<=^|[\s(«"„>;])(?!(?:ли|же|бы|б|ж) )([А-Яа-яЁё]{1,2}) (?=\S)/g, '$1&nbsp;')
   .replace(/ (—|–) /g, '&nbsp;$1 ');
-// «All-on-4», «чего-то», «какой-нибудь» не рвутся на дефисе
+// «All-on-4», «Санкт-Петербург», «чего-то», «какой-нибудь» не рвутся на дефисе
 // **так** в тексте страницы выделяет слова полужирным, *так* курсивом с засечками (акцент в заголовке)
-const typo = s => (s == null ? '' : glue(esc(s)).replace(/All-on-\d|[А-Яа-яЁё]+-(?:то|либо|нибудь|таки)(?![А-Яа-яЁё])/g, '<span class="nw">$&</span>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<em>$1</em>'));
+const typo = s => (s == null ? '' : glue(esc(s)).replace(/All-on-\d|Санкт-Петербург[а-яё]*|[А-Яа-яЁё]+-(?:то|либо|нибудь|таки)(?![А-Яа-яЁё])/g, '<span class="nw">$&</span>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<em>$1</em>'));
 // Тот же текст без разметки: для JSON-LD и атрибутов.
 const plain = s => String(s == null ? '' : s).replace(/<[^>]+>/g, '').replace(/\*/g, '').replace(/&nbsp;/g, ' ').replace(/ /g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 
@@ -187,14 +187,22 @@ module.exports = function (cfg) {
     const crypto = require('node:crypto');
     const ver = s => crypto.createHash('sha1').update(s).digest('hex').slice(0, 8);
     const cssV = ver(out), jsV = ver(js);
+    // у главной свои файлы, их правят руками: отпечаток считаем по тому, что лежит в assets
+    const own = ['css/home.css', 'js/home.js'].map(f => [f, path.join(__dirname, 'assets', f)]).filter(([, p]) => fs.existsSync(p)).map(([f, p]) => [f, ver(fs.readFileSync(p, 'utf8'))]);
     for (const r of results || []) {
       if (!r.outputPath || !String(r.outputPath).endsWith('.html') || !fs.existsSync(r.outputPath)) continue;
       const html = fs.readFileSync(r.outputPath, 'utf8');
-      const next = html.replace(/assets\/css\/pages\.css(\?v=\w+)?"/g, `assets/css/pages.css?v=${cssV}"`).replace(/assets\/js\/pages\.js(\?v=\w+)?"/g, `assets/js/pages.js?v=${jsV}"`);
+      let next = html.replace(/assets\/css\/pages\.css(\?v=\w+)?"/g, `assets/css/pages.css?v=${cssV}"`).replace(/assets\/js\/pages\.js(\?v=\w+)?"/g, `assets/js/pages.js?v=${jsV}"`);
+      for (const [f, v] of own) next = next.replace(new RegExp(`assets/${f.replace('.', '\\.')}(\\?v=\\w+)?"`, 'g'), `assets/${f}?v=${v}"`);
       if (next !== html) fs.writeFileSync(r.outputPath, next);
     }
   });
 
+
+  // заметки для себя (<!-- … -->) остаются в исходниках, в готовую страницу не попадают
+  cfg.addTransform('no-comments', function (content) {
+    return (this.page.outputPath || '').endsWith('.html') ? content.replace(/[ \t]*<!--(?!\[if)[\s\S]*?-->[ \t]*\n?/g, '') : content;
+  });
 
   cfg.addTransform('relative-urls', function (content) {
     if (!(this.page.outputPath || '').endsWith('.html')) return content;
