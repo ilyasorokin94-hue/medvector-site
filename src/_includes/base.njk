@@ -6,6 +6,10 @@
 {% block base %}{% endblock %}
 <!-- сайт в разработке: убрать noindex при запуске на боевом домене -->
 <meta name="robots" content="noindex, nofollow">
+{% if sample %}
+<!-- образец кейса с условными цифрами: закрыт от поиска сам по себе, этот запрет остаётся и после запуска сайта -->
+<meta name="robots" content="noindex, nofollow">
+{% endif %}
 <title>{{ title }}</title>
 <meta name="description" content="{{ description }}">
 <meta name="theme-color" content="#ffffff">
