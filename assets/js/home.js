@@ -467,12 +467,15 @@
     while (lo < hi) { var mid = (lo + hi + 1) >> 1; if (samples[mid] <= y) lo = mid; else hi = mid - 1; }
     return Math.min(total, lo * 10 + 10);
   };
+  var last = 0, moving = false, clampDt = function (d) { return d > 0 ? d : 0; };
   var frame = function (now, force) {
     if (!ready) return false;
     var top = mainTop - scrollY, y = innerHeight * 0.64 - top;
     target = lenAt(y);
     if (scrollY + innerHeight >= docH - 6) target = total;
-    if (MV.reduce) cur = target; else cur += (target - cur) * 0.07;
+    // шаг считаем по времени, а не по кадрам: на экране 120 Гц линия не бежит вдвое быстрее, а на слабом компьютере не отстаёт от прокрутки
+    var dt = moving ? clampDt(now - last) : 16.7; last = now;
+    if (MV.reduce) cur = target; else cur += (target - cur) * (1 - Math.pow(0.93, dt / 16.7));
     if (Math.abs(target - cur) < 0.4) cur = target;
     var da = cur.toFixed(1) + ' ' + (total + 20).toFixed(0), i, vt = -top - 200, vb = -top + innerHeight + 200, on;
     // импульс бежит по нарисованной части к стрелке
@@ -496,7 +499,7 @@
     } else if (head.__o !== 0) { head.__o = 0; head.style.opacity = 0; }
     for (i = 0; i < dots.length; i++) { on = cur >= dots[i].len; if (dots[i].on !== on) { dots[i].on = on; dots[i].el.style.fill = on ? dots[i].col : dots[i].bg; } }
     // импульс за 0,4 секунды проходит около 140 px: проверяем и это место, чтобы проснуться до его появления
-    return cur !== target || pv || (!MV.reduce && inView(pp + 140));
+    return moving = cur !== target || pv || (!MV.reduce && inView(pp + 140));
   };
   var rt = 0;
   MV.line = { rebuild: function () { cancelAnimationFrame(rt); rt = requestAnimationFrame(function () { rebuild(); if (MV.wake) MV.wake(); }); }, state: function () { return { cur: cur, total: total }; } };
