@@ -58,10 +58,19 @@ const WIDTHS = [320, 375, 390, 768, 1024, 1280, 1440, 1920];
 
 const results = [], skipped = [];
 const log = (group, name, ok, detail = '') => { results.push({ group, name, ok, detail }); console.log(`${ok ? 'OK  ' : 'FAIL'} [${group}] ${name}${detail ? ' — ' + detail : ''}`); };
+// без видеокарты кадр главной рисуется 1–3 секунды: паузы в миллисекундах мало, ждём кадров и результата
+const kadry = (page, n = 2) => page.evaluate(n => new Promise(r => { const t = () => n-- > 0 ? requestAnimationFrame(t) : r(); t(); }), n);
+const stal = (page, fn, arg, ms = 30000) => page.waitForFunction(fn, arg, { timeout: ms }).then(() => true, () => false);
 const settle = async page => {
   const h = await page.evaluate(() => document.documentElement.scrollHeight);
   const vh = page.viewportSize().height;
   for (let y = 0; y < h; y += vh / 2) { await page.evaluate(y => scrollTo(0, y), y); await page.waitForTimeout(40); }
+  // блок появляется на том кадре, где он попал на экран; на занятой машине прокрутка обгоняет кадры, поэтому к пропущенным возвращаемся и ждём кадр
+  for (let i = 0; i < 300; i++) {
+    const left = await page.evaluate(() => { const e = [...document.querySelectorAll('.reveal, .reveal-l, [data-rv], .rvh')].find(e => !e.classList.contains('is-in') && e.offsetParent && !e.__seen); if (!e) return false; e.__seen = 1; e.scrollIntoView({ block: 'center', behavior: 'instant' }); return true; });
+    if (!left) break;
+    await kadry(page, 3);
+  }
   await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(300);
 };
 const open = async (page, url) => {
@@ -234,14 +243,14 @@ const plain = s => s.replace(/\s+/g, ' ').replace(/ /g, ' ').trim();
     log('Интерактив', 'указатель кейсов переключается', await page.evaluate(() => !document.querySelector('#cases [data-pane="d"]').hidden && document.querySelector('#cases [data-pane="a"]').hidden && document.querySelector('#cases [data-tab="d"]').getAttribute('aria-selected') === 'true'));
     await page.waitForTimeout(1600);
     log('Интерактив', 'кейсы: подсветка стоит на выбранном городе, цифры набежали до своих значений', await page.evaluate(() => { const m = document.querySelector('#cases .c3__mark'), r = document.querySelector('#cases .c3__row.is-on'); if (!m || !r) return false; const a = m.getBoundingClientRect(), b = r.getBoundingClientRect(); return Math.abs(a.top - b.top) < 3 && Math.abs(a.height - b.height) < 3 && /в\s2,7\sраза/.test(document.querySelector('#cases [data-pane="d"] .c3__big').textContent) && document.querySelector('#cases [data-pane="d"] .ba__r--now b').textContent === '131'; }));
-    await page.evaluate(() => { const p = document.querySelectorAll('#services .s1__p')[1]; scrollTo(0, p.getBoundingClientRect().top + scrollY - 300); }); await page.waitForTimeout(500);
-    log('Интерактив', 'услуги: вторая панель наезжает на первую', await page.evaluate(() => { const [a, b] = document.querySelectorAll('#services .s1__p'), ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); return rb.top < ra.bottom - 40 && +a.style.getPropertyValue('--q') > 0.1; }));
+    await page.evaluate(() => { const p = document.querySelectorAll('#services .s1__p')[1]; scrollTo(0, p.getBoundingClientRect().top + scrollY - 300); });
+    log('Интерактив', 'услуги: вторая панель наезжает на первую', await stal(page, () => { const [a, b] = document.querySelectorAll('#services .s1__p'), ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); return rb.top < ra.bottom - 40 && +a.style.getPropertyValue('--q') > 0.1; }));
     await page.evaluate(() => document.querySelector('#sites .w5__wall').scrollIntoView({ block: 'center' })); await page.waitForTimeout(2600);
     log('Интерактив', 'сайты: стена макетов стоит под наклоном', await page.evaluate(() => document.getElementById('sites').classList.contains('v-go') && getComputedStyle(document.querySelector('#sites .w5__wall')).transform.startsWith('matrix3d')));
-    await page.evaluate(() => { const e = document.querySelector('#team .t5__sheet'); scrollTo(0, e.getBoundingClientRect().top + scrollY - innerHeight * .9); }); await page.waitForTimeout(400);
+    await page.evaluate(() => { const e = document.querySelector('#team .t5__sheet'); scrollTo(0, e.getBoundingClientRect().top + scrollY - innerHeight * .9); }); await page.waitForTimeout(400); await kadry(page, 3);
     const dim = await page.evaluate(() => document.querySelectorAll('#team .t5__w:not(.on)').length);
-    await page.evaluate(() => { const e = document.querySelector('#team .t5__sheet'); scrollTo(0, e.getBoundingClientRect().top + scrollY - 90); }); await page.waitForTimeout(500);
-    log('Интерактив', 'письмо: текст проявляется по мере прокрутки, в конце подпись', dim > 40 && await page.evaluate(() => { const w = [...document.querySelectorAll('#team .t5__w')], e = document.querySelector('#team .t5__sheet'); return w.length > 60 && w.every(x => x.classList.contains('on')) && e.classList.contains('is-signed') && e.textContent.includes('Мне важна репутация'); }), 'бледных слов до прокрутки: ' + dim);
+    await page.evaluate(() => { const e = document.querySelector('#team .t5__sheet'); scrollTo(0, e.getBoundingClientRect().top + scrollY - 90); });
+    log('Интерактив', 'письмо: текст проявляется по мере прокрутки, в конце подпись', dim > 40 && await stal(page, () => { const w = [...document.querySelectorAll('#team .t5__w')], e = document.querySelector('#team .t5__sheet'); return w.length > 60 && w.every(x => x.classList.contains('on')) && e.classList.contains('is-signed') && e.textContent.includes('Мне важна репутация'); }), 'бледных слов до прокрутки: ' + dim);
     log('Интерактив', 'макеты сайтов нарисованы', await page.evaluate(() => document.querySelectorAll('#sites .mock .mk').length >= 6));
     log('Интерактив', 'в кнопках и ссылках нет стрелок', await page.evaluate(() => ![...document.querySelectorAll('a, button')].some(e => /[→←]/.test(e.textContent))));
     // вопросы: все стоят списком, круг показывает стрелкой на открытый
@@ -259,9 +268,9 @@ const plain = s => s.replace(/\s+/g, ' ').replace(/ /g, ' ').trim();
     await page.evaluate(n => { const b = document.querySelector('#faq .sec__body'), r = b.getBoundingClientRect(); scrollTo(0, r.top + scrollY + (r.height - innerHeight) * (n - 1.5) / n); }, faqN);
     log('Интерактив', 'вопросы: секция стоит на месте, прокрутка открывает следующий', await faqAim(faqN - 2) && await page.evaluate(() => Math.abs(document.querySelector('#faq .wrap').getBoundingClientRect().top) < 2));
     log('Интерактив', 'вопросы: «Задать свой вопрос» ведёт к форме', await page.evaluate(() => document.querySelector('#faq .fq__ask a').getAttribute('href') === '#start' && !!document.querySelector('#start form')));
-    await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight)); await page.waitForTimeout(2500);
-    log('Интерактив', 'линия-вектор доходит до кнопки формы', await page.evaluate(() => { const l = MV.line.state(); return l.total > 3000 && l.cur >= l.total - 1; }));
-    log('Интерактив', 'заявка: надпись залита целиком к концу страницы', await page.evaluate(() => document.querySelector('#start .f2__big').style.getPropertyValue('--f') === '100.0' && document.getElementById('start').classList.contains('v-full')));
+    await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+    log('Интерактив', 'линия-вектор доходит до кнопки формы', await stal(page, () => { const l = MV.line.state(); return l.total > 3000 && l.cur >= l.total - 1; }));
+    log('Интерактив', 'заявка: надпись залита целиком к концу страницы', await stal(page, () => document.querySelector('#start .f2__big').style.getPropertyValue('--f') === '100.0' && document.getElementById('start').classList.contains('v-full')));
     const f = '#start form';
     await page.evaluate(() => document.getElementById('start').scrollIntoView()); await page.waitForTimeout(400);
     await page.fill(f + ' [name="phone"]', '+7 900 000-00-00');
