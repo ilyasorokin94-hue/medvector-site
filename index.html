@@ -68,34 +68,42 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Сколько стоит ведение Директа после теста?",
+          "name": "Сколько пациентов вы обещаете?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Цену считаем по итогам теста: она зависит от числа услуг и города. Записываем её в договор до продолжения работы, и дальше она не меняется без вашего согласия."
+            "text": "Нисколько. Число пациентов и день первой заявки заранее не обещаем: они зависят от услуги, цен, города и от того, как в клинике отвечают на звонки. Обещаем то, что зависит от нас: состав работ, сроки и отчёт каждую неделю."
           }
         },
         {
           "@type": "Question",
-          "name": "Что входит в тест Директа?",
+          "name": "Что значит «тест без комиссии» и сколько плачу я?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Кампании на поиске и в РСЯ по одной-трём услугам, лендинг под каждую услугу, заявки в вашу CRM, отчёт и созвон каждую неделю. Бюджет теста 150 000 ₽ на две недели идёт в Яндекс, агентству на старте 0 ₽."
+            "text": "Вы платите только рекламный бюджет Яндексу, наша комиссия за первый тест 0 ₽. Рекомендуем 150 000 ₽, этого хватает примерно на две недели, минимум 100 000 ₽. Лендинг под услугу, настройка и сопровождение уже входят."
           }
         },
         {
           "@type": "Question",
-          "name": "На кого оформлены рекламные кабинеты и сайт?",
+          "name": "Как я пойму, что реклама работает?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "На клинику. Кабинет Директа, домен, сайт и карточки на картах принадлежат вам, доступ у вас есть всегда. Если расстанемся, всё останется у вас."
+            "text": "По отчёту и созвону каждую неделю. В отчёте видно, сколько потратили, сколько пришло заявок и сколько пациентов записалось. Если что-то не сработало, говорим об этом прямо и показываем, что меняем."
           }
         },
         {
           "@type": "Question",
-          "name": "Можно заказать одну услугу, а не всё сразу?",
+          "name": "Кто отвечает на звонки и что нужно от клиники?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Да. Директ, сайт, Яндекс Карты, 2ГИС, ПроДокторов и SEO можно заказать по отдельности и добавить остальное позже."
+            "text": "На звонки отвечает ваш администратор, он же отмечает записи, а мы сводим их с рекламой. Ещё от вас нужны доступы и человек, который согласует лендинг и объявления. Директ запускаем клиникам, у которых уже был опыт с контекстом или есть колл-центр."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно взять одну услугу, а не всё сразу?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да, каждую услугу можно заказать отдельно. Если заявки нужны быстрее и на звонки есть кому отвечать, начинаем с Директа. Если клинику не видно в поиске и на картах, начинаем с комплекса. Из рекламы ведём только Яндекс Директ, таргет в соцсетях не берём."
           }
         },
         {
@@ -103,31 +111,15 @@
           "name": "В каком случае вы возвращаете деньги?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Пока сайт не опубликован, вернём оплату по вашему запросу. Это условие записано в договоре."
+            "text": "Если сайт ещё не опубликован, вернём оплату по вашему запросу. Сайт согласуем с вами по этапам, поэтому до публикации вы видите, каким он получается."
           }
         },
         {
           "@type": "Question",
-          "name": "С какой CRM вы работаете?",
+          "name": "Как вы работаете с отзывами?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "С любой. Заявки с сайта и лендингов передаём в ту систему, в которой уже работает ваша клиника."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Вы работаете только со стоматологиями?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Стоматологии для нас главное направление: имплантация, All-on-4, ортодонтия. Медицинские центры тоже берём, если на разборе видим, что можем помочь."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Как вы учитываете требования к рекламе медицинских услуг?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Объявления, лендинги и сайт готовим по закону о рекламе: с предупреждением о противопоказаниях, с лицензией клиники и без обещаний результата лечения. Отзывы собираем только настоящие."
+            "text": "Сами отзывы не пишем и не покупаем. Отвечаем на те, что уже есть, и подсказываем администраторам, как попросить об отзыве пациента после визита."
           }
         }
       ]
@@ -512,51 +504,33 @@
     </div>
   </div>
 </section>
-<!-- «Колесо»: колесо из первого варианта сайта. Список вопросов раскрывается на узком экране и без скриптов, на широком из него собирается колесо -->
-<section class="sec" id="faq" data-line="light">
-  <div class="sec__body q1">
+<!-- «Круг-указатель»: все вопросы стоят ровным списком, круг из первого варианта сайта показывает стрелкой на открытый. Список работает без скрипта; круг появляется на широком экране -->
+<section class="sec" id="faq" data-line="light" style="--n:7">
+  <div class="sec__body fq fq--krug">
     <div class="wrap">
       <i data-vp class="vp vp--xl"></i>
-      <div class="sh">
-        <div>
+      <div class="fq__g">
+        <div class="fq__h">
           <p class="label" data-rv="fade">Вопросы</p>
           <h2 class="h2 rvh"><span class="ln" style="--l:0"><span>Спрашивают</span></span> <span class="ln" style="--l:1"><span>до&nbsp;договора</span></span></h2>
         </div>
-        <p class="sh__note" data-rv style="--d:2">Если вашего вопроса здесь нет, задайте его на&nbsp;разборе клиники.</p>
-      </div>
-      <div class="qa" data-wheel>
-        <details class="qa__item" name="faq" open><summary><span class="qa__q">Сколько стоит ведение Директа после теста?</span><span class="qa__ic" aria-hidden="true"></span></summary><div class="qa__a"><p>Цену считаем по&nbsp;итогам теста: она зависит от&nbsp;числа услуг и&nbsp;города. Записываем её&nbsp;в&nbsp;договор до&nbsp;продолжения работы, и&nbsp;дальше она не&nbsp;меняется без вашего согласия.</p></div></details>
-        <details class="qa__item" name="faq"><summary><span class="qa__q">Что входит в&nbsp;тест Директа?</span><span class="qa__ic" aria-hidden="true"></span></summary><div class="qa__a"><p>Кампании на&nbsp;поиске и&nbsp;в&nbsp;РСЯ по&nbsp;одной-трём услугам, лендинг под каждую услугу, заявки в&nbsp;вашу CRM, отчёт и&nbsp;созвон каждую неделю. Бюджет теста 150&nbsp;000&nbsp;₽ на&nbsp;две недели идёт в&nbsp;Яндекс, агентству на&nbsp;старте 0&nbsp;₽.</p></div></details>
-        <details class="qa__item" name="faq"><summary><span class="qa__q">На&nbsp;кого оформлены рекламные кабинеты и&nbsp;сайт?</span><span class="qa__ic" aria-hidden="true"></span></summary><div class="qa__a"><p>На&nbsp;клинику. Кабинет Директа, домен, сайт и&nbsp;карточки на&nbsp;картах принадлежат вам, доступ у&nbsp;вас есть всегда. Если расстанемся, всё останется у&nbsp;вас.</p></div></details>
-        <details class="qa__item" name="faq"><summary><span class="qa__q">Можно заказать одну услугу, а&nbsp;не&nbsp;всё сразу?</span><span class="qa__ic" aria-hidden="true"></span></summary><div class="qa__a"><p>Да. Директ, сайт, Яндекс Карты, 2ГИС, ПроДокторов и&nbsp;SEO можно заказать по&nbsp;отдельности и&nbsp;добавить остальное позже.</p></div></details>
-        <details class="qa__item" name="faq"><summary><span class="qa__q">В&nbsp;каком случае вы&nbsp;возвращаете деньги?</span><span class="qa__ic" aria-hidden="true"></span></summary><div class="qa__a"><p>Пока сайт не&nbsp;опубликован, вернём оплату по&nbsp;вашему запросу. Это условие записано в&nbsp;договоре.</p></div></details>
-        <details class="qa__item" name="faq"><summary><span class="qa__q">С&nbsp;какой CRM вы&nbsp;работаете?</span><span class="qa__ic" aria-hidden="true"></span></summary><div class="qa__a"><p>С&nbsp;любой. Заявки с&nbsp;сайта и&nbsp;лендингов передаём в&nbsp;ту&nbsp;систему, в&nbsp;которой уже работает ваша клиника.</p></div></details>
-        <details class="qa__item" name="faq"><summary><span class="qa__q">Вы&nbsp;работаете только со&nbsp;стоматологиями?</span><span class="qa__ic" aria-hidden="true"></span></summary><div class="qa__a"><p>Стоматологии для нас главное направление: имплантация, All-on-4, ортодонтия. Медицинские центры тоже берём, если на&nbsp;разборе видим, что можем помочь.</p></div></details>
-        <details class="qa__item" name="faq"><summary><span class="qa__q">Как вы&nbsp;учитываете требования к&nbsp;рекламе медицинских услуг?</span><span class="qa__ic" aria-hidden="true"></span></summary><div class="qa__a"><p>Объявления, лендинги и&nbsp;сайт готовим по&nbsp;закону о&nbsp;рекламе: с&nbsp;предупреждением о&nbsp;противопоказаниях, с&nbsp;лицензией клиники и&nbsp;без обещаний результата лечения. Отзывы собираем только настоящие.</p></div></details>
-      </div>
-      <div class="wheel">
-        <div class="wheel__dial">
-          <canvas class="wheel__orb" data-orb="380" aria-hidden="true"></canvas>
-          <div class="wheel__ring">
-            <i aria-hidden="true"></i><i aria-hidden="true"></i>
-            <div class="wheel__tabs" role="tablist" aria-label="Вопросы" aria-orientation="vertical">
-              <button type="button" class="wheel__q" role="tab" id="wq-0" aria-controls="wheel-panel" aria-selected="true" style="--a:0deg">Цена после теста</button>
-              <button type="button" class="wheel__q" role="tab" id="wq-1" aria-controls="wheel-panel" aria-selected="false" tabindex="-1" style="--a:26deg">Что входит в&nbsp;тест</button>
-              <button type="button" class="wheel__q" role="tab" id="wq-2" aria-controls="wheel-panel" aria-selected="false" tabindex="-1" style="--a:52deg">Чьи кабинеты и&nbsp;сайт</button>
-              <button type="button" class="wheel__q is-far" role="tab" id="wq-3" aria-controls="wheel-panel" aria-selected="false" tabindex="-1" style="--a:78deg">Одна услуга отдельно</button>
-              <button type="button" class="wheel__q is-far" role="tab" id="wq-4" aria-controls="wheel-panel" aria-selected="false" tabindex="-1" style="--a:-104deg">Возврат денег</button>
-              <button type="button" class="wheel__q is-far" role="tab" id="wq-5" aria-controls="wheel-panel" aria-selected="false" tabindex="-1" style="--a:-78deg">Какая CRM</button>
-              <button type="button" class="wheel__q" role="tab" id="wq-6" aria-controls="wheel-panel" aria-selected="false" tabindex="-1" style="--a:-52deg">Только стоматологии</button>
-              <button type="button" class="wheel__q" role="tab" id="wq-7" aria-controls="wheel-panel" aria-selected="false" tabindex="-1" style="--a:-26deg">Закон о&nbsp;рекламе</button>
-            </div>
-          </div>
-          <span class="wheel__ptr" aria-hidden="true"></span>
-          <p class="wheel__count" aria-hidden="true"><b>1</b><span>из&nbsp;8</span></p>
+        <div class="dial" aria-hidden="true">
+          <canvas class="dial__orb" data-orb="380"></canvas>
+          <div class="dial__ring"><i></i><i></i></div>
+          <span class="dial__vec"></span>
         </div>
-        <div class="wheel__panel" role="tabpanel" id="wheel-panel" tabindex="0" aria-labelledby="wq-0">
-          <h3 class="wheel__title">Сколько стоит ведение Директа после теста?</h3>
-          <div class="wheel__a"><p>Цену считаем по&nbsp;итогам теста: она зависит от&nbsp;числа услуг и&nbsp;города. Записываем её&nbsp;в&nbsp;договор до&nbsp;продолжения работы, и&nbsp;дальше она не&nbsp;меняется без вашего согласия.</p></div>
-          <div class="wheel__nav"><button type="button" class="wheel__btn" data-step="-1" aria-label="Предыдущий вопрос"></button><button type="button" class="wheel__btn wheel__btn--next" data-step="1" aria-label="Следующий вопрос"></button></div>
+        <div class="qa">
+          <details class="qa__item" open><summary><span class="qa__q">Сколько пациентов вы&nbsp;обещаете?</span><span class="qa__ic" aria-hidden="true"></span></summary><div class="qa__a"><p>Нисколько. Число пациентов и&nbsp;день первой заявки заранее не&nbsp;обещаем: они зависят от&nbsp;услуги, цен, города и&nbsp;от&nbsp;того, как в&nbsp;клинике отвечают на&nbsp;звонки. Обещаем то, что зависит от&nbsp;нас: состав работ, сроки и&nbsp;отчёт каждую неделю.</p></div></details>
+          <details class="qa__item"><summary><span class="qa__q">Что значит «тест без комиссии» и&nbsp;сколько плачу я?</span><span class="qa__ic" aria-hidden="true"></span></summary><div class="qa__a"><p>Вы&nbsp;платите только рекламный бюджет Яндексу, наша комиссия за&nbsp;первый тест 0&nbsp;₽. Рекомендуем 150&nbsp;000&nbsp;₽, этого хватает примерно на&nbsp;две недели, минимум 100&nbsp;000&nbsp;₽. Лендинг под услугу, настройка и&nbsp;сопровождение уже входят.</p></div></details>
+          <details class="qa__item"><summary><span class="qa__q">Как я&nbsp;пойму, что реклама работает?</span><span class="qa__ic" aria-hidden="true"></span></summary><div class="qa__a"><p>По&nbsp;отчёту и&nbsp;созвону каждую неделю. В&nbsp;отчёте видно, сколько потратили, сколько пришло заявок и&nbsp;сколько пациентов записалось. Если что-то не&nbsp;сработало, говорим об&nbsp;этом прямо и&nbsp;показываем, что меняем.</p></div></details>
+          <details class="qa__item"><summary><span class="qa__q">Кто отвечает на&nbsp;звонки и&nbsp;что нужно от&nbsp;клиники?</span><span class="qa__ic" aria-hidden="true"></span></summary><div class="qa__a"><p>На&nbsp;звонки отвечает ваш администратор, он&nbsp;же отмечает записи, а&nbsp;мы&nbsp;сводим их&nbsp;с&nbsp;рекламой. Ещё от&nbsp;вас нужны доступы и&nbsp;человек, который согласует лендинг и&nbsp;объявления. Директ запускаем клиникам, у&nbsp;которых уже был опыт с&nbsp;контекстом или есть колл-центр.</p></div></details>
+          <details class="qa__item"><summary><span class="qa__q">Можно взять одну услугу, а&nbsp;не&nbsp;всё сразу?</span><span class="qa__ic" aria-hidden="true"></span></summary><div class="qa__a"><p>Да, каждую услугу можно заказать отдельно. Если заявки нужны быстрее и&nbsp;на&nbsp;звонки есть кому отвечать, начинаем с&nbsp;Директа. Если клинику не&nbsp;видно в&nbsp;поиске и&nbsp;на&nbsp;картах, начинаем с&nbsp;комплекса. Из&nbsp;рекламы ведём только Яндекс Директ, таргет в&nbsp;соцсетях не&nbsp;берём.</p></div></details>
+          <details class="qa__item"><summary><span class="qa__q">В&nbsp;каком случае вы&nbsp;возвращаете деньги?</span><span class="qa__ic" aria-hidden="true"></span></summary><div class="qa__a"><p>Если сайт ещё не&nbsp;опубликован, вернём оплату по&nbsp;вашему запросу. Сайт согласуем с&nbsp;вами по&nbsp;этапам, поэтому до&nbsp;публикации вы&nbsp;видите, каким он&nbsp;получается.</p></div></details>
+          <details class="qa__item"><summary><span class="qa__q">Как вы&nbsp;работаете с&nbsp;отзывами?</span><span class="qa__ic" aria-hidden="true"></span></summary><div class="qa__a"><p>Сами отзывы не&nbsp;пишем и&nbsp;не&nbsp;покупаем. Отвечаем на&nbsp;те, что уже есть, и&nbsp;подсказываем администраторам, как попросить об&nbsp;отзыве пациента после визита.</p></div></details>
+        </div>
+        <div class="fq__ask">
+          <p>Не&nbsp;нашли свой вопрос? Оставьте телефон, перезвоним и&nbsp;ответим.</p>
+          <a class="btn" href="#start">Задать свой вопрос</a>
         </div>
       </div>
       <i data-vp class="vp vp--lb"></i>
@@ -625,7 +599,7 @@
       <img src="assets/img/medvector-logo-inverse.webp" alt="МедВектор" width="720" height="255" loading="lazy" decoding="async">
     </div>
     <div class="ftr__bottom">
-      <p>© 2026 МедВектор</p>
+      <p>© 2027 МедВектор</p>
       <nav aria-label="Документы">
         <a href="politika/">Политика обработки персональных данных</a>
         <a href="soglasie/">Согласие на обработку данных</a>
