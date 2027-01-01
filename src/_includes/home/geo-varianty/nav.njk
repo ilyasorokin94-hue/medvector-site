@@ -1,0 +1,2 @@
+<div class="gv__nav"><button type="button" data-gp-step="-1" aria-label="Предыдущий город"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button type="button" data-gp-step="1" aria-label="Следующий город"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>
+          <ul hidden>{% for g in goroda %}<li data-lat="{{ g.lat }}" data-lon="{{ g.lon }}" data-v="в {{ g.v }}">{{ g.n }}</li>{% endfor %}</ul>

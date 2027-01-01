@@ -1,0 +1,27 @@
+<style>
+  .mcta { display: none !important; }
+  .vp-bar { position: fixed; left: 50%; bottom: 14px; z-index: 90; transform: translateX(-50%); display: flex; align-items: center; gap: 6px; max-width: calc(100vw - 20px); padding: 7px; border-radius: 99px; background: #000f40; box-shadow: 0 12px 40px rgba(0, 15, 64, .35); font: 400 15px/1.2 'Geologica', system-ui, sans-serif; color: #fff; }
+  .vp-bar a, .vp-bar button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border: 0; border-radius: 99px; background: none; color: #b7c0dc; font: inherit; text-decoration: none; white-space: nowrap; cursor: pointer; }
+  .vp-bar a:hover { color: #fff; } .vp-bar a[aria-current] { background: #fff; color: #000f40; font-weight: 500; }
+  .vp-bar button { background: #008cd8; color: #fff; }
+  .vp-bar :focus-visible { outline: 2px solid #2aa8f2; outline-offset: 2px; border-radius: 99px; }
+  .vp-bar span { margin-left: 5px; } .vp-bar em { margin-left: 6px; font-style: normal; font-size: 13px; opacity: .75; }
+  @media (max-width: 1060px) { .vp-bar a span, .vp-bar a em { display: none; } .vp-bar a[aria-current] span { display: inline; } .vp-bar a { min-width: 44px; padding: 0 12px; } .vp-bar button { padding: 0 14px; } }
+  @media (max-width: 480px) { .vp-bar { gap: 2px; padding: 5px; font-size: 13px; } .vp-bar a { min-width: 42px; padding: 0 10px; flex: none; } .vp-bar button { padding: 0 11px; flex: none; } }
+</style>
+{% set names = ['Ваш город', 'Работа по дугам', 'Остаётся у вас', 'Чистая планета'] %}
+<nav class="vp-bar" aria-label="Варианты секции с планетой">
+  {%- for n in names %}<a href="/preview/planeta/{% if loop.index > 1 %}v{{ loop.index }}/{% endif %}"{% if loop.index == v %} aria-current="page"{% endif %} aria-label="Вариант {{ loop.index }}: {{ n }}{% if loop.first %}, советуем{% endif %}">{{ loop.index }}<span>{{ n }}</span>{% if loop.first %}<em>советуем</em>{% endif %}</a>{% endfor -%}
+  <button type="button" data-copy="Планета: вариант {{ v }} «{{ names[v - 1] }}»">Выбрать</button>
+</nav>
+<script>
+(function () {
+  /* страница открывается сразу на секции; при переключении планета остаётся на том же месте экрана */
+  var K = 'mv-planeta', sec = document.getElementById('geo'), y = null; try { y = sessionStorage.getItem(K); sessionStorage.removeItem(K); history.scrollRestoration = 'manual'; } catch (e) {}
+  var put = function () { if (location.hash && location.hash !== '#geo') return; var t = sec.getBoundingClientRect().top + pageYOffset + (y === null ? 0 : +y); if (window.MV && MV.lenis) MV.lenis.scrollTo(t, { immediate: true, force: true }); else scrollTo(0, t); };
+  put(); addEventListener('load', put);
+  document.querySelectorAll('.vp-bar a').forEach(function (a) { a.addEventListener('click', function () { try { sessionStorage.setItem(K, Math.round(pageYOffset - sec.getBoundingClientRect().top - pageYOffset)); } catch (e) {} }); });
+  var b = document.querySelector('.vp-bar button');
+  b.addEventListener('click', function () { var t = b.getAttribute('data-copy'), ok = function () { b.textContent = 'Скопировано'; setTimeout(function () { b.textContent = 'Выбрать'; }, 2200); }; if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () { prompt('Скопируйте и отправьте:', t); }); else prompt('Скопируйте и отправьте:', t); });
+})();
+</script>

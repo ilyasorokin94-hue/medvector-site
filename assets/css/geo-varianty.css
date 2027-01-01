@@ -1,0 +1,100 @@
+/* Показ вариантов секции «Планета» (preview/planeta). После выбора нужный блок переносится в home.css, файл удаляется */
+
+/* ---------- общее ---------- */
+.gv__nav { position: absolute; right: 18px; bottom: 18px; z-index: 3; display: flex; gap: 8px; }
+.gv__nav button { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 1px solid rgba(160, 190, 240, .35); border-radius: 50%; background: none; color: #fff; cursor: pointer; transition: background-color .35s var(--ease), color .35s var(--ease); }
+.gv__nav button:hover { background: #fff; color: var(--ink); }
+.gv__nav button:focus-visible { outline: 2px solid var(--vec-dark); outline-offset: 3px; border-radius: 50%; }
+.gv svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.no-js .gv__nav, .gp.is-flat .gv__nav { display: none; }
+@media (max-width: 660px) { .gv__nav { right: 12px; bottom: 12px; } .gv__nav button { width: 44px; height: 44px; } }
+
+/* ---------- вариант 1 «Ваш город» ---------- */
+.gv1__where { color: var(--vec); }
+.gv1__where.is-new { animation: gv1in .6s var(--ease); }
+@keyframes gv1in { from { opacity: 0; transform: translateY(.4em); } }
+/* города стоят лентой внутри сцены, с запада на восток: строка вместо двух десятков кнопок. Лента сама едет за камерой, тянется мышью и пальцем */
+.gv1 .gp__stage { aspect-ratio: 1360 / 650; min-height: 560px; }
+.gv1 .gp__stage::after, .gv4 .gp__stage::after { height: 210px; background: linear-gradient(transparent, rgba(1, 6, 26, .8) 58%, rgba(1, 6, 26, .94)); }
+.gv1__rail { position: absolute; left: 36px; right: 24px; bottom: 22px; z-index: 3; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 28px; }
+.gv1__q { font: 500 calc(clamp(18px, 1.5vw, 22px) * var(--t-k))/1.2 var(--text); white-space: nowrap; }
+.gv1__rail .gp__city { position: relative; min-height: 48px; padding: 0 15px; border: 0; border-radius: 0; background: none; color: #93a4d0; font-size: calc(17px * var(--t-k)); transition: color .3s var(--ease); }
+.gv1__rail .gp__city::after { content: ''; position: absolute; left: 15px; right: 15px; bottom: 8px; height: 2px; border-radius: 2px; background: #5cc0ff; transform: scaleX(0); transition: transform .5s var(--ease); }
+.gv1__rail .gp__city:hover, .gv1__rail .gp__city.is-at { color: #fff; }
+.gv1__rail .gp__city[aria-pressed="true"] { background: none; color: #fff; font-weight: 500; }
+.gv1__rail .gp__city[aria-pressed="true"]::after { transform: none; }
+.gv1__rail .gp__city:focus-visible { outline: 2px solid var(--vec-dark); outline-offset: -4px; border-radius: 10px; color: #fff; }
+.gv1__rail .gv1__lane { display: flex; flex-wrap: nowrap; gap: 0; margin: 0; padding: 0 60px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; cursor: grab; -webkit-mask: linear-gradient(90deg, transparent, #000 60px calc(100% - 60px), transparent); mask: linear-gradient(90deg, transparent, #000 60px calc(100% - 60px), transparent); }
+.gv1__lane::-webkit-scrollbar { display: none; }
+.gv1__lane.is-drag { cursor: grabbing; user-select: none; }
+.gv1__lane.is-drag .gp__city { pointer-events: none; }
+.gv1__rail .gv1__other { padding-left: 24px; color: #cfdcf7; }
+.gv1__rail .gv1__other::before { content: ''; position: absolute; left: 0; top: 14px; bottom: 14px; width: 1px; background: rgba(160, 190, 240, .35); }
+.gv1__rail .gv1__other::after { left: 24px; }
+.gv__foot { grid-column: 1 / 13; grid-row: 3; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; margin-top: clamp(28px, 3vw, 44px); }
+.gv__foot .g2__nums { margin: 0; }
+@media (max-width: 1100px) {
+  .gv__foot { grid-row: 4; }
+}
+@media (max-width: 860px) {
+  /* на планшете и телефоне вопрос и «Другой город» стоят строкой, под ними лента во всю ширину окна */
+  .gv1__rail { left: 0; right: 0; bottom: 10px; grid-template-columns: 1fr auto; column-gap: 8px; }
+  .gv1__q { padding-left: 18px; font-size: calc(17px * var(--t-k)); }
+  .gv1__rail .gv1__lane { grid-column: 1 / 3; grid-row: 2; padding: 0 40px; -webkit-mask: linear-gradient(90deg, transparent, #000 40px calc(100% - 40px), transparent); mask: linear-gradient(90deg, transparent, #000 40px calc(100% - 40px), transparent); }
+  .gv1__rail .gp__city { min-height: 46px; padding: 0 12px; }
+  .gv1__rail .gp__city::after { left: 12px; right: 12px; }
+  .gv1__rail .gv1__other { padding: 0 18px 0 14px; font-size: calc(15px * var(--t-k)); }
+  .gv1__rail .gv1__other::before { display: none; }
+  .gv1__rail .gv1__other::after { left: 14px; right: 18px; }
+  .gv__foot { flex-direction: column-reverse; align-items: stretch; margin-top: 20px; }
+}
+@media (max-width: 660px) { .gv1 .gp__stage { aspect-ratio: 350 / 480; min-height: 0; } }
+.no-js .gv1__rail { display: none; }
+
+/* ---------- вариант 2 «Работа по дугам» ---------- */
+.gv2__fly { position: absolute; left: -19px; top: -19px; z-index: 2; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #fff; color: var(--ink); box-shadow: 0 0 0 4px rgba(42, 168, 242, .35), 0 0 26px 6px rgba(42, 168, 242, .75); opacity: 0; pointer-events: none; will-change: transform; }
+.gv2__fly svg { width: 20px; height: 20px; }
+.gp__mark .gv2__got { display: flex; gap: 8px; margin-top: 4px; }
+.gv2__got b { color: #fff; opacity: .28; transition: opacity .4s var(--ease), color .4s var(--ease); }
+.gv2__got b.is-on { opacity: 1; color: #7fd0ff; }
+.gv2__got svg { width: 18px; height: 18px; }
+.gv2__steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 24px; margin-top: clamp(22px, 2.2vw, 32px); }
+.gv2__steps li { display: flex; gap: 14px; align-items: flex-start; }
+.gv2__steps i { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--vec-soft); color: var(--vec-ink); transition: background-color .5s var(--ease), color .5s var(--ease); }
+.gv2__steps li.is-on i { background: var(--ink); color: #fff; }
+.gv2__steps p { font-size: calc(15px * var(--t-k)); line-height: 1.38; color: var(--ink-2); }
+.gv2__steps b { display: block; margin-bottom: 2px; font-size: calc(18px * var(--t-k)); color: var(--ink); }
+@media (max-width: 1100px) { .gv2__steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 660px) { .gv2__steps { grid-template-columns: 1fr; gap: 14px; } .gv2 .gp__hub p { bottom: 30px; } .gv2__fly { left: -16px; top: -16px; width: 32px; height: 32px; } .gv2__fly svg { width: 17px; height: 17px; } }
+
+/* ---------- вариант 3 «Что остаётся у вас» ---------- */
+.gv3__t { width: 100%; margin-top: clamp(16px, 1.8vw, 26px); border-collapse: collapse; table-layout: fixed; text-align: left; }
+.gv3__t th { padding: 10px 24px 14px 0; font-weight: 400; font-size: calc(15px * var(--t-k)); color: var(--ink-3); vertical-align: bottom; }
+.gv3__t td { padding: 15px 24px 16px 0; border-top: 1px solid var(--line); font-size: calc(clamp(16px, 1.3vw, 19px) * var(--t-k)); line-height: 1.35; color: var(--ink-2); vertical-align: top; }
+.gv3__t td + td { font-weight: 500; color: var(--ink); }
+.gv3__t th + th, .gv3__t td + td { position: relative; padding-left: 62px; }
+.gv3__t td + td::before { content: ''; position: absolute; left: 0; top: 1.62em; width: 36px; height: 9px; background: linear-gradient(var(--vec), var(--vec)) 0 50% / 34px 1.5px no-repeat; }
+.gv3__t td + td::after { content: ''; position: absolute; left: 27px; top: calc(1.62em + .5px); width: 7px; height: 7px; border: solid var(--vec); border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); }
+.gv3__t [data-gv-in] { color: var(--vec-ink); }
+@media (max-width: 660px) {
+  .gv3 .gv__nav { top: 12px; bottom: auto; }
+  .gv3__t td { padding: 12px 12px 13px 0; font-size: 15px; }
+  .gv3__t th { padding: 8px 12px 10px 0; font-size: 14px; }
+  .gv3__t th + th, .gv3__t td + td { padding-left: 28px; padding-right: 0; }
+  .gv3__t td + td::before { width: 18px; background-size: 17px 1.5px; top: 1.45em; }
+  .gv3__t td + td::after { left: 10px; top: calc(1.45em + .5px); }
+}
+
+/* ---------- вариант 4 «Чистая планета» ---------- */
+.gv4 .gp__stage { aspect-ratio: 1360 / 740; min-height: 600px; }
+.gv4__over { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 0 36px 30px; pointer-events: none; }
+.gv4__over .g2__nums { margin: 0; }
+.gv4__over .g2__nums dd { color: var(--on-dark-2); }
+@media (max-width: 660px) {
+  .gv4 .gp__stage { aspect-ratio: 350 / 500; min-height: 0; }
+  .gv4__over { padding: 0 18px 18px; }
+  .gv4__over .g2__nums dt { font-size: 30px; }
+  .gv4__over .g2__nums dd { font-size: 13px; }
+}
+@media (max-width: 860px) { .gv4 .gv__nav { top: 12px; bottom: auto; } }
+@media (prefers-reduced-motion: reduce) { .gv1__where.is-new { animation: none; } }

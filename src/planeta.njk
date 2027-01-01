@@ -1,0 +1,19 @@
+---
+varianty: [1, 2, 3, 4]
+pagination: { data: varianty, size: 1, alias: v }
+permalink: "/preview/planeta/{% if v > 1 %}v{{ v }}/{% endif %}index.html"
+eleventyExcludeFromCollections: true
+---
+{# Показ четырёх вариантов второй секции с переключателем внизу экрана. После выбора Ильи удаляется вместе с geo-varianty #}
+<link rel="stylesheet" href="/assets/css/geo-varianty.css">
+{% include "home/01-hero.njk" %}
+{% if v == 1 %}{% include "home/geo-varianty/v1.njk" %}{% elif v == 2 %}{% include "home/geo-varianty/v2.njk" %}{% elif v == 3 %}{% include "home/geo-varianty/v3.njk" %}{% else %}{% include "home/geo-varianty/v4.njk" %}{% endif %}
+{% include "home/03-cases.njk" %}
+{% include "home/04-services.njk" %}
+{% include "home/05-process.njk" %}
+{% include "home/06-sites.njk" %}
+{% include "home/07-team.njk" %}
+{% include "home/08-faq.njk" %}
+{% include "home/09-start.njk" %}
+{% include "home/geo-varianty/pult.njk" %}
+<script src="/assets/js/geo-varianty.js" defer></script>
