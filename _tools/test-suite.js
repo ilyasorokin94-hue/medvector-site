@@ -58,6 +58,8 @@ const WIDTHS = [320, 375, 390, 768, 1024, 1280, 1440, 1920];
 
 const results = [], skipped = [];
 const log = (group, name, ok, detail = '') => { results.push({ group, name, ok, detail }); console.log(`${ok ? 'OK  ' : 'FAIL'} [${group}] ${name}${detail ? ' — ' + detail : ''}`); };
+// ждём результат, а не фиксированное время: на загруженном сервере ответ приходит позже
+const dozhdis = (page, fn, ms = 8000) => page.waitForFunction(fn, null, { timeout: ms }).then(() => true, () => false);
 const settle = async page => {
   const h = await page.evaluate(() => document.documentElement.scrollHeight);
   const vh = page.viewportSize().height;
@@ -72,6 +74,16 @@ const plain = s => s.replace(/\s+/g, ' ').replace(/ /g, ' ').trim();
 
 (async () => {
   const chromium = await pw.chromium.launch(chromeOpts);
+
+  /* ---------- 0. Образцы лендингов: открываются, закрыты от поиска, помечены, не вылезают за экран ---------- */
+  for (const o of require('../src/_data/obrazcy.js')) for (const w of [1440, 1020, 390]) {
+    const ctx = await chromium.newContext({ viewport: { width: w, height: 844 } }), page = await ctx.newPage(), bad = [];
+    page.on('pageerror', e => bad.push(e.message)); page.on('response', r => { if (r.status() >= 400) bad.push(r.status() + ' ' + r.url()); });
+    await page.goto(new URL('obrazcy/' + o.slug + '/', base).href, { waitUntil: 'load' }); await page.waitForTimeout(300);
+    const r = await page.evaluate(() => ({ noindex: /noindex/.test(document.querySelector('meta[name="robots"]').content), mark: /клиника вымышленная/.test(document.querySelector('.mvo').textContent) && document.querySelector('.mvo').offsetHeight > 20, wide: document.documentElement.scrollWidth > innerWidth, h1: document.querySelectorAll('h1').length, warn: /противопоказания/i.test(document.body.textContent) }));
+    log('Образцы', `${o.slug}, ${w} px: без ошибок, пометка, предупреждение, noindex, без вылета`, !bad.length && r.noindex && r.mark && r.warn && !r.wide && r.h1 === 1, bad.join('; '));
+    await ctx.close();
+  }
 
   /* ---------- 1. Каждая страница: ошибки, файлы, SEO, разметка ---------- */
   for (const p of PAGES) {
@@ -236,13 +248,19 @@ const plain = s => s.replace(/\s+/g, ' ').replace(/ /g, ' ').trim();
     log('Интерактив', 'кейсы: подсветка стоит на выбранном городе, цифры набежали до своих значений', await page.evaluate(() => { const m = document.querySelector('#cases .c3__mark'), r = document.querySelector('#cases .c3__row.is-on'); if (!m || !r) return false; const a = m.getBoundingClientRect(), b = r.getBoundingClientRect(); return Math.abs(a.top - b.top) < 3 && Math.abs(a.height - b.height) < 3 && /в\s2,7\sраза/.test(document.querySelector('#cases [data-pane="d"] .c3__big').textContent) && document.querySelector('#cases [data-pane="d"] .ba__r--now b').textContent === '131'; }));
     await page.evaluate(() => { const p = document.querySelectorAll('#services .s1__p')[1]; scrollTo(0, p.getBoundingClientRect().top + scrollY - 300); }); await page.waitForTimeout(500);
     log('Интерактив', 'услуги: вторая панель наезжает на первую', await page.evaluate(() => { const [a, b] = document.querySelectorAll('#services .s1__p'), ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); return rb.top < ra.bottom - 40 && +a.style.getPropertyValue('--q') > 0.1; }));
-    await page.evaluate(() => document.querySelector('#sites .w5__wall').scrollIntoView({ block: 'center' })); await page.waitForTimeout(2600);
-    log('Интерактив', 'сайты: стена макетов стоит под наклоном', await page.evaluate(() => document.getElementById('sites').classList.contains('v-go') && getComputedStyle(document.querySelector('#sites .w5__wall')).transform.startsWith('matrix3d')));
+    await page.evaluate(() => document.querySelector('#sites .w5__wall').scrollIntoView({ block: 'center' }));
+    log('Интерактив', 'сайты: ленты стоят под наклоном, снимки загружены', await dozhdis(page, () => { const w = document.querySelector('#sites .w5__wall'), i = [...w.querySelectorAll('.w5__col > div > a:first-child img')]; return document.getElementById('sites').classList.contains('v-go') && getComputedStyle(w).transform.startsWith('matrix3d') && i.length === 3 && i.every(x => x.complete && x.naturalWidth >= 500); }));
+    // ленты едут: наводим мышь, они останавливаются, и нажимаем на то, что под курсором
+    const stena = await page.evaluate(() => { const r = document.querySelector('#sites .w5__wall').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+    await page.mouse.move(...stena); await page.waitForTimeout(1700); await page.mouse.move(stena[0] + 4, stena[1]); await page.mouse.click(stena[0] + 4, stena[1]);
+    log('Интерактив', 'сайты: образец открывается целиком в окне', await dozhdis(page, () => { const d = document.querySelector('#sites .ob'), f = d.querySelector('iframe'); return d.open && /obrazcy\/[a-z0-9-]+\//.test(f.src) && !!f.contentDocument.querySelector('h1'); }));
+    await page.keyboard.press('Escape');
+    log('Интерактив', 'сайты: окно образца закрывается, страница снова листается', await dozhdis(page, () => !document.querySelector('#sites .ob').open && !document.querySelector('#sites .ob iframe') && !document.documentElement.style.overflow));
     await page.evaluate(() => { const e = document.querySelector('#team .t5__sheet'); scrollTo(0, e.getBoundingClientRect().top + scrollY - innerHeight * .9); }); await page.waitForTimeout(400);
     const dim = await page.evaluate(() => document.querySelectorAll('#team .t5__w:not(.on)').length);
     await page.evaluate(() => { const e = document.querySelector('#team .t5__sheet'); scrollTo(0, e.getBoundingClientRect().top + scrollY - 90); }); await page.waitForTimeout(500);
     log('Интерактив', 'письмо: текст проявляется по мере прокрутки, в конце подпись', dim > 40 && await page.evaluate(() => { const w = [...document.querySelectorAll('#team .t5__w')], e = document.querySelector('#team .t5__sheet'); return w.length > 60 && w.every(x => x.classList.contains('on')) && e.classList.contains('is-signed') && e.textContent.includes('Мне важна репутация'); }), 'бледных слов до прокрутки: ' + dim);
-    log('Интерактив', 'макеты сайтов нарисованы', await page.evaluate(() => document.querySelectorAll('#sites .mock .mk').length >= 6));
+    log('Интерактив', 'сайты: шесть образцов, на каждом пометка, две первые колонки показывают все шесть', await page.evaluate(() => { const a = [...document.querySelectorAll('#sites .ln5__i')], n = l => new Set(l.map(x => x.getAttribute('href'))).size; return n(a) === 6 && a.every(x => /^Образец/.test(x.textContent.trim())) && n(a.filter(x => !x.closest('.w5__col:nth-child(3)'))) === 6 && /клиники вымышленные/.test(document.querySelector('#sites .ln5__note').textContent); }));
     log('Интерактив', 'в кнопках и ссылках нет стрелок', await page.evaluate(() => ![...document.querySelectorAll('a, button')].some(e => /[→←]/.test(e.textContent))));
     // вопросы: все стоят списком, круг показывает стрелкой на открытый
     const faqN = await page.evaluate(() => document.querySelectorAll('#faq .qa__item').length);

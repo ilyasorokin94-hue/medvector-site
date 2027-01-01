@@ -1,0 +1,20 @@
+{# Только для показа Илье: переключатель трёх подач. В обычную сборку не попадает #}
+<div class="vy" role="group" aria-label="Подача образцов"><button type="button" data-vy="vitrina" aria-pressed="true">Витрина</button><button type="button" data-vy="lenty" aria-pressed="false">Ленты</button><button type="button" data-vy="razbor" aria-pressed="false">Разбор</button></div>
+<style>
+.vy { position: fixed; left: 50%; bottom: 18px; z-index: 80; display: flex; gap: 4px; padding: 5px; border-radius: 16px; background: #fff; box-shadow: 0 12px 40px rgba(0, 5, 30, .45); transform: translateX(-50%); }
+.vy button { min-height: 46px; padding: 0 20px; border: 0; border-radius: 12px; background: none; color: var(--ink); font: 500 16px/1 var(--disp); cursor: pointer; }
+.vy [aria-pressed="true"] { background: var(--ink); color: #fff; }
+[data-sites].is-off { display: none; }
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var sec = document.getElementById('sites'), b = Array.prototype.slice.call(document.querySelectorAll('[data-vy]'));
+  document.body.appendChild(document.querySelector('.vy')); // поверх всех секций
+  var show = function (v) { b.forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.vy === v); }); document.querySelectorAll('[data-sites]').forEach(function (x) { x.classList.toggle('is-off', x.dataset.sites !== v); }); if (window.MV && MV.line) MV.line.rebuild(); };
+  b.forEach(function (x) { x.addEventListener('click', function () {
+    show(x.dataset.vy); history.replaceState(null, '', '?v=' + x.dataset.vy + '#sites');
+    var w = document.querySelector('.w5__show').getBoundingClientRect(); if (w.top > innerHeight * .5 || w.bottom < innerHeight * .4) { var y = (innerWidth > 860 ? sec : document.querySelector('.w5__show')).getBoundingClientRect().top + scrollY - 20; if (window.MV && MV.lenis) MV.lenis.scrollTo(y); else scrollTo(0, y); }
+  }); });
+  var v = new URLSearchParams(location.search).get('v'); show(/^(vitrina|lenty|razbor)$/.test(v) ? v : 'lenty');
+});
+</script>
