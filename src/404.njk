@@ -13,6 +13,12 @@ design: trajectory
 <script>
   // превью на GitHub Pages живёт в подпапке: базовый адрес берём из первого сегмента пути
   (function () { if (/github\.io$/.test(location.hostname)) { var s = location.pathname.split('/')[1]; if (s) document.querySelector('base').href = '/' + s + '/'; } })();
+  // из-за базового адреса «#main» вёл бы на главную: переходим к содержимому этой же страницы
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.skip'), m = document.getElementById('main');
+    if (!a || !m) return;
+    e.preventDefault(); m.setAttribute('tabindex', '-1'); m.style.outline = 'none'; m.focus(); m.scrollIntoView();
+  });
 </script>
 {% endblock %}
 {% block main %}
