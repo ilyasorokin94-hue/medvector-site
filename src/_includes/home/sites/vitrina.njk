@@ -1,0 +1,74 @@
+{# «Витрина»: запрос пациента, страница на компьютере и телефоне. На телефоне образцы листаются пальцем #}
+<div class="vt" data-tabs data-sites="vitrina">
+  <div class="ob-tabs" role="tablist" aria-label="Образцы лендингов">
+    {%- for o in obrazcy %}<button type="button" role="tab" id="vt-t-{{ o.slug }}" aria-controls="vt-{{ o.slug }}" data-tab="{{ o.slug }}" aria-selected="{{ 'true' if loop.first else 'false' }}"{% if loop.first %} class="is-on"{% endif %}>{{ o.tab }}</button>{% endfor -%}
+  </div>
+  <div class="vt__row">
+    {%- for o in obrazcy %}{% set m = obrazcyMesta[o.slug] %}
+    <article class="vt__pane" role="tabpanel" id="vt-{{ o.slug }}" aria-labelledby="vt-t-{{ o.slug }}" data-pane="{{ o.slug }}"{% if not loop.first %} hidden{% endif %}>
+      <a class="vt__stage" href="/obrazcy/{{ o.slug }}/" data-obrazec="{{ o.tab }}, «{{ o.clinic }}»" aria-label="Открыть образец: {{ o.tab }}">
+        <span class="vt__win">
+          <span class="ob-q"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.75" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>{{ o.query }}</span></span>
+          <span class="vt__scr"><img src="/assets/img/obrazcy/snimki/{{ o.slug }}-pc.webp" width="{{ m.pc[0] }}" height="{{ m.pc[1] }}" loading="lazy" decoding="async" alt="Образец лендинга: {{ o.offer }}"></span>
+        </span>
+        <span class="vt__tel"><span style="--kadr:{{ m.telMesta.kadr }}"><img src="/assets/img/obrazcy/snimki/{{ o.slug }}-tel.webp" width="{{ m.tel[0] }}" height="{{ m.tel[1] }}" loading="lazy" decoding="async" alt="Тот же образец на телефоне"></span></span>
+      </a>
+      <div class="vt__cap">
+        <h3>{{ o.offer }}</h3>
+        <p>{{ o.why }}</p>
+        <p class="vt__go"><a class="link" href="/obrazcy/{{ o.slug }}/" data-obrazec="{{ o.tab }}, «{{ o.clinic }}»">Открыть образец</a> <span>Образец, клиника вымышленная</span></p>
+      </div>
+    </article>{% endfor %}
+  </div>
+</div>
+<style>
+.vt { container-type: inline-size; }
+.vt__pane { --k: calc(100cqw / 760); }
+.vt__stage { position: relative; display: block; padding-right: calc(96 * var(--k)); text-decoration: none; color: inherit; perspective: 1600px; }
+.vt__win { display: block; overflow: hidden; border-radius: 14px; background: #fff; box-shadow: 0 30px 70px -20px rgba(0, 5, 30, .75); }
+.vt__scr { display: block; position: relative; height: calc(470 * var(--k)); overflow: hidden; container-type: size; background: #e9edf4; }
+.vt__scr img, .vt__tel img { display: block; width: 100%; height: auto; }
+.vt__tel { position: absolute; right: 0; bottom: calc(-34 * var(--k)); width: calc(196 * var(--k)); padding: calc(6 * var(--k)); border-radius: calc(30 * var(--k)); background: #0a1a4d; box-shadow: 0 0 0 1px rgba(255, 255, 255, .22), 0 24px 50px -12px rgba(0, 5, 30, .8); }
+.vt__tel > span { display: block; height: calc(398 * var(--k)); overflow: hidden; border-radius: calc(24 * var(--k)); background: #e9edf4; }
+.vt__cap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 10px 28px; align-items: start; min-height: 150px; margin-top: calc(60 * var(--k)); }
+.vt__cap h3 { font: var(--h-w) clamp(22px, 1.8vw, 28px)/1.12 var(--disp); letter-spacing: var(--h3-ls); color: #fff; }
+.vt__cap p { font-size: 16px; line-height: 1.45; color: var(--on-dark-2); }
+.vt__go { grid-column: 2; display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: baseline; }
+.vt__go .link { color: #fff; }
+.vt__go > span { font-size: 14px; }
+/* подпись одной высоты у всех образцов: при переключении ничего не прыгает */
+@media (min-width: 861px) and (max-width: 1400px) { .vt__cap { min-height: 196px; } }
+@media (prefers-reduced-motion: no-preference) {
+  /* страница медленно листается сама, под курсором останавливается */
+  .vt__scr img { animation: vt-scr 34s var(--ease) 3s infinite; }
+  @keyframes vt-scr { 0%, 8% { transform: none; } 44%, 56% { transform: translateY(calc(-100% + 100cqh)); } 92%, 100% { transform: none; } }
+  .vt__stage:hover .vt__scr img, #sites:not(.is-near) .vt__scr img { animation-play-state: paused; }
+  /* смена образца: страница поднимается на место, телефон следом, запрос набирается */
+  .vt__win { animation: vt-in .8s var(--ease) backwards; }
+  .vt__tel { animation: vt-in 1s var(--ease) .12s backwards; }
+  .vt__cap { animation: vt-cap .7s var(--ease) .15s backwards; }
+  .vt .ob-q > span { animation: vt-type .9s steps(26) .25s backwards; }
+  @keyframes vt-in { from { transform: translateY(56px) rotateX(-9deg); opacity: 0; } }
+  @keyframes vt-cap { from { transform: translateY(18px); opacity: 0; } }
+  @keyframes vt-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  /* первое появление: витрина встаёт из наклона */
+  .js #sites .vt__row { transition: transform 1.3s var(--ease), opacity .9s var(--ease); transform-origin: 50% 100%; }
+  .js #sites:not(.v-go) .vt__row { transform: perspective(1500px) rotateX(38deg) rotateZ(-7deg) translateY(90px); opacity: 0; }
+}
+@media (max-width: 860px) {
+  .vt { container-type: normal; }
+  .vt .ob-tabs { display: none; }
+  .vt__row { display: flex; gap: 14px; margin: 0 calc(var(--gut) * -1); padding: 4px var(--gut) 8px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--gut); scrollbar-width: none; }
+  .vt__row::-webkit-scrollbar { display: none; }
+  .vt__pane, .vt__pane[hidden] { --k: 1px; display: block !important; flex: 0 0 min(78vw, 320px); scroll-snap-align: start; }
+  .vt__stage { padding: 0; }
+  .vt__win { border-radius: 16px 16px 0 0; animation: none; }
+  .vt__scr { display: none; }
+  .vt__tel { position: static; display: block; width: auto; padding: 0; border-radius: 0 0 16px 16px; overflow: hidden; box-shadow: none; animation: none; }
+  .vt__tel > span { height: auto; aspect-ratio: 390 / var(--kadr); border-radius: 0; }
+  .vt__cap { display: block; min-height: 0; margin-top: 18px; animation: none; }
+  .vt__cap p { margin-top: 8px; }
+  .vt__go { margin-top: 12px !important; }
+  .js #sites:not(.v-go) .vt__row { transform: translateX(60px); }
+}
+</style>

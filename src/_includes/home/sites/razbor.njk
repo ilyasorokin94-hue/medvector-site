@@ -1,0 +1,69 @@
+{# «Разбор»: один первый экран крупно, свет по очереди показывает предложение, доказательство и действие #}
+<div class="rz" data-tabs data-sites="razbor">
+  <div class="ob-tabs" role="tablist" aria-label="Разбор образцов">
+    {%- for o in obrazcy %}<button type="button" role="tab" id="rz-t-{{ o.slug }}" aria-controls="rz-{{ o.slug }}" data-tab="{{ o.slug }}" aria-selected="{{ 'true' if loop.first else 'false' }}"{% if loop.first %} class="is-on"{% endif %}>{{ o.tab }}</button>{% endfor -%}
+  </div>
+  {%- for o in obrazcy %}{% set m = obrazcyMesta[o.slug] %}
+  <article class="rz__pane" role="tabpanel" id="rz-{{ o.slug }}" aria-labelledby="rz-t-{{ o.slug }}" data-pane="{{ o.slug }}"{% if not loop.first %} hidden{% endif %} style="{% for k in ['offer', 'proof', 'go'] %}{% for i in [0, 1, 2, 3] %}--{{ k }}{{ i }}:{{ m.pcMesta[k][i] }};--t-{{ k }}{{ i }}:{{ m.telMesta[k][i] }};{% endfor %}{% endfor %}--kadr:{{ m.telMesta.kadr }}">
+    <div class="rz__win">
+      <p class="ob-q"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.75" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>{{ o.query }}</span></p>
+      <div class="rz__scr">
+        <picture><source media="(max-width: 860px)" srcset="/assets/img/obrazcy/snimki/{{ o.slug }}-tel.webp" width="{{ m.tel[0] }}" height="{{ m.tel[1] }}"><img src="/assets/img/obrazcy/snimki/{{ o.slug }}-pc.webp" width="{{ m.pc[0] }}" height="{{ m.pc[1] }}" loading="lazy" decoding="async" alt="Первый экран образца: {{ o.offer }}"></picture>
+        <i class="rz__spot" aria-hidden="true"></i>
+      </div>
+    </div>
+    <div class="rz__three">
+      <button type="button" data-rz="offer" class="is-on"><span>Предложение</span><b>{{ o.offer }}</b></button>
+      <button type="button" data-rz="proof"><span>Доказательство</span><b>{{ o.proof }}</b></button>
+      <button type="button" data-rz="go"><span>Одно действие</span><b>{{ o.go }}</b></button>
+    </div>
+    <p class="vt__go rz__go"><a class="link" href="/obrazcy/{{ o.slug }}/" data-obrazec="{{ o.tab }}, «{{ o.clinic }}»">Открыть образец</a> <span>Образец, клиника вымышленная</span></p>
+  </article>{% endfor %}
+</div>
+<style>
+.rz__pane { --x: var(--offer0); --y: var(--offer1); --w: var(--offer2); --h: var(--offer3); --W: 1440; --H: 1000; }
+.rz__pane[data-on="proof"] { --x: var(--proof0); --y: var(--proof1); --w: var(--proof2); --h: var(--proof3); }
+.rz__pane[data-on="go"] { --x: var(--go0); --y: var(--go1); --w: var(--go2); --h: var(--go3); }
+.rz__win { overflow: hidden; border-radius: 14px; background: #fff; box-shadow: 0 30px 70px -20px rgba(0, 5, 30, .75); }
+.rz__scr { position: relative; overflow: hidden; aspect-ratio: var(--W) / var(--H); background: #e9edf4; }
+.rz__scr img { display: block; width: 100%; height: auto; }
+.rz__spot { position: absolute; left: calc(var(--x) / var(--W) * 100%); top: calc(var(--y) / var(--H) * 100%); width: calc(var(--w) / var(--W) * 100%); height: calc(var(--h) / var(--H) * 100%); border-radius: 12px; box-shadow: 0 0 0 3px var(--vec-dark), 0 0 0 1600px rgba(0, 15, 64, .55); transition: left .7s var(--ease), top .7s var(--ease), width .7s var(--ease), height .7s var(--ease); }
+.rz__three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 24px; margin-top: 24px; }
+.rz__three button { position: relative; display: block; min-height: 104px; padding: 14px 0 10px; border: 0; border-top: 1px solid var(--line-dark); background: none; color: var(--on-dark-2); font: inherit; text-align: left; cursor: pointer; }
+.rz__three button::before { content: ''; position: absolute; left: 0; right: 0; top: -2px; height: 3px; background: var(--vec-dark); transform: scaleX(0); transform-origin: left; transition: transform .7s var(--ease); }
+.rz__three button.is-on::before { transform: none; }
+.rz__three span { display: block; font-size: 15px; line-height: 1.3; }
+.rz__three b { display: block; margin-top: 6px; font: var(--h-w) 20px/1.18 var(--disp); color: var(--on-dark-2); transition: color .4s; }
+.rz__three .is-on b { color: #fff; }
+.rz__go { margin-top: 14px; color: var(--on-dark-2); }
+@media (prefers-reduced-motion: reduce) { .rz__spot { transition: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .rz__win { animation: vt-in2 .8s var(--ease) backwards; }
+  @keyframes vt-in2 { from { transform: translateY(40px); opacity: 0; } }
+}
+@media (max-width: 860px) {
+  .rz__pane { --W: 390; --H: max(var(--kadr), var(--t-go1) + var(--t-go3)); --x: var(--t-offer0); --y: var(--t-offer1); --w: var(--t-offer2); --h: var(--t-offer3); }
+  .rz__pane[data-on="proof"] { --x: var(--t-proof0); --y: var(--t-proof1); --w: var(--t-proof2); --h: var(--t-proof3); }
+  .rz__pane[data-on="go"] { --x: var(--t-go0); --y: var(--t-go1); --w: var(--t-go2); --h: var(--t-go3); }
+  .rz__win { width: min(100%, 300px); margin: 0 auto; }
+  .rz__three { grid-template-columns: minmax(0, 1fr); }
+  .rz__three button { min-height: 0; padding: 12px 0 14px; }
+}
+</style>
+<script>
+// свет переходит сам, пока секция на экране и на неё не навели; выбор пальцем или курсором останавливает его на этом образце
+(function () {
+  var box = document.querySelector('.rz'), sec = document.getElementById('sites'), keys = ['offer', 'proof', 'go'], stop = false;
+  var set = function (pane, k) { pane.dataset.on = k; pane.querySelectorAll('[data-rz]').forEach(function (b) { b.classList.toggle('is-on', b.dataset.rz === k); }); };
+  var pick = function (e) { var b = e.target.closest('[data-rz]'); if (b) { stop = true; set(b.closest('.rz__pane'), b.dataset.rz); } };
+  box.addEventListener('pointerover', function (e) { if (e.pointerType === 'mouse') pick(e); });
+  box.addEventListener('click', function (e) { if (e.target.closest('[data-tab]')) { stop = false; box.querySelectorAll('.rz__pane').forEach(function (p) { set(p, 'offer'); }); } pick(e); });
+  box.addEventListener('focusin', pick);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  setInterval(function () {
+    var p = box.querySelector('.rz__pane:not([hidden])');
+    if (stop || document.hidden || !p || !p.offsetWidth || !sec.classList.contains('is-near')) return;
+    set(p, keys[(keys.indexOf(p.dataset.on || 'offer') + 1) % 3]);
+  }, 3000);
+})();
+</script>
