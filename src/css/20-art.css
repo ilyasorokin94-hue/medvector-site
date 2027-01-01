@@ -77,7 +77,7 @@
 .rep__head b { font-weight: 500; }
 .rep .tag, .tag { display: inline-block; font-size: 13px; line-height: 1.35; color: var(--ink-3); border-bottom: 1px dashed currentColor; }
 .rep__kpis { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 16px clamp(28px, 4vw, 72px); margin: 28px 0; }
-.rep__kpis div { display: flex; flex-direction: column-reverse; }
+.rep__kpis div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
 .rep__kpis dd { font: var(--num-w) clamp(40px, 4.4vw, 68px)/1 var(--disp); letter-spacing: var(--h-ls); white-space: nowrap; }
 .rep__kpis dt { margin-top: 8px; font-size: 14px; color: var(--ink-3); }
 .rep__scroll { overflow-x: auto; }
@@ -89,7 +89,18 @@
 .rep__notes { display: grid; gap: 8px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 15px; color: var(--ink-2); }
 .rep__notes b { color: var(--ink); font-weight: 500; }
 @media (max-width: 560px) {
-  .rep__kpis { grid-template-columns: auto auto; gap: 16px 28px; }
-  .rep__kpis dd { font-size: 32px; }
-  .rep__kpis div:last-child { grid-column: 1 / -1; }
+  .rep__kpis { grid-template-columns: .8fr 1.35fr auto; gap: 12px; margin: 22px 0 20px; }
+  .rep__kpis dd { font-size: clamp(24px, 7.4vw, 32px); }
+  .rep__kpis dt { font-size: 13px; line-height: 1.35; }
+  /* на телефоне строка таблицы: канал и расход, ниже четыре числа с подписями */
+  .rep__table { display: block; min-width: 0; text-align: left; }
+  .rep__table thead { display: none; }
+  .rep__table tbody, .rep__table tfoot { display: block; }
+  .rep__table tr { display: grid; grid-template-columns: .9fr 1.25fr .85fr .75fr; gap: 8px 10px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .rep__table tfoot tr { border-top-color: var(--ink); }
+  .rep__table th, .rep__table td { padding: 0; border: 0; }
+  .rep__table tr > * { grid-column: auto; }
+  .rep__table th:first-child, .rep__table td:nth-child(2) { grid-column: span 2; font-weight: 500; }
+  .rep__table td:nth-child(2) { text-align: right; }
+  .rep__table td:nth-child(n+3)::before { content: attr(data-l); display: block; margin-bottom: 2px; font-size: 13px; font-weight: 400; color: var(--ink-3); }
 }

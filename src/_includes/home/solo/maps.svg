@@ -1,0 +1,8 @@
+<svg class="solo__art" viewBox="0 0 150 108" aria-hidden="true" focusable="false">
+<defs><linearGradient id="solo-k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff"/></linearGradient><mask id="solo-m" maskUnits="userSpaceOnUse" x="0" y="0" width="150" height="108"><rect width="150" height="108" fill="url(#solo-k)"/></mask></defs>
+<g mask="url(#solo-m)"><path class="f2" d="M-4 62 30 46l12 26-46 20ZM112 88l42-18v42h-34ZM118 22l36-16v40l-26 12Z"/><path class="rd" d="M-6 101 156 46M44 120 14-6M104 120 74 30M156 92l-58 20M10 42 156-14M128 56 112-4"/></g>
+<path class="rt" d="M14 94.5 75 74"/>
+<ellipse class="sh" cx="80" cy="74" rx="12" ry="4"/>
+<path class="v" d="M80 74C67 57 56 47 56 32a24 24 0 0 1 48 0c0 15-11 25-24 42Z"/><circle class="p" cx="80" cy="32" r="16.5"/>
+<g transform="translate(69.5 20.5) scale(1.05)"><path class="n" d="M10 3.2C8 1.6 5.6 1 3.8 2.2 1.4 3.8 1.5 7.2 2.6 10c.9 2.3 1.2 4.2 1.5 6.6.3 2.2.9 4.4 2.2 4.4 1.6 0 1.5-2.6 2-5 .3-1.5.8-2.3 1.7-2.3s1.4.8 1.7 2.3c.5 2.4.4 5 2 5 1.3 0 1.9-2.2 2.2-4.4.3-2.4.6-4.3 1.5-6.6 1.1-2.8 1.2-6.2-1.2-7.8C14.4 1 12 1.6 10 3.2Z"/></g>
+</svg>

@@ -30,8 +30,6 @@
 .ha__price .ha__l { flex: none; width: 4.6em; background: var(--vec-soft); }
 .ha__stars { display: inline-block; flex: none; width: 5.6em; height: 1em; background: var(--vec); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M10 1l2.6 5.6 6 .7-4.5 4.1 1.2 6L10 14.4 4.7 17.4l1.2-6L1.4 7.3l6-.7z'/%3E%3C/svg%3E") 0 0 / 1.12em 1em repeat-x; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M10 1l2.6 5.6 6 .7-4.5 4.1 1.2 6L10 14.4 4.7 17.4l1.2-6L1.4 7.3l6-.7z'/%3E%3C/svg%3E") 0 0 / 1.12em 1em repeat-x; }
 .ha__nest { display: grid; gap: .45em; margin-top: .35em; padding: .8em .9em; border-radius: .8em; background: var(--fog); }
-.ha__dot { display: flex; align-items: center; gap: .5em; }
-.ha__dot::before { content: ''; width: .6em; height: .6em; border-radius: 50%; background: var(--vec); }
 .ha__rowc { padding: .55em .75em; border-radius: .55em; background: var(--fog); font-size: .84em; color: var(--ink); }
 /* Директ: строка запроса, объявление, заявка */
 .ha--yandex-direkt .ha__c--a { width: 72%; }

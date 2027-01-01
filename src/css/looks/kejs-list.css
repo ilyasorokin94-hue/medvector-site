@@ -58,18 +58,4 @@
 }
 /* недельный отчёт на телефоне: строки таблицы столбиком, вбок ничего не уезжает */
 @media (max-width: 640px) {
-  #cities ~ #report .rep__kpis div { justify-content: flex-end; }
-  #cities ~ #report .rep__scroll { overflow: visible; }
-  #cities ~ #report .rep__table { display: block; min-width: 0; white-space: normal; text-align: left; }
-  #cities ~ #report .rep__table thead { display: none; }
-  #cities ~ #report .rep__table tbody, #cities ~ #report .rep__table tfoot { display: block; }
-  #cities ~ #report .rep__table tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 16px 0; border-top: 1px solid var(--line); }
-  #cities ~ #report .rep__table th, #cities ~ #report .rep__table td { padding: 0; border: 0; font-size: 16px; white-space: nowrap; }
-  #cities ~ #report .rep__table th { grid-column: 1 / -1; font-weight: 500; }
-  #cities ~ #report .rep__table td::before { display: block; font-size: 13px; font-weight: 400; color: var(--ink-3); }
-  #cities ~ #report .rep__table td:nth-of-type(1)::before { content: 'Расход'; }
-  #cities ~ #report .rep__table td:nth-of-type(2)::before { content: 'Переходы'; }
-  #cities ~ #report .rep__table td:nth-of-type(3)::before { content: 'Заявки'; }
-  #cities ~ #report .rep__table td:nth-of-type(4)::before { content: 'Цена заявки'; }
-  #cities ~ #report .rep__table td:nth-of-type(5)::before { content: 'Записи'; }
 }
