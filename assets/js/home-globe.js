@@ -8,7 +8,7 @@
   if (!fig || fig.__globe) return; fig.__globe = true;
   var stage = fig.querySelector('.gp__stage'), cv = fig.querySelector('.gp__cv');
   var hub = fig.querySelector('.gp__hub'), tag = fig.querySelector('.gp__tag');
-  var tagName = fig.querySelector('[data-gp-name]'), tagKm = fig.querySelector('[data-gp-km]');
+  var tagName = fig.querySelector('[data-gp-name]');
   var list = fig.querySelector('.gp__list'), btns = Array.prototype.slice.call(fig.querySelectorAll('.gp__city'));
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -21,7 +21,7 @@
   var RAD = Math.PI / 180;
   var vec = function (lat, lon) { var c = Math.cos(lat * RAD); return [c * Math.sin(lon * RAD), Math.sin(lat * RAD), c * Math.cos(lon * RAD)]; };
   var home = { lat: +fig.getAttribute('data-lat'), lon: +fig.getAttribute('data-lon') }; home.v = vec(home.lat, home.lon);
-  var cities = btns.map(function (b) { var lat = +b.getAttribute('data-lat'), lon = +b.getAttribute('data-lon'); return { lat: lat, lon: lon, v: vec(lat, lon), name: b.textContent, km: b.getAttribute('data-km') }; });
+  var cities = btns.map(function (b) { var lat = +b.getAttribute('data-lat'), lon = +b.getAttribute('data-lon'); return { lat: lat, lon: lon, v: vec(lat, lon), name: b.textContent }; });
   var N = cities.length;
 
   /* ---------- шейдеры ---------- */
@@ -187,7 +187,7 @@
     if (i === act && started) { if (byUser) hold = performance.now() + 9000; return; }
     act = i; started = true; prog = reduce ? 1 : 0; since = 0; aim();
     btns.forEach(function (b, k) { b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
-    tagName.textContent = cities[i].name; tagKm.textContent = cities[i].km + ' км от Петербурга';
+    tagName.textContent = cities[i].name;
     if (byUser) hold = performance.now() + 9000;
     else if (list.scrollWidth > list.clientWidth + 4) { var b = btns[i], x = b.offsetLeft - list.offsetLeft - (list.clientWidth - b.offsetWidth) / 2; try { list.scrollTo({ left: x, behavior: reduce ? 'auto' : 'smooth' }); } catch (e) { list.scrollLeft = x; } }
     if (reduce) { cur.lat = tgt.lat; cur.lon = tgt.lon; }
