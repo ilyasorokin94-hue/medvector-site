@@ -325,26 +325,19 @@ main { position: relative; display: block; }
 /* метки линии для перехода между секциями: линия пересекает страницу в отступе над содержимым */
 .vp--xl { left: calc(var(--gut) / 2); top: calc(var(--sec) * -.5); }
 .vp--xr { right: calc(var(--gut) / 2); top: calc(var(--sec) * -.5); }
-/* 2.2 «Планета»: ночной шар в тёмном окне, из Петербурга к городам идут светящиеся дуги. Шар рисует видеокарта (assets/js/home-globe.js),
-   подписи и кнопки городов обычные элементы поверх */
+/* 2.2 «Планета»: ночной шар в тёмном окне, на нём одинаково горят города, с которыми работаем. Линий и центра нет.
+   Шар рисует видеокарта (assets/js/home-globe.js), названия стоят поверх на своих холстах */
 .g2__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end; }
 .g2__head { grid-column: 1 / 8; }
 .g2__lead { grid-column: 8 / 13; max-width: 460px; font-size: calc(clamp(17px, 1.35vw, 20px) * var(--t-k)); }
 .g2__map { grid-column: 1 / 13; grid-row: 2; margin-top: clamp(28px, 3.4vw, 52px); }
 .gp__stage { position: relative; width: 100%; aspect-ratio: 1360 / 650; min-height: 560px; overflow: hidden; border-radius: var(--r-lg); background: #01061a radial-gradient(90% 120% at 50% 128%, #0b2f8f 0, #04123f 46%, #01061a 78%); color: #fff; isolation: isolate; }
-.gp__stage::after { content: ''; position: absolute; inset: auto 0 0; height: 30%; background: linear-gradient(transparent, rgba(1, 6, 26, .72)); pointer-events: none; }
+.gp.is-calm .gp__stage::after, .gp.is-flat .gp__stage::after, .no-js .gp__stage::after { content: ''; position: absolute; inset: auto 0 0; height: 30%; background: linear-gradient(transparent, rgba(1, 6, 26, .72)); pointer-events: none; }
 .gp__cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.1s var(--ease); }
 .gp.is-live .gp__cv { opacity: 1; }
 /* без скриптов и без видеокарты вместо шара готовый снимок */
 .no-js .gp__stage, .gp.is-flat .gp__stage { background: #01061a url(../img/globe-poster.webp) 50% 50% / cover no-repeat; }
-/* подписи стоят прямо на планете, без плашек: под ними шейдер гасит огни, от огня города к названию идёт тонкая выноска */
-.gp__mark { position: absolute; z-index: 1; left: 0; top: 0; width: 0; height: 0; opacity: 0; pointer-events: none; will-change: transform; transition: opacity .6s var(--ease); }
-.gp.is-live .gp__mark.is-on { opacity: 1; }
-.gp__mark i { position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%; background: #fff; }
-.gp__mark p { position: absolute; margin: 0; white-space: nowrap; text-shadow: 0 0 3px rgba(0, 5, 26, .85), 0 0 16px rgba(0, 5, 26, .8); }
-.gp__mark strong { display: block; font: 500 calc(clamp(16px, 1.25vw, 18px) * var(--t-k))/1.25 var(--text); color: #e9f0ff; }
-.gp__hub p { left: var(--ux, -6px); bottom: 16px; }
-/* названия городов в небе: строка лежит на дуге горизонта и поднимается от него. Буквы рисует home-globe.js на холсте с запасом по краям: ни маски, ни градиента на тексте, в Safari они срезали буквы.
+/* названия городов в небе: строка лежит на дуге горизонта над своим городом и поднимается от неё. Буквы рисует home-globe.js на холсте с запасом по краям: ни маски, ни градиента на тексте, в Safari они срезали буквы.
    Сдвиг и яркость ведёт home-globe.js от тех же часов, что и вспышку города */
 .gp__sky { position: absolute; z-index: 1; inset: 0; pointer-events: none; opacity: 0; font: 600 calc(clamp(56px, 5.3vw, 76px) * var(--t-k))/1 var(--text); }
 .gp.is-live .gp__sky { opacity: 1; }
@@ -370,16 +363,23 @@ main { position: relative; display: block; }
   .g2__nums dt { font-size: calc(clamp(34px, 11vw, 48px) * var(--h-k)); }
   .g2__nums dd { font-size: calc(14px * var(--t-k)); }
 }
+@media (max-width: 900px) {
+  /* нет видеокарты или скриптов: снимок по ширине окна, список под городами. На узком экране строк в нём больше, окно вырастает по нему, и огни он не закрывает */
+  .no-js .gp__stage, .gp.is-flat .gp__stage { aspect-ratio: auto; min-height: 0; padding: 84% 16px 18px; background-image: url(../img/globe-poster-m.webp); background-size: 100% auto; background-position: 50% 0; }
+  .gp.is-flat .gp__stage::after, .no-js .gp__stage::after { height: 46%; }
+  .gp.is-flat .gp__all, .no-js .gp__all { position: relative; left: auto; right: auto; bottom: auto; }
+}
 @media (max-width: 660px) {
-  /* на телефоне окно выше, в кадре вся карта от Петербурга до Иркутска. Та же граница 660 стоит в home-globe.js */
-  .gp__stage { aspect-ratio: 350 / 450; min-height: 0; border-radius: 24px; }
-  .no-js .gp__stage, .gp.is-flat .gp__stage { background-image: url(../img/globe-poster-m.webp); background-position: 50% 0; }
-  .gp__hub p { left: -6px; bottom: 12px; }
+  /* на телефоне окно выше, в кадре все города сразу. Та же граница 660 стоит в home-globe.js */
+  .gp__stage { aspect-ratio: 350 / 400; min-height: 0; border-radius: 24px; }
   .gp__sky { font-size: calc(min(34px, 8.5vw) * var(--t-k)); }
-  .gp.is-calm .gp__all, .gp.is-flat .gp__all, .no-js .gp__all { left: 16px; right: 16px; bottom: 16px; gap: 0 12px; font-size: calc(15px * var(--t-k)); }
+  .gp.is-calm .gp__stage { aspect-ratio: auto; padding: 84% 16px 18px; }
+  .gp.is-calm .gp__stage::after { height: 46%; }
+  .gp.is-calm .gp__all { position: relative; left: auto; right: auto; bottom: auto; }
+  .gp.is-calm .gp__all, .gp.is-flat .gp__all, .no-js .gp__all { gap: 0 12px; font-size: calc(15px * var(--t-k)); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .gp__cv, .gp__mark { transition: none; }
+  .gp__cv { transition: none; }
 }
 
 /* ---------- общие детали кейсов и карточек ---------- */
@@ -1215,7 +1215,6 @@ button.link { border: 0; cursor: pointer; }
 .w5__acts { margin: 30px 0 18px; }
 
 /* ---------- планета: заголовок и низ секции ---------- */
-.gv1__where { color: var(--vec); }
 .gv1__go { white-space: nowrap; }
 .gv__foot { grid-column: 1 / 13; grid-row: 3; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; margin-top: clamp(28px, 3vw, 44px); }
 .gv__foot .g2__nums { margin: 0; }
