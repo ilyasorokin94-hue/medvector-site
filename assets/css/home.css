@@ -1100,6 +1100,8 @@ button.link { border: 0; cursor: pointer; }
   .hdr__logo { padding: 6px 0; }
   .link::before { content: ''; position: absolute; inset: -4px -6px; }
   .fm__c { padding: 8px 0; min-height: 44px; }
+  .fm__c a { padding: 5px 0; }
+  .s1__h a { display: inline-block; margin: -6px 0; padding: 6px 0; }
   /* подвал на планшете и телефоне боком: ссылки той же высоты 44 px, что и на узком телефоне */
   .ftr__col { gap: 0; }
   .ftr__col a { display: flex; align-items: center; min-height: 44px; }

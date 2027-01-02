@@ -26,12 +26,12 @@ main > .phf:first-child { margin-top: calc(-1 * var(--hdr)); padding-top: calc(v
   .phf__h { grid-column: 1 / -1; }
   .phf__say { grid-column: 1 / 11; }
 }
-/* на телефоне фото сверху, текст ниже на тёмном */
+/* на телефоне фото сверху, текст ниже на тёмном. Доля фото (--ph) такая, чтобы заголовок, пояснение и кнопка помещались на первом экране */
 @media (max-width: 720px) {
-  .phf { min-height: 0; }
+  .phf { --ph: clamp(132px, 25svh, 230px); min-height: 0; }
   main > .phf:first-child { padding-top: calc(var(--hdr) + 16px); }
-  .phf--img .phf__grid { grid-template-rows: auto minmax(200px, 44svh) auto auto auto; }
-  .phf--img .phf__bg { bottom: auto; height: calc(var(--hdr) + 16px + 44svh + 140px); border-radius: 0; }
+  .phf--img .phf__grid { grid-template-rows: auto var(--ph) auto auto auto; }
+  .phf--img .phf__bg { bottom: auto; height: calc(var(--hdr) + 16px + var(--ph) + 140px); border-radius: 0; }
   .phf--img .phf__img { object-position: 74% 30%; }
   .phf--img .phf__bg::before { background: linear-gradient(90deg, rgba(0, 15, 64, .55) 0, rgba(0, 15, 64, 0) 70%); }
   .phf--img .phf__bg::after { background: linear-gradient(180deg, rgba(0, 15, 64, .7) 0, rgba(0, 15, 64, 0) 22%, rgba(0, 15, 64, 0) 52%, var(--ink) 92%); }
