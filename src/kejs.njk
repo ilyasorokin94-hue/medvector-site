@@ -155,7 +155,7 @@ section: cases
 </section>
 {% endif %}
 
-{{ S.section({ type: 'steps', id: 'done', title: 'Что сделали', note: L if k.sample else '', items: k.steps, looks: ['rail'] if k.steps.length > 4 else ['line'] }, u) }}
+{{ S.section({ type: 'steps', id: 'done', title: 'Что сделали', items: k.steps, looks: ['rail'] if k.steps.length > 4 else ['line'] }, u) }}
 
 {% if k.queries %}
 <section class="sec kq-sec" id="queries">
@@ -195,7 +195,7 @@ section: cases
 
 <section class="sec{% if isMaps %} sec--fog{% endif %}" id="failed">
   <div class="wrap">
-    {{ c.head({ title: 'Что не получилось', note: L if k.sample else '' }) }}
+    {{ c.head({ title: 'Что не получилось', note: L if k.sample and failedNums else '' }) }}
     <div class="kn{% if k.clinic %} kn--two{% endif %}">
       <ol class="kn__list">
 {% for f in k.failed %}

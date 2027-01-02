@@ -728,7 +728,7 @@ html:not(.js) .cx__view { height: auto; }
 .w5__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: center; }
 .w5__text { grid-column: 1 / 6; }
 .w5__lead { max-width: 500px; text-wrap: pretty; margin-top: clamp(18px, 2vw, 28px); }
-/* что входит в сайт: таблица «что / как», строки разделены линиями; при появлении по линиям пробегает голубой штрих, при наведении строка подсвечивается */
+/* что входит в сайт: таблица «что / как», строки разделены линиями; при наведении строка подсвечивается */
 .w5__spec { margin-top: clamp(24px, 2.8vw, 40px); border-top: 1px solid var(--line-dark); }
 .w5__spec > div { position: relative; display: grid; grid-template-columns: minmax(0, 10fr) minmax(0, 13fr); gap: 4px 20px; align-items: baseline; padding: clamp(13px, 1.25vw, 18px) 0; border-bottom: 1px solid var(--line-dark); }
 .w5__spec dt { font: var(--h-w) calc(clamp(19px, 1.55vw, 23px) * var(--h-k))/1.15 var(--disp); letter-spacing: var(--h3-ls); text-transform: var(--h-tt); color: #fff; transition: color var(--m1), transform var(--m1) var(--ease); }
@@ -1076,6 +1076,8 @@ button.link { border: 0; cursor: pointer; }
   .vp--xl, .vp--lb, .vp--out.vp--xl, .vp--out.vp--lb { left: 8px; }
   .vp--xr, .vp--rb, .vp--out.vp--xr, .vp--out.vp--rb { right: 8px; }
   .f2__row i { right: calc(8px - var(--gut)); }
+  /* палец на ленте сайтов останавливает её, как мышь на компьютере */
+  .w5__wall:active .w5__col > div { animation-play-state: paused; }
   .w5__note { margin-top: 60px; }
 }
 /* вопросы списком (телефон и планшет): ответ раскрывается плавно, где браузер это умеет; в остальных открывается сразу, как раньше */
@@ -1106,7 +1108,7 @@ button.link { border: 0; cursor: pointer; }
   .link::before { content: ''; position: absolute; inset: -4px -6px; }
   .fm__c { padding: 8px 0; min-height: 44px; }
   .fm__c a { padding: 5px 0; }
-  .s1__h a { display: inline-block; margin: -6px 0; padding: 6px 0; }
+  .s1__h a { display: inline-block; margin: -8px 0; padding: 8px 0; }
   /* подвал на планшете и телефоне боком: ссылки той же высоты 44 px, что и на узком телефоне */
   .ftr__col { gap: 0; }
   .ftr__col a { display: flex; align-items: center; min-height: 44px; }
@@ -1118,10 +1120,11 @@ button.link { border: 0; cursor: pointer; }
 .mnav { overscroll-behavior: contain; }
 /* услуги «Стопка» на телефоне и планшете: Директ дочитывается до кнопки и останавливается нижним краем у края экрана,
    Комплексный маркетинг наезжает на него сверху, нижняя панель уходит в глубину и темнеет, как на компьютере.
-   Высоту панели (--ph) и долю наезда (--q) пишет скрипт; без скрипта панели просто идут друг под другом */
+   Высоту панели (--ph) и долю наезда (--q) пишет скрипт; без скрипта панели просто идут друг под другом.
+   svh, а не dvh: когда у айфона сворачивается адресная строка, стоящая панель не подпрыгивает */
 @media (max-width: 1100px) {
   .js #services .s1__grid { display: block; }
-  .js #services .s1__p:first-child { position: sticky; top: calc(var(--hdr) + 12px); top: min(calc(var(--hdr) + 12px), calc(100vh - var(--ph, 100vh) - 12px)); top: min(calc(var(--hdr) + 12px), calc(100dvh - var(--ph, 100dvh) - 12px)); transform-origin: 50% 100%; transform: scale(calc(1 - var(--q, 0) * .06)); transition: opacity var(--m2) ease-out; will-change: transform; }
+  .js #services .s1__p:first-child { position: sticky; top: calc(var(--hdr) + 12px); top: min(calc(var(--hdr) + 12px), calc(100vh - var(--ph, 100vh) - 12px)); top: min(calc(var(--hdr) + 12px), calc(100svh - var(--ph, 100svh) - 12px)); transform-origin: 50% 100%; transform: scale(calc(1 - var(--q, 0) * .06)); transition: opacity var(--m2) ease-out; will-change: transform; }
   .js #services .s1__p:first-child::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--ink); opacity: calc(var(--q, 0) * .3); pointer-events: none; will-change: opacity; }
   .js #services .s1__p + .s1__p { position: relative; z-index: 1; margin-top: 16px; box-shadow: 0 -30px 50px -30px rgba(0, 15, 64, .55); }
   .js #services .s1__p + .s1__p[data-rv] { opacity: 1; }

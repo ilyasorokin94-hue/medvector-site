@@ -9,7 +9,7 @@
 
 .kfl { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
 .no-js .kfl { display: none; }
-.kfl button { padding: 11px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); font: inherit; font-size: 16px; line-height: 1.2; color: var(--ink); cursor: pointer; transition: background var(--m1), color var(--m1), border-color var(--m1); }
+.kfl button { min-height: 44px; padding: 11px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); font: inherit; font-size: 16px; line-height: 1.2; color: var(--ink); cursor: pointer; transition: background var(--m1), color var(--m1), border-color var(--m1); }
 .kfl button span { margin-left: 6px; color: var(--ink-3); }
 .kfl button:hover { border-color: var(--ink-3); }
 .kfl button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: #fff; }
