@@ -63,7 +63,7 @@ main > .pha[data-over]:first-child { margin-top: calc(-1 * var(--hdr)); padding-
   .pha__tag { left: calc(var(--mx) * 1%); top: calc(var(--my) * 1%); width: calc(var(--mw) * 1%); }
   .pha__tag--panel, .pha__tag--pill { width: auto; }
   .pha__tag--bar { font-size: max(13px, 4.6cqh); }
-  .pha__tag--panel { font-size: max(12px, 3cqh); }
+  .pha__tag--panel { font-size: max(11px, 3cqh); }
   .pha__tag--pill { padding: 9px 16px; font-size: max(15px, 3.6cqh); }
 }
 @media (max-width: 720px) {
