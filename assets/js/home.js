@@ -373,7 +373,8 @@
 })();
 
 /* МедВектор: линия-вектор. Одна линия идёт через всю страницу по невидимым меткам [data-vp] в показанных визуалах,
-   рисуется по мере прокрутки, впереди идёт стрелка, по готовой части пробегает импульс.
+   рисуется по мере прокрутки, впереди идёт стрелка. По готовой части пробегает импульс, только на компьютере:
+   на телефоне и планшете линия двигается лишь вместе с пальцем, в покое страница ничего не перерисовывает.
    Метка: data-vp, data-vp-r (как прийти в точку: z, vh, hv, d, l), data-vp-f (доля поворота), data-vp-node (узел). */
 (function () {
   'use strict';
@@ -385,7 +386,7 @@
   main.insertBefore(svg, main.firstChild);
   var COLOR = { light: '#008cd8', fog: '#008cd8', dark: '#2aa8f2', azure: '#ffffff' };
   var BG = { light: '#ffffff', fog: '#f2f4f7', dark: '#000f40', azure: '#008cd8' };
-  var total = 0, samples = [], drawn = [], pulses = [], dots = [], bands = [], head = null, cur = 0, target = 0, ready = false, R = 30;
+  var total = 0, samples = [], drawn = [], pulses = [], dots = [], bands = [], head = null, cur = 0, target = 0, ready = false, calm = false, R = 30;
   // положение main и высота документа запоминаются при перестройке: кадр читает только scrollY и не заставляет браузер пересчитывать раскладку
   var mainTop = 0, docH = 0;
 
@@ -460,7 +461,7 @@
     while (svg.firstChild) svg.removeChild(svg.firstChild);
     drawn = []; pulses = []; dots = []; bands = []; ready = false;
     if (pts.length < 2) return;
-    R = innerWidth < 720 ? 18 : 30;
+    R = innerWidth < 720 ? 18 : 30; calm = MV.reduce || innerWidth < 1021;
     var rr = route(pts), d = rr.d, W = main.offsetWidth, defs = el('defs', {});
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + main.offsetHeight);
     svg.setAttribute('width', W); svg.setAttribute('height', main.offsetHeight);
@@ -477,8 +478,8 @@
       g.appendChild(el('path', { d: d, 'class': 'vl-ghost' }));
       // pathLength: длина в штрихах равна длине по таблице, расчёт и рисунок совпадают
       var p = el('path', { d: d, 'class': 'vl-main', pathLength: TL }); g.appendChild(p); drawn.push(p);
-      var pu = el('path', { d: d, 'class': 'vl-pulse', pathLength: TL, stroke: kind === 'azure' ? '#000f40' : kind === 'dark' ? '#ffffff' : '#000f40' }); g.appendChild(pu); pulses.push(pu);
-      p.__da = pu.__da = '';
+      p.__da = '';
+      if (!calm) { var pu = el('path', { d: d, 'class': 'vl-pulse', pathLength: TL, stroke: kind === 'dark' ? '#ffffff' : '#000f40' }); pu.__da = ''; g.appendChild(pu); pulses.push(pu); }
       svg.appendChild(g); bands.push({ top: top, bottom: top + h, col: col, bg: BG[kind] || BG.light });
     });
     var band = function (y) { for (var i = 0; i < bands.length; i++) if (y >= bands[i].top && y < bands[i].bottom) return bands[i]; return bands[0] || { col: COLOR.light, bg: BG.light }; };
@@ -514,13 +515,14 @@
     var da = cur.toFixed(1) + ' ' + (total + 20).toFixed(0), i, vt = -top - 200, vb = -top + innerHeight + 200, on;
     // импульс бежит по нарисованной части к стрелке
     // импульс пишется в стили, только пока он на экране: остальное время кадр ничего не перерисовывает
-    var pp = MV.reduce ? -1 : (now * 0.17) % (cur + 900), inView = function (l) { return l > 60 && l < cur && Math.abs(pointAt(l - 30).y - (vt + vb) / 2) < (vb - vt) / 2 - 140; }, pv = inView(pp);
+    var pp = calm ? -1 : (now * 0.17) % (cur + 900), inView = function (l) { return l > 60 && l < cur && Math.abs(pointAt(l - 30).y - (vt + vb) / 2) < (vb - vt) / 2 - 140; }, pv = inView(pp);
     var pd = pv ? '0 ' + (pp - 60).toFixed(1) + ' 60 ' + (total + 20).toFixed(0) : '0 ' + (total + 20).toFixed(0);
     for (i = 0; i < drawn.length; i++) {
       on = bands[i].bottom > vt && bands[i].top < vb;
       // полосы за экраном не перерисовываем: их догонит первый кадр, когда они появятся
       if (!on && !force) continue;
       if (drawn[i].__da !== da) { drawn[i].__da = da; drawn[i].style.strokeDasharray = da; }
+      if (calm) continue;
       var pdi = on ? pd : '0 ' + (total + 20).toFixed(0);
       if (pulses[i].__da !== pdi) { pulses[i].__da = pdi; pulses[i].style.strokeDasharray = pdi; }
     }
@@ -534,7 +536,7 @@
     } else if (head.__o !== 0) { head.__o = 0; head.style.opacity = 0; }
     for (i = 0; i < dots.length; i++) { on = cur >= dots[i].len; if (dots[i].on !== on) { dots[i].on = on; dots[i].el.style.fill = on ? dots[i].col : dots[i].bg; } }
     // импульс за 0,4 секунды проходит около 140 px: проверяем и это место, чтобы проснуться до его появления
-    return moving = cur !== target || pv || (!MV.reduce && inView(pp + 140));
+    return moving = cur !== target || pv || (!calm && inView(pp + 140));
   };
   var rt = 0;
   MV.line = { rebuild: function () { cancelAnimationFrame(rt); rt = requestAnimationFrame(function () { rebuild(); if (MV.wake) MV.wake(); }); }, state: function () { return { cur: cur, total: total }; } };

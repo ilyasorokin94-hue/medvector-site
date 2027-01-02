@@ -8,8 +8,7 @@
 .art--query { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 20px; border-radius: 99px; font-size: 16px; color: var(--ink); white-space: nowrap; overflow: hidden; }
 .art__glass { flex: none; position: relative; width: 14px; height: 14px; border: 2px solid var(--vec); border-radius: 50%; }
 .art__glass::after { content: ''; position: absolute; right: -6px; bottom: -4px; width: 7px; height: 2px; background: var(--vec); transform: rotate(45deg); }
-.art__typed::after { content: ''; display: inline-block; width: 2px; height: 1.1em; margin-left: 2px; vertical-align: -.18em; background: var(--vec); animation: caret 1s steps(1) infinite; }
-@keyframes caret { 50% { opacity: 0; } }
+.art__typed::after { content: ''; display: inline-block; width: 2px; height: 1.1em; margin-left: 2px; vertical-align: -.18em; background: var(--vec); }
 .art--ad b { color: var(--vec-ink); }
 .art--lead { border-color: var(--vec); }
 .art--book { border-color: var(--ink); background: var(--ink); color: var(--on-dark-2); }
