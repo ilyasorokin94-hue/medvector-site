@@ -11,10 +11,14 @@
 .pkst__terms { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; max-width: 1180px; overflow: hidden; }
 .pkst__terms--1 { grid-template-columns: minmax(0, 1fr); max-width: 560px; }
 .pkst__terms--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 820px; }
-.pkst__terms--3, .pkst__terms--5, .pkst__terms--6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pkst__terms--3, .pkst__terms--6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* пять условий: три в первой строке, два во второй, пустой клетки и оборванных линий нет */
+.pkst__terms--5 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.pkst__terms--5 div { grid-column: span 2; }
+.pkst__terms--5 div:nth-child(n + 4) { grid-column: span 3; }
 .pkst__terms div { display: grid; align-content: start; gap: 8px; padding: 22px 18px; border-top: 1px solid var(--line); box-shadow: -1px 0 0 var(--line); }
 .pkst__terms dt { font-size: calc(14px * var(--t-k)); line-height: 1.35; color: var(--ink-3); }
-.pkst__terms dd { font-size: calc(17px * var(--t-k)); font-weight: 500; line-height: 1.35; color: var(--ink); }
+.pkst__terms dd { font-size: calc(17px * var(--t-k)); font-weight: 500; line-height: 1.35; color: var(--ink); text-wrap: balance; }
 .pkst__list { width: 100%; max-width: 980px; margin-top: clamp(40px, 5vw, 64px); padding: clamp(26px, 3.4vw, 48px); border-radius: var(--r-lg); background: var(--fog); }
 .sec--fog .pkst__list { background: var(--paper); }
 .pkst__lh { margin-bottom: 18px; font-size: calc(15px * var(--t-k)); font-weight: 400; color: var(--ink-3); }
@@ -28,6 +32,8 @@
 .pkst .own { text-align: center; margin-left: auto; margin-right: auto; }
 @media (max-width: 900px) {
   .pkst__terms, .pkst__terms--3, .pkst__terms--5, .pkst__terms--6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pkst__terms--5 div, .pkst__terms--5 div:nth-child(n + 4) { grid-column: auto; }
+  .pkst__terms--3 div:last-child, .pkst__terms--5 div:last-child { grid-column: 1 / -1; }
 }
 @media (max-width: 560px) {
   .pkst { text-align: left; justify-items: stretch; }

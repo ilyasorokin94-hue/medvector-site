@@ -65,7 +65,7 @@
           <fieldset class="cs__seg">
             <legend class="sr">{{ (s.caption or s.title) | plain }}</legend>
 {% for col in s.cols %}
-            <label class="cs__b"><input type="radio" name="col" value="{{ loop.index }}"{% if loop.last %} checked{% endif %}><span>{{ col | t | safe }}</span></label>
+            <label class="cs__b"><input type="radio" name="col" value="{{ loop.index }}"{% if (s.first and loop.first) or (not s.first and loop.last) %} checked{% endif %}><span>{{ col | t | safe }}</span></label>
 {% endfor %}
           </fieldset>
         </form>
