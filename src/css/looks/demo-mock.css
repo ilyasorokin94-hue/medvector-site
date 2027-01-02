@@ -4,6 +4,24 @@
 .sec--fog .dm__pic { background: linear-gradient(160deg, var(--vec-soft), #fff); }
 .dm__pic .art--browser { max-width: none; }
 .dm__pic .art--phone { position: absolute; right: clamp(12px, 3vw, 40px); bottom: -28px; transform: rotate(4deg); }
+.dm__pic .br__h, .dm__pic .br__p { text-wrap: balance; }
+/* текст и плитки окна заканчиваются до нарисованного телефона: он ничего не обрывает на полуслове */
+@media (min-width: 561px) {
+  .dm__pic :is(.br__h, .br__p, .br__cards) { padding-right: 204px; }
+}
+/* низкое широкое окно: телефон поднимается до меню, место под него нужно и там */
+@media (min-width: 701px) and (max-width: 1020px) {
+  .dm__pic .br__nav { padding-right: 204px; }
+}
+@media (min-width: 1021px), (min-width: 561px) and (max-width: 700px) {
+  .dm__pic .br__cards { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .dm__pic .br__cards span { padding: 9px 10px; }
+}
+@media (min-width: 1021px) and (max-width: 1280px) {
+  .dm__pic .art--phone { width: 156px; }
+  .dm__pic .pn b { font-size: 14px; }
+  .dm__pic :is(.br__h, .br__p, .br__cards) { padding-right: 180px; }
+}
 @media (max-width: 1020px) {
   .dm { grid-template-columns: minmax(0, 1fr); }
   .dm__pic { position: relative; top: 0; margin-bottom: 24px; }
