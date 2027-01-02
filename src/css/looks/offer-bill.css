@@ -24,9 +24,8 @@
 .sc { margin-bottom: clamp(64px, 7vw, 112px); }
 .sc__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 20px; margin-top: 36px; }
 @supports (grid-template-columns: 1fr) { .sc__list { grid-template-columns: 3fr 4fr 7fr 3fr; } }
-.sc__seg { display: grid; align-content: start; gap: 10px; }
-.sc__when { display: flex; align-items: baseline; gap: 10px; font-size: 14px; color: var(--on-dark-2); }
-.sc__when b { font: var(--num-w) 30px/1 var(--disp); color: var(--vec-dark); }
+.sc__seg { display: grid; align-content: start; gap: 12px; }
+.sc__when { font-size: calc(17px * var(--t-k)); font-weight: 500; line-height: 1.25; white-space: nowrap; color: var(--vec-dark); }
 .sc__bar { height: 4px; border-radius: 4px; background: var(--line-dark); overflow: hidden; }
 .sc__bar i { display: block; height: 100%; background: #fff; transform: scaleX(0); transform-origin: left; }
 .sc__seg:nth-child(3) .sc__bar i { background: var(--vec-dark); }

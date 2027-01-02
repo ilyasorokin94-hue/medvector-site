@@ -34,7 +34,7 @@
   <ol class="sc__list" data-rv="fade" data-play>
 {% for x in o.scale %}
     <li class="sc__seg" style="--g: {{ x[3] }}; --i: {{ loop.index0 }}">
-      <span class="sc__when"><b>{{ loop.index }}</b>{{ x[1] | t | safe }}</span>
+      <span class="sc__when">{{ x[1] | t | safe }}</span>
       <span class="sc__bar" aria-hidden="true"><i></i></span>
       <h4>{{ x[0] | t | safe }}</h4>
       <p>{{ x[2] | t | safe }}</p>

@@ -390,13 +390,10 @@ main { position: relative; display: block; }
 /* ---------- 3. кейсы ---------- */
 .c3__more { margin-top: 24px; }
 .c3__tag { width: fit-content; margin-bottom: 16px; padding: 6px 11px; border-radius: 7px; background: #dceffa; font-size: 14px; line-height: 1.25; color: var(--ink); }
-/* пометка едет под шапкой, пока на экране блок с цифрами */
 @media (max-width: 374px) {
   #cases .cnums { grid-template-columns: auto auto; }
   #cases .cnums li:last-child { grid-column: 1 / -1; }
 }
-.c3__tag--hold { position: sticky; z-index: 4; top: calc(var(--hdr) + 8px); box-shadow: 0 0 0 4px var(--paper); }
-.hdr.is-hidden ~ main .c3__tag--hold { top: 8px; }
 /* 3.3 «Указатель» */
 .c3__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px clamp(24px, 4vw, 72px); align-items: start; }
 .c3__list { border-top: 1px solid var(--ink); }
@@ -417,6 +414,8 @@ main { position: relative; display: block; }
   .c3__view { position: static; }
   #cases { overflow-anchor: none; }
   .c3__list .c3__view { position: relative; top: 0; z-index: 1; margin: 14px 0 20px; }
+  /* карточка первого города стоит сразу под общей пометкой: вторая рядом не нужна */
+  .c3__list > .c3__row[data-tab="a"] + .c3__view .c3__tag { display: none; }
 }
 /* десять строк на компьютере: города мельче, чтобы список и карточка помещались рядом */
 @media (min-width: 1101px) {
@@ -1071,6 +1070,13 @@ button.link { border: 0; cursor: pointer; }
   #sites .w5__wall::before { top: -1px; background: linear-gradient(var(--ink), rgba(0, 15, 64, 0)); }
   #sites .w5__wall::after { bottom: -1px; background: linear-gradient(rgba(0, 15, 64, 0), var(--ink) 76%); }
   .js #sites:not(.v-go) .w5__wall { transform: perspective(1100px) rotateX(56deg) rotateZ(-20deg) scale(.78) translateY(128px); opacity: 0; }
+}
+/* линия-вектор на телефоне идёт ближе к краю экрана: стрелка не касается текста */
+@media (max-width: 720px) {
+  .vp--xl, .vp--lb, .vp--out.vp--xl, .vp--out.vp--lb { left: 8px; }
+  .vp--xr, .vp--rb, .vp--out.vp--xr, .vp--out.vp--rb { right: 8px; }
+  .f2__row i { right: calc(8px - var(--gut)); }
+  .w5__note { margin-top: 60px; }
 }
 /* вопросы списком (телефон и планшет): ответ раскрывается плавно, где браузер это умеет; в остальных открывается сразу, как раньше */
 @supports (interpolate-size: allow-keywords) and selector(::details-content) {

@@ -6,6 +6,7 @@
 .bc__i:hover .bc__pic { transform: translateY(-6px); }
 .bc__pic .art--phone { transform: rotate(-3deg); }
 @media (max-width: 1020px) {
-  .bc { grid-template-columns: minmax(0, 1fr); }
-  .bc__pic { min-height: 260px; }
+  /* картинка стоит ближе к своей подписи, чем к тексту над ней */
+  .bc { grid-template-columns: minmax(0, 1fr); gap: 52px; }
+  .bc__pic { min-height: 260px; margin-bottom: 6px; }
 }

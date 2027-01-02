@@ -491,7 +491,7 @@
       var b = band(p.y), c = el('circle', { cx: p.x.toFixed(1), cy: p.y.toFixed(1), r: 5.5, 'class': 'vl-dot', stroke: b.col }); c.style.color = b.col; c.style.fill = b.bg;
       svg.appendChild(c); dots.push({ el: c, len: best, bg: b.bg, col: b.col, on: null });
     });
-    head = el('path', { d: 'M-10 -7.5L0 0L-10 7.5', 'class': 'vl-head' }); head.__band = band; svg.appendChild(head);
+    head = el('path', { d: innerWidth < 720 ? 'M-7.5 -5.5L0 0L-7.5 5.5' : 'M-10 -7.5L0 0L-10 7.5', 'class': 'vl-head' }); head.__band = band; svg.appendChild(head);
     mainTop = main.getBoundingClientRect().top + scrollY; docH = document.documentElement.scrollHeight;
     cur = Math.min(cur, total); ready = true; frame(performance.now(), true);
   };
