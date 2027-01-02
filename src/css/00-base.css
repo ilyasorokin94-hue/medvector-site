@@ -87,8 +87,8 @@ main { position: relative; display: block; }
 .sec--azure { background: var(--vec); color: var(--ink); border-radius: var(--r-lg); }
 .dark { color: #fff; }
 .sec__body { position: relative; }
-/* шапка без размытия фона: размытие пересчитывается в каждом кадре прокрутки и тормозит телефоны */
-.hdr { position: fixed; inset: 0 0 auto; z-index: 50; height: var(--hdr); background: rgba(255, 255, 255, .97); border-bottom: 1px solid transparent; transition: transform .6s var(--ease), border-color .3s, background-color .4s; }
+/* шапка сплошная: через полупрозрачную читались строки под логотипом, а размытие фона тормозит телефоны */
+.hdr { position: fixed; inset: 0 0 auto; z-index: 50; height: var(--hdr); background: #fff; border-bottom: 1px solid transparent; transition: transform .4s var(--ease), border-color .3s, background-color .4s; }
 .hdr.is-scrolled { border-bottom-color: var(--line); }
 .hdr.is-hidden { transform: translateY(-100%); }
 .hdr__in { display: flex; align-items: center; gap: 40px; height: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gut); }

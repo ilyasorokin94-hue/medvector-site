@@ -1,6 +1,6 @@
 /* МедВектор, внутренние страницы. Поведение как на главной (assets/js/home.js): плавная прокрутка, шапка, меню,
    появление блоков, счётчики, магнитные кнопки и курсор. Плюс то, что есть только здесь: вкладки, шаги и переключатели
-   в секциях, форма заявки с выбором услуги, нижняя кнопка на телефоне и панель выбора вариантов в сборке выбора.
+   в секциях, форма заявки с выбором услуги, нижняя полоса с кнопкой на телефоне и панель выбора вариантов в сборке выбора.
    Плавная прокрутка: assets/js/vendor/lenis.min.js (подключается раньше).
    Файл assets/js/pages.js собирается при сборке из src/js: основа, поведение использованных вариантов секций (src/js/looks) и запуск. */
 (function () {
@@ -24,7 +24,7 @@
   }
 
   /* ---------- шапка: прячется при прокрутке вниз, над тёмным первым экраном прозрачная ---------- */
-  var hdr = $('.hdr'), mcta = $('.mcta'), lastY = scrollY, menuOpen = false, keepHeader = 0;
+  var hdr = $('.hdr'), mcta = $('.mcta'), lastY = scrollY, turnY = scrollY, dir = 0, menuOpen = false, keepHeader = 0;
   document.addEventListener('click', function (e) { if (e.target.closest('a[href*="#"]')) keepHeader = performance.now() + 1200; });
   var overHero = function () {
     var first = $('main > section, main > .vset');
@@ -33,15 +33,20 @@
   };
   overHero();
   var onHeader = function () {
-    var y = scrollY;
+    var y = scrollY, d = y > lastY ? 1 : y < lastY ? -1 : dir;
+    // сторона движения считается по пути с последнего разворота, а не по шагу одного кадра:
+    // на экранах 120 Гц за кадр проходит пара пикселей, и медленного движения пальца шапка не замечала
+    if (d !== dir) { dir = d; turnY = lastY; }
+    var down = y - turnY > 8, up = turnY - y > 8;
     if (hdr) {
       hdr.classList.toggle('is-scrolled', y > 8);
-      if (!menuOpen && y > 400 && y > lastY + 4 && performance.now() > keepHeader) hdr.classList.add('is-hidden');
-      else if (y < lastY - 4 || y < 400) hdr.classList.remove('is-hidden');
+      if (!menuOpen && y > 400 && down && performance.now() > keepHeader) hdr.classList.add('is-hidden');
+      else if (up || y < 400) hdr.classList.remove('is-hidden');
     }
+    // нижняя полоса с кнопкой: вниз читают без неё, вверх она приходит вместе с шапкой; у формы не нужна
     if (mcta) {
-      var st = $('#start'), sr = st && st.getBoundingClientRect();
-      mcta.classList.toggle('is-on', y > vh * 0.7 && !(sr && sr.top < vh * 0.9));
+      if (down || y < vh * 0.7) mcta.classList.remove('is-on');
+      else if (up) { var st = $('#start'); mcta.classList.toggle('is-on', !(st && st.getBoundingClientRect().top < vh * 0.9)); }
     }
     lastY = y;
   };
@@ -306,7 +311,7 @@
     var fit = function () {
       w = root.clientWidth; h = innerHeight;
       var hh = hdr ? hdr.offsetHeight : 0;
-      var low = mcta && mcta.offsetHeight ? mcta.offsetHeight + (parseFloat(getComputedStyle(mcta).bottom) || 0) + 12 : 16;
+      var low = 16;
       lists.forEach(function (list) {
         var items = [].slice.call(list.children), n = items.length;
         list.classList.remove('is-stack');

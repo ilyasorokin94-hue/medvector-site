@@ -26,14 +26,18 @@
   }
 
   /* ---------- шапка ---------- */
-  var hdr = $('.hdr'), lastY = scrollY, menuOpen = false, keepHeader = 0;
+  var hdr = $('.hdr'), lastY = scrollY, turnY = scrollY, dir = 0, menuOpen = false, keepHeader = 0;
   document.addEventListener('click', function (e) { if (e.target.closest('a[href*="#"]')) keepHeader = performance.now() + 1200; });
   var onHeader = function () {
-    var y = scrollY;
+    var y = scrollY, d = y > lastY ? 1 : y < lastY ? -1 : dir;
+    // сторона движения считается по пути с последнего разворота, а не по шагу одного кадра:
+    // на экранах 120 Гц за кадр проходит пара пикселей, и медленного движения пальца шапка не замечала
+    if (d !== dir) { dir = d; turnY = lastY; }
+    var down = y - turnY > 8, up = turnY - y > 8;
     if (hdr) {
       hdr.classList.toggle('is-scrolled', y > 8);
-      if (!menuOpen && y > 400 && y > lastY + 4 && performance.now() > keepHeader) hdr.classList.add('is-hidden');
-      else if (y < lastY - 4 || y < 400) hdr.classList.remove('is-hidden');
+      if (!menuOpen && y > 400 && down && performance.now() > keepHeader) hdr.classList.add('is-hidden');
+      else if (up || y < 400) hdr.classList.remove('is-hidden');
     }
     lastY = y;
   };

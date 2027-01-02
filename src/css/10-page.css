@@ -18,12 +18,16 @@
   .mnav__sub--all { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-/* ---------- нижняя кнопка на телефоне: появляется после первого экрана, прячется у формы ---------- */
+/* ---------- нижняя полоса с кнопкой на телефоне ----------
+   Читают вниз: полосы нет, текст открыт до самого низа. Потянули страницу вверх: выезжает вместе с шапкой. У формы не нужна.
+   Полоса сплошная и во всю ширину: строки не просвечивают вокруг кнопки, а айфон красит панель браузера под ней в белый.
+   ::after продолжает её вниз: новый Safari оставляет под закреплённой полосой щель до своей панели */
 .mcta { display: none; }
 @media (max-width: 720px) {
-  .mcta { position: fixed; left: var(--gut); right: var(--gut); bottom: max(12px, env(safe-area-inset-bottom)); z-index: 40; display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 99px; background: var(--ink); color: #fff; box-shadow: 0 12px 32px -12px rgba(0, 15, 64, .5); outline: 1px solid rgba(255, 255, 255, .22); outline-offset: -1px; font-weight: 500; text-decoration: none; transform: translateY(160%); transition: transform .6s var(--ease); }
-  .mcta.is-on { transform: none; }
-  .no-js .mcta { display: none; }
+  .mcta { position: fixed; inset: auto 0 0; z-index: 40; display: block; padding: 10px var(--gut) max(10px, env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); background: #fff; visibility: hidden; transform: translateY(100%); transition: transform .4s var(--ease), visibility 0s .4s; }
+  .mcta.is-on { visibility: visible; transform: none; transition: transform .4s var(--ease); }
+  .mcta::after { content: ''; position: absolute; inset: 100% 0 auto; height: 120px; background: #fff; }
+  .mcta .btn { width: 100%; min-height: 52px; }
 }
 
 /* ---------- хлебные крошки ---------- */
@@ -261,7 +265,7 @@
 .h1--page { max-width: 14em; font-family: var(--disp); font-weight: var(--h-w); font-size: calc(clamp(38px, 5.4vw, 88px) * var(--h-k)); line-height: calc(var(--h-lh) + .02); letter-spacing: var(--h-ls); text-wrap: balance; }
 
 /* карточки стопкой на телефоне: список с data-stack, класс ставит скрипт основы, когда каждая карточка целиком
-   помещается между шапкой и нижней кнопкой. Высота у карточек одна, чтобы нижняя не выглядывала из-под верхней */
+   помещается на экране под шапкой. Высота у карточек одна, чтобы нижняя не выглядывала из-под верхней */
 @media (max-width: 760px) {
   [data-stack].is-stack { grid-auto-rows: 1fr; gap: 16px; }
   [data-stack].is-stack > * { position: sticky; top: calc(var(--hdr) + 12px + var(--k, 0) * 10px); box-shadow: 0 -1px 0 var(--line), 0 -10px 18px -16px rgba(0, 15, 64, .3); }

@@ -65,8 +65,8 @@
 
 {% include "footer-t.njk" %}
 {% if form != false %}
-<!-- нижняя кнопка на телефоне -->
-<a href="#start" class="mcta" data-magnetic><span>{{ mctaText or 'Бесплатный разбор' }}</span></a>
+<!-- нижняя полоса с кнопкой на телефоне -->
+<div class="mcta"><a href="#start" class="btn">{{ mctaText or 'Бесплатный разбор' }}</a></div>
 {% endif %}
 
 <script src="/assets/js/vendor/lenis.min.js" defer></script>
