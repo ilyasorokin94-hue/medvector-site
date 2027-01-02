@@ -33,7 +33,8 @@ main > .phf:first-child { margin-top: calc(-1 * var(--hdr)); padding-top: calc(v
   main > .phf:first-child { padding-top: calc(var(--hdr) + 16px); }
   .phf--img .phf__grid { grid-template-rows: auto var(--ph) auto auto auto; }
   .phf--img .phf__bg { bottom: auto; height: calc(var(--hdr) + 16px + var(--ph) + 140px); border-radius: 0; }
-  .phf--img .phf__img { object-position: 74% 30%; }
+  /* фото на 2 px короче подложки: при дробном масштабе его нижний край не просвечивает светлой чертой */
+  .phf--img .phf__img { height: calc(100% - 2px); object-position: 74% 30%; }
   .phf--img .phf__bg::before { background: linear-gradient(90deg, rgba(0, 15, 64, .55) 0, rgba(0, 15, 64, 0) 70%); }
   .phf--img .phf__bg::after { background: linear-gradient(180deg, rgba(0, 15, 64, .7) 0, rgba(0, 15, 64, 0) 22%, rgba(0, 15, 64, 0) 52%, var(--ink) 92%); }
   .phf:not(.phf--img) .phf__grid { grid-template-rows: auto minmax(150px, 24svh) auto auto auto; }
