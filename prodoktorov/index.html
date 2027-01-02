@@ -28,7 +28,7 @@
 
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/geologica-cyrillic-text.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/geologica-latin-text.woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/pages.css?v=93db7d6e">
+<link rel="stylesheet" href="../assets/css/pages.css?v=abd53f34">
 
 <script>document.documentElement.classList.replace('no-js', 'js'); setTimeout(function () { if (!window.MV) document.documentElement.classList.replace('js', 'no-js'); }, 5000);</script>
 
@@ -204,6 +204,7 @@
     <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
   </div>
 </header>
+<script>(function (h) { if (h.classList.contains('hdr--over')) addEventListener('scroll', function f() { if (window.MV) removeEventListener('scroll', f); else h.classList.toggle('is-scrolled', scrollY > 8); }, { passive: true }); })(document.getElementById('top'));</script>
 
 <div class="mnav" id="mnav" inert>
   <nav class="mnav__nav" aria-label="Мобильное меню">
@@ -442,10 +443,10 @@
         <caption class="sr">Что клиника может и не может сделать с отзывом на ПроДокторов</caption>
         <thead><tr><td></td><th scope="col">Как это устроено</th><th scope="col">Что делаем мы</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Удалить отзыв</th><td data-label="Как это устроено">Сама клиника удалить отзыв не&nbsp;может. По&nbsp;справке площадки это возможно при&nbsp;нарушении правил публикации или по&nbsp;желанию автора</td><td data-label="Что делаем мы">Не&nbsp;обещаем удаление и&nbsp;объясняем клинике, какие отзывы есть смысл оспаривать</td></tr>
-          <tr><th scope="row">Отправить на&nbsp;проверку</th><td data-label="Как это устроено">Если отзыв кажется недостоверным, в&nbsp;личном кабинете в&nbsp;разделе «Отзывы» его можно отправить на&nbsp;повторную проверку</td><td data-label="Что делаем мы">Описываем, что нарушено, и&nbsp;прикладываем подтверждения от&nbsp;клиники</td></tr>
-          <tr><th scope="row">Ответить</th><td data-label="Как это устроено">Клиника отвечает публично и&nbsp;не&nbsp;вправе раскрывать сведения о&nbsp;пациенте и&nbsp;лечении</td><td data-label="Что делаем мы">Готовим ответ, согласуем с&nbsp;клиникой, публикуем</td></tr>
-          <tr><th scope="row">Получить новые отзывы</th><td data-label="Как это устроено">Отзыв оставляет пациент, который был на&nbsp;приёме. Площадка может запросить у&nbsp;него подтверждение</td><td data-label="Что делаем мы">Встраиваем просьбу об&nbsp;отзыве в&nbsp;работу администраторов и&nbsp;врачей</td></tr>
+          <tr><th scope="row">Удалить отзыв</th><td data-label="Как это устроено"><span>Сама клиника удалить отзыв не&nbsp;может. По&nbsp;справке площадки это возможно при&nbsp;нарушении правил публикации или по&nbsp;желанию автора</span></td><td data-label="Что делаем мы"><span>Не&nbsp;обещаем удаление и&nbsp;объясняем клинике, какие отзывы есть смысл оспаривать</span></td></tr>
+          <tr><th scope="row">Отправить на&nbsp;проверку</th><td data-label="Как это устроено"><span>Если отзыв кажется недостоверным, в&nbsp;личном кабинете в&nbsp;разделе «Отзывы» его можно отправить на&nbsp;повторную проверку</span></td><td data-label="Что делаем мы"><span>Описываем, что нарушено, и&nbsp;прикладываем подтверждения от&nbsp;клиники</span></td></tr>
+          <tr><th scope="row">Ответить</th><td data-label="Как это устроено"><span>Клиника отвечает публично и&nbsp;не&nbsp;вправе раскрывать сведения о&nbsp;пациенте и&nbsp;лечении</span></td><td data-label="Что делаем мы"><span>Готовим ответ, согласуем с&nbsp;клиникой, публикуем</span></td></tr>
+          <tr><th scope="row">Получить новые отзывы</th><td data-label="Как это устроено"><span>Отзыв оставляет пациент, который был на&nbsp;приёме. Площадка может запросить у&nbsp;него подтверждение</span></td><td data-label="Что делаем мы"><span>Встраиваем просьбу об&nbsp;отзыве в&nbsp;работу администраторов и&nbsp;врачей</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -694,6 +695,6 @@
 <div class="mcta"><a href="#start" class="btn">Разобрать профиль</a></div>
 
 <script src="../assets/js/vendor/lenis.min.js" defer></script>
-<script src="../assets/js/pages.js?v=42eef0a6" defer></script>
+<script src="../assets/js/pages.js?v=8b6ebc34" defer></script>
 </body>
 </html>

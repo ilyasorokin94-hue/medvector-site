@@ -24,7 +24,7 @@
             <thead><tr><td></td>{% for col in tb.cmp.cols %}<th scope="col">{{ col }}</th>{% endfor %}</tr></thead>
             <tbody>
 {% for r in tb.cmp.rows %}
-              <tr><th scope="row">{{ r[0] | t | safe }}</th>{% for col in tb.cmp.cols %}<td data-label="{{ col }}">{{ r[loop.index] | t | safe }}</td>{% endfor %}</tr>
+              <tr><th scope="row">{{ r[0] | t | safe }}</th>{% for col in tb.cmp.cols %}<td data-label="{{ col }}"><span>{{ r[loop.index] | t | safe }}</span></td>{% endfor %}</tr>
 {% endfor %}
             </tbody>
           </table>
@@ -49,7 +49,7 @@
     <thead><tr><td></td>{% for col in tb.cmp.cols %}<th scope="col">{{ col }}</th>{% endfor %}</tr></thead>
     <tbody>
 {% for r in tb.cmp.rows %}
-      <tr><th scope="row">{{ r[0] | t | safe }}</th>{% for col in tb.cmp.cols %}<td data-label="{{ col }}">{{ r[loop.index] | t | safe }}</td>{% endfor %}</tr>
+      <tr><th scope="row">{{ r[0] | t | safe }}</th>{% for col in tb.cmp.cols %}<td data-label="{{ col }}"><span>{{ r[loop.index] | t | safe }}</span></td>{% endfor %}</tr>
 {% endfor %}
     </tbody>
   </table>

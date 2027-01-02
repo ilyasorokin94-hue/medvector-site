@@ -202,7 +202,7 @@ main { position: relative; display: block; }
   html { scroll-behavior: auto !important; }
   .js [data-rv], .js .ln > span { opacity: 1 !important; transform: none !important; transition: none !important; }
   /* переходы выключены совсем: даже .001s мешает скрипту измерить надпись во всю ширину, и страница становится шире экрана */
-  *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition: none !important; }
+  *, *::before, *::after { animation-duration: .001s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition: none !important; }
   main { overflow-x: clip; }
 }
 /* ---------- переход между страницами: новая ложится поверх старой, как карточка в стопке ----------
@@ -220,8 +220,10 @@ main { position: relative; display: block; }
 @keyframes pgin { from { opacity: 0; transform: translateY(12px); } }
 
 @media print {
-  .hdr, .vecline { display: none !important; }
+  .hdr, .mnav, .vecline, .ftr, #start { display: none !important; }
   .js [data-rv], .js .ln > span { opacity: 1 !important; transform: none !important; }
+  /* на бумаге всё в конечном виде: полосы, отметки и рамки печатаются нарисованными */
+  *, *::before, *::after { animation-duration: 0s !important; animation-delay: 0s !important; transition: none !important; }
 }
 /* секция за экраном: бесконечные анимации стоят, браузер не тратит на них кадры */
 .is-off *, .is-off *::before, .is-off *::after { animation-play-state: paused !important; }

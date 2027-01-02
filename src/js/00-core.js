@@ -114,6 +114,8 @@
       if (!el.classList.contains('is-play')) playIO.observe(el);
     });
   };
+  // печать: образцы, до которых не долистали, выходят на бумагу готовыми, а не пустыми
+  addEventListener('beforeprint', function () { $$('[data-play]').forEach(function (el) { el.classList.add('is-play'); }); });
 
   /* ---------- отклик: главная кнопка чуть тянется за мышью, не дальше 6 px, чтобы по ней было легко попасть ---------- */
   if (fine && !reduce) {
@@ -133,7 +135,11 @@
      Новая страница ложится поверх старой (стили: ::view-transition). Только по нажатию ссылки: «назад» и жест от края экрана
      браузер показывает сам, второе движение поверх не нужно. Браузер без такой возможности просто открывает страницу. */
   var clickAt = -1e9;
-  document.addEventListener('click', function (e) { var a = e.target.closest('a[href]'); if (a && a.pathname !== location.pathname) clickAt = performance.now(); }, true);
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href]');
+    // новая вкладка и чужой сайт не в счёт: иначе «назад» сразу после них получал лишний переход
+    if (a && a.origin === location.origin && a.pathname !== location.pathname && !a.target && !(e.ctrlKey || e.metaKey || e.shiftKey)) clickAt = performance.now();
+  }, true);
   addEventListener('pageswap', function (e) { if (e.viewTransition && performance.now() - clickAt > 5000) e.viewTransition.skipTransition(); });
   addEventListener('pageshow', function (e) { clickAt = -1e9; if (e.persisted && menuOpen) setMenu(false); });
 
@@ -316,6 +322,14 @@
     $('[data-reset]', bar).addEventListener('click', function () { try { localStorage.removeItem(key); } catch (e) {} location.reload(); });
   };
 
+  /* ---------- ленты и таблицы, которые листаются вбок: с клавиатуры на них останавливаемся, только пока есть куда листать ---------- */
+  if (window.ResizeObserver) {
+    var sideRO = new ResizeObserver(function (es) {
+      es.forEach(function (e) { var el = e.target; if (el.scrollWidth > el.clientWidth + 1) el.tabIndex = 0; else el.removeAttribute('tabindex'); });
+    });
+    $$('.cc[tabindex], .lost[tabindex], .rep__scroll[tabindex], .tbl[tabindex]').forEach(function (el) { sideRO.observe(el); });
+  }
+
   /* ---------- карточки стопкой на телефоне: список с data-stack ---------- */
   var stacks = function () {
     var lists = $$('[data-stack]'), narrow = matchMedia('(max-width: 760px)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -324,7 +338,7 @@
     var fit = function () {
       w = root.clientWidth; h = innerHeight;
       var hh = hdr ? hdr.offsetHeight : 0;
-      var low = 16;
+      var low = mcta && mcta.offsetHeight ? mcta.offsetHeight + (parseFloat(getComputedStyle(mcta).bottom) || 0) + 12 : 16;
       lists.forEach(function (list) {
         var items = [].slice.call(list.children), n = items.length;
         list.classList.remove('is-stack');

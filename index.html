@@ -27,7 +27,7 @@
 
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/geologica-cyrillic-text.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/geologica-latin-text.woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/home.css?v=9683ec87">
+<link rel="stylesheet" href="assets/css/home.css?v=d49cf430">
 <script>document.documentElement.classList.replace('no-js', 'js'); setTimeout(function () { if (!window.MV) document.documentElement.classList.replace('js', 'no-js'); }, 5000);</script>
 
 <script type="application/ld+json">
@@ -204,6 +204,7 @@
     <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
   </div>
 </header>
+<script>(function (h) { if (h.classList.contains('hdr--over')) addEventListener('scroll', function f() { if (window.MV) removeEventListener('scroll', f); else h.classList.toggle('is-scrolled', scrollY > 8); }, { passive: true }); })(document.getElementById('top'));</script>
 
 <div class="mnav" id="mnav" inert>
   <nav class="mnav__nav" aria-label="Мобильное меню">
@@ -840,6 +841,6 @@
 </footer>
 
 <script src="assets/js/vendor/lenis.min.js" defer></script>
-<script src="assets/js/home.js?v=4ef875ff" defer></script>
+<script src="assets/js/home.js?v=92322a8b" defer></script>
 </body>
 </html>

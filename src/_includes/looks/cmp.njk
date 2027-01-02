@@ -12,7 +12,7 @@
         <thead><tr><td></td>{% for col in s.cols %}<th scope="col">{{ col | t | safe }}</th>{% endfor %}</tr></thead>
         <tbody>
 {% for r in s.rows %}
-          <tr><th scope="row">{{ r[0] | t | safe }}</th>{% for col in s.cols %}<td data-label="{{ col | plain }}">{{ r[loop.index] | t | safe }}</td>{% endfor %}</tr>
+          <tr><th scope="row">{{ r[0] | t | safe }}</th>{% for col in s.cols %}<td data-label="{{ col | plain }}"><span>{{ r[loop.index] | t | safe }}</span></td>{% endfor %}</tr>
 {% endfor %}
         </tbody>
       </table>

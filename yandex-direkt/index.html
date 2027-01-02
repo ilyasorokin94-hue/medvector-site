@@ -28,7 +28,7 @@
 
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/geologica-cyrillic-text.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/geologica-latin-text.woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/pages.css?v=93db7d6e">
+<link rel="stylesheet" href="../assets/css/pages.css?v=abd53f34">
 
 <link rel="preload" as="image" href="../assets/img/pages/direkt-hero-1000.webp" imagesrcset="../assets/img/pages/direkt-hero-640.webp 640w, ../assets/img/pages/direkt-hero-1000.webp 1000w, ../assets/img/pages/direkt-hero-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
 <script>document.documentElement.classList.replace('no-js', 'js'); setTimeout(function () { if (!window.MV) document.documentElement.classList.replace('js', 'no-js'); }, 5000);</script>
@@ -239,6 +239,7 @@
     <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
   </div>
 </header>
+<script>(function (h) { if (h.classList.contains('hdr--over')) addEventListener('scroll', function f() { if (window.MV) removeEventListener('scroll', f); else h.classList.toggle('is-scrolled', scrollY > 8); }, { passive: true }); })(document.getElementById('top'));</script>
 
 <div class="mnav" id="mnav" inert>
   <nav class="mnav__nav" aria-label="Мобильное меню">
@@ -503,10 +504,10 @@
             <caption class="sr">Чем пациент All-on-4 отличается от пациента одиночной имплантации</caption>
             <thead><tr><td></td><th scope="col">Один имплант</th><th scope="col">All-on-4</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Кто пациент</th><td data-label="Один имплант">Восстанавливает один или несколько зубов</td><td data-label="All-on-4">Зубов на&nbsp;челюсти нет или они под&nbsp;удаление, чаще старше 50&nbsp;лет</td></tr>
-              <tr><th scope="row">Как решает</th><td data-label="Один имплант">Сравнивает цену и&nbsp;импланты, решает за&nbsp;дни</td><td data-label="All-on-4">Советуется с&nbsp;семьёй, ходит на&nbsp;несколько консультаций, думает неделями</td></tr>
-              <tr><th scope="row">Чего боится</th><td data-label="Один имплант">Переплатить и&nbsp;попасть на&nbsp;доплаты</td><td data-label="All-on-4">Операции, нехватки кости, того, что импланты не&nbsp;приживутся</td></tr>
-              <tr><th scope="row">Что нужно на&nbsp;странице</th><td data-label="Один имплант">Цена по&nbsp;этапам и&nbsp;клиника рядом</td><td data-label="All-on-4">Врач, метод простыми словами, этапы, полная цена и&nbsp;рассрочка</td></tr>
+              <tr><th scope="row">Кто пациент</th><td data-label="Один имплант"><span>Восстанавливает один или несколько зубов</span></td><td data-label="All-on-4"><span>Зубов на&nbsp;челюсти нет или они под&nbsp;удаление, чаще старше 50&nbsp;лет</span></td></tr>
+              <tr><th scope="row">Как решает</th><td data-label="Один имплант"><span>Сравнивает цену и&nbsp;импланты, решает за&nbsp;дни</span></td><td data-label="All-on-4"><span>Советуется с&nbsp;семьёй, ходит на&nbsp;несколько консультаций, думает неделями</span></td></tr>
+              <tr><th scope="row">Чего боится</th><td data-label="Один имплант"><span>Переплатить и&nbsp;попасть на&nbsp;доплаты</span></td><td data-label="All-on-4"><span>Операции, нехватки кости, того, что импланты не&nbsp;приживутся</span></td></tr>
+              <tr><th scope="row">Что нужно на&nbsp;странице</th><td data-label="Один имплант"><span>Цена по&nbsp;этапам и&nbsp;клиника рядом</span></td><td data-label="All-on-4"><span>Врач, метод простыми словами, этапы, полная цена и&nbsp;рассрочка</span></td></tr>
             </tbody>
           </table>
         </div>
@@ -941,6 +942,6 @@
 <div class="mcta"><a href="#start" class="btn">Запустить первый тест</a></div>
 
 <script src="../assets/js/vendor/lenis.min.js" defer></script>
-<script src="../assets/js/pages.js?v=42eef0a6" defer></script>
+<script src="../assets/js/pages.js?v=8b6ebc34" defer></script>
 </body>
 </html>

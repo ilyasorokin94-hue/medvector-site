@@ -98,6 +98,8 @@
       (el.matches(late) ? playIO : io).observe(el);
     });
   };
+  // печать: образцы, до которых не долистали, выходят на бумагу готовыми, а не пустыми
+  addEventListener('beforeprint', function () { $$('[data-rv], .rvh, [data-play]').forEach(function (el) { el.classList.add('is-in', 'is-play'); }); });
 
   /* ---------- шар из точек в центре круга вопросов, как в первом варианте сайта ----------
      Точки лежат на сфере по спирали Фибоначчи и медленно вращаются, часть точек синие. Рисуем только пока шар виден. */
@@ -169,7 +171,11 @@
      Новая страница ложится поверх старой (стили: ::view-transition). Только по нажатию ссылки: «назад» и жест от края экрана
      браузер показывает сам, второе движение поверх не нужно. Браузер без такой возможности просто открывает страницу. */
   var clickAt = -1e9;
-  document.addEventListener('click', function (e) { var a = e.target.closest('a[href]'); if (a && a.pathname !== location.pathname) clickAt = performance.now(); }, true);
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href]');
+    // новая вкладка и чужой сайт не в счёт: иначе «назад» сразу после них получал лишний переход
+    if (a && a.origin === location.origin && a.pathname !== location.pathname && !a.target && !(e.ctrlKey || e.metaKey || e.shiftKey)) clickAt = performance.now();
+  }, true);
   addEventListener('pageswap', function (e) { if (e.viewTransition && performance.now() - clickAt > 5000) e.viewTransition.skipTransition(); });
   addEventListener('pageshow', function (e) { clickAt = -1e9; if (e.persisted && menuOpen) setMenu(false); });
 

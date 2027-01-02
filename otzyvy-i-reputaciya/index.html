@@ -28,7 +28,7 @@
 
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/geologica-cyrillic-text.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/geologica-latin-text.woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/pages.css?v=93db7d6e">
+<link rel="stylesheet" href="../assets/css/pages.css?v=abd53f34">
 
 <link rel="preload" as="image" href="../assets/img/pages/otzyvy-hero-1000.webp" imagesrcset="../assets/img/pages/otzyvy-hero-640.webp 640w, ../assets/img/pages/otzyvy-hero-1000.webp 1000w, ../assets/img/pages/otzyvy-hero-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
 <script>document.documentElement.classList.replace('no-js', 'js'); setTimeout(function () { if (!window.MV) document.documentElement.classList.replace('js', 'no-js'); }, 5000);</script>
@@ -213,6 +213,7 @@
     <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
   </div>
 </header>
+<script>(function (h) { if (h.classList.contains('hdr--over')) addEventListener('scroll', function f() { if (window.MV) removeEventListener('scroll', f); else h.classList.toggle('is-scrolled', scrollY > 8); }, { passive: true }); })(document.getElementById('top'));</script>
 
 <div class="mnav" id="mnav" inert>
   <nav class="mnav__nav" aria-label="Мобильное меню">
@@ -392,11 +393,11 @@
         <caption class="sr">Какие отзывы площадки удаляют, какие нет и что учитывать в ответе</caption>
         <thead><tr><td></td><th scope="col">Что это значит</th><th scope="col">Как делаем</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Нарушение правил площадки</th><td data-label="Что это значит">Оскорбления, персональные данные, реклама, отзыв о&nbsp;другой клинике или другом филиале</td><td data-label="Как делаем">Подаём жалобу на&nbsp;площадке с&nbsp;объяснением, какое правило нарушено</td></tr>
-          <tr><th scope="row">Недостоверные сведения</th><td data-label="Что это значит">Утверждение о&nbsp;фактах, которого не&nbsp;было и&nbsp;которое порочит клинику. Защита деловой репутации описана в&nbsp;статье&nbsp;152 Гражданского кодекса</td><td data-label="Как делаем">Собираем подтверждения и&nbsp;обращаемся к&nbsp;площадке. Суд остаётся решением клиники и&nbsp;её&nbsp;юриста</td></tr>
-          <tr><th scope="row">Оценочное мнение</th><td data-label="Что это значит">«Дорого», «было больно», «не&nbsp;понравился врач». Такие отзывы площадки не&nbsp;удаляют</td><td data-label="Как делаем">Отвечаем спокойно и&nbsp;по&nbsp;делу, предлагаем связаться с&nbsp;клиникой напрямую</td></tr>
-          <tr><th scope="row">Врачебная тайна</th><td data-label="Что это значит">По&nbsp;статье&nbsp;13 закона 323-ФЗ клиника не&nbsp;вправе раскрывать, что человек обращался за&nbsp;помощью, даже если он&nbsp;сам об&nbsp;этом написал</td><td data-label="Как делаем">В&nbsp;ответе не&nbsp;подтверждаем визит, не&nbsp;называем дату, диагноз и&nbsp;лечение</td></tr>
-          <tr><th scope="row">Персональные данные</th><td data-label="Что это значит">Фамилия пациента, телефон и&nbsp;снимки в&nbsp;ответе клиники нарушают закон 152-ФЗ</td><td data-label="Как делаем">Обращаемся так, как подписался автор отзыва, и&nbsp;не&nbsp;добавляем своих сведений</td></tr>
+          <tr><th scope="row">Нарушение правил площадки</th><td data-label="Что это значит"><span>Оскорбления, персональные данные, реклама, отзыв о&nbsp;другой клинике или другом филиале</span></td><td data-label="Как делаем"><span>Подаём жалобу на&nbsp;площадке с&nbsp;объяснением, какое правило нарушено</span></td></tr>
+          <tr><th scope="row">Недостоверные сведения</th><td data-label="Что это значит"><span>Утверждение о&nbsp;фактах, которого не&nbsp;было и&nbsp;которое порочит клинику. Защита деловой репутации описана в&nbsp;статье&nbsp;152 Гражданского кодекса</span></td><td data-label="Как делаем"><span>Собираем подтверждения и&nbsp;обращаемся к&nbsp;площадке. Суд остаётся решением клиники и&nbsp;её&nbsp;юриста</span></td></tr>
+          <tr><th scope="row">Оценочное мнение</th><td data-label="Что это значит"><span>«Дорого», «было больно», «не&nbsp;понравился врач». Такие отзывы площадки не&nbsp;удаляют</span></td><td data-label="Как делаем"><span>Отвечаем спокойно и&nbsp;по&nbsp;делу, предлагаем связаться с&nbsp;клиникой напрямую</span></td></tr>
+          <tr><th scope="row">Врачебная тайна</th><td data-label="Что это значит"><span>По&nbsp;статье&nbsp;13 закона 323-ФЗ клиника не&nbsp;вправе раскрывать, что человек обращался за&nbsp;помощью, даже если он&nbsp;сам об&nbsp;этом написал</span></td><td data-label="Как делаем"><span>В&nbsp;ответе не&nbsp;подтверждаем визит, не&nbsp;называем дату, диагноз и&nbsp;лечение</span></td></tr>
+          <tr><th scope="row">Персональные данные</th><td data-label="Что это значит"><span>Фамилия пациента, телефон и&nbsp;снимки в&nbsp;ответе клиники нарушают закон 152-ФЗ</span></td><td data-label="Как делаем"><span>Обращаемся так, как подписался автор отзыва, и&nbsp;не&nbsp;добавляем своих сведений</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -756,6 +757,6 @@
 <div class="mcta"><a href="#start" class="btn">Разобрать отзывы</a></div>
 
 <script src="../assets/js/vendor/lenis.min.js" defer></script>
-<script src="../assets/js/pages.js?v=42eef0a6" defer></script>
+<script src="../assets/js/pages.js?v=8b6ebc34" defer></script>
 </body>
 </html>

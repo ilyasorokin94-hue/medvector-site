@@ -28,7 +28,7 @@
 
 <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/geologica-cyrillic-text.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/geologica-latin-text.woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/pages.css?v=93db7d6e">
+<link rel="stylesheet" href="../../assets/css/pages.css?v=abd53f34">
 
 <script>document.documentElement.classList.replace('no-js', 'js'); setTimeout(function () { if (!window.MV) document.documentElement.classList.replace('js', 'no-js'); }, 5000);</script>
 
@@ -129,6 +129,7 @@
     <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
   </div>
 </header>
+<script>(function (h) { if (h.classList.contains('hdr--over')) addEventListener('scroll', function f() { if (window.MV) removeEventListener('scroll', f); else h.classList.toggle('is-scrolled', scrollY > 8); }, { passive: true }); })(document.getElementById('top'));</script>
 
 <div class="mnav" id="mnav" inert>
   <nav class="mnav__nav" aria-label="Мобильное меню">
@@ -690,6 +691,6 @@
 <div class="mcta"><a href="#start" class="btn">Бесплатный разбор</a></div>
 
 <script src="../../assets/js/vendor/lenis.min.js" defer></script>
-<script src="../../assets/js/pages.js?v=42eef0a6" defer></script>
+<script src="../../assets/js/pages.js?v=8b6ebc34" defer></script>
 </body>
 </html>
