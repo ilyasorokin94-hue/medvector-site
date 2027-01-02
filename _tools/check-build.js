@@ -1,7 +1,7 @@
 // Проверка готовой сборки без браузера: node _tools/check-build.js [папка сборки]
 // Запускать после каждой сборки (npm run check). По умолчанию проверяет корень репозитория.
 // Ошибки (код выхода 1):
-//   ссылка, src, srcset, preload или url() в стилях ведёт на файл, которого нет;
+//   ссылка, src, srcset, preload или url() в стилях ведёт на файл, которого нет, а якорь на id, которого нет;
 //   в обычной сборке остались переключатель вариантов или панель выбора;
 //   у страницы нет title, description, canonical, lang="ru" или не ровно один h1;
 //   у картинки нет alt, width или height;
@@ -34,6 +34,18 @@ const exists = (ref, fromFile) => {
   if (u.endsWith('/')) return fs.existsSync(path.join(abs, 'index.html'));
   return fs.existsSync(abs) || fs.existsSync(path.join(abs, 'index.html'));
 };
+// ссылка с якорем → есть ли такой id на странице, куда она ведёт. У 404 стоит <base href="/">: её «#start» ведёт к форме на главной
+const idsOf = new Map();
+const hasId = (ref, fromFile) => {
+  const [adres, id] = ref.trim().split('#');
+  if (!id || /^(https?:|mailto:|tel:|data:|javascript:|\/\/)/i.test(adres)) return true;
+  const u = decodeURIComponent(adres.split('?')[0]);
+  let f = !u ? (path.basename(fromFile) === '404.html' ? path.join(root, 'index.html') : fromFile) : u.startsWith('/') ? path.join(root, u) : path.join(path.dirname(fromFile), u);
+  if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html');
+  if (!f.endsWith('.html') || !fs.existsSync(f)) return true; // нет самого файла: об этом скажет проверка выше
+  if (!idsOf.has(f)) idsOf.set(f, new Set([...fs.readFileSync(f, 'utf8').matchAll(/\sid\s*=\s*"([^"]+)"/g)].map(m => m[1])));
+  return idsOf.get(f).has(decodeURIComponent(id));
+};
 const attrs = (tag, name) => { const m = tag.match(new RegExp(`\\s${name}\\s*=\\s*("([^"]*)"|'([^']*)')`, 'i')); return m ? (m[2] ?? m[3]) : null; };
 
 const pages = [];
@@ -48,6 +60,7 @@ for (const f of htmlFiles) {
     for (const a of ['href', 'src', 'poster']) {
       const v = attrs(tag, a);
       if (v && !exists(v, f)) err(rel, `нет файла для ${a}="${v}"`);
+      else if (v && a === 'href' && !hasId(v, f)) err(rel, `якорь ведёт в никуда: ${v}`);
     }
     for (const a of ['srcset', 'imagesrcset']) {
       const v = attrs(tag, a);
@@ -102,7 +115,7 @@ for (const dir of ['assets/css']) {
 // смена страниц, панель выбора, рисунки первого экрана и две цепочки, где пункты встают один за другим
 const SVOI = new Set(['00-base.css', '90-pick.css', 'looks/hero-art.css', 'looks/hero-photo.css', 'looks/offer-bill.css', 'looks/steps-line.css']);
 for (const dir of ['', 'looks/']) {
-  const d = path.join(root, 'src/css', dir);
+  const d = path.join(__dirname, '..', 'src/css', dir); // исходники лежат в репозитории, даже если проверяем другую папку
   if (!fs.existsSync(d)) continue;
   for (const f of fs.readdirSync(d).filter(f => f.endsWith('.css') && !SVOI.has(dir + f))) {
     const css = fs.readFileSync(path.join(d, f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
