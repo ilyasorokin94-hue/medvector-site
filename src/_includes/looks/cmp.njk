@@ -30,7 +30,7 @@
 <section{{ c.attrs(s, 'lk-cmp-cards') }}>
   <div class="wrap">
     {{ c.head(s) }}
-    <div class="cc cc--{{ s.cols.length }}" role="group" aria-label="{{ (s.caption or s.title) | plain }}">
+    <div class="cc cc--{{ s.cols.length }}" role="group" tabindex="0" aria-label="{{ (s.caption or s.title) | plain }}">
 {% for col in s.cols %}
 {% set ci = loop.index %}
       <article class="cc__card{% if loop.last %} cc__card--key{% endif %}" style="grid-row: span {{ n + 1 }}; --d: {{ loop.index0 }}" data-rv>

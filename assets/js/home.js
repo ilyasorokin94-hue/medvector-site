@@ -754,7 +754,19 @@
   var cases = document.getElementById('cases'), view = cases && one('.c3__view', cases);
   if (view) {
     var grid = one('.c3__grid', cases), was = 0;
+    var list = one('.c3__list', cases);
+    // программам чтения с экрана: на компьютере это вкладки, на телефоне кейс раскрывается внутри списка, там это кнопки «развёрнуто» и «свёрнуто»
+    var roles = function () {
+      var narrow = stacked.matches;
+      list.setAttribute('role', narrow ? 'group' : 'tablist');
+      list.querySelectorAll('[data-tab]').forEach(function (r) {
+        var on = r.classList.contains('is-on');
+        if (narrow) { r.removeAttribute('role'); r.removeAttribute('aria-selected'); r.setAttribute('aria-expanded', on); }
+        else { r.removeAttribute('aria-expanded'); r.setAttribute('role', 'tab'); r.setAttribute('aria-selected', on); }
+      });
+    };
     var dock = function () {
+      roles();
       var row = one('.c3__row.is-on', cases), to = stacked.matches && row;
       if (to ? row.nextElementSibling === view : view.parentNode === grid) return;
       if (to) row.after(view); else grid.appendChild(view);
@@ -762,7 +774,6 @@
     };
     // на компьютере у нижних строк список кончается и конец секции уводит липкую карточку вверх:
     // добавляем под списком ровно столько места, чтобы карточка осталась под шапкой целиком
-    var list = one('.c3__list', cases);
     var fit = function () {
       var old = parseFloat(list.style.paddingBottom) || 0, need = 0;
       if (!stacked.matches) {
