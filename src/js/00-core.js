@@ -226,9 +226,10 @@
     $$('main section').forEach(function (s) { offIO.observe(s); });
   }
 
-  /* ---------- содержание статьи: подсвечен раздел, который сейчас читают ---------- */
+  /* ---------- содержание статьи: подсвечен раздел, который сейчас читают; длинное на телефоне раскрывает кнопка ---------- */
   var tocSpy = function () {
-    var links = $$('.art-p__toc a[href^="#"]');
+    var links = $$('.art-p__toc a[href^="#"]'), more = $('[data-toc-more]');
+    if (more) more.addEventListener('click', function () { $('[data-toc]').classList.add('is-all'); links[5].focus({ preventScroll: true }); });
     if (!links.length || !('IntersectionObserver' in window)) return;
     var byId = {};
     links.forEach(function (a) { byId[decodeURIComponent(a.hash.slice(1))] = a; });

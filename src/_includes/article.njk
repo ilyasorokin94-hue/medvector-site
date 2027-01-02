@@ -38,11 +38,16 @@
 {% if toc.length > 2 %}
     <nav class="art-p__toc" aria-label="Содержание статьи">
       <p>В статье</p>
-      <ol>
+{# длинное содержание на телефоне сначала показывает пять разделов, остальные открывает кнопка: до текста меньше листать #}
+{% set rest = toc.length - 5 if toc.length > 7 else 0 %}
+      <ol{% if rest %} data-toc{% endif %}>
 {% for i in toc %}
         <li><a href="#{{ i.id }}">{{ i.text | safe }}</a></li>
 {% endfor %}
       </ol>
+{% if rest %}
+      <button class="art-p__more" type="button" data-toc-more>Ещё {{ rest }} {{ 'раздела' if rest < 5 else 'разделов' }}</button>
+{% endif %}
     </nav>
 {% endif %}
     <div class="prose prose--article">
