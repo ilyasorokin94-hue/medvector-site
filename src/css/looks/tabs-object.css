@@ -3,7 +3,7 @@
 .tbo__say { grid-column: 1 / 7; }
 .tbo__q { margin-bottom: 18px; font: var(--h-w) calc(clamp(24px, 2.5vw, 36px) * var(--h-k))/1.14 var(--disp); letter-spacing: -.03em; }
 .tbo .tb__lead { margin-bottom: 0; }
-.tbo__pic { grid-column: 7 / 13; width: 100%; height: auto; }
+.tbo__pic { grid-column: 7 / 13; width: 100%; height: auto; -webkit-mask-image: linear-gradient(#000 88%, transparent); mask-image: linear-gradient(#000 88%, transparent); }
 @media (max-width: 860px) {
   .tbo { display: flex; flex-direction: column-reverse; align-items: stretch; gap: 12px; }
 }

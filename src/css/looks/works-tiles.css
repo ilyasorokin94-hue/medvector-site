@@ -10,6 +10,10 @@
   .wk { grid-template-columns: minmax(0, 1fr); }
   .wk__pic { min-height: 260px; }
 }
+@media (max-width: 480px) {
+  .wk__pic .br__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wk__pic .br__cards span:last-child { grid-column: 1 / -1; }
+}
 @media (max-width: 460px) {
   .wk__pic--two { grid-template-columns: minmax(0, 1fr); }
 }

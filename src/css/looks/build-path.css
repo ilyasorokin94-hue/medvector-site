@@ -51,6 +51,6 @@
   .bp__list { grid-template-columns: 1fr; gap: 0; }
   .bp__i { gap: 8px; padding: 20px 0; border-top: 1px solid var(--line-dark); cursor: auto; }
   .bp__bar { display: none; }
-  .bp__i p { max-width: 560px; color: var(--on-dark-2); }
+  .bp__i p, .bp__i.is-on p, .bp__i:hover p { max-width: 560px; color: var(--on-dark-2); }
 }
 @media (prefers-reduced-motion: reduce) { .bp__bar i, .bp__pane { transition: none; } }
