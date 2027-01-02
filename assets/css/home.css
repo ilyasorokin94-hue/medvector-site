@@ -201,6 +201,20 @@ main { position: relative; display: block; }
   *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition: none !important; }
   main { overflow-x: clip; }
 }
+/* ---------- переход между страницами: новая ложится поверх старой, как карточка в стопке ----------
+   Старая страница под ней не гаснет, поэтому белого мигания нет; шапка стоит на месте. Запускает только нажатие ссылки
+   (см. скрипт), «назад» браузер показывает сам. Где возможности нет, страница просто открывается. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .hdr { view-transition-name: hdr; }
+  ::view-transition { pointer-events: none; }
+  ::view-transition-group(*), ::view-transition-image-pair(*) { animation: none; }
+  ::view-transition-old(root), ::view-transition-new(hdr) { animation: none; }
+  ::view-transition-old(hdr) { display: none; }
+  ::view-transition-new(root) { animation: pgin .36s var(--ease) both; mix-blend-mode: normal; }
+}
+@keyframes pgin { from { opacity: 0; transform: translateY(12px); } }
+
 @media print {
   .hdr, .vecline { display: none !important; }
   .js [data-rv], .js .ln > span { opacity: 1 !important; transform: none !important; }
