@@ -4,7 +4,7 @@
 .cs__h { font-size: calc(clamp(32px, 3.6vw, 58px) * var(--h-k)); }
 .cs__note { margin-top: 20px; max-width: 520px; font-size: calc(17px * var(--t-k)); line-height: 1.5; color: var(--ink-2); }
 .cs__form { margin-top: clamp(28px, 3vw, 44px); }
-.cs__seg { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; margin: 0; padding: 5px; border: 0; border-radius: 28px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
+.cs__seg { display: flex; flex-wrap: wrap; gap: 4px; width: fit-content; max-width: 100%; min-width: 0; margin: 0; padding: 5px; border: 0; border-radius: 28px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
 .sec--fog .cs__seg { background: var(--paper); box-shadow: none; }
 .cs__b { position: relative; display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 99px; cursor: pointer; font-size: calc(15px * var(--t-k)); font-weight: 500; line-height: 1.2; color: var(--ink-2); transition: background-color var(--m1) var(--ease), color var(--m1) var(--ease); }
 .cs__b:hover { color: var(--ink); }
@@ -17,7 +17,7 @@
 .cs__vals { display: grid; }
 .cs__v { grid-area: 1 / 1; font-size: calc(18px * var(--t-k)); line-height: 1.45; color: var(--ink); opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity var(--m2) ease-out, transform var(--m2) var(--ease), visibility var(--m2); }
 .cs__v--num { font: var(--num-w) calc(clamp(24px, 2.2vw, 32px) * var(--h-k))/1.1 var(--disp); letter-spacing: -.03em; }
-/* по умолчанию видна последняя колонка; выбор колонки переставляет видимую */
+/* без выбора видна последняя колонка; отмеченная кнопка (по умолчанию последняя, с first: true первая) переставляет видимую */
 .cs__v:last-child { opacity: 1; visibility: visible; transform: none; }
 .cs:has(.cs__b:nth-child(2) input:checked) .cs__v,
 .cs:has(.cs__b:nth-child(3) input:checked) .cs__v,
@@ -36,7 +36,7 @@
   .cs__form::before { content: ''; position: absolute; z-index: -1; inset: -16px -6px 50%; background: var(--paper); }
   .sec--fog .cs__form::before { background: var(--fog); }
   .cs__seg, .sec--fog .cs__seg { box-shadow: 0 12px 30px -18px rgba(0, 15, 64, .45), inset 0 0 0 1px var(--line); }
-  .cs__seg { flex-wrap: nowrap; }
+  .cs__seg { flex-wrap: nowrap; width: auto; }
   .cs__b { flex: 1 1 0; justify-content: center; min-width: 0; padding: 6px 10px; font-size: calc(14px * var(--t-k)); text-align: center; }
   .cs__row { grid-template-columns: minmax(0, 1fr); padding: 20px 0; }
   .cs__k { font-size: calc(15px * var(--t-k)); color: var(--ink-3); font-weight: 400; }
