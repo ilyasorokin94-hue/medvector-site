@@ -30,7 +30,7 @@
             <p class="c3__big num">{{ k.resultHome[0] | t | safe }}</p><p class="c3__cap">{{ k.resultHome[1] }}</p>
 {% if k.channel == 'maps' %}
 {% for r in k.compare.rows %}{% if loop.index0 < 2 %}
-            <div class="ba"><span class="ba__l">{{ r.name }}</span><p class="ba__r"><small>было</small><i style="--w:{{ r.wa }}%"></i><b>{{ r.a }}</b></p><p class="ba__r ba__r--now"><small>стало</small><i style="--w:{{ r.wb }}%"></i><b>{{ r.b }}</b></p></div>
+            <div class="ba" data-play><span class="ba__l">{{ r.name }}</span><p class="ba__r"><small>было</small><i style="--w:{{ r.wa }}%"></i><b>{{ r.a }}</b></p><p class="ba__r ba__r--now"><small>стало</small><i style="--w:{{ r.wb }}%"></i><b>{{ r.b }}</b></p></div>
 {% endif %}{% endfor %}
 {% else %}
             <ul class="cnums"><li><b class="num">{{ k.facts[1][0] }}</b><span>{{ k.facts[1][1] }}</span></li><li><b class="num">{{ k.facts[3][0] }}</b><span>{{ k.facts[3][1] }}</span></li><li><b class="num">{{ k.facts[0][0] }}</b><span>бюджет</span></li></ul>

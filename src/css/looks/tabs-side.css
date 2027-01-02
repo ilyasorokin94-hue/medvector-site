@@ -1,8 +1,8 @@
 /* вкладки «Боковое меню»: направления списком слева, выбранное справа */
 .tbs { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px clamp(32px, 5vw, 96px); align-items: start; }
 .tbs__list { position: sticky; top: calc(var(--hdr) + 28px); display: grid; border-top: 1px solid var(--line); }
-.tbs__btn { position: relative; display: flex; align-items: center; min-height: 72px; padding: 14px 16px 14px 24px; border: 0; border-bottom: 1px solid var(--line); background: none; cursor: pointer; text-align: left; font: var(--h-w) calc(clamp(22px, 2vw, 30px) * var(--h-k))/1.1 var(--disp); letter-spacing: -.03em; color: var(--ink-3); transition: color .3s; }
-.tbs__btn::before { content: ''; position: absolute; left: 0; top: 18px; bottom: 18px; width: 3px; border-radius: 3px; background: var(--vec); transform: scaleY(0); transition: transform .5s var(--ease); }
+.tbs__btn { position: relative; display: flex; align-items: center; min-height: 72px; padding: 14px 16px 14px 24px; border: 0; border-bottom: 1px solid var(--line); background: none; cursor: pointer; text-align: left; font: var(--h-w) calc(clamp(22px, 2vw, 30px) * var(--h-k))/1.1 var(--disp); letter-spacing: -.03em; color: var(--ink-3); transition: color var(--m1); }
+.tbs__btn::before { content: ''; position: absolute; left: 0; top: 18px; bottom: 18px; width: 3px; border-radius: 3px; background: var(--vec); transform: scaleY(0); transition: transform var(--m1) var(--ease); }
 .tbs__btn:hover { color: var(--ink); }
 .tbs__btn[aria-selected="true"] { color: var(--ink); }
 .tbs__btn[aria-selected="true"]::before { transform: none; }

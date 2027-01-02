@@ -1,4 +1,5 @@
-/* шаги «Линия»: шаги в ряд, отрезки линии заполняются по очереди, когда блок появился */
+/* шаги «Линия»: шаги в ряд, линия один раз проходит по ним слева направо; на телефоне она идёт сверху вниз через номера
+   и заполняется по мере чтения, как у «Рельса» */
 .sl { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 32px 20px; }
 .sl--3 { --cols: 3; }
 .sl--5 { --cols: 5; }
@@ -10,7 +11,7 @@
 .sl__bar { position: relative; height: 3px; border-radius: 3px; background: var(--line); overflow: hidden; }
 .sl__bar i { position: absolute; inset: 0; background: var(--ink); transform: scaleX(0); transform-origin: left; }
 .sl__i:first-child .sl__bar i { background: var(--vec); }
-.js .sl.is-in .sl__bar i, .no-js .sl__bar i { transform: none; transition: transform 1s var(--ease) calc(.2s + var(--i) * .25s); }
+.js .sl.is-play .sl__bar i { transform: none; transition: transform .28s linear calc(var(--i) * .28s); }
 .no-js .sl__bar i { transform: none; }
 .sl__h { margin-top: 6px; font-size: calc(clamp(19px, 1.5vw, 22px) * var(--t-k)); font-weight: 500; line-height: 1.25; letter-spacing: -.015em; }
 .sl p { color: var(--ink-2); font-size: calc(16px * var(--t-k)); }
@@ -20,5 +21,28 @@
   .sl, .sl--5 { --cols: 2; }
 }
 @media (max-width: 600px) {
-  .sl, .sl--3, .sl--5, .sl--6 { --cols: 1; }
+  .sl, .sl--3, .sl--5, .sl--6 { --cols: 1; --q: 1; --sl-bg: var(--paper); position: relative; row-gap: 30px; }
+  .sec--fog .sl { --sl-bg: var(--fog); }
+  .sec--dark .sl { --sl-bg: var(--ink); }
+  .js .sl { --q: 0; }
+  .sl::before, .sl::after { content: ''; position: absolute; left: 16px; top: 16px; bottom: 24px; width: 1px; background: var(--line); }
+  .sl::after { width: 2px; margin-left: -.5px; background: var(--vec); transform: scaleY(var(--q)); transform-origin: top; }
+  .sec--dark .sl::before { background: var(--line-dark); }
+  .sl__i { grid-template-columns: 33px minmax(0, 1fr); column-gap: 16px; row-gap: 6px; }
+  .sl__top { display: contents; }
+  .sl__n { position: relative; z-index: 1; grid-area: 1 / 1 / span 3 / auto; display: grid; place-items: center; width: 33px; height: 33px; border: 1.5px solid var(--line); border-radius: 50%; background: var(--sl-bg); font: 500 16px/1 var(--text); letter-spacing: 0; color: var(--ink); transition: background-color var(--m1) var(--ease), border-color var(--m1) var(--ease), color var(--m1) var(--ease); }
+  .sec--dark .sl__n { border-color: var(--line-dark); color: #fff; }
+  .sl__i.is-on .sl__n, .no-js .sl__n { border-color: var(--vec-ink); background: var(--vec-ink); color: #fff; }
+  .sl__bar { display: none; }
+  .sl__when, .sl__h, .sl p { grid-column: 2; }
+  .sl__when { padding-top: 7px; }
+  .sl__h { margin-top: 4px; }
+  .sl__when + .sl__h, .sl__top:has(.sl__when) ~ .sl__h { margin-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .sl { --q: 1; }
+  .sl .sl__bar i { transform: none; transition: none; }
+}
+@media (max-width: 600px) and (prefers-reduced-motion: reduce) {
+  .sl .sl__n { border-color: var(--vec-ink); background: var(--vec-ink); color: #fff; }
 }

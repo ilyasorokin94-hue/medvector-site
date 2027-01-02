@@ -9,7 +9,7 @@
   <div class="wrap">
     {{ c.head(s) }}
     <div class="mb">
-      <div class="mb__pic" data-rv="scale">
+      <div class="mb__pic" data-rv>
         <figure><figcaption>До</figcaption>{{ a.a_map(true) }}</figure>
         <figure><figcaption>После</figcaption>{{ a.a_map() }}</figure>
       </div>
@@ -30,7 +30,7 @@
   <div class="wrap">
     {{ c.head(s) }}
     <div class="mbs">
-      <div class="mbs__stage" data-look="mapbox-curtain" data-rv="scale">
+      <div class="mbs__stage" data-look="mapbox-curtain" data-rv>
         <div class="mbs__layer mbs__layer--before">{{ a.a_map(true) }}</div>
         <div class="mbs__layer mbs__layer--after">{{ a.a_map() }}</div>
         <span class="mbs__line" aria-hidden="true"></span>
@@ -59,7 +59,7 @@
         <li data-rv><h3>{{ r[0] | t | safe }}</h3><p>{{ r[1] | t | safe }}</p></li>
 {% endfor %}
       </ol>
-      <div class="mbl__deck" data-rv="scale">
+      <div class="mbl__deck" data-rv>
         <figure class="mbl__card mbl__card--before"><figcaption>До</figcaption>{{ a.a_map(true) }}</figure>
         <figure class="mbl__card"><figcaption>После</figcaption>{{ a.a_map() }}</figure>
       </div>

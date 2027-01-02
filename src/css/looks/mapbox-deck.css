@@ -5,7 +5,7 @@
 .mbl__list h3 { font-family: var(--disp); font-weight: var(--h-w); font-size: calc(clamp(22px, 2vw, 30px) * var(--h-k)); letter-spacing: -.03em; }
 .mbl__list p { max-width: 620px; color: var(--ink-2); }
 .mbl__deck { position: sticky; top: calc(var(--hdr) + 40px); display: grid; justify-items: center; padding: 8px 0 80px; }
-.mbl__card { grid-area: 1 / 1; display: grid; gap: 10px; width: min(100%, 300px); transition: transform 1s var(--ease); }
+.mbl__card { grid-area: 1 / 1; display: grid; gap: 10px; width: min(100%, 300px); transition: transform var(--m2) var(--ease); }
 .mbl__card .art--map { width: 100%; }
 .mbl__card figcaption { font-size: 14px; font-weight: 500; }
 .mbl__card--before { transform: translate(-24%, -10px) rotate(-6deg) scale(.9); }

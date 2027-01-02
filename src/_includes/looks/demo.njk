@@ -9,7 +9,7 @@
   <div class="wrap">
     {{ c.head(s) }}
     <div class="dm">
-      <div class="dm__pic" data-rv="scale">
+      <div class="dm__pic" data-rv>
         {{ a.a_browser(s.kind or 'site') }}
         {{ a.a_phone(s.kind or 'site') }}
       </div>
@@ -29,7 +29,7 @@
 <section{{ c.attrs(s, 'lk-demo-stage') }}>
   <div class="wrap">
     {{ c.head(s) }}
-    <div class="dmst__pic" data-rv="scale">
+    <div class="dmst__pic" data-rv>
       <div class="dmst__screen">
         {{ a.a_browser(s.kind or 'site') }}
         {{ a.a_phone(s.kind or 'site') }}
@@ -57,7 +57,7 @@
         <li class="dmph__i" data-rv><h3 class="dmph__h">{{ r[0] | t | safe }}</h3><p>{{ r[1] | t | safe }}</p></li>
 {% endfor %}
       </ul>
-      <div class="dmph__pic" data-rv="scale">{{ a.a_phone(s.kind or 'site') }}</div>
+      <div class="dmph__pic" data-rv>{{ a.a_phone(s.kind or 'site') }}</div>
       <ul class="dmph__col dmph__col--r">
 {% for r in s.items.slice(half) %}
         <li class="dmph__i" data-rv style="--d:1"><h3 class="dmph__h">{{ r[0] | t | safe }}</h3><p>{{ r[1] | t | safe }}</p></li>

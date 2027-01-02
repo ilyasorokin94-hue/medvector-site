@@ -5,7 +5,7 @@
 .prose__rel a { display: flex; flex-direction: column; gap: 12px; height: 100%; padding: 0; font-size: calc(17px * var(--t-k)); line-height: 1.3; }
 .prose__rel a:hover { padding-left: 0; }
 .prose__rel-img { display: block; aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--r); background: var(--fog); }
-.prose__rel-img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+.prose__rel-img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform var(--m2) var(--ease); }
 .prose__rel a:hover .prose__rel-img img { transform: scale(1.04); }
 .prose__rel-t { text-wrap: balance; }
 @media (max-width: 640px) {
@@ -34,10 +34,10 @@
 .prose > .chk > li::before { content: none; }
 .prose > .chk > li + li { border-top: 1px solid var(--line); }
 .chk label { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 16px; align-items: start; padding: 15px 0; cursor: pointer; }
-.chk input { appearance: none; -webkit-appearance: none; width: 24px; height: 24px; margin: 0; border: 1.5px solid var(--vec-ink); border-radius: 7px; background: #fff; cursor: pointer; transition: background .25s, border-color .25s; }
+.chk input { appearance: none; -webkit-appearance: none; width: 24px; height: 24px; margin: 0; border: 1.5px solid var(--vec-ink); border-radius: 7px; background: #fff; cursor: pointer; transition: background var(--m1), border-color var(--m1); }
 .chk input:checked { border-color: var(--vec-ink); background: var(--vec-ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.6 4 4L18 8'/%3E%3C/svg%3E") center / 100% no-repeat; }
 .chk input:focus-visible { outline: 2px solid var(--vec); outline-offset: 3px; }
-.chk span { transition: color .25s; }
+.chk span { transition: color var(--m1); }
 .chk input:checked + span { color: var(--ink-3); }
 
 .prose > .vrn { margin: 1.8em 0; padding: clamp(22px, 2.6vw, 32px) clamp(20px, 2.6vw, 32px) clamp(20px, 2.4vw, 28px); border-radius: var(--r-lg); background: var(--ink); color: #fff; }
@@ -115,10 +115,10 @@
 .bl__lead { margin: clamp(22px, 2.2vw, 32px) 0 clamp(26px, 2.6vw, 38px); }
 .bl__first { position: relative; }
 .bl__img { overflow: hidden; border-radius: var(--r-lg); background: var(--fog); aspect-ratio: 3 / 2; }
-.bl__img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--ease); }
+.bl__img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform var(--m2) var(--ease); }
 .bl__tag { margin-top: 20px; font-size: calc(15px * var(--t-k)); font-weight: 500; color: var(--vec-ink); }
 .bl__t { margin-top: 6px; font-family: var(--disp); font-weight: var(--h-w); font-size: calc(clamp(24px, 2.1vw, 32px) * var(--h-k)); line-height: 1.12; letter-spacing: -.035em; text-wrap: balance; }
-.bl__t a { text-decoration: none; transition: color .3s; }
+.bl__t a { text-decoration: none; transition: color var(--m1); }
 .bl__t a::after { content: ''; position: absolute; inset: 0; border-radius: var(--r-lg); }
 .bl__p { max-width: 36em; margin-top: 10px; font-size: calc(16px * var(--t-k)); line-height: 1.5; color: var(--ink-2); }
 .bl__first:hover .bl__t a { color: var(--vec-ink); }
@@ -126,7 +126,7 @@
 .bl__t a:focus-visible { outline: none; }
 .bl__nav { margin-top: clamp(36px, 4vw, 60px); }
 .bl__nav ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 24px; }
-.bl__nav a { display: flex; justify-content: space-between; gap: 12px; height: 100%; padding: 16px 0 18px; border-top: 1px solid var(--line); font-size: calc(16px * var(--t-k)); font-weight: 500; line-height: 1.3; text-decoration: none; transition: color .3s, border-color .3s; }
+.bl__nav a { display: flex; justify-content: space-between; gap: 12px; height: 100%; padding: 16px 0 18px; border-top: 1px solid var(--line); font-size: calc(16px * var(--t-k)); font-weight: 500; line-height: 1.3; text-decoration: none; transition: color var(--m1), border-color var(--m1); }
 .bl__nav a > span { color: var(--ink-3); font-weight: 400; }
 .bl__nav a:hover { color: var(--vec-ink); border-color: var(--vec); }
 @media (max-width: 1020px) { .bl__nav ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

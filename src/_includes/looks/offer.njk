@@ -3,12 +3,12 @@
 
 {% macro money() %}
 <div class="mo">
-  <div class="mo__row" data-rv>
+  <div class="mo__row" data-rv data-play>
     <p class="mo__who">Яндексу<small>первый рекламный депозит, напрямую в&nbsp;кабинет клиники. Рекомендуем 150&nbsp;000&nbsp;₽, минимум 100&nbsp;000&nbsp;₽</small></p>
-    <p class="mo__sum"><span data-count="150000">150&nbsp;000</span>&nbsp;₽</p>
+    <p class="mo__sum">150&nbsp;000&nbsp;₽</p>
     <span class="mo__bar" aria-hidden="true"><i></i></span>
   </div>
-  <div class="mo__row mo__row--zero" data-rv style="--d:1">
+  <div class="mo__row mo__row--zero" data-rv data-play style="--d:1">
     <p class="mo__who">МедВектору<small>комиссия за&nbsp;работу на&nbsp;первом тесте</small></p>
     <p class="mo__sum">0&nbsp;₽</p>
     <span class="mo__bar" aria-hidden="true"></span>
@@ -31,7 +31,7 @@
 {% macro scale(o) %}
 <div class="sc">
   <h3 class="sc__title">{{ o.scaleTitle | t | safe }}</h3>
-  <ol class="sc__list" data-rv="fade">
+  <ol class="sc__list" data-rv="fade" data-play>
 {% for x in o.scale %}
     <li class="sc__seg" style="--g: {{ x[3] }}; --i: {{ loop.index0 }}">
       <span class="sc__when"><b>{{ loop.index }}</b>{{ x[1] | t | safe }}</span>
@@ -100,7 +100,7 @@
           <p class="ofz__cap"><b>МедВектору</b>комиссия за&nbsp;работу на&nbsp;первом тесте</p>
         </div>
         <div class="ofz__ya" data-rv style="--d:2">
-          <p class="ofz__sum"><span data-count="150000">150&nbsp;000</span>&nbsp;₽</p>
+          <p class="ofz__sum">150&nbsp;000&nbsp;₽</p>
           <p class="ofz__cap"><b>Яндексу</b>первый рекламный депозит, напрямую в&nbsp;кабинет клиники. Рекомендуем 150&nbsp;000&nbsp;₽, минимум 100&nbsp;000&nbsp;₽</p>
         </div>
       </div>
@@ -154,7 +154,7 @@
     <dl class="ofw__money">
       <div class="ofw__m" data-rv>
         <dt>Яндексу<small>первый рекламный депозит, напрямую в&nbsp;кабинет клиники. Рекомендуем 150&nbsp;000&nbsp;₽, минимум 100&nbsp;000&nbsp;₽</small></dt>
-        <dd><span data-count="150000">150&nbsp;000</span>&nbsp;₽</dd>
+        <dd>150&nbsp;000&nbsp;₽</dd>
       </div>
       <div class="ofw__m ofw__m--zero" data-rv style="--d:1">
         <dt>МедВектору<small>комиссия за&nbsp;работу на&nbsp;первом тесте</small></dt>
@@ -163,7 +163,7 @@
     </dl>
     <div class="ofw__road">
       <h3 class="ofw__t">{{ o.scaleTitle | t | safe }}</h3>
-      <ol class="ofw__stops" data-rv="fade">
+      <ol class="ofw__stops" data-rv="fade" data-play>
 {% for x in o.scale %}
         <li class="ofw__stop" style="--i:{{ loop.index0 }}">
           <span class="ofw__dot" aria-hidden="true"></span>

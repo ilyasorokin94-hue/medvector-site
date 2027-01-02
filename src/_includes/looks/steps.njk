@@ -6,7 +6,7 @@
 <section{{ c.attrs(s, 'lk-steps-line') }}>
   <div class="wrap">
     {{ c.head(s) }}
-    <ol class="sl sl--{{ s.items.length }}" data-rv="fade">
+    <ol class="sl sl--{{ s.items.length }}" data-rv="fade" data-play data-prog data-prog-hook="line">
 {% for r in s.items %}
       <li class="sl__i" style="--i:{{ loop.index0 }}">
         <span class="sl__top"><b class="sl__n">{{ loop.index }}</b>{% if r[2] %}<span class="sl__when">{{ r[0] | t | safe }}</span>{% endif %}</span>
@@ -41,10 +41,10 @@
 
 {# «Рельс»: заголовок закреплён слева, шаги справа на вертикальной линии, линия заполняется по мере чтения #}
 {% macro rail(s) %}
-<section{{ c.attrs(s, 'lk-steps-rail') }} data-look="steps-rail">
+<section{{ c.attrs(s, 'lk-steps-rail') }}>
   <div class="wrap stpr">
     {{ stack(s, 'stpr__head') }}
-    <ol class="stpr__list" data-prog data-prog-hook="stpr">
+    <ol class="stpr__list" data-prog data-prog-hook="line">
 {% for r in s.items %}
       <li class="stpr__i" data-rv style="--d:{{ loop.index0 % 2 }}">
         {{ when(r, 'stpr__when') }}
@@ -67,7 +67,7 @@
     <ol class="stpd" data-stack style="--n:{{ s.items.length }}">
 {% for r in s.items %}
       <li class="stpd__i{% if loop.last %} stpd__i--end{% endif %}" style="--i:{{ loop.index0 }}">
-        <div class="stpd__card{% if r[3] %} stpd__card--out{% endif %}" data-rv="scale">
+        <div class="stpd__card{% if r[3] %} stpd__card--out{% endif %}" data-rv>
           {% if r[2] %}<p class="stpd__big">{{ r[0] | t | safe }}</p>{% else %}<h3 class="stpd__big">{{ r[0] | t | safe }}</h3>{% endif %}
           <div class="stpd__body">
 {% if r[2] %}
@@ -103,7 +103,7 @@
           <h3 class="stpc__h">{{ title(r) }}</h3>
           <p class="stpc__p">{{ text(r) }}</p>
         </div>
-        <span class="stpc__track" aria-hidden="true" data-rv="fade"><i></i></span>
+        <span class="stpc__track" aria-hidden="true" data-play><i></i></span>
       </li>
 {% endfor %}
     </ol>
@@ -117,10 +117,10 @@
 <section{{ c.attrs(s, 'lk-steps-zigzag') }}>
   <div class="wrap">
     {{ c.head(s) }}
-    <ol class="stpz">
+    <ol class="stpz" data-prog data-prog-hook="line">
 {% for r in s.items %}
       <li class="stpz__i stpz__i--{{ 'l' if loop.index0 % 2 == 0 else 'r' }}" style="grid-row:{{ loop.index }} / span 2">
-        <div class="stpz__in" data-rv="{{ 'left' if loop.index0 % 2 == 0 else '' }}">
+        <div class="stpz__in" data-rv>
           {{ when(r, 'stpz__when') }}
           <h3 class="stpz__h">{{ title(r) }}</h3>
           <p class="stpz__p">{{ text(r) }}</p>
@@ -141,7 +141,7 @@
     <div class="stps" data-rv>
       <ol class="stps__list stps__list--{{ 'odd' if s.items.length % 2 else 'even' }}">
 {% for r in s.items %}
-        <li class="stps__i" style="--i:{{ loop.index0 }}">
+        <li class="stps__i" data-play>
           <span class="stps__ck" aria-hidden="true"></span>
           <div>
             {{ when(r, 'stps__when') }}

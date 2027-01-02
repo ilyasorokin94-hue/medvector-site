@@ -4,9 +4,9 @@
 .likp[data-n="2"], .likp[data-n="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .likp__i { position: relative; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .likp__img { margin-bottom: 8px; aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--r-lg); background: var(--fog); }
-.likp__img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--ease); }
+.likp__img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform var(--m2) var(--ease); }
 .likp__h { font-family: var(--disp); font-weight: var(--h-w); font-size: calc(clamp(21px, 1.7vw, 25px) * var(--h-k)); line-height: 1.14; letter-spacing: -.03em; text-wrap: balance; }
-.likp__a { text-decoration: none; transition: color .3s; }
+.likp__a { text-decoration: none; transition: color var(--m1); }
 .likp__a::after { content: ''; position: absolute; inset: 0; border-radius: var(--r-lg); }
 .likp__i p { color: var(--ink-2); font-size: calc(16px * var(--t-k)); line-height: 1.5; }
 .likp__i--bare { padding: clamp(22px, 2.2vw, 30px); border-radius: var(--r-lg); background: var(--fog); }

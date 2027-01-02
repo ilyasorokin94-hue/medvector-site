@@ -15,7 +15,7 @@
 {% endfor %}
         </ul>
       </div>
-      <div class="pl__money" data-rv style="--d:1">
+      <div class="pl__money" data-rv data-play style="--d:1">
         <h3 class="yn__h">{{ s.planTitle or 'Сколько это стоит' }}</h3>
         <ol class="pl__plan">
 {% for p in s.plan %}
@@ -75,7 +75,7 @@
     <h3 class="sr">{{ s.planTitle or 'Сколько это стоит' }}</h3>
     <ol class="plc">
 {% for p in s.plan %}
-      <li class="plc__i{% if loop.first %} plc__i--first dark{% endif %}" data-rv style="--d:{{ loop.index0 }}; --w: {{ p[3] }}">
+      <li class="plc__i{% if loop.first %} plc__i--first dark{% endif %}" data-rv data-play style="--d:{{ loop.index0 }}; --w: {{ p[3] }}">
         <span class="plc__bar" aria-hidden="true"><i></i></span>
         <span class="plc__m">{{ p[0] }}</span>
         <b class="plc__sum">{{ p[1] | t | safe }}</b>

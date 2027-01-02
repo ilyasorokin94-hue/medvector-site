@@ -6,7 +6,7 @@
 @font-face { font-family: 'Geologica'; font-style: normal; font-weight: 300 700; font-display: swap; src: url(../fonts/geologica-latin-text.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 /* знака рубля в двух файлах выше нет, его рисовал запасной шрифт телефона: один знак из той же Geologica вшит в стили */
 @font-face { font-family: 'Geologica'; font-style: normal; font-weight: 300 700; font-display: swap; src: url(data:font/woff2;base64,d09GMgABAAAAAAVUABQAAAAACqQAAAToAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGoElGx4cLj9IVkFSPD9NVkFSXAZgP1NUQVSBYAA8L2wRCAp8gQcLCAAwgRoBNgIkAwwEIAWIBgcgDAcbTAnIBB7496w/N0k5VlYaLdQ3XMhth4VmIfnz0fHr9/vVtx+PL2G6pTPUxJx7v1wWNYtEhpAsEYqYTvdqJbCoW2V2ugOhZCrHwwoEMlpBJIIVzEKSTR5vCicakX29iUxmGjOZy2KWs5Gd7OYQR7nMTR7ynh+FIvLEOPL/J/ANmLl2+8Fjp68+ffntD7/8/t//kskcFZ2QqlaqXKVajZq1atepWy89Iyu7YdNmlvyWrdq0bdexc5fuvfsNHmq1FRV7A8NHjPxmUh4CfPskM8kkI1q06tADIwrOTE1znBWxdamLvFW8dZTPQbRjaMBFVeWkDQsgiaVFt7lGIEsdlDgmwQNiiaUOMhrDTcCIHkuJ1efSNE0rsfr8Xqh/2Ei3j6cw4HPXrBpZUhz4DN5Lif2wt7Qws4t0tiL/iQ0d6KKVg8Bybx3pLNlS3uR4NlKakColj+jYqX03cRFVPWdY/99rMsj0XJ4AYkNxhXxRN5IVqchC9JDZ0QR/ZQOk7m26dREyjCguCQiBKOzWvZeQkPwOV0AoyGxkKTMZi4Mh9KANFjKpSvyMKZFE4rC1SEgiIfIIWidC5Kk0MFhWA4Oks4FmqY9tEr8CXZMkjGJhd13FZQZRlwfquVmiwzaNJZKI6wWRANA1kQujo1GoWaRHQVikquemX3k12qcPLadSQ2SGM/6N0ZgwDoWCtmyqG80IIXTJAKE3N1WPgQJXhjAqZiEjE/1qmdGtbBHUhXQRTNH9HBEC01UgNI0wkXrdpegXp1SakHksVtWZPy8pihITNCZi1OgwU2h/EYFnTMicZ0x8+tQcKsLmvBCTnpvNo3ajGzkW3cjMi2Vrt69ljtf2p+2NF93IDtefnN02sv+W69035djanFg4fVJg2qyVX9GFA4CYmSnJvyKp/VaURM5sLzSiIm988qSAHcYR4smTPHZMZPSkKYVsJP7aIJnShPTVEzk4KUHfHBVx926DBtOnK/ENGjSoUb0JaYzdVaANYy+T133vcEyRN6ambpwS/PXt85vnz5+3WCx/n59VoOWR5KkjcpyQFqQu/PXt4DDLb0bZ8FBp4mPlZ2le1EB9KXOzlPnzO0W/Giyh18AYXThzmazMH2GX3lNWHrJbMlaiYpFMwpuT84JEkcNtoZhK9kuJEQtqip9ZIlR8ZZl2YjUrNBHDWEczUZP1NOBXDqUR5+eHw8WL6CEEwRymLBHKVpaJZDErmJnJOoxMZD3RONiAmWHzjdBk8unFZsJpxUEYySkMJnJ3VZRDMFPZxHGfeErwCTWJynOhBXaKGEoFDgJ0w42TobgowEGFIgH62KFYKaclIwngYygFuHFgo327Y8dJaZI6kq2hAicd6PJiSgi8Oy47tAcllOKiuwCIsrtTkkiv58GFHT9+CqnAh59ShqtlvbG/CWtgAA9+mpGhDPRjxUcpHl7kJ715RwfpuPEpu2XQmVZ0oDV2jA1uiimlaUMRjOt613p0w07xkACJ6aVo8ce7caGSRTqZZJFJc0pF4ob7Pz/9ySSdpqSTTRMGCkpT1fmqmpA6AXzjd6QT7elGc9yTJGYFS9dC3HgYNZR6oJtUssm0dGNjV6YE2q0LPtyUYcf6RlE+FdOECVjdj0rNKcN7qOxawTDSsXIUiBtSHMsTQ44JRdGk4lJrPY/W0taSjd75pNCmHVTmAQA=) format('woff2'); unicode-range: U+20BD; }
-:root { --ink: #000f40; --ink-2: #3d4668; --ink-3: #5c6484; --vec: #008cd8; --vec-ink: #006aa6; --vec-dark: #2aa8f2; --vec-soft: #e4f3fc; --paper: #fff; --fog: #f2f4f7; --line: rgba(0, 15, 64, .15); --line-dark: rgba(255, 255, 255, .16); --on-dark-2: #b7c0dc; --ease: cubic-bezier(.22, 1, .36, 1); --wrap: 1440px; --gut: 40px; --sec: clamp(96px, 9.6vw, 148px); --r: 12px; --r-lg: 32px; --hdr: 80px; --fb: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; /* набор шрифтов 1: Geologica для заголовков и текста */ --disp: 'Geologica', var(--fb); --text: 'Geologica', var(--fb); --h-w: 500; --h-ls: -.045em; --h-lh: 1; --h-k: .94; --h-tt: none; --h3-k: 1; --h3-ls: -.025em; --t-w: 300; --t-k: 1; --t-b: 500; --num-w: 400; --lab-k: 1; }
+:root { --ink: #000f40; --ink-2: #3d4668; --ink-3: #5c6484; --vec: #008cd8; --vec-ink: #006aa6; --vec-dark: #2aa8f2; --vec-soft: #e4f3fc; --paper: #fff; --fog: #f2f4f7; --line: rgba(0, 15, 64, .15); --line-dark: rgba(255, 255, 255, .16); --on-dark-2: #b7c0dc; --ease: cubic-bezier(.22, 1, .36, 1); --m1: .25s; --m2: .5s; --m3: .8s; --wrap: 1440px; --gut: 40px; --sec: clamp(96px, 9.6vw, 148px); --r: 12px; --r-lg: 32px; --hdr: 80px; --fb: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; /* набор шрифтов 1: Geologica для заголовков и текста */ --disp: 'Geologica', var(--fb); --text: 'Geologica', var(--fb); --h-w: 500; --h-ls: -.045em; --h-lh: 1; --h-k: .94; --h-tt: none; --h3-k: 1; --h3-ls: -.025em; --t-w: 300; --t-k: 1; --t-b: 500; --num-w: 400; --lab-k: 1; }
 @media (max-width: 1100px) {
   :root { --gut: 28px; --hdr: 72px; }
 }
@@ -59,26 +59,18 @@ main { position: relative; display: block; }
   .sh__note { margin-top: 18px; max-width: 520px; padding-bottom: 0; }
 }
 /* ---------- кнопки и ссылки ---------- */
-.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 60px; padding: 0 30px; border: 0; border-radius: 99px; background: var(--ink); color: #fff; font: 500 calc(17px * var(--t-k))/1.2 var(--text); text-decoration: none; cursor: pointer; transition: background-color .4s var(--ease), color .4s var(--ease), box-shadow .4s var(--ease); will-change: transform; }
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 60px; padding: 0 30px; border: 0; border-radius: 99px; background: var(--ink); color: #fff; font: 500 calc(17px * var(--t-k))/1.2 var(--text); text-decoration: none; cursor: pointer; transition: background-color var(--m1) var(--ease), color var(--m1) var(--ease), box-shadow var(--m1) var(--ease), transform var(--m1) var(--ease), scale var(--m1) var(--ease); will-change: transform; }
 .btn:hover { background: var(--vec-ink); }
+.btn:active { scale: .98; }
 .btn--sm { min-height: 48px; padding: 0 22px; font-size: calc(16px * var(--t-k)); }
 .btn--light { background: #fff; color: var(--ink); }
 .btn--light:hover { background: var(--vec-dark); color: var(--ink); }
-.link { position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 6px 0; font-weight: 500; text-decoration: none; background: linear-gradient(currentColor, currentColor) left bottom / 100% 1px no-repeat; transition: background-size .6s var(--ease), color .3s; }
+.link { position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 6px 0; font-weight: 500; text-decoration: none; background: linear-gradient(currentColor, currentColor) left bottom / 100% 1px no-repeat; transition: background-size var(--m1) var(--ease), color var(--m1); }
 .link:hover { background-size: 0 1px; }
-/* списки без маркеров: пункты разделены тонкими линиями, по линии один раз пробегает голубой штрих, когда список появляется */
+/* списки без маркеров: пункты разделены тонкими линиями */
 .ticks { display: grid; border-top: 1px solid var(--line); }
 .ticks li { position: relative; padding: .62em 0; border-bottom: 1px solid var(--line); }
 .dark .ticks, .dark .ticks li { border-color: var(--line-dark); }
-.ticks li::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--vec); transform: scaleX(0); transform-origin: left; }
-.dark .ticks li::after { background: var(--vec-dark); }
-.ticks li:nth-child(2) { --n: 1; }
-.ticks li:nth-child(3) { --n: 2; }
-.ticks li:nth-child(4) { --n: 3; }
-.ticks li:nth-child(5) { --n: 4; }
-.ticks li:nth-child(6) { --n: 5; }
-.js .is-in .ticks li::after, .js .ticks.is-in li::after { animation: tickline 1.5s var(--ease) calc(.35s + var(--n, 0) * .13s) backwards; }
-@keyframes tickline { 0% { transform: scaleX(0); transform-origin: left; } 55% { transform: scaleX(1); transform-origin: left; } 56% { transform: scaleX(1); transform-origin: right; } 100% { transform: scaleX(0); transform-origin: right; } }
 /* пометка заглушки */
 .stub { display: inline-block; font-size: 13px; line-height: 1.35; color: var(--ink-3); border-bottom: 1px dashed currentColor; }
 .dark .stub { color: var(--on-dark-2); }
@@ -90,7 +82,7 @@ main { position: relative; display: block; }
 .dark { color: #fff; }
 .sec__body { position: relative; }
 /* шапка сплошная: через полупрозрачную читались строки под логотипом, а размытие фона тормозит телефоны */
-.hdr { position: fixed; inset: 0 0 auto; z-index: 50; height: var(--hdr); background: #fff; border-bottom: 1px solid transparent; transition: transform .4s var(--ease), border-color .3s, background-color .4s; }
+.hdr { position: fixed; inset: 0 0 auto; z-index: 50; height: var(--hdr); background: #fff; border-bottom: 1px solid transparent; transition: transform var(--m2) var(--ease), border-color var(--m1), background-color var(--m1); }
 .hdr.is-scrolled { border-bottom-color: var(--line); }
 .hdr.is-hidden { transform: translateY(-100%); }
 .hdr__in { display: flex; align-items: center; gap: 40px; height: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gut); }
@@ -99,22 +91,22 @@ main { position: relative; display: block; }
 .hdr__logo .lg-d { display: none; }
 .hdr__nav { display: flex; align-items: center; gap: 36px; }
 .hdr__nav > a, .drop__btn { position: relative; padding: 8px 0; font-size: calc(16px * var(--t-k)); font-weight: 500; text-decoration: none; }
-.hdr__nav > a::after, .drop__btn::after { content: ''; position: absolute; left: 0; right: 0; bottom: 2px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .6s var(--ease); }
+.hdr__nav > a::after, .drop__btn::after { content: ''; position: absolute; left: 0; right: 0; bottom: 2px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform var(--m1) var(--ease); }
 .hdr__nav > a:hover::after, .drop__btn:hover::after, .drop.is-open .drop__btn::after { transform: scaleX(1); transform-origin: left; }
 .drop { position: relative; }
 .drop__btn { display: inline-flex; align-items: center; gap: 8px; border: 0; background: none; cursor: pointer; }
-.drop__ic { width: 8px; height: 8px; margin-top: -4px; border-right: 2px solid var(--vec); border-bottom: 2px solid var(--vec); transform: rotate(45deg); transition: transform .6s var(--ease), margin .6s var(--ease); }
+.drop__ic { width: 8px; height: 8px; margin-top: -4px; border-right: 2px solid var(--vec); border-bottom: 2px solid var(--vec); transform: rotate(45deg); transition: transform var(--m1) var(--ease), margin var(--m1) var(--ease); }
 .drop.is-open .drop__ic { transform: rotate(225deg); margin-top: 4px; }
-.drop__panel { position: absolute; left: -28px; top: 100%; width: 372px; padding-top: 18px; visibility: hidden; opacity: 0; transform: translateY(-8px); transition: opacity .35s var(--ease), transform .5s var(--ease), visibility 0s .35s; }
-.drop.is-open .drop__panel, .no-js .drop:hover .drop__panel, .no-js .drop:focus-within .drop__panel { visibility: visible; opacity: 1; transform: none; transition: opacity .35s var(--ease), transform .5s var(--ease); }
+.drop__panel { position: absolute; left: -28px; top: 100%; width: 372px; padding-top: 18px; visibility: hidden; opacity: 0; transform: translateY(-8px); transition: opacity var(--m1) var(--ease), transform var(--m1) var(--ease), visibility 0s var(--m1); }
+.drop.is-open .drop__panel, .no-js .drop:hover .drop__panel, .no-js .drop:focus-within .drop__panel { visibility: visible; opacity: 1; transform: none; transition: opacity var(--m1) var(--ease), transform var(--m1) var(--ease); }
 .drop__list { padding: 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--paper); color: var(--ink); box-shadow: 0 24px 48px -24px rgba(0, 15, 64, .28); }
-.drop__list a { display: grid; gap: 2px; padding: 12px 18px; border-radius: 8px; text-decoration: none; transition: background-color .4s var(--ease); }
+.drop__list a { display: grid; gap: 2px; padding: 12px 18px; border-radius: 8px; text-decoration: none; transition: background-color var(--m1) var(--ease); }
 .drop__list b { font-size: 17px; font-weight: 500; line-height: 1.3; }
 .drop__list small { font-size: 14px; line-height: 1.35; color: var(--ink-3); }
 .drop__list a:hover { background: var(--fog); }
 .drop__list a:hover b { color: var(--vec-ink); }
 .burger { display: none; position: relative; z-index: 60; width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--ink); cursor: pointer; }
-.burger span { position: absolute; left: 15px; right: 15px; height: 2px; background: #fff; transition: transform .5s var(--ease); }
+.burger span { position: absolute; left: 15px; right: 15px; height: 2px; background: #fff; transition: transform var(--m2) var(--ease); }
 .burger span:first-child { top: 19px; }
 .burger span:last-child { top: 27px; }
 .is-menu .burger { background: #fff; }
@@ -138,9 +130,9 @@ main { position: relative; display: block; }
   .hdr__cta { display: none; }
   .hdr__logo img { width: 150px; }
 }
-/* мобильное меню */
-.mnav { position: fixed; inset: 0; z-index: 55; display: flex; flex-direction: column; justify-content: space-between; padding: calc(var(--hdr) + 32px) var(--gut) 32px; background: var(--ink); color: #fff; overflow-y: auto; visibility: hidden; clip-path: inset(0 0 100% 0); transition: clip-path .8s var(--ease), visibility 0s .8s; }
-.mnav.is-open { visibility: visible; clip-path: inset(0 0 0 0); transition: clip-path .8s var(--ease); }
+/* мобильное меню: лист выезжает сверху целиком. Двигаем transform, а не обрезку: обрезку телефон перерисовывает в каждом кадре */
+.mnav { position: fixed; inset: 0; z-index: 55; display: flex; flex-direction: column; justify-content: space-between; padding: calc(var(--hdr) + 32px) var(--gut) 32px; background: var(--ink); color: #fff; overflow-y: auto; visibility: hidden; transform: translateY(-100%); transition: transform var(--m2) var(--ease), visibility 0s var(--m2); }
+.mnav.is-open { visibility: visible; transform: none; transition: transform var(--m2) var(--ease); }
 .mnav__nav a { display: flex; align-items: baseline; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line-dark); font: var(--h-w) calc(clamp(30px, 8vw, 52px) * var(--h-k))/1.05 var(--disp); letter-spacing: var(--h-ls); text-transform: var(--h-tt); text-decoration: none; }
 .mnav__h { margin-bottom: 6px; font-size: 15px; color: var(--on-dark-2); }
 .mnav__sub { padding-bottom: 14px; border-bottom: 1px solid var(--line-dark); }
@@ -157,7 +149,7 @@ main { position: relative; display: block; }
 .ftr__say { max-width: 290px; margin-top: 22px; font-size: 16px; line-height: 1.5; color: var(--on-dark-2); text-wrap: balance; }
 .ftr__col { display: grid; align-content: start; gap: 10px; }
 .ftr__col h2 { margin: 0 0 8px; font: 400 14px var(--text); color: var(--on-dark-2); }
-.ftr__col a { justify-self: start; font-size: 16px; text-decoration: none; background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat; transition: background-size .6s var(--ease); }
+.ftr__col a { justify-self: start; font-size: 16px; text-decoration: none; background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat; transition: background-size var(--m1) var(--ease); }
 .ftr__col a:hover { background-size: 100% 1px; }
 .ftr__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; padding-top: 24px; border-top: 1px solid var(--line-dark); font-size: 14px; color: var(--on-dark-2); }
 .ftr__bottom nav { display: flex; flex-wrap: wrap; gap: 8px 28px; }
@@ -176,26 +168,24 @@ main { position: relative; display: block; }
   .ftr__top { grid-template-columns: minmax(0, 1fr); }
 }
 /* ---------- появление ---------- */
-.js [data-rv] { opacity: 0; transform: translateY(26px); transition: opacity .9s var(--ease) calc(var(--d, 0) * 80ms), transform 1.1s var(--ease) calc(var(--d, 0) * 80ms); }
+/* одно движение на весь сайт: блок поднимается на 16 px и проступает за полсекунды, соседи идут очередью не длиннее трёх шагов.
+   Какие ещё движения есть и где их ставить, решено заранее: база проекта, «Движение на сайте» */
+.js [data-rv] { opacity: 0; transform: translateY(16px); transition: opacity var(--m2) ease-out calc(min(var(--d, 0), 3) * 60ms), transform var(--m2) var(--ease) calc(min(var(--d, 0), 3) * 60ms); }
 .js [data-rv="fade"] { transform: none; }
-.js [data-rv="left"] { transform: translateX(-34px); }
-.js [data-rv="scale"] { transform: scale(.94); }
-.js [data-rv="clip"] { opacity: 1; transform: none; clip-path: inset(0 0 100% 0); transition: clip-path 1.2s var(--ease) calc(var(--d, 0) * 80ms); }
 .js [data-rv].is-in { opacity: 1; transform: none; }
-.js [data-rv="clip"].is-in { clip-path: inset(0 0 0 0); }
-/* заголовок по строкам: каждая строка выезжает из-под маски */
-.js .ln { display: block; overflow: hidden; padding-bottom: .12em; margin-bottom: -.12em; }
-.js .ln > span { display: inline-block; vertical-align: top; transform: translateY(105%); transition: transform 1.15s var(--ease) calc(var(--l, 0) * 110ms + 80ms); }
-.js .is-in .ln > span, .js .ln.is-in > span { transform: none; }
-/* ---------- курсор-стрелка (только мышь): поворачивается по ходу движения ---------- */
+/* первый экран стоит на месте сразу: человек открыл страницу, чтобы читать, а не ждать */
+.js #intro [data-rv], .js [data-sec="hero"] [data-rv] { opacity: 1; transform: none; transition: none; }
+/* страницу быстро бросили пальцем: блок встаёт на место сразу, навстречу не едет пустой экран */
+.js [data-rv].is-now { transition: none !important; }
 /* ---------- меньше движения ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto !important; }
-  .js [data-rv], .js .ln > span { opacity: 1 !important; transform: none !important; clip-path: none !important; transition: none !important; }
+  .js [data-rv] { opacity: 1 !important; transform: none !important; transition: none !important; }
   *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition: none !important; }
 }
 @media print {
   .hdr, .mnav, .mcta, .burger { display: none !important; }
+  .js [data-rv] { opacity: 1 !important; transform: none !important; }
 }
 /* секция за экраном: бесконечные анимации стоят, браузер не тратит на них кадры */
 .is-off *, .is-off *::before, .is-off *::after { animation-play-state: paused !important; }

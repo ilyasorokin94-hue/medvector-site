@@ -8,8 +8,8 @@
 .stpc__track::after { content: ''; position: absolute; right: 0; top: 0; bottom: 0; width: 1px; background: var(--line); }
 .stpc__track i { grid-column: calc(var(--i) + 1) / span 1; height: 14px; margin: 0 6px; border-radius: 99px; background: var(--ink); transform-origin: left; }
 .stpc__row:first-child .stpc__track i { background: var(--vec); }
-.js .stpc__track i { transform: scaleX(0); transition: transform 1.1s var(--ease) .25s; }
-.js .stpc__track.is-in i { transform: none; }
+.js .stpc__track i { transform: scaleX(0); transition: transform var(--m3) var(--ease); }
+.js .stpc__track.is-play i { transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .js .stpc__track i { transform: none; transition: none; }
 }

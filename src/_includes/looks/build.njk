@@ -39,7 +39,7 @@
 {% endfor %}
     </div>
 {% if s.days %}
-    <ol class="sl sl--{{ s.days.length }} bc__days" data-rv="fade">
+    <ol class="sl sl--{{ s.days.length }} bc__days" data-rv="fade" data-play data-prog data-prog-hook="line">
 {% for r in s.days %}
       <li class="sl__i" style="--i:{{ loop.index0 }}">
         <span class="sl__top"><b class="sl__n">{{ loop.index }}</b><span class="sl__when">{{ r[0] | t | safe }}</span></span>
@@ -74,7 +74,7 @@
     <div class="bdt">
 {% for i in s.items %}
       <article class="bdt__i{% if loop.index0 % 2 %} bdt__i--r{% endif %}">
-        <div class="bdt__pic bdt__pic--{{ i.art }}" data-rv="scale">{{ art(i.art) }}</div>
+        <div class="bdt__pic bdt__pic--{{ i.art }}" data-rv>{{ art(i.art) }}</div>
         <div class="bdt__txt" data-rv style="--d:1">
           <h3 class="bdt__h">{{ i.title | t | safe }}</h3>
           <p>{{ i.text | t | safe }}</p>

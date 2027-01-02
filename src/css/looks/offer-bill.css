@@ -7,8 +7,8 @@
 .mo__sum { justify-self: end; font: var(--num-w) calc(clamp(52px, 8vw, 132px) * var(--h-k))/.9 var(--disp); letter-spacing: var(--h-ls); white-space: nowrap; }
 .mo__row--zero .mo__sum { color: var(--vec-dark); }
 .mo__bar { grid-column: 1 / -1; height: 4px; border-radius: 4px; background: var(--line-dark); overflow: hidden; }
-.mo__bar i { display: block; height: 100%; background: var(--vec-dark); transform: scaleX(0); transform-origin: left; transition: transform 1.6s var(--ease) .3s; }
-.mo__row.is-in .mo__bar i, .no-js .mo__bar i { transform: none; }
+.mo__bar i { display: block; height: 100%; background: var(--vec-dark); transform: scaleX(0); transform-origin: left; transition: transform var(--m3) var(--ease); }
+.mo__row.is-play .mo__bar i, .no-js .mo__bar i { transform: none; }
 .rc-wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px clamp(32px, 6vw, 120px); align-items: start; margin-bottom: clamp(64px, 7vw, 112px); }
 .rc-wrap .lead { margin-top: 14px; }
 .sc__title { font-family: var(--disp); font-weight: var(--h-w); font-size: calc(clamp(26px, 2.6vw, 40px) * var(--h-k)); line-height: 1.08; letter-spacing: -.035em; }
@@ -30,7 +30,7 @@
 .sc__bar { height: 4px; border-radius: 4px; background: var(--line-dark); overflow: hidden; }
 .sc__bar i { display: block; height: 100%; background: #fff; transform: scaleX(0); transform-origin: left; }
 .sc__seg:nth-child(3) .sc__bar i { background: var(--vec-dark); }
-.js .sc__list.is-in .sc__bar i { transform: none; transition: transform 1.1s var(--ease) calc(.2s + var(--i) * .3s); }
+.js .sc__list.is-play .sc__bar i { transform: none; transition: transform .3s linear calc(var(--i) * .3s); }
 .no-js .sc__bar i { transform: none; }
 .sc__seg h4 { margin-top: 6px; font-size: calc(20px * var(--t-k)); font-weight: 500; }
 .sc__seg p { font-size: calc(15.5px * var(--t-k)); color: var(--on-dark-2); }

@@ -1,6 +1,6 @@
 /* ссылки «Тёмные плитки»: тёмная секция, плитки по две в ряд, заголовок подчёркнут */
 .likd { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 20px); }
-.likd__i { position: relative; display: flex; flex-direction: column; gap: 12px; min-height: 200px; padding: clamp(24px, 2.6vw, 38px) clamp(24px, 2.6vw, 38px) 30px; border: 1px solid var(--line-dark); border-radius: var(--r-lg); transition: background-color .5s var(--ease), border-color .5s; }
+.likd__i { position: relative; display: flex; flex-direction: column; gap: 12px; min-height: 200px; padding: clamp(24px, 2.6vw, 38px) clamp(24px, 2.6vw, 38px) 30px; border: 1px solid var(--line-dark); border-radius: var(--r-lg); transition: background-color var(--m1) var(--ease), border-color var(--m1); }
 .likd__i:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .likd__h { font-family: var(--disp); font-weight: var(--h-w); font-size: calc(clamp(24px, 2.2vw, 32px) * var(--h-k)); line-height: 1.1; letter-spacing: -.035em; text-wrap: balance; }
 .likd__a { text-decoration: underline; text-decoration-color: var(--vec-dark); text-decoration-thickness: 1px; text-underline-offset: 5px; }

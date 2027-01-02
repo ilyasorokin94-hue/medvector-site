@@ -1,5 +1,5 @@
 /* МедВектор, внутренние страницы. Поведение как на главной (assets/js/home.js): плавная прокрутка, шапка, меню,
-   появление блоков, счётчики, магнитные кнопки и курсор. Плюс то, что есть только здесь: вкладки, шаги и переключатели
+   появление блоков, отклик кнопок, переход между страницами. Плюс то, что есть только здесь: вкладки, шаги и переключатели
    в секциях, форма заявки с выбором услуги, нижняя полоса с кнопкой на телефоне и панель выбора вариантов в сборке выбора.
    Плавная прокрутка: assets/js/vendor/lenis.min.js (подключается раньше).
    Файл assets/js/pages.js собирается при сборке из src/js: основа, поведение использованных вариантов секций (src/js/looks) и запуск. */
@@ -11,8 +11,7 @@
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
-  var fmt = function (n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); };
-  var MV = window.MV = { reduce: reduce, fine: fine, clamp: clamp, frames: [], on: {} };
+  var MV = window.MV = { reduce: reduce, fine: fine, clamp: clamp, on: {} };
   // если скрипт пришёл поздно, страница уже показана как без скриптов (см. таймер в <head>): возвращаем обычный режим
   root.classList.remove('no-js'); root.classList.add('js');
   var vh = innerHeight;
@@ -59,7 +58,8 @@
   };
   if (burger && mnav) {
     burger.addEventListener('click', function () { setMenu(!menuOpen); });
-    mnav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+    // ссылка на другую страницу меню не закрывает: новая страница ложится прямо поверх него
+    mnav.addEventListener('click', function (e) { var a = e.target.closest('a'); if (a && a.pathname === location.pathname) setMenu(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menuOpen) { setMenu(false); burger.focus(); } });
     matchMedia('(min-width: 1021px)').addEventListener('change', function (e) { if (e.matches && menuOpen) setMenu(false); });
   }
@@ -74,50 +74,68 @@
     document.addEventListener('click', function (e) { if (!drop.contains(e.target) || e.target.closest('a')) set(false); });
   });
 
-  /* ---------- появление блоков ---------- */
+  /* ---------- появление блоков ----------
+     Блок начинает проступать, пока он ещё чуть ниже края экрана. Страницу быстро бросили пальцем или прыгнули по ссылке:
+     блок проскочил бы весь экран раньше, чем проявится, поэтому встаёт на место сразу (is-now). Всё, что осталось выше экрана,
+     тоже стоит на месте: при возврате вверх пустых мест нет. */
+  var speed = 0, sY = scrollY, sT = 0;
+  addEventListener('scroll', function () {
+    var n = performance.now(), y = scrollY;
+    // шаг не длиннее 100 мс: прыжок после паузы это тоже быстрая прокрутка
+    speed = Math.abs(y - sY) / clamp(n - sT, 8, 100); sY = y; sT = n;
+  }, { passive: true });
+  var fast = function () { return performance.now() - sT < 120 && speed * 500 > vh; };
+  var show = function (el, past) {
+    if (past || fast()) { el.classList.add('is-now'); setTimeout(function () { el.classList.remove('is-now'); }, 120); }
+    el.classList.add('is-in');
+  };
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
     es.forEach(function (e) {
       if (!e.isIntersecting) return;
-      var row = e.target.parentElement, side = row && /auto|scroll/.test(getComputedStyle(row).overflowX);
+      var row = e.target.parentElement, side = row && /auto|scroll/.test(getComputedStyle(row).overflowX), past = e.boundingClientRect.bottom < 0;
       // карточки в ленте, которая листается вбок (телефон): появляются всей лентой, иначе те, что за краем экрана, так и остались бы скрытыми
-      (side ? $$(':scope > [data-rv]', row) : [e.target]).forEach(function (el) { el.classList.add('is-in'); io.unobserve(el); });
+      (side ? $$(':scope > [data-rv]', row) : [e.target]).forEach(function (el) { show(el, past); io.unobserve(el); });
     });
-  }, { rootMargin: '0px 0px -6% 0px' }) : null;
+  }, { rootMargin: '200000px 0px 10% 0px' }) : null;
+  /* живой образец с data-play (полосы, шкала, отметки) начинается позже блока: когда его уже видно, а не у самого края экрана */
+  var playIO = io && new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-play'); playIO.unobserve(e.target); } });
+  }, { rootMargin: '200000px 0px -18% 0px' });
   var watch = function (scope, replay) {
-    $$('[data-rv], .ticks', scope).forEach(function (el) {
-      if (reduce || !io) { el.classList.add('is-in'); return; }
+    $$('[data-rv]', scope).forEach(function (el) {
+      // первый экран стоит на месте сразу, без проявления (правило в стилях)
+      if (reduce || !io || el.closest('#intro, [data-sec="hero"]')) { el.classList.add('is-in'); return; }
       if (replay) el.classList.remove('is-in');
-      if (el.classList.contains('is-in')) return;
-      /* первый экран показываем целиком сразу, не дожидаясь прокрутки */
-      if (el.closest('#intro, [data-sec="hero"]')) { requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('is-in'); }); }); return; }
-      io.observe(el);
+      if (!el.classList.contains('is-in')) io.observe(el);
+    });
+    $$('[data-play]', scope).forEach(function (el) {
+      if (reduce || !io) { el.classList.add('is-play'); return; }
+      if (replay) el.classList.remove('is-play');
+      if (!el.classList.contains('is-play')) playIO.observe(el);
     });
   };
-  MV.watch = watch;
 
-  /* ---------- счётчики: число набегает с нуля, когда видно ---------- */
-  var countIO = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
-    es.forEach(function (e) {
-      if (!e.isIntersecting) return; countIO.unobserve(e.target);
-      var el = e.target, to = parseFloat(el.dataset.count), t0 = performance.now(), dur = 1400;
-      if (reduce) { el.textContent = fmt(to); return; }
-      var tick = function (now) { var p = clamp((now - t0) / dur, 0, 1), k = 1 - Math.pow(1 - p, 4); el.textContent = fmt(to * k); if (p < 1) requestAnimationFrame(tick); };
-      requestAnimationFrame(tick);
-    });
-  }, { rootMargin: '0px 0px -8% 0px' }) : null;
-  var counts = function (scope) { $$('[data-count]', scope).forEach(function (el) { if (countIO && !el.dataset.cdone) { el.dataset.cdone = 1; countIO.observe(el); } }); };
-  MV.counts = counts;
-
-  /* ---------- магнитные кнопки и курсор (только мышь) ---------- */
+  /* ---------- отклик: главная кнопка чуть тянется за мышью, не дальше 6 px, чтобы по ней было легко попасть ---------- */
   if (fine && !reduce) {
+    var mag = null;
     document.addEventListener('pointermove', function (e) {
       var b = e.target.closest && e.target.closest('[data-magnetic]');
-      $$('[data-magnetic].is-mag').forEach(function (x) { if (x !== b) { x.style.transform = ''; x.classList.remove('is-mag'); } });
+      if (mag && mag !== b) { mag.style.transform = ''; mag = null; }
       if (!b) return;
-      var r = b.getBoundingClientRect();
-      b.classList.add('is-mag'); b.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * 0.22).toFixed(1) + 'px,' + ((e.clientY - r.top - r.height / 2) * 0.3).toFixed(1) + 'px)';
+      var r = b.getBoundingClientRect(); mag = b;
+      b.style.transform = 'translate(' + clamp((e.clientX - r.left - r.width / 2) * .1, -6, 6).toFixed(1) + 'px,' + clamp((e.clientY - r.top - r.height / 2) * .15, -4, 4).toFixed(1) + 'px)';
     }, { passive: true });
   }
+  // без этой строки iPhone не показывает нажатое состояние кнопок (:active)
+  document.addEventListener('touchstart', function () {}, { passive: true });
+
+  /* ---------- переход между страницами ----------
+     Новая страница ложится поверх старой (стили: ::view-transition). Только по нажатию ссылки: «назад» и жест от края экрана
+     браузер показывает сам, второе движение поверх не нужно. Браузер без такой возможности просто открывает страницу. */
+  var clickAt = -1e9;
+  document.addEventListener('click', function (e) { var a = e.target.closest('a[href]'); if (a && a.pathname !== location.pathname) clickAt = performance.now(); }, true);
+  addEventListener('pageswap', function (e) { if (e.viewTransition && performance.now() - clickAt > 5000) e.viewTransition.skipTransition(); });
+  addEventListener('pageshow', function (e) { clickAt = -1e9; if (e.persisted && menuOpen) setMenu(false); });
 
   /* ---------- прокрутка: прогресс секций (--p от 0 до 1) ---------- */
   var progs = [];
@@ -130,14 +148,22 @@
       if (el.dataset.prog === 'pin') p = clamp(-r.top / Math.max(1, r.height - vh), 0, 1);
       else p = clamp((vh - r.top) / (vh + r.height), 0, 1);
       // пишем, только если значение изменилось: каждая запись пересчитывает стили блока
-      var v = p.toFixed(3); if (el.__p !== v) { el.__p = v; el.style.setProperty('--p', v); if (MV.on[el.dataset.progHook]) MV.on[el.dataset.progHook](el, p); }
+      var v = p.toFixed(3), hook = MV.on[el.dataset.progHook];
+      if (el.__p !== v) { el.__p = v; if (hook) hook(el, p); else el.style.setProperty('--p', v); }
     }
+  };
+  // линия ведёт по шагам: заполняется до строки чтения (62% высоты экрана), пройденные шаги отмечаются
+  MV.on.line = function (list) {
+    if (reduce) return;
+    var at = vh * .62, r = list.getBoundingClientRect(), its = list.children, on = [], i;
+    for (i = 0; i < its.length; i++) on.push(its[i].getBoundingClientRect().top + 10 < at);
+    list.style.setProperty('--q', clamp((at - r.top) / Math.max(1, r.height), 0, 1).toFixed(3));
+    for (i = 0; i < its.length; i++) its[i].classList.toggle('is-on', on[i]);
   };
   var ticking = false;
   addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; onScroll(); }); } }, { passive: true });
   var rt;
   addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { vh = innerHeight; onScroll(); }, 140); });
-  var loop = function (now) { for (var i = 0; i < MV.frames.length; i++) MV.frames[i](now); requestAnimationFrame(loop); };
 
   /* ---------- вкладки: кнопки role="tab" управляют панелями по aria-controls, стрелки переключают ---------- */
   var tabs = function (scope) {
@@ -148,7 +174,7 @@
         btns.forEach(function (b, k) {
           var on = k === i;
           b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; b.classList.toggle('is-on', on);
-          if (panels[k]) { panels[k].hidden = !on; if (on) { watch(panels[k], true); counts(panels[k]); } }
+          if (panels[k]) { panels[k].hidden = !on; if (on) watch(panels[k], true); }
         });
         box.style.setProperty('--tab', i);
         if (focus) btns[i].focus();
@@ -198,26 +224,12 @@
     if (a.dataset.dir) $$('#start select[name="direction"]').forEach(function (d) { d.value = a.dataset.dir; });
   });
 
-  /* ---------- запрос в образце печатается по буквам ---------- */
-  var typing = function (scope) {
-    if (reduce || !('IntersectionObserver' in window)) return;
-    $$('[data-type]', scope).forEach(function (el) {
-      if (el.__t) return; el.__t = 1;
-      var txt = el.dataset.type; el.textContent = '';
-      var o = new IntersectionObserver(function (es) {
-        if (!es[0].isIntersecting) return; o.disconnect();
-        var i = 0; setTimeout(function () { var t = setInterval(function () { el.textContent = txt.slice(0, ++i); if (i >= txt.length) clearInterval(t); }, 65); }, 500);
-      }, { threshold: 0.8 });
-      o.observe(el);
-    });
-  };
-
   /* ---------- поведение отдельных вариантов секций: каждый вариант регистрирует MV.looks[имя](секция) ---------- */
   MV.looks = MV.looks || {};
   var mountLooks = function (scope) {
     $$('[data-look]', scope).forEach(function (el) { var f = MV.looks[el.dataset.look]; if (f && !el.__look) { el.__look = 1; f(el, MV); } });
   };
-  var mount = function (scope) { watch(scope); counts(scope); tabs(scope); forms(scope); typing(scope); mountLooks(scope); findProgs(); onScroll(); };
+  var mount = function (scope) { watch(scope); tabs(scope); forms(scope); mountLooks(scope); findProgs(); onScroll(); };
   MV.mount = mount;
 
   /* ---------- секция за экраном: бесконечные анимации стоят ---------- */
@@ -348,7 +360,6 @@
     mount(document);
     stacks();
     onHeader();
-    requestAnimationFrame(loop);
   };
   MV.boot = boot;
 })();

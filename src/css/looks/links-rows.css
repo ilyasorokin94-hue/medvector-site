@@ -1,7 +1,7 @@
 /* ссылки «Строки»: вся строка нажимается, заголовок подчёркнут и при наведении меняет цвет */
 .lnr { border-top: 1px solid var(--line); }
-.lnr__i { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 24px; align-items: center; padding: clamp(20px, 2.2vw, 30px) 0; border-bottom: 1px solid var(--line); transition: background-color .4s var(--ease); }
-.lnr .lnr__a { text-decoration: underline; text-decoration-color: var(--vec); text-decoration-thickness: 1px; text-underline-offset: 5px; transition: color .3s; }
+.lnr__i { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 24px; align-items: center; padding: clamp(20px, 2.2vw, 30px) 0; border-bottom: 1px solid var(--line); transition: background-color var(--m1) var(--ease); }
+.lnr .lnr__a { text-decoration: underline; text-decoration-color: var(--vec); text-decoration-thickness: 1px; text-underline-offset: 5px; transition: color var(--m1); }
 .lnr__a::after { content: ''; position: absolute; inset: 0; }
 .lnr__i p { color: var(--ink-2); font-size: calc(16px * var(--t-k)); }
 .lnr__i:hover .lnr__a { color: var(--vec-ink); }

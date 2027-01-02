@@ -99,7 +99,7 @@
         {{ listnote(s, 'pkpn__ln') }}
       </div>
       <div class="pkpn__side">
-        <div class="pkpn__card dark" data-rv="scale">
+        <div class="pkpn__card dark" data-rv>
           <h3 class="yn__h">{{ s.termsTitle | t | safe }}</h3>
           <dl class="pkpn__terms{% if s.bigFirst %} pkpn__terms--big{% endif %}">
 {% for r in s.terms %}
@@ -150,7 +150,7 @@
 <section{{ c.attrs(s, 'lk-pack-ticket') }}>
   <div class="wrap">
     {{ c.head(s) }}
-    <div class="pktk" data-rv="scale">
+    <div class="pktk" data-rv>
       <div class="pktk__a">
         <h3 class="yn__h">{{ s.listTitle | t | safe }}</h3>
         <ul class="pktk__ul">

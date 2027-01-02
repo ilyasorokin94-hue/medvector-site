@@ -37,7 +37,7 @@
 <section{{ c.attrs(s, 'lk-yesno-split') }}>
   <div class="wrap">
     {{ c.head(s) }}
-    <div class="ys" data-rv="scale">
+    <div class="ys" data-rv>
 {% for part in ([['yes', yesT, s.yes], ['no', noT, s.no]] if s.yesFirst else [['no', noT, s.no], ['yes', yesT, s.yes]]) %}
       <div class="ys__half ys--{{ part[0] }}{% if part[0] == 'yes' %} dark{% endif %}">
         <h3 class="ys__h">{{ part[1] | t | safe }}</h3>

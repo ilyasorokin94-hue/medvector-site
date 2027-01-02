@@ -48,11 +48,11 @@ html:has(.is-obrazec) { scroll-padding-top: calc(var(--hdr) + 64px); }
 .kc__b li { height: 200px; }
 .kc__v { margin-bottom: 5px; font-size: 13px; line-height: 1.2; white-space: nowrap; color: var(--ink-2); }
 .is-last .kc__v { color: var(--ink); font-weight: 500; }
-.kc__b i { flex: none; width: 100%; max-width: 30px; height: calc(150px * var(--hn, 1)); border-radius: 4px 4px 0 0; background: #a9d6f2; transition: background .25s; }
+.kc__b i { flex: none; width: 100%; max-width: 30px; height: calc(150px * var(--hn, 1)); border-radius: 4px 4px 0 0; background: #a9d6f2; transition: background var(--m1); }
 .kc__b .is-last i { background: var(--vec); }
 .kc__b li:hover i { background: var(--vec-ink); }
 .kc__b small { align-self: stretch; padding-top: 7px; border-top: 1px solid #c3cbdc; font-size: 13px; line-height: 1; text-align: center; color: var(--ink-3); }
-.kc--many .kc__v { opacity: 0; transition: opacity .2s; }
+.kc--many .kc__v { opacity: 0; transition: opacity var(--m1); }
 .kc--many .is-edge .kc__v { opacity: 1; }
 .kc--many .kc__b:hover .kc__v { opacity: 0; }
 .kc--many .kc__b li:hover .kc__v { opacity: 1; }

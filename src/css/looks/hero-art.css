@@ -105,7 +105,7 @@
 .ha__call > span { display: grid; gap: .2em; }
 .ha__tel { position: relative; width: 2.6em; height: 2.6em; border-radius: 50%; background: var(--vec); }
 .ha__tel::before { content: ''; position: absolute; inset: .85em; border-radius: 50%; background: var(--paper); }
-.ha__tel::after { content: ''; position: absolute; inset: -.45em; border-radius: 50%; border: 1px solid var(--vec); animation: ha-ping 2.2s var(--ease) 1.4s 3; opacity: 0; }
+.ha__tel::after { content: ''; position: absolute; inset: -.45em; border-radius: 50%; border: 1px solid var(--vec); animation: ha-ping 2.2s var(--ease) 1.4s; opacity: 0; }
 /* медицинские центры: направления клиник */
 .ha__grid { position: absolute; inset: 8%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1em; }
 .ha__tile { position: static; display: flex; flex-direction: column; justify-content: space-between; padding: 1.1em; font-size: 1.05em; font-weight: 500; line-height: 1.2; color: var(--ink); }

@@ -1,10 +1,10 @@
 /* МедВектор, главная. Один файл из трёх частей:
-   1. Общее: шапка, меню, появление блоков, счётчики, шар в колесе вопросов, курсор, вкладки, форма.
+   1. Общее: шапка, меню, появление блоков, отклик кнопок, переход между страницами, шар в колесе вопросов, вкладки, форма.
    2. Линия-вектор: одна линия через всю страницу по меткам [data-vp].
    3. Секции: указатель кейсов, колесо вопросов.
    Плавная прокрутка: assets/js/vendor/lenis.min.js (подключается раньше). */
 
-/* ===== Общее: шапка, меню, появление блоков, счётчики, зуб, курсор, вкладки, форма ===== */
+/* ===== Общее: шапка, меню, появление блоков, отклик, шар, вкладки, форма ===== */
 (function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -13,7 +13,6 @@
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
-  var fmt = function (n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); };
   var MV = window.MV = { reduce: reduce, fine: fine, clamp: clamp, hooks: [], frames: [] };
   // если скрипт пришёл поздно, страница уже показана как без скриптов (см. таймер в <head>): возвращаем обычный режим
   root.classList.remove('no-js'); root.classList.add('js');
@@ -50,7 +49,8 @@
   };
   if (burger && mnav) {
     burger.addEventListener('click', function () { setMenu(!menuOpen); });
-    mnav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+    // ссылка на другую страницу меню не закрывает: новая страница ложится прямо поверх него
+    mnav.addEventListener('click', function (e) { var a = e.target.closest('a'); if (a && a.pathname === location.pathname) setMenu(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menuOpen) { setMenu(false); burger.focus(); } });
     matchMedia('(min-width: 1021px)').addEventListener('change', function (e) { if (e.matches && menuOpen) setMenu(false); });
   }
@@ -65,45 +65,39 @@
     document.addEventListener('click', function (e) { if (!drop.contains(e.target) || e.target.closest('a')) set(false); });
   });
 
-  /* ---------- появление блоков ---------- */
+  /* ---------- появление блоков ----------
+     Блок начинает проступать, пока он ещё чуть ниже края экрана. Страницу быстро бросили пальцем или прыгнули по ссылке:
+     блок проскочил бы весь экран раньше, чем проявится, поэтому встаёт на место сразу (is-now). Всё, что осталось выше экрана,
+     тоже стоит на месте: при возврате вверх пустых мест нет. */
+  var speed = 0, sY = scrollY, sT = 0;
+  addEventListener('scroll', function () {
+    var n = performance.now(), y = scrollY;
+    // шаг не длиннее 100 мс: прыжок после паузы это тоже быстрая прокрутка
+    speed = Math.abs(y - sY) / clamp(n - sT, 8, 100); sY = y; sT = n;
+  }, { passive: true });
+  var fast = function () { return performance.now() - sT < 120 && speed * 500 > vh; };
+  var show = function (el, past) {
+    if (past || fast()) { el.classList.add('is-now'); setTimeout(function () { el.classList.remove('is-now'); }, 120); }
+    el.classList.add('is-in');
+  };
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (!e.isIntersecting) return; e.target.classList.add('is-in'); io.unobserve(e.target); });
-  }, { rootMargin: '0px 0px -6% 0px' }) : null;
+    es.forEach(function (e) { if (e.isIntersecting) { show(e.target, e.boundingClientRect.bottom < 0); io.unobserve(e.target); } });
+  }, { rootMargin: '200000px 0px 10% 0px' }) : null;
+  /* живой образец (data-play) и лист отчёта начинаются позже блока: когда их уже видно, а не у самого края экрана */
+  var playIO = io && new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-play', 'is-in'); playIO.unobserve(e.target); } });
+  }, { rootMargin: '200000px 0px -18% 0px' });
+  var late = '[data-play], [data-rv="sheet"]';
   var watch = function (scope, replay) {
-    $$('[data-rv], .rvh', scope).forEach(function (el) {
-      if (reduce || !io) { el.classList.add('is-in'); return; }
-      if (replay) el.classList.remove('is-in');
+    $$('[data-rv], .rvh, [data-play]', scope).forEach(function (el) {
+      if (reduce || !io) { el.classList.add('is-in', 'is-play'); return; }
+      if (replay) el.classList.remove('is-in', 'is-play');
       if (el.classList.contains('is-in')) return;
       /* первый экран показываем целиком сразу, не дожидаясь прокрутки */
       if (el.closest('#hero')) { requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('is-in'); }); }); return; }
-      io.observe(el);
+      (el.matches(late) ? playIO : io).observe(el);
     });
   };
-
-  /* ---------- счётчики ---------- */
-  var countIO = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
-    es.forEach(function (e) {
-      if (!e.isIntersecting) return; countIO.unobserve(e.target);
-      var el = e.target, to = parseFloat(el.dataset.count), t0 = performance.now(), dur = 1400;
-      if (reduce) { el.textContent = fmt(to); return; }
-      var tick = function (now) { var p = clamp((now - t0) / dur, 0, 1), k = 1 - Math.pow(1 - p, 4); el.textContent = fmt(to * k); if (p < 1) requestAnimationFrame(tick); };
-      requestAnimationFrame(tick);
-    });
-  }, { rootMargin: '0px 0px -8% 0px' }) : null;
-  var counts = function (scope) { $$('[data-count]', scope).forEach(function (el) { if (countIO && !el.dataset.cdone) { el.dataset.cdone = 1; countIO.observe(el); } }); };
-
-  /* ---------- зуб: каждый холст с data-tooth получает свой рисунок ---------- */
-  var teeth = [];
-  var mountTeeth = function () {
-    if (!window.MVTooth) return;
-    $$('canvas[data-tooth]').forEach(function (c) {
-      if (c.__tooth) return;
-      // без WebGL место зуба остаётся пустым, текст и кнопки от него не зависят
-      var d = c.dataset, inst = MVTooth.create(c, { mode: d.tooth || 'porcelain', preset: d.preset, spin: d.spin == null ? undefined : +d.spin, tilt: d.tilt == null ? undefined : +d.tilt, yaw: d.yaw == null ? 0.5 : +d.yaw, scale: d.scale == null ? 1 : +d.scale, size: d.size == null ? undefined : +d.size, follow: d.follow !== 'off', asm: d.asm !== 'off' });
-      if (inst) { c.__tooth = inst; teeth.push({ canvas: c, inst: inst, scroll: +(d.scroll || 0) }); }
-    });
-  };
-  MV.teeth = function () { return teeth; };
 
   /* ---------- шар из точек в центре круга вопросов, как в первом варианте сайта ----------
      Точки лежат на сфере по спирали Фибоначчи и медленно вращаются, часть точек синие. Рисуем только пока шар виден. */
@@ -134,7 +128,9 @@
       });
       ctx.globalAlpha = 1;
     };
-    var loop = function () { rot += 0.0035; draw(); raf = seen ? requestAnimationFrame(loop) : 0; };
+    // поворот считаем по времени: на экране 120 Гц шар не крутится вдвое быстрее
+    var was = 0;
+    var loop = function (now) { rot += Math.min(now - was, 50) * 0.00021; was = now; draw(); raf = seen ? requestAnimationFrame(loop) : 0; };
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
       seen = es[0].isIntersecting;
       if (seen) { fit(); if (reduce) draw(); else if (!raf) raf = requestAnimationFrame(loop); }
@@ -155,18 +151,29 @@
   };
   MV.fit = fit;
 
-  /* ---------- магнитные кнопки и курсор ---------- */
+  /* ---------- отклик: главная кнопка чуть тянется за мышью, не дальше 6 px, чтобы по ней было легко попасть ---------- */
   if (fine && !reduce) {
+    var mag = null;
     document.addEventListener('pointermove', function (e) {
       var b = e.target.closest && e.target.closest('[data-magnetic]');
-      $$('[data-magnetic].is-mag').forEach(function (x) { if (x !== b) { x.style.transform = ''; x.classList.remove('is-mag'); } });
+      if (mag && mag !== b) { mag.style.transform = ''; mag = null; }
       if (!b) return;
-      var r = b.getBoundingClientRect();
-      b.classList.add('is-mag'); b.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * 0.22).toFixed(1) + 'px,' + ((e.clientY - r.top - r.height / 2) * 0.3).toFixed(1) + 'px)';
+      var r = b.getBoundingClientRect(); mag = b;
+      b.style.transform = 'translate(' + clamp((e.clientX - r.left - r.width / 2) * .1, -6, 6).toFixed(1) + 'px,' + clamp((e.clientY - r.top - r.height / 2) * .15, -4, 4).toFixed(1) + 'px)';
     }, { passive: true });
   }
+  // без этой строки iPhone не показывает нажатое состояние кнопок (:active)
+  document.addEventListener('touchstart', function () {}, { passive: true });
 
-  /* ---------- прокрутка: прогресс секций и поворот зуба ---------- */
+  /* ---------- переход между страницами ----------
+     Новая страница ложится поверх старой (стили: ::view-transition). Только по нажатию ссылки: «назад» и жест от края экрана
+     браузер показывает сам, второе движение поверх не нужно. Браузер без такой возможности просто открывает страницу. */
+  var clickAt = -1e9;
+  document.addEventListener('click', function (e) { var a = e.target.closest('a[href]'); if (a && a.pathname !== location.pathname) clickAt = performance.now(); }, true);
+  addEventListener('pageswap', function (e) { if (e.viewTransition && performance.now() - clickAt > 5000) e.viewTransition.skipTransition(); });
+  addEventListener('pageshow', function (e) { clickAt = -1e9; if (e.persisted && menuOpen) setMenu(false); });
+
+  /* ---------- прокрутка: прогресс секций ---------- */
   var onScroll = function () {
     onHeader();
     $$('[data-prog]').forEach(function (el) {
@@ -178,7 +185,6 @@
       // пишем, только если значение изменилось: каждая запись пересчитывает стили блока
       var v = p.toFixed(3); if (el.__p !== v) { el.__p = v; el.style.setProperty('--p', v); }
     });
-    teeth.forEach(function (t) { if (t.scroll) { var r = t.canvas.getBoundingClientRect(); t.inst.state.extraYaw = (vh / 2 - (r.top + r.height / 2)) / vh * t.scroll; } });
   };
   var ticking = false;
   addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; onScroll(); }); } }, { passive: true });
@@ -211,7 +217,7 @@
       $$('[data-tab]', box).forEach(function (t) { var on = t === tab; t.setAttribute('aria-selected', on); t.classList.toggle('is-on', on); });
       $$('[data-pane]', box).forEach(function (p) { var on = p.dataset.pane === id; p.hidden = !on; if (on) watch(p, true); });
       if (box.dataset.tabs) box.dataset.tabs = id;
-      if (MV.line) MV.line.rebuild(); counts(box);
+      if (MV.line) MV.line.rebuild();
     }
   });
   document.addEventListener('submit', function (e) {
@@ -360,7 +366,7 @@
   }
 
   /* ---------- запуск ---------- */
-  fit(); mountTeeth(); counts(document); watch(document, false); onScroll();
+  fit(); watch(document, false); onScroll();
   MV.wake();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fit(); if (MV.line) MV.line.rebuild(); });
   addEventListener('load', function () { vh = innerHeight; onScroll(); if (MV.line) MV.line.rebuild(); });

@@ -181,7 +181,7 @@
 {% else %}
   {# комплексный маркетинг и всё остальное: каналы вокруг одной клиники #}
   <svg class="ha__orb" viewBox="0 0 200 200"><circle cx="100" cy="100" r="62" /><circle cx="100" cy="100" r="92" class="ha__ring" /></svg>
-  <span class="ha__core" data-rv="scale" style="--d:2"><b>Клиника</b><small>«Демо»</small></span>
+  <span class="ha__core" data-rv style="--d:2"><b>Клиника</b><small>«Демо»</small></span>
   <span class="ha__c ha__ch" data-rv style="--a:-90deg;--d:3">Сайт</span>
   <span class="ha__c ha__ch" data-rv style="--a:-30deg;--d:3">Яндекс Карты</span>
   <span class="ha__c ha__ch" data-rv style="--a:30deg;--d:4">2ГИС</span>
@@ -265,7 +265,7 @@
 {% endif %}
         <div data-rv style="--d:2">{{ acts(h) }}</div>
       </div>
-      <div class="phn__card" data-rv="scale" style="--d:2">
+      <div class="phn__card" data-rv style="--d:2">
 {% if h.facts %}
         <ul class="phn__facts">
 {% for f in h.facts %}

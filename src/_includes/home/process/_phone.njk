@@ -1,7 +1,7 @@
 {# Айфон с перепиской. feed: список сообщений { me: пишет клиент, file: вложение, t: текст, s: вторая строка файла, at: время }.
    Часы в телефоне и лента идут вместе: скрипт ставит на часы время последнего сообщения. Без скрипта видна вся переписка. #}
 {% macro phone(feed, day) %}
-<div class="pr__stage" data-tilt>
+<div class="pr__stage" data-tilt data-play>
   <div class="pr__dev">
     <div class="cx" role="group" aria-label="Пример переписки с менеджером">
       <i class="cx__btn cx__btn--l" aria-hidden="true"></i><i class="cx__btn cx__btn--r" aria-hidden="true"></i>

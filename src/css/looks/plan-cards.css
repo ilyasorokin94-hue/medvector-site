@@ -6,9 +6,9 @@
 .sec--fog .plc__i--first { background: var(--ink); }
 .plc__bar { display: block; height: 4px; margin-bottom: 14px; border-radius: 4px; background: var(--line); overflow: hidden; }
 .plc__i--first .plc__bar { background: var(--line-dark); }
-.plc__bar i { display: block; width: var(--w); height: 100%; border-radius: 4px; background: var(--vec); transform: scaleX(0); transform-origin: left; transition: transform 1.3s var(--ease) .4s; }
+.plc__bar i { display: block; width: var(--w); height: 100%; border-radius: 4px; background: var(--vec); transform: scaleX(0); transform-origin: left; transition: transform var(--m3) var(--ease); }
 .plc__i--first .plc__bar i { background: var(--vec-dark); }
-.plc__i.is-in .plc__bar i, .no-js .plc__bar i { transform: none; }
+.plc__i.is-play .plc__bar i, .no-js .plc__bar i { transform: none; }
 .plc__m { font-size: calc(15px * var(--t-k)); color: var(--ink-3); }
 .plc__i--first .plc__m { color: var(--on-dark-2); }
 .plc__sum { font: var(--num-w) calc(clamp(38px, 3.8vw, 60px) * var(--h-k))/1 var(--disp); letter-spacing: var(--h-ls); white-space: nowrap; }
