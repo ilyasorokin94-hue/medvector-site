@@ -16,5 +16,7 @@
   .cc, .cc--3 { display: flex; gap: 12px; margin: 0 calc(var(--gut) * -1); padding: 0 var(--gut) 6px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--gut); overscroll-behavior-x: contain; scrollbar-width: none; }
   .cc::-webkit-scrollbar { display: none; }
   .cc__card { display: block; flex: 0 0 86%; scroll-snap-align: start; }
+  /* три способа: наша колонка последняя, на телефоне до неё не долистывают, поэтому она первая */
+  .cc--3 .cc__card--key { order: -1; }
   .cc__v { font-size: calc(16px * var(--t-k)); }
 }
