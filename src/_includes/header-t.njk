@@ -19,7 +19,7 @@
               <p class="drop__h">{{ g.h }}</p>
               <ul>
 {% for i in g.items %}
-                <li><a href="{{ href(i.k) }}"{% if section == i.k %} aria-current="page"{% endif %}><b>{{ i.t | t | safe }}</b><small>{{ i.s | t | safe }}</small></a></li>
+                <li><a href="{{ href(i.k) }}"{% if href(i.k) == page.url %} aria-current="page"{% endif %}><b>{{ i.t | t | safe }}</b><small>{{ i.s | t | safe }}</small></a></li>
 {% endfor %}
               </ul>
             </div>
@@ -27,9 +27,9 @@
           </div>
         </div>
       </div>
-      <a href="{{ href('cases') }}"{% if section == 'cases' %} aria-current="page"{% endif %}>Кейсы</a>
-      <a href="{{ href('blog') }}"{% if section == 'blog' %} aria-current="page"{% endif %}>Блог</a>
-      <a href="{{ href('about') }}"{% if section == 'about' %} aria-current="page"{% endif %}>Об агентстве</a>
+      <a href="{{ href('cases') }}"{% if section == 'cases' %} aria-current="{{ 'page' if page.url == href('cases') else 'true' }}"{% endif %}>Кейсы</a>
+      <a href="{{ href('blog') }}"{% if section == 'blog' %} aria-current="{{ 'page' if page.url == href('blog') else 'true' }}"{% endif %}>Блог</a>
+      <a href="{{ href('about') }}"{% if section == 'about' %} aria-current="{{ 'page' if page.url == href('about') else 'true' }}"{% endif %}>Об агентстве</a>
       <a href="{{ href('about') }}#contacts">Контакты</a>
     </nav>
     <a href="{{ startHref }}" class="btn btn--sm hdr__cta" data-magnetic>Бесплатный разбор</a>
@@ -43,12 +43,12 @@
     <p class="mnav__h">Услуги</p>
     <ul class="mnav__sub mnav__sub--all">
 {% for g in menu.services %}{% for i in g.items %}
-      <li><a href="{{ href(i.k) }}"{% if section == i.k %} aria-current="page"{% endif %}>{{ i.t | t | safe }}</a></li>
+      <li><a href="{{ href(i.k) }}"{% if href(i.k) == page.url %} aria-current="page"{% endif %}>{{ i.t | t | safe }}</a></li>
 {% endfor %}{% endfor %}
     </ul>
-    <a href="{{ href('cases') }}">Кейсы</a>
-    <a href="{{ href('blog') }}">Блог</a>
-    <a href="{{ href('about') }}">Об агентстве</a>
+    <a href="{{ href('cases') }}"{% if section == 'cases' %} aria-current="{{ 'page' if page.url == href('cases') else 'true' }}"{% endif %}>Кейсы</a>
+    <a href="{{ href('blog') }}"{% if section == 'blog' %} aria-current="{{ 'page' if page.url == href('blog') else 'true' }}"{% endif %}>Блог</a>
+    <a href="{{ href('about') }}"{% if section == 'about' %} aria-current="{{ 'page' if page.url == href('about') else 'true' }}"{% endif %}>Об агентстве</a>
     <a href="{{ href('about') }}#contacts">Контакты</a>
   </nav>
   <div class="mnav__foot">

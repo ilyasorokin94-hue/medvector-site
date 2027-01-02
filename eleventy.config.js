@@ -216,6 +216,12 @@ module.exports = function (cfg) {
     return (this.page.outputPath || '').endsWith('.html') ? content.replace(/[ \t]*<!--(?!\[if)[\s\S]*?-->[ \t]*\n?/g, '') : content;
   });
 
+  // первый экран с фото или тёмный (data-over): шапка прозрачная сразу в готовой странице, иначе до скрипта мелькает белая полоса
+  cfg.addTransform('header-over', function (content) {
+    const first = /<main[^>]*>\s*<section\b[^>]*>/.exec(content);
+    return (this.page.outputPath || '').endsWith('.html') && first && /\sdata-over\b/.test(first[0]) ? content.replace('<header class="hdr"', '<header class="hdr hdr--over"') : content;
+  });
+
   cfg.addTransform('relative-urls', function (content) {
     if (!(this.page.outputPath || '').endsWith('.html')) return content;
     const url = this.page.url || '/';

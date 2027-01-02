@@ -99,6 +99,7 @@ main { position: relative; display: block; }
 .is-menu .burger span:first-child { transform: translateY(4px) rotate(45deg); }
 .is-menu .burger span:last-child { transform: translateY(-4px) rotate(-45deg); }
 .hdr--over:not(.is-scrolled) { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; color: #fff; }
+.no-js .hdr--over { position: absolute; }
 .hdr--over:not(.is-scrolled) .lg-l { display: none; }
 .hdr--over:not(.is-scrolled) .lg-d { display: block; }
 .hdr--over:not(.is-scrolled) .hdr__cta { background: #fff; color: var(--ink); }
