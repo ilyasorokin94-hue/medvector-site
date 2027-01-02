@@ -330,6 +330,30 @@
     $$('.cc[tabindex], .lost[tabindex], .rep__scroll[tabindex], .tbl[tabindex]').forEach(function (el) { sideRO.observe(el); });
   }
 
+  /* ---------- вопросы, где все ответы раскрыты («Оглавление» и «Тёмная лента») ----------
+     На телефоне это три-четыре экрана текста перед формой, поэтому там ответ открывается по нажатию, первый открыт.
+     На компьютере разметка остаётся как есть; без скриптов и в печати раскрыто всё. */
+  var foldFaq = function () {
+    var items = $$('.fqi__i, .fqb__i'), narrow = matchMedia('(max-width: 760px)');
+    if (!items.length) return;
+    var set = function () {
+      items.forEach(function (el) {
+        var d = $('details', el), q = $('h3', el), a = $('p', el);
+        if (narrow.matches === !!d) return;
+        if (d) { el.append(q, a); d.remove(); }
+        else {
+          var s = document.createElement('summary'), ic = document.createElement('span');
+          d = document.createElement('details'); d.className = 'fqf';
+          d.open = el === el.parentNode.firstElementChild || (!!el.id && '#' + el.id === location.hash);
+          ic.className = 'qa__ic'; ic.setAttribute('aria-hidden', 'true');
+          s.append(q, ic); d.append(s, a); el.append(d);
+        }
+        el.classList.toggle('is-fold', narrow.matches);
+      });
+    };
+    set(); narrow.addEventListener('change', set);
+  };
+
   /* ---------- карточки стопкой на телефоне: список с data-stack ---------- */
   var stacks = function () {
     var lists = $$('[data-stack]'), narrow = matchMedia('(max-width: 760px)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -371,6 +395,7 @@
   var boot = function () {
     pickUI();
     tocSpy();
+    foldFaq();
     mount(document);
     stacks();
     onHeader();
