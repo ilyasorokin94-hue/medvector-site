@@ -28,9 +28,10 @@
 
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/geologica-cyrillic-text.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/geologica-latin-text.woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/pages.css?v=ce3d1901">
+<link rel="stylesheet" href="../assets/css/pages.css?v=0079496c">
 
-<link rel="preload" as="image" href="../assets/img/pages/2gis-hero-1000.webp" imagesrcset="../assets/img/pages/2gis-hero-640.webp 640w, ../assets/img/pages/2gis-hero-1000.webp 1000w, ../assets/img/pages/2gis-hero-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" media="(min-width: 901px)" href="../assets/img/pages/2gis-night-1000.webp" imagesrcset="../assets/img/pages/2gis-night-1000.webp 1000w, ../assets/img/pages/2gis-night-1600.webp 1600w" imagesizes="92vw" fetchpriority="high">
+<link rel="preload" as="image" media="(max-width: 900px)" href="../assets/img/pages/2gis-night-m-480.webp" imagesrcset="../assets/img/pages/2gis-night-m-480.webp 480w, ../assets/img/pages/2gis-night-m-900.webp 900w" imagesizes="(max-width: 520px) 100vw, 520px" fetchpriority="high">
 <script>document.documentElement.classList.replace('no-js', 'js'); setTimeout(function () { if (!window.MV) document.documentElement.classList.replace('js', 'no-js'); }, 5000);</script>
 
 <script type="application/ld+json">
@@ -95,7 +96,7 @@
           "name": "Сколько стоит продвижение в 2ГИС?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Продвижение в 2ГИС: цена состоит из двух частей. Ведение карточки агентством считаем по заявке, оно зависит от числа филиалов. Платное размещение клиника оплачивает самому 2ГИС, и его стоимость сервис считает под город, рубрику и набор рекламных возможностей."
+            "text": "Ведение карточки считаем по заявке, цена зависит от числа филиалов. Платное размещение клиника оплачивает самому 2ГИС, и его стоимость сервис считает под город, рубрику и набор рекламных возможностей."
           }
         },
         {
@@ -227,11 +228,17 @@
 </div>
 
 <main id="main">
-<section class="ph phf sec--dark dark phf--img" id="intro" data-sec="hero" data-over>
-  <div class="phf__bg">
-    <img class="phf__img" src="../assets/img/pages/2gis-hero-1000.webp" srcset="../assets/img/pages/2gis-hero-640.webp 640w, ../assets/img/pages/2gis-hero-1000.webp 1000w, ../assets/img/pages/2gis-hero-1600.webp 1600w" sizes="100vw" width="1600" height="1067" alt="Мужчина у пешеходного перехода зимой смотрит маршрут в телефоне" fetchpriority="high" decoding="async">
+
+<section class="ph pha pha--night sec--dark dark" id="intro" data-sec="hero" data-over style="--bg: #00041f">
+  <div class="pha__bg">
+    <div class="pha__fit">
+      <picture>
+        <source media="(max-width: 900px)" srcset="../assets/img/pages/2gis-night-m-480.webp 480w, ../assets/img/pages/2gis-night-m-900.webp 900w" sizes="(max-width: 520px) 100vw, 520px" width="900" height="900">
+        <img class="pha__img" src="../assets/img/pages/2gis-night-1000.webp" srcset="../assets/img/pages/2gis-night-1000.webp 1000w, ../assets/img/pages/2gis-night-1600.webp 1600w" sizes="92vw" width="1600" height="900" alt="Макет городского квартала, светящийся маршрут ведёт ко входу с вывеской в виде зуба" fetchpriority="high" decoding="async">
+      </picture>
+    </div>
   </div>
-  <div class="wrap phf__grid">
+  <div class="wrap pha__grid">
     <nav class="crumbs" aria-label="Хлебные крошки">
   <ol>
     <li><a href="../">Главная</a></li>
@@ -240,9 +247,9 @@
   </ol>
 </nav>
 
-    <h1 class="ph__h phf__h" data-rv>Продвижение клиники в&nbsp;2ГИС</h1>
-    <div class="phf__say">
-      <p class="ph__lead" data-rv style="--d:1">В&nbsp;части городов клинику ищут в&nbsp;2ГИС чаще, чем на&nbsp;Яндекс Картах. Мы&nbsp;оформляем карточку, добавляем услуги и&nbsp;цены, ведём отзывы и&nbsp;помогаем решить, нужно&nbsp;ли клинике платное продвижение в&nbsp;2ГИС или хватит бесплатной части.</p>
+    <h1 class="ph__h pha__h" data-rv>Продвижение клиники в&nbsp;2ГИС</h1>
+    <div class="pha__say">
+      <p class="ph__lead" data-rv style="--d:1">В&nbsp;части городов клинику ищут в&nbsp;2ГИС чаще, чем на&nbsp;Яндекс Картах. Оформляем карточку, добавляем услуги и&nbsp;цены, ведём отзывы и&nbsp;помогаем решить, нужно&nbsp;ли платное размещение.</p>
       <div data-rv style="--d:2"><div class="ph__acts">
   <a href="#start" class="btn btn--light" data-magnetic data-pick="unsure">Разобрать карточку в 2ГИС</a>
   <a href="#card" class="link link--light">Что входит</a>
@@ -381,7 +388,7 @@
   <div>
     <h2 class="h2" data-rv>На&nbsp;чём клиники теряют пациентов в&nbsp;2ГИС</h2>
   </div>
-  <p class="sh__note" data-rv style="--d:1">Эти четыре вещи мы&nbsp;находим почти в&nbsp;каждой карточке, которую открываем впервые.</p>
+  <p class="sh__note" data-rv style="--d:1">Что проверяем в&nbsp;карточке в&nbsp;первую очередь.</p>
 </div>
 
     <ol class="lost" tabindex="0" aria-label="На чём клиники теряют пациентов в 2ГИС" data-rv="fade">
@@ -418,7 +425,7 @@
   <div>
     <h2 class="h2" data-rv>Сколько стоит продвижение в&nbsp;2ГИС</h2>
   </div>
-  <p class="sh__note" data-rv style="--d:1">Цена складывается из&nbsp;двух частей: ведение карточки агентством и&nbsp;платное размещение, которое клиника оплачивает самому 2ГИС.</p>
+  <p class="sh__note" data-rv style="--d:1">Клиника платит агентству за&nbsp;ведение карточки, а&nbsp;платное размещение, если оно нужно, оплачивает самому 2ГИС.</p>
 </div>
 
     <div class="pktk" data-rv>
@@ -465,7 +472,7 @@
     <div class="fqb__cols">
       <article class="fqb__i" data-rv style="--d:0">
         <h3 class="fqb__q">Сколько стоит продвижение в&nbsp;2ГИС?</h3>
-        <p class="fqb__a">Продвижение в&nbsp;2ГИС: цена состоит из&nbsp;двух частей. Ведение карточки агентством считаем по&nbsp;заявке, оно зависит от&nbsp;числа филиалов. Платное размещение клиника оплачивает самому 2ГИС, и&nbsp;его стоимость сервис считает под&nbsp;город, рубрику и&nbsp;набор рекламных возможностей.</p>
+        <p class="fqb__a">Ведение карточки считаем по&nbsp;заявке, цена зависит от&nbsp;числа филиалов. Платное размещение клиника оплачивает самому 2ГИС, и&nbsp;его стоимость сервис считает под&nbsp;город, рубрику и&nbsp;набор рекламных возможностей.</p>
       </article>
       <article class="fqb__i" data-rv style="--d:1">
         <h3 class="fqb__q">Можно&nbsp;ли продвигаться в&nbsp;2ГИС бесплатно?</h3>
@@ -599,6 +606,6 @@
 <div class="mcta"><a href="#start" class="btn">Разобрать карточку</a></div>
 
 <script src="../assets/js/vendor/lenis.min.js" defer></script>
-<script src="../assets/js/pages.js?v=8b6ebc34" defer></script>
+<script src="../assets/js/pages.js?v=34e8dce3" defer></script>
 </body>
 </html>

@@ -28,9 +28,10 @@
 
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/geologica-cyrillic-text.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/geologica-latin-text.woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/pages.css?v=ce3d1901">
+<link rel="stylesheet" href="../assets/css/pages.css?v=0079496c">
 
-<link rel="preload" as="image" href="../assets/img/pages/kompleks-hero-1000.webp" imagesrcset="../assets/img/pages/kompleks-hero-640.webp 640w, ../assets/img/pages/kompleks-hero-1000.webp 1000w, ../assets/img/pages/kompleks-hero-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" media="(min-width: 901px)" href="../assets/img/pages/kompleks-night-1000.webp" imagesrcset="../assets/img/pages/kompleks-night-1000.webp 1000w, ../assets/img/pages/kompleks-night-1600.webp 1600w" imagesizes="92vw" fetchpriority="high">
+<link rel="preload" as="image" media="(max-width: 900px)" href="../assets/img/pages/kompleks-night-m-480.webp" imagesrcset="../assets/img/pages/kompleks-night-m-480.webp 480w, ../assets/img/pages/kompleks-night-m-900.webp 900w" imagesizes="(max-width: 520px) 100vw, 520px" fetchpriority="high">
 <script>document.documentElement.classList.replace('no-js', 'js'); setTimeout(function () { if (!window.MV) document.documentElement.classList.replace('js', 'no-js'); }, 5000);</script>
 
 <script type="application/ld+json">
@@ -267,11 +268,17 @@
 </div>
 
 <main id="main">
-<section class="ph phf sec--dark dark phf--img" id="intro" data-sec="hero" data-over>
-  <div class="phf__bg">
-    <img class="phf__img" src="../assets/img/pages/kompleks-hero-1000.webp" srcset="../assets/img/pages/kompleks-hero-640.webp 640w, ../assets/img/pages/kompleks-hero-1000.webp 1000w, ../assets/img/pages/kompleks-hero-1600.webp 1600w" sizes="100vw" width="1600" height="1067" alt="Главный врач и маркетолог обсуждают план за столом" fetchpriority="high" decoding="async">
+
+<section class="ph pha pha--night sec--dark dark" id="intro" data-sec="hero" data-over style="--bg: #000318">
+  <div class="pha__bg">
+    <div class="pha__fit">
+      <picture>
+        <source media="(max-width: 900px)" srcset="../assets/img/pages/kompleks-night-m-480.webp 480w, ../assets/img/pages/kompleks-night-m-900.webp 900w" sizes="(max-width: 520px) 100vw, 520px" width="900" height="900">
+        <img class="pha__img" src="../assets/img/pages/kompleks-night-1000.webp" srcset="../assets/img/pages/kompleks-night-1000.webp 1000w, ../assets/img/pages/kompleks-night-1600.webp 1600w" sizes="92vw" width="1600" height="900" alt="Стеклянный зуб, вокруг него на одной орбите окно сайта, метка, звезда, строка поиска и отзыв" fetchpriority="high" decoding="async">
+      </picture>
+    </div>
   </div>
-  <div class="wrap phf__grid">
+  <div class="wrap pha__grid">
     <nav class="crumbs crumbs--one" aria-label="Хлебные крошки">
   <ol>
     <li><a href="../">Главная</a></li>
@@ -279,9 +286,9 @@
   </ol>
 </nav>
 
-    <h1 class="ph__h phf__h" data-rv>Комплексный маркетинг для&nbsp;стоматологии: отдел маркетинга на&nbsp;аутсорсе</h1>
-    <div class="phf__say">
-      <p class="ph__lead" data-rv style="--d:1">Интернет-маркетинг клиники под&nbsp;ключ. Берём на&nbsp;себя то, что обычно делают маркетолог и&nbsp;несколько подрядчиков: сайт, Яндекс Карты, 2ГИС, ПроДокторов, отзывы и&nbsp;SEO. Одна команда, один договор и&nbsp;один отчёт. Сайт, домен и&nbsp;карточки оформлены на&nbsp;клинику.</p>
+    <h1 class="ph__h pha__h" data-rv>Комплексный маркетинг для&nbsp;стоматологии: отдел маркетинга на&nbsp;аутсорсе</h1>
+    <div class="pha__say">
+      <p class="ph__lead" data-rv style="--d:1">Ведём сайт, Яндекс Карты, 2ГИС, ПроДокторов, отзывы и&nbsp;SEO вместо маркетолога и&nbsp;нескольких подрядчиков. Одна команда, один договор и&nbsp;один отчёт. Сайт, домен и&nbsp;карточки оформлены на&nbsp;клинику.</p>
       <div data-rv style="--d:2"><div class="ph__acts">
   <a href="#start" class="btn btn--light" data-magnetic data-pick="site">Обсудить маркетинг клиники</a>
   <a href="#price" class="link link--light">Сколько стоит пакет</a>
@@ -351,7 +358,7 @@
         <div class="cc__row"><p class="cc__k">Кто ведёт Карты и&nbsp;площадки</p><p class="cc__v">Сам, если хватает времени и&nbsp;опыта</p></div>
         <div class="cc__row"><p class="cc__k">Кто отвечает на&nbsp;отзывы</p><p class="cc__v">Администратор или маркетолог, когда дойдут руки</p></div>
         <div class="cc__row"><p class="cc__k">Кто отвечает за&nbsp;результат</p><p class="cc__v">Один человек за&nbsp;всё сразу</p></div>
-        <div class="cc__row"><p class="cc__k">Отпуск, болезнь, увольнение</p><p class="cc__v">Маркетинг останавливается, нового человека ищут месяцами</p></div>
+        <div class="cc__row"><p class="cc__k">Отпуск, болезнь, увольнение</p><p class="cc__v">Работа встаёт, пока ищут замену</p></div>
       </article>
       <article class="cc__card" style="grid-row: span 7; --d: 1" data-rv>
         <h3 class="cc__h">Несколько подрядчиков</h3>
@@ -496,7 +503,7 @@
   <div>
     <h2 class="h2" data-rv>Первый месяц: Яндекс Карты и&nbsp;площадки</h2>
   </div>
-  <p class="sh__note" data-rv style="--d:1">Человек ищет стоматологию рядом и&nbsp;сравнивает карточки. Карты мы&nbsp;знаем лучше всего остального и&nbsp;показываем, сколько звонков и&nbsp;маршрутов даёт карточка.</p>
+  <p class="sh__note" data-rv style="--d:1">Человек ищет стоматологию рядом и&nbsp;сравнивает карточки. Каждый месяц показываем, сколько звонков и&nbsp;маршрутов дала карточка.</p>
 </div>
 
     <div class="mb">
@@ -854,6 +861,6 @@
 <div class="mcta"><a href="#start" class="btn">Обсудить маркетинг клиники</a></div>
 
 <script src="../assets/js/vendor/lenis.min.js" defer></script>
-<script src="../assets/js/pages.js?v=8b6ebc34" defer></script>
+<script src="../assets/js/pages.js?v=34e8dce3" defer></script>
 </body>
 </html>

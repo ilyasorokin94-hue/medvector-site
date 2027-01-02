@@ -28,8 +28,10 @@
 
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/geologica-cyrillic-text.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/geologica-latin-text.woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/pages.css?v=ce3d1901">
+<link rel="stylesheet" href="../assets/css/pages.css?v=0079496c">
 
+<link rel="preload" as="image" media="(min-width: 901px)" href="../assets/img/pages/prodoktorov-night-1000.webp" imagesrcset="../assets/img/pages/prodoktorov-night-1000.webp 1000w, ../assets/img/pages/prodoktorov-night-1600.webp 1600w" imagesizes="92vw" fetchpriority="high">
+<link rel="preload" as="image" media="(max-width: 900px)" href="../assets/img/pages/prodoktorov-night-m-480.webp" imagesrcset="../assets/img/pages/prodoktorov-night-m-480.webp 480w, ../assets/img/pages/prodoktorov-night-m-900.webp 900w" imagesizes="(max-width: 520px) 100vw, 520px" fetchpriority="high">
 <script>document.documentElement.classList.replace('no-js', 'js'); setTimeout(function () { if (!window.MV) document.documentElement.classList.replace('js', 'no-js'); }, 5000);</script>
 
 <script type="application/ld+json">
@@ -155,7 +157,7 @@
 <a class="skip" href="#main">К содержимому</a>
 
 
-<header class="hdr" id="top">
+<header class="hdr hdr--over" id="top">
   <div class="hdr__in">
     <a href="../" class="hdr__logo" aria-label="МедВектор, на главную">
       <img class="lg-l" src="../assets/img/medvector-logo.webp" alt="МедВектор" width="440" height="93">
@@ -235,11 +237,17 @@
 
 <main id="main">
 
-<section class="ph phs" id="intro" data-sec="hero">
-  <div class="wrap">
-    <div class="phs__grid">
-      <div class="phs__text">
-        <nav class="crumbs" aria-label="Хлебные крошки">
+<section class="ph pha pha--night sec--dark dark" id="intro" data-sec="hero" data-over style="--bg: #000216">
+  <div class="pha__bg">
+    <div class="pha__fit">
+      <picture>
+        <source media="(max-width: 900px)" srcset="../assets/img/pages/prodoktorov-night-m-480.webp 480w, ../assets/img/pages/prodoktorov-night-m-900.webp 900w" sizes="(max-width: 520px) 100vw, 520px" width="900" height="900">
+        <img class="pha__img" src="../assets/img/pages/prodoktorov-night-1000.webp" srcset="../assets/img/pages/prodoktorov-night-1000.webp 1000w, ../assets/img/pages/prodoktorov-night-1600.webp 1600w" sizes="92vw" width="1600" height="900" alt="Ящик каталога со стеклянными карточками, верхняя выдвинута, на ней коронка и пять звёзд" fetchpriority="high" decoding="async">
+      </picture>
+    </div>
+  </div>
+  <div class="wrap pha__grid">
+    <nav class="crumbs" aria-label="Хлебные крошки">
   <ol>
     <li><a href="../">Главная</a></li>
     <li><a href="../medicinskij-marketing/">Медицинский маркетинг</a></li>
@@ -247,28 +255,12 @@
   </ol>
 </nav>
 
-        <h1 class="ph__h phs__h" data-rv>Продвижение клиники на&nbsp;ПроДокторов и&nbsp;медицинских площадках</h1>
-        <p class="ph__lead phs__lead" data-rv style="--d:1">На&nbsp;ПроДокторов пациент выбирает врача: читает отзывы, смотрит стаж, цену приёма и&nbsp;свободное время. Мы&nbsp;оформляем профиль клиники и&nbsp;врачей, ведём отзывы, помогаем выбрать платные возможности площадки и&nbsp;считаем, сколько записей они дают. Так&nbsp;же работаем с&nbsp;НаПоправку и&nbsp;СберЗдоровье.</p>
-        <div data-rv style="--d:2"><div class="ph__acts">
-  <a href="#start" class="btn" data-magnetic data-pick="unsure">Разобрать профиль клиники</a>
-  <a href="#profile" class="link">Что входит</a>
-</div>
-</div>
-      </div>
-      <div class="phs__stage"><div class="ha ha--prodoktorov" aria-hidden="true">
-  <div class="ha__c ha__c--a ha__doc" data-rv style="--d:2">
-    <span class="ha__ava"></span>
-    <span><b class="ha__t">Врач клиники «Демо»</b><span class="ha__p">Стоматолог-хирург, имплантолог</span><i class="ha__stars"></i></span>
-    <span class="ha__price"><span>Стаж</span><i class="ha__l" style="--w:40%"></i></span>
-    <span class="ha__price"><span>Цена приёма</span><i class="ha__l" style="--w:46%"></i></span>
-    <span class="ha__btn">Записаться</span>
-  </div>
-  <div class="ha__c ha__c--b" data-rv style="--d:3">
-    <span class="ha__k ha__row">Отзыв пациента<i class="ha__stars"></i></span><i class="ha__l" style="--w:94%"></i><i class="ha__l" style="--w:86%"></i><i class="ha__l" style="--w:52%"></i>
-  </div>
-  <div class="ha__c ha__c--c ha__c--reply" data-rv style="--d:4">
-    <span class="ha__k">Ответ клиники</span><i class="ha__l" style="--w:90%"></i><i class="ha__l" style="--w:60%"></i>
-  </div>
+    <h1 class="ph__h pha__h" data-rv>Продвижение клиники на&nbsp;ПроДокторов и&nbsp;медицинских площадках</h1>
+    <div class="pha__say">
+      <p class="ph__lead" data-rv style="--d:1">На&nbsp;ПроДокторов пациент выбирает врача: читает отзывы, смотрит стаж, цену приёма и&nbsp;свободное время. Оформляем профиль клиники и&nbsp;врачей, ведём отзывы и&nbsp;считаем, сколько записей даёт площадка. Так&nbsp;же работаем с&nbsp;НаПоправку и&nbsp;СберЗдоровье.</p>
+      <div data-rv style="--d:2"><div class="ph__acts">
+  <a href="#start" class="btn btn--light" data-magnetic data-pick="unsure">Разобрать профиль клиники</a>
+  <a href="#profile" class="link link--light">Что входит</a>
 </div>
 </div>
     </div>
@@ -467,7 +459,7 @@
       </div>
     </div>
     <ul class="spst__list">
-      <li class="spst__i" data-rv><h3 class="spst__h">Лечебные специальности</h3><p>Терапевт, хирург, детский стоматолог, невролог, гинеколог. Сюда приходят с&nbsp;вопросом «к&nbsp;кому записаться».</p></li>
+      <li class="spst__i" data-rv><h3 class="spst__h">Лечебные специальности</h3><p>Терапевт, хирург, детский стоматолог. Сюда приходят с&nbsp;вопросом «к&nbsp;кому записаться».</p></li>
       <li class="spst__i" data-rv><h3 class="spst__h">Первичный приём и&nbsp;консультация</h3><p>Через площадку записываются на&nbsp;консультацию. Дорогое лечение обсуждают уже в&nbsp;клинике.</p></li>
       <li class="spst__i" data-rv><h3 class="spst__h">Имплантация и&nbsp;ортодонтия</h3><p>Пациент сравнивает методы и&nbsp;цены на&nbsp;сайтах клиник. Профиль врача здесь подтверждает выбор, а&nbsp;не&nbsp;создаёт его.</p></li>
       <li class="spst__i" data-rv><h3 class="spst__h">Клиники с&nbsp;несколькими врачами</h3><p>Чем больше заполненных профилей врачей с&nbsp;отзывами, тем чаще клиника появляется в&nbsp;списках по&nbsp;специальностям.</p></li>
@@ -695,6 +687,6 @@
 <div class="mcta"><a href="#start" class="btn">Разобрать профиль</a></div>
 
 <script src="../assets/js/vendor/lenis.min.js" defer></script>
-<script src="../assets/js/pages.js?v=8b6ebc34" defer></script>
+<script src="../assets/js/pages.js?v=34e8dce3" defer></script>
 </body>
 </html>

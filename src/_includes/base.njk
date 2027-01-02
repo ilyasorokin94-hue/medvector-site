@@ -42,6 +42,13 @@
 {% block preload %}
 {# первый экран «Фото»: картинка грузится сразу вместе со стилями, это самый крупный элемент первого экрана #}
 {% set heroArt = (pageart[page.url] or {}).hero %}
+{% if hero and not pick %}
+{% set heroObj = ((pageart[page.url] or {}).looks or {})[chosen(page.url, { type: 'hero', id: 'intro' })] %}
+{% if heroObj %}
+<link rel="preload" as="image" media="(min-width: 901px)" href="{{ heroObj.src }}-1000.webp" imagesrcset="{{ heroObj.src }}-1000.webp 1000w, {{ heroObj.src }}-1600.webp 1600w" imagesizes="92vw" fetchpriority="high">
+<link rel="preload" as="image" media="(max-width: 900px)" href="{{ heroObj.src }}-m-480.webp" imagesrcset="{{ heroObj.src }}-m-480.webp 480w, {{ heroObj.src }}-m-900.webp 900w" imagesizes="(max-width: 520px) 100vw, 520px" fetchpriority="high">
+{% endif %}
+{% endif %}
 {% if heroArt and hero and not pick and chosen(page.url, { type: 'hero', id: 'intro' }) == 'photo' %}
 <link rel="preload" as="image" href="{{ heroArt.src }}-1000.webp" imagesrcset="{{ heroArt.src }}-640.webp 640w, {{ heroArt.src }}-1000.webp 1000w, {{ heroArt.src }}-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
 {% endif %}

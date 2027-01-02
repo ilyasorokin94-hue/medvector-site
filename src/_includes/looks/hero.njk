@@ -298,3 +298,37 @@
   </div>
 </section>
 {% endmacro %}
+
+{# «Предмет»: рекламный предмет по теме страницы без людей, текст слева. Три тона: night (тёмный), light (светлый), cobalt (синий).
+   Картинка: pageart[адрес].looks[тон] = { src, alt, bg, full, tags: [{ k, x, y, w, mx, my, mw, text, words }] }.
+   src без размера: src-1000.webp и src-1600.webp, для телефона квадратная обрезка src-m-480.webp и src-m-900.webp.
+   Слова в картинке (tags) стоят вёрсткой поверх в процентах кадра: x, y, w на компьютере, mx, my, mw на телефоне. words: слова сменяют друг друга в строке поиска. #}
+{% macro obj(s, look) %}
+{{ useLook('hero', 'obj') }}
+{% set h = s.h %}{% set img = ((s.art or {}).looks or {})[look] %}
+<section class="ph pha pha--{{ look }}{% if img.full %} pha--full{% endif %}{% if look != 'light' %} sec--dark dark{% endif %}"{% if s.id %} id="{{ s.id }}"{% endif %} data-sec="hero"{% if look != 'light' and not PICK %} data-over{% endif %} style="--bg: {{ img.bg }}">
+  <div class="pha__bg">
+    <div class="pha__fit">
+      <picture>
+        <source media="(max-width: 900px)" srcset="{{ img.src }}-m-480.webp 480w, {{ img.src }}-m-900.webp 900w" sizes="(max-width: 520px) 100vw, 520px" width="900" height="900">
+        <img class="pha__img" src="{{ img.src }}-1000.webp" srcset="{{ img.src }}-1000.webp 1000w, {{ img.src }}-1600.webp 1600w" sizes="92vw" width="1600" height="900" alt="{{ img.alt }}" fetchpriority="high" decoding="async">
+      </picture>
+{% for g in img.tags %}
+      <span class="pha__tag pha__tag--{{ g.k }}" aria-hidden="true" style="--x:{{ g.x }};--y:{{ g.y }};--w:{{ g.w }};--mx:{{ g.mx }};--my:{{ g.my }};--mw:{{ g.mw }}{% if g.rot %};--rot:{{ g.rot }}deg{% endif %}{% if g.skew %};--skew:{{ g.skew }}deg{% endif %}"><span{% if g.words %} data-look="hero-obj" data-words='{{ g.words | json | safe }}'{% endif %}>{{ g.text or g.words[0] }}</span></span>
+{% endfor %}
+    </div>
+  </div>
+  <div class="wrap pha__grid">
+    {{ c.crumbs(s.crumbs) }}
+    <h1 class="ph__h pha__h" data-rv>{{ h.title | t | safe }}</h1>
+    <div class="pha__say">
+      <p class="ph__lead" data-rv style="--d:1">{{ h.lead | t | safe }}</p>
+      <div data-rv style="--d:2">{{ acts(h, look != 'light') }}</div>
+    </div>
+    {{ facts(h) }}
+  </div>
+</section>
+{% endmacro %}
+{% macro night(s) %}{{ obj(s, 'night') }}{% endmacro %}
+{% macro light(s) %}{{ obj(s, 'light') }}{% endmacro %}
+{% macro cobalt(s) %}{{ obj(s, 'cobalt') }}{% endmacro %}

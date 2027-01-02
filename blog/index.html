@@ -28,8 +28,10 @@
 
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/geologica-cyrillic-text.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/geologica-latin-text.woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/pages.css?v=ce3d1901">
-<link rel="preload" as="image" href="../assets/img/pages/statya-zakon-1000.webp" imagesrcset="../assets/img/pages/statya-zakon-640.webp 640w, ../assets/img/pages/statya-zakon-1000.webp 1000w, ../assets/img/pages/statya-zakon-1600.webp 1600w" imagesizes="(max-width: 820px) 100vw, 46vw" fetchpriority="high">
+<link rel="stylesheet" href="../assets/css/pages.css?v=0079496c">
+
+<link rel="preload" as="image" media="(min-width: 901px)" href="../assets/img/pages/blog-night-1000.webp" imagesrcset="../assets/img/pages/blog-night-1000.webp 1000w, ../assets/img/pages/blog-night-1600.webp 1600w" imagesizes="92vw" fetchpriority="high">
+<link rel="preload" as="image" media="(max-width: 900px)" href="../assets/img/pages/blog-night-m-480.webp" imagesrcset="../assets/img/pages/blog-night-m-480.webp 480w, ../assets/img/pages/blog-night-m-900.webp 900w" imagesizes="(max-width: 520px) 100vw, 520px" fetchpriority="high">
 <script>document.documentElement.classList.replace('no-js', 'js'); setTimeout(function () { if (!window.MV) document.documentElement.classList.replace('js', 'no-js'); }, 5000);</script>
 
 <script type="application/ld+json">
@@ -74,7 +76,7 @@
 <a class="skip" href="#main">К содержимому</a>
 
 
-<header class="hdr" id="top">
+<header class="hdr hdr--over" id="top">
   <div class="hdr__in">
     <a href="../" class="hdr__logo" aria-label="МедВектор, на главную">
       <img class="lg-l" src="../assets/img/medvector-logo.webp" alt="МедВектор" width="440" height="93">
@@ -153,8 +155,17 @@
 </div>
 
 <main id="main">
-<section class="ph bl" id="intro" data-sec="hero">
-  <div class="wrap">
+
+<section class="ph pha pha--night sec--dark dark" id="intro" data-sec="hero" data-over style="--bg: #00051b">
+  <div class="pha__bg">
+    <div class="pha__fit">
+      <picture>
+        <source media="(max-width: 900px)" srcset="../assets/img/pages/blog-night-m-480.webp 480w, ../assets/img/pages/blog-night-m-900.webp 900w" sizes="(max-width: 520px) 100vw, 520px" width="900" height="900">
+        <img class="pha__img" src="../assets/img/pages/blog-night-1000.webp" srcset="../assets/img/pages/blog-night-1000.webp 1000w, ../assets/img/pages/blog-night-1600.webp 1600w" sizes="92vw" width="1600" height="900" alt="Раскрытая книга из стекла, из страниц поднимается зуб" fetchpriority="high" decoding="async">
+      </picture>
+    </div>
+  </div>
+  <div class="wrap pha__grid">
     <nav class="crumbs crumbs--one" aria-label="Хлебные крошки">
   <ol>
     <li><a href="../">Главная</a></li>
@@ -162,22 +173,30 @@
   </ol>
 </nav>
 
-    <div class="bl__grid">
-      <div class="bl__text">
-        <h1 class="ph__h bl__h" data-rv>Блог о&nbsp;маркетинге стоматологий</h1>
-        <p class="ph__lead bl__lead" data-rv style="--d:1">Разбираем вопросы владельцев клиник и&nbsp;главных врачей: какая реклама работает, откуда приходят пациенты, что закон требует от&nbsp;рекламы и&nbsp;сайта и&nbsp;как не&nbsp;терять обращения после рекламы.</p>
-        <div data-rv style="--d:2"><div class="ph__acts">
-  <a href="#start" class="btn" data-magnetic data-pick="unsure">Задать свой вопрос</a>
+    <h1 class="ph__h pha__h" data-rv>Блог о&nbsp;маркетинге стоматологий</h1>
+    <div class="pha__say">
+      <p class="ph__lead" data-rv style="--d:1">Разбираем вопросы владельцев клиник и&nbsp;главных врачей: какая реклама работает, откуда приходят пациенты, что закон требует от&nbsp;рекламы и&nbsp;сайта и&nbsp;как не&nbsp;терять обращения после рекламы.</p>
+      <div data-rv style="--d:2"><div class="ph__acts">
+  <a href="#start" class="btn btn--light" data-magnetic data-pick="unsure">Задать свой вопрос</a>
 </div>
 </div>
-      </div>
-      <article class="bl__first" data-rv>
-        <div class="bl__img"><img src="../assets/img/pages/statya-zakon-1000.webp" srcset="../assets/img/pages/statya-zakon-640.webp 640w, ../assets/img/pages/statya-zakon-1000.webp 1000w, ../assets/img/pages/statya-zakon-1600.webp 1600w" sizes="(max-width: 820px) 100vw, 46vw" width="1600" height="1067" alt="" fetchpriority="high" decoding="async"></div>
+    </div>
+    
+  </div>
+</section>
+
+
+
+<section class="bl" id="first" aria-label="С чего начать">
+  <div class="wrap">
+    <article class="bl__first" data-rv>
+      <div class="bl__img"><img src="../assets/img/pages/statya-zakon-1000.webp" srcset="../assets/img/pages/statya-zakon-640.webp 640w, ../assets/img/pages/statya-zakon-1000.webp 1000w, ../assets/img/pages/statya-zakon-1600.webp 1600w" sizes="(max-width: 820px) 100vw, 46vw" width="1600" height="1067" alt="" loading="lazy" decoding="async"></div>
+      <div class="bl__side">
         <p class="bl__tag">Обновили в&nbsp;январе 2027&nbsp;года</p>
         <h2 class="bl__t"><a href="../blog/zakon-o-reklame-medicinskih-uslug/">Закон о&nbsp;рекламе медицинских услуг</a></h2>
         <p class="bl__p">Где теперь нельзя размещать рекламу клиники, какие формулировки запрещены и&nbsp;что проверить в&nbsp;объявлении до&nbsp;запуска.</p>
-      </article>
-    </div>
+      </div>
+    </article>
     <nav class="bl__nav" aria-label="Рубрики блога">
       <ul>
         <li><a href="#ads">Реклама и&nbsp;привлечение пациентов<span><span class="sr">, статей: </span>5</span></a></li>
@@ -463,6 +482,6 @@
 <div class="mcta"><a href="#start" class="btn">Бесплатный разбор</a></div>
 
 <script src="../assets/js/vendor/lenis.min.js" defer></script>
-<script src="../assets/js/pages.js?v=8b6ebc34" defer></script>
+<script src="../assets/js/pages.js?v=34e8dce3" defer></script>
 </body>
 </html>

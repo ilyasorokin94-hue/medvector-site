@@ -28,9 +28,10 @@
 
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/geologica-cyrillic-text.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/geologica-latin-text.woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/pages.css?v=ce3d1901">
+<link rel="stylesheet" href="../assets/css/pages.css?v=0079496c">
 
-<link rel="preload" as="image" href="../assets/img/pages/sajt-hero-1000.webp" imagesrcset="../assets/img/pages/sajt-hero-640.webp 640w, ../assets/img/pages/sajt-hero-1000.webp 1000w, ../assets/img/pages/sajt-hero-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" media="(min-width: 901px)" href="../assets/img/pages/sajt-night-1000.webp" imagesrcset="../assets/img/pages/sajt-night-1000.webp 1000w, ../assets/img/pages/sajt-night-1600.webp 1600w" imagesizes="92vw" fetchpriority="high">
+<link rel="preload" as="image" media="(max-width: 900px)" href="../assets/img/pages/sajt-night-m-480.webp" imagesrcset="../assets/img/pages/sajt-night-m-480.webp 480w, ../assets/img/pages/sajt-night-m-900.webp 900w" imagesizes="(max-width: 520px) 100vw, 520px" fetchpriority="high">
 <script>document.documentElement.classList.replace('no-js', 'js'); setTimeout(function () { if (!window.MV) document.documentElement.classList.replace('js', 'no-js'); }, 5000);</script>
 
 <script type="application/ld+json">
@@ -259,11 +260,21 @@
 </div>
 
 <main id="main">
-<section class="ph phf sec--dark dark phf--img" id="intro" data-sec="hero" data-over>
-  <div class="phf__bg">
-    <img class="phf__img" src="../assets/img/pages/sajt-hero-1000.webp" srcset="../assets/img/pages/sajt-hero-640.webp 640w, ../assets/img/pages/sajt-hero-1000.webp 1000w, ../assets/img/pages/sajt-hero-1600.webp 1600w" sizes="100vw" width="1600" height="1067" alt="Светлая стойка регистрации стоматологии утром" fetchpriority="high" decoding="async">
+
+<section class="ph pha pha--night sec--dark dark" id="intro" data-sec="hero" data-over style="--bg: #000315">
+  <div class="pha__bg">
+    <div class="pha__fit">
+      <picture>
+        <source media="(max-width: 900px)" srcset="../assets/img/pages/sajt-night-m-480.webp 480w, ../assets/img/pages/sajt-night-m-900.webp 900w" sizes="(max-width: 520px) 100vw, 520px" width="900" height="900">
+        <img class="pha__img" src="../assets/img/pages/sajt-night-1000.webp" srcset="../assets/img/pages/sajt-night-1000.webp 1000w, ../assets/img/pages/sajt-night-1600.webp 1600w" sizes="92vw" width="1600" height="900" alt="Страница сайта клиники из слоёв стекла, в центре белый зуб" fetchpriority="high" decoding="async">
+      </picture>
+      <span class="pha__tag pha__tag--panel" aria-hidden="true" style="--x:79;--y:73.3;--w:;--mx:70.2;--my:73.3;--mw:;--rot:-5deg;--skew:-6deg"><span>Записаться</span></span>
+      <span class="pha__tag pha__tag--panel" aria-hidden="true" style="--x:86.6;--y:36;--w:;--mx:83.7;--my:36;--mw:;--rot:-9deg;--skew:-8deg"><span>Врачи</span></span>
+      <span class="pha__tag pha__tag--panel" aria-hidden="true" style="--x:85;--y:54.5;--w:;--mx:80.9;--my:54.5;--mw:;--rot:-9deg;--skew:-8deg"><span>Цены</span></span>
+      <span class="pha__tag pha__tag--panel" aria-hidden="true" style="--x:49.8;--y:73.8;--w:;--mx:18.3;--my:73.8;--mw:;--rot:-5deg;--skew:-4deg"><span>Имплантация</span></span>
+    </div>
   </div>
-  <div class="wrap phf__grid">
+  <div class="wrap pha__grid">
     <nav class="crumbs" aria-label="Хлебные крошки">
   <ol>
     <li><a href="../">Главная</a></li>
@@ -272,9 +283,9 @@
   </ol>
 </nav>
 
-    <h1 class="ph__h phf__h" data-rv>Разработка сайта для стоматологической клиники</h1>
-    <div class="phf__say">
-      <p class="ph__lead" data-rv style="--d:1">Создаём сайт для&nbsp;клиники с&nbsp;нуля или переделываем старый: семантическое ядро, отдельная страница на&nbsp;каждую услугу, врачи, цены и&nbsp;запись. Оформляем по&nbsp;требованиям к&nbsp;сайтам медицинских организаций. Сайт и&nbsp;домен принадлежат клинике.</p>
+    <h1 class="ph__h pha__h" data-rv>Разработка сайта для стоматологической клиники</h1>
+    <div class="pha__say">
+      <p class="ph__lead" data-rv style="--d:1">Создаём сайт с&nbsp;нуля или переделываем старый: страница на&nbsp;каждую услугу, врачи, цены и&nbsp;запись. Оформляем по&nbsp;требованиям к&nbsp;сайтам медорганизаций.</p>
       <div data-rv style="--d:2"><div class="ph__acts">
   <a href="#start" class="btn btn--light" data-magnetic data-pick="site">Обсудить сайт</a>
   <a href="#included" class="link link--light">Что входит в сайт</a>
@@ -282,9 +293,9 @@
 </div>
     </div>
     <ul class="terms ph__facts">
-  <li data-rv style="--d:3"><b class="num">1&nbsp;месяц</b><span>от&nbsp;старта до&nbsp;готового сайта в&nbsp;пакете комплексного маркетинга</span></li>
-  <li data-rv style="--d:4"><b class="num">0&nbsp;₽</b><span>абонентская плата за&nbsp;сайт: он&nbsp;принадлежит клинике</span></li>
-  <li data-rv style="--d:5"><b class="num">3&nbsp;месяца</b><span>длится стартовый пакет: сайт, карточки и&nbsp;ведение</span></li>
+  <li data-rv style="--d:3"><b class="num">1&nbsp;месяц</b><span>от&nbsp;старта до&nbsp;готового сайта в&nbsp;пакете маркетинга</span></li>
+  <li data-rv style="--d:4"><b class="num">0&nbsp;₽</b><span>абонентская плата: сайт и&nbsp;домен принадлежат клинике</span></li>
+  <li data-rv style="--d:5"><b class="num">3&nbsp;месяца</b><span>стартовый пакет: сайт, карточки и&nbsp;ведение</span></li>
 </ul>
 
   </div>
@@ -293,7 +304,7 @@
 
 
 
-<section class="sec lk-demo-mock sec--fog" id="included" data-sec="demo">
+<section class="sec lk-demo-live sec--fog" id="included" data-sec="demo">
   <div class="wrap">
     <div class="sh">
   <div>
@@ -302,38 +313,47 @@
   <p class="sh__note" data-rv style="--d:1">Сайт собираем под&nbsp;одну клинику: её&nbsp;услуги, врачей, цены и&nbsp;район. Каждый этап вы&nbsp;смотрите и&nbsp;утверждаете.</p>
 </div>
 
-    <div class="dm">
-      <div class="dm__pic" data-rv>
-        <div class="art art--browser" aria-hidden="true">
-  <span class="br__bar"><i></i><i></i><i></i><span>demo-klinika.ru</span></span>
-  <span class="br__nav"><b>Стоматология «Демо»</b><span>Услуги</span><span>Врачи</span><span>Цены</span><span>Контакты</span></span>
-  <span class="br__h">Стоматология для всей семьи</span>
-  <span class="br__p">Лечение, имплантация, протезирование. Цены на сайте</span>
-  <span class="br__btn">Записаться онлайн</span>
-  <span class="br__cards"><span>Имплантация</span><span>All-on-4</span><span>Коронки и виниры</span></span>
-</div>
-
-        <div class="art art--phone" aria-hidden="true">
-  <div class="pn">
-    <span class="pn__top"><i></i>Стоматология «Демо»</span>
-    <b>Стоматология рядом с домом</b>
-    <small>Лечение, имплантация, детский приём. Цены на сайте</small>
-    <span class="pn__btn">Записаться</span>
-    <span class="pn__row">Услуги и цены</span><span class="pn__row">Врачи</span><span class="pn__row">Отзывы с площадок</span><span class="pn__row">Как добраться</span>
-  </div>
-</div>
-
+    <div class="dv" data-look="spec-place">
+      <div class="dv__show" aria-hidden="true" data-rv="scale">
+        <div class="dv__win">
+          <div class="dv__bar"><i></i><i></i><i></i><span>demo-klinika.ru/implantaciya</span></div>
+          <div class="dv__view"><div class="dv__roll" data-roll>
+            <div class="dv__p dv__nav" data-p="0">
+              <div class="dv__top"><b>Демо</b><span>Услуги</span><span>Врачи</span><span>Цены</span><span>Отзывы</span><span>Контакты</span><em>Записаться</em></div>
+              <div class="dv__chips"><span>Имплантация</span><span>All-on-4</span><span>Брекеты</span><span>Элайнеры</span><span>Коронки</span><span>Виниры</span><span>Детям</span></div>
+            </div>
+            <div class="dv__p dv__hero" data-p="1">
+              <div><b class="dv__h1">Имплантация зубов</b><span>Ставим имплант и коронку под ключ. Врач, этапы и цена на одной странице.</span><div class="dv__sum"><strong>65&nbsp;000&nbsp;₽</strong><small>имплант, формирователь, коронка</small></div><em>Записаться на консультацию</em></div>
+              <img src="../assets/img/pages/direkt-implant-480.webp" srcset="../assets/img/pages/direkt-implant-480.webp 480w, ../assets/img/pages/direkt-implant-960.webp 960w" sizes="(max-width: 720px) 320px, 420px" width="960" height="720" alt="" loading="lazy" decoding="async">
+            </div>
+            <div class="dv__p dv__two" data-p="2">
+              <div><b class="dv__h2">Врачи</b><div class="dv__dr"><i>И</i><span>Врач-имплантолог<small>Образование, стаж, диплом</small></span></div><div class="dv__dr"><i>О</i><span>Врач-ортодонт<small>Образование, стаж, диплом</small></span></div></div>
+              <div><b class="dv__h2">Цены</b><div class="dv__row"><span>Имплант под ключ</span><b>65&nbsp;000&nbsp;₽</b></div><div class="dv__row"><span>Коронка</span><b>28&nbsp;000&nbsp;₽</b></div><div class="dv__row"><span>Консультация</span><b>1&nbsp;500&nbsp;₽</b></div></div>
+            </div>
+            <div class="dv__p dv__work" data-p="3">
+              <div><img src="../assets/img/pages/direkt-allon4-480.webp" width="480" height="360" alt="" loading="lazy" decoding="async"><span>Работа: All-on-4<small>Фото с согласия пациента</small></span></div>
+              <div><img src="../assets/img/pages/direkt-ortho-480.webp" width="480" height="360" alt="" loading="lazy" decoding="async"><span>Работа: элайнеры<small>Фото с согласия пациента</small></span></div>
+              <div class="dv__rev"><b>Отзыв с Яндекс Карт</b><i></i><i></i><i></i><small>Ссылка на отзыв на площадке</small></div>
+            </div>
+            <div class="dv__p dv__form" data-p="4">
+              <div><b class="dv__h1">Запишитесь на консультацию</b><span>Администратор перезвонит и предложит время.</span></div>
+              <div class="dv__f"><span>Имя</span><span>Телефон</span><em>Отправить</em><small>или напишите в MAX или Telegram</small></div>
+              <p class="dv__toast"><b>Новая заявка, 12:04</b>Имплантация, пришла администратору</p>
+            </div>
+          </div></div>
+        </div>
+        <div class="dv__ph" data-p="5"><div><span class="dv__phb">Демо</span><img src="../assets/img/pages/direkt-implant-480.webp" width="480" height="360" alt="" loading="lazy" decoding="async"><b>Имплантация зубов</b><span>65&nbsp;000&nbsp;₽ под ключ</span><em>Записаться</em><em class="dv__call">Позвонить</em></div></div>
       </div>
-      <ol class="dl dl--narrow">
-        <li class="dl__i" data-rv><span class="dl__n">1</span><h3 class="h3">Семантическое ядро и&nbsp;структура</h3><p>Собираем запросы пациентов по&nbsp;услугам и&nbsp;районам вашего города и&nbsp;смотрим сайты клиник рядом. По&nbsp;ним решаем, какие страницы нужны и&nbsp;что на&nbsp;них должно быть.</p></li>
-        <li class="dl__i" data-rv><span class="dl__n">2</span><h3 class="h3">Страница на&nbsp;каждую услугу</h3><p>Имплантация, <span class="nw">All-on-4</span>, брекеты и&nbsp;элайнеры, коронки, виниры, детский приём. На&nbsp;странице врач, этапы, цена и&nbsp;запись. Так сайт находят по&nbsp;каждой услуге отдельно.</p></li>
-        <li class="dl__i" data-rv><span class="dl__n">3</span><h3 class="h3">Врачи и&nbsp;цены</h3><p>Страницы врачей с&nbsp;образованием, стажем и&nbsp;документами. Прайс ведётся в&nbsp;одном месте, поэтому цена на&nbsp;странице услуги и&nbsp;в&nbsp;общем списке всегда совпадает.</p></li>
-        <li class="dl__i" data-rv><span class="dl__n">4</span><h3 class="h3">Отзывы и&nbsp;работы</h3><p>Отзывы показываем с&nbsp;площадок, где их&nbsp;оставили пациенты. Работы до&nbsp;и&nbsp;после публикуем с&nbsp;согласия пациентов.</p></li>
-        <li class="dl__i" data-rv><span class="dl__n">5</span><h3 class="h3">Запись и&nbsp;заявки</h3><p>Формы, мессенджеры и&nbsp;кнопка звонка. Заявки приходят в&nbsp;CRM клиники или в&nbsp;мессенджер администратора, в&nbsp;Метрике настроены цели.</p></li>
-        <li class="dl__i" data-rv><span class="dl__n">6</span><h3 class="h3">Телефон и&nbsp;скорость</h3><p>Большинство пациентов открывают сайт с&nbsp;телефона. Страницы загружаются быстро, записаться можно с&nbsp;любого экрана.</p></li>
+      <ol class="dv__l">
+        <li class="dv__i is-on" data-i="0"><h3 class="dv__t">Семантическое ядро и&nbsp;структура</h3><p>Собираем запросы пациентов вашего города и&nbsp;смотрим сайты клиник рядом. По&nbsp;ним решаем, какие страницы нужны.</p></li>
+        <li class="dv__i" data-i="1"><h3 class="dv__t">Страница на&nbsp;каждую услугу</h3><p>Имплантация, <span class="nw">All-on-4</span>, брекеты, коронки, виниры, детский приём. У&nbsp;каждой свои этапы, врач, цена и&nbsp;запись, поэтому её&nbsp;находят отдельно.</p></li>
+        <li class="dv__i" data-i="2"><h3 class="dv__t">Врачи и&nbsp;цены</h3><p>У&nbsp;врача указаны образование, стаж и&nbsp;документы. Прайс ведётся в&nbsp;одном месте, поэтому цены на&nbsp;всех страницах совпадают.</p></li>
+        <li class="dv__i" data-i="3"><h3 class="dv__t">Отзывы и&nbsp;работы</h3><p>Отзывы показываем с&nbsp;площадок, где их&nbsp;оставили. Работы до&nbsp;и&nbsp;после публикуем с&nbsp;согласия пациентов.</p></li>
+        <li class="dv__i" data-i="4"><h3 class="dv__t">Запись и&nbsp;заявки</h3><p>Форма, мессенджеры и&nbsp;кнопка звонка. Заявка приходит в&nbsp;CRM или в&nbsp;мессенджер администратора, в&nbsp;Метрике настроены цели.</p></li>
+        <li class="dv__i" data-i="5"><h3 class="dv__t">Телефон и&nbsp;скорость</h3><p>Собираем сначала для&nbsp;телефона: страница открывается быстро, записаться можно с&nbsp;любого экрана.</p></li>
       </ol>
     </div>
-    <p class="own"><span class="stub">Пример сайта на картинке сделан для вымышленной клиники</span></p>
+    <p class="own"><span class="stub">Пример: клиника вымышленная, цены условные</span></p>
 
   </div>
 </section>
@@ -707,6 +727,6 @@
 <div class="mcta"><a href="#start" class="btn">Обсудить сайт</a></div>
 
 <script src="../assets/js/vendor/lenis.min.js" defer></script>
-<script src="../assets/js/pages.js?v=8b6ebc34" defer></script>
+<script src="../assets/js/pages.js?v=34e8dce3" defer></script>
 </body>
 </html>

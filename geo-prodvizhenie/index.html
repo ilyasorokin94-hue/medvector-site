@@ -28,9 +28,10 @@
 
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/geologica-cyrillic-text.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/geologica-latin-text.woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/pages.css?v=ce3d1901">
+<link rel="stylesheet" href="../assets/css/pages.css?v=0079496c">
 
-<link rel="preload" as="image" href="../assets/img/pages/geo-hero-1000.webp" imagesrcset="../assets/img/pages/geo-hero-640.webp 640w, ../assets/img/pages/geo-hero-1000.webp 1000w, ../assets/img/pages/geo-hero-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" media="(min-width: 901px)" href="../assets/img/pages/geo-night-1000.webp" imagesrcset="../assets/img/pages/geo-night-1000.webp 1000w, ../assets/img/pages/geo-night-1600.webp 1600w" imagesizes="92vw" fetchpriority="high">
+<link rel="preload" as="image" media="(max-width: 900px)" href="../assets/img/pages/geo-night-m-480.webp" imagesrcset="../assets/img/pages/geo-night-m-480.webp 480w, ../assets/img/pages/geo-night-m-900.webp 900w" imagesizes="(max-width: 520px) 100vw, 520px" fetchpriority="high">
 <script>document.documentElement.classList.replace('no-js', 'js'); setTimeout(function () { if (!window.MV) document.documentElement.classList.replace('js', 'no-js'); }, 5000);</script>
 
 <script type="application/ld+json">
@@ -111,7 +112,7 @@
           "name": "Чем GEO отличается от SEO?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "SEO работает на место страницы в списке результатов, GEO на то, чтобы клинику назвали в готовом ответе. На деле GEO и SEO продвижение идут вместе: нейросети берут сведения из поиска, и без сайта, который находится в Яндексе, в ответ попасть трудно. Регулярная публикация статей входит в продвижение сайта и активно влияет на GEO."
+            "text": "SEO работает на место страницы в списке результатов, GEO на то, чтобы клинику назвали в готовом ответе. На деле GEO и SEO продвижение идут вместе: нейросети берут сведения из поиска, и без сайта, который находится в Яндексе, в ответ попасть трудно."
           }
         },
         {
@@ -251,11 +252,17 @@
 </div>
 
 <main id="main">
-<section class="ph phf sec--dark dark phf--img" id="intro" data-sec="hero" data-over>
-  <div class="phf__bg">
-    <img class="phf__img" src="../assets/img/pages/geo-hero-1000.webp" srcset="../assets/img/pages/geo-hero-640.webp 640w, ../assets/img/pages/geo-hero-1000.webp 1000w, ../assets/img/pages/geo-hero-1600.webp 1600w" sizes="100vw" width="1600" height="1067" alt="Мужчина на кухне задаёт вопрос голосовому помощнику в телефоне" fetchpriority="high" decoding="async">
+
+<section class="ph pha pha--night sec--dark dark" id="intro" data-sec="hero" data-over style="--bg: #000216">
+  <div class="pha__bg">
+    <div class="pha__fit">
+      <picture>
+        <source media="(max-width: 900px)" srcset="../assets/img/pages/geo-night-m-480.webp 480w, ../assets/img/pages/geo-night-m-900.webp 900w" sizes="(max-width: 520px) 100vw, 520px" width="900" height="900">
+        <img class="pha__img" src="../assets/img/pages/geo-night-1000.webp" srcset="../assets/img/pages/geo-night-1000.webp 1000w, ../assets/img/pages/geo-night-1600.webp 1600w" sizes="92vw" width="1600" height="900" alt="Из стеклянного окна ответа выходит зубной имплант, к окну идут нити от сайта, карты и отзыва" fetchpriority="high" decoding="async">
+      </picture>
+    </div>
   </div>
-  <div class="wrap phf__grid">
+  <div class="wrap pha__grid">
     <nav class="crumbs" aria-label="Хлебные крошки">
   <ol>
     <li><a href="../">Главная</a></li>
@@ -264,9 +271,9 @@
   </ol>
 </nav>
 
-    <h1 class="ph__h phf__h" data-rv>Продвижение клиники в&nbsp;ответах нейросетей</h1>
-    <div class="phf__say">
-      <p class="ph__lead" data-rv style="--d:1">Пациенты уже спрашивают у&nbsp;Алисы и&nbsp;ChatGPT, что лучше, имплант или мост, и&nbsp;в&nbsp;какую клинику идти. Нейросеть собирает ответ из&nbsp;сайтов, карт и&nbsp;отзывов. <span class="nw">GEO-продвижение</span> помогает сделать так, чтобы о&nbsp;клинике там были верные сведения и&nbsp;чтобы она попадала в&nbsp;рекомендации нейросетей.</p>
+    <h1 class="ph__h pha__h" data-rv>Продвижение клиники в&nbsp;ответах нейросетей</h1>
+    <div class="pha__say">
+      <p class="ph__lead" data-rv style="--d:1">Пациенты уже спрашивают у&nbsp;Алисы и&nbsp;ChatGPT, что лучше, имплант или мост, и&nbsp;в&nbsp;какую клинику идти. Исправляем сведения о&nbsp;клинике там, где их&nbsp;берёт нейросеть: на&nbsp;сайте, в&nbsp;картах и&nbsp;отзывах. Это и&nbsp;есть <span class="nw">GEO-продвижение</span>.</p>
       <div data-rv style="--d:2"><div class="ph__acts">
   <a href="#start" class="btn btn--light" data-magnetic data-pick="unsure">Проверить ответы нейросетей</a>
   <a href="#path" class="link link--light">Как это работает</a>
@@ -420,7 +427,7 @@
       <li class="spbn__i" data-rv style="--d:0"><h3 class="spbn__h">Проверка ответов</h3><p>Список вопросов пациентов по&nbsp;услугам клиники и&nbsp;ответы Алисы, ChatGPT и&nbsp;других нейросетей на&nbsp;каждый из&nbsp;них.</p></li>
       <li class="spbn__i" data-rv style="--d:1"><h3 class="spbn__h">Сведения о&nbsp;клинике</h3><p>Название, адреса, телефоны, врачи и&nbsp;цены должны совпадать на&nbsp;сайте, Яндекс Картах, в&nbsp;2ГИС и&nbsp;на&nbsp;ПроДокторов.</p></li>
       <li class="spbn__i" data-rv style="--d:2"><h3 class="spbn__h">Страницы услуг</h3><p>Показания, этапы, сроки, ограничения и&nbsp;цена. Нейросеть цитирует то, что написано ясно и&nbsp;по&nbsp;делу.</p></li>
-      <li class="spbn__i" data-rv style="--d:0"><h3 class="spbn__h">Статьи врачей</h3><p>Регулярные ответы на&nbsp;вопросы пациентов с&nbsp;именем врача, его специальностью и&nbsp;датой проверки текста. Статьи активно влияют на&nbsp;GEO: нейросети нужен текст, на&nbsp;который можно сослаться.</p></li>
+      <li class="spbn__i" data-rv style="--d:0"><h3 class="spbn__h">Статьи врачей</h3><p>Регулярные ответы на&nbsp;вопросы пациентов с&nbsp;именем врача, его специальностью и&nbsp;датой проверки текста. Нейросети нужен текст, на&nbsp;который можно сослаться.</p></li>
       <li class="spbn__i" data-rv style="--d:1"><h3 class="spbn__h">Разметка и&nbsp;структура</h3><p>Вопросы и&nbsp;ответы, сведения об&nbsp;организации и&nbsp;врачах в&nbsp;разметке, понятные заголовки.</p></li>
       <li class="spbn__i" data-rv style="--d:2"><h3 class="spbn__h">Отзывы и&nbsp;упоминания</h3><p>Нейросети читают отзывы на&nbsp;картах и&nbsp;площадках. Свежие отзывы настоящих пациентов работают и&nbsp;здесь.</p></li>
     </ul>
@@ -625,7 +632,7 @@
         </article>
         <article class="fqi__i" id="fq-3" data-rv>
           <h3 class="fqi__q">Чем GEO отличается от&nbsp;SEO?</h3>
-          <p class="fqi__a">SEO работает на&nbsp;место страницы в&nbsp;списке результатов, GEO на&nbsp;то, чтобы клинику назвали в&nbsp;готовом ответе. На&nbsp;деле GEO и&nbsp;SEO продвижение идут вместе: нейросети берут сведения из&nbsp;поиска, и&nbsp;без&nbsp;сайта, который находится в&nbsp;Яндексе, в&nbsp;ответ попасть трудно. Регулярная публикация статей входит в&nbsp;продвижение сайта и&nbsp;активно влияет на&nbsp;GEO.</p>
+          <p class="fqi__a">SEO работает на&nbsp;место страницы в&nbsp;списке результатов, GEO на&nbsp;то, чтобы клинику назвали в&nbsp;готовом ответе. На&nbsp;деле GEO и&nbsp;SEO продвижение идут вместе: нейросети берут сведения из&nbsp;поиска, и&nbsp;без&nbsp;сайта, который находится в&nbsp;Яндексе, в&nbsp;ответ попасть трудно.</p>
         </article>
         <article class="fqi__i" id="fq-4" data-rv>
           <h3 class="fqi__q">Можно&nbsp;ли продвигаться в&nbsp;Алисе и&nbsp;ChatGPT отдельно?</h3>
@@ -762,6 +769,6 @@
 <div class="mcta"><a href="#start" class="btn">Проверить ответы</a></div>
 
 <script src="../assets/js/vendor/lenis.min.js" defer></script>
-<script src="../assets/js/pages.js?v=8b6ebc34" defer></script>
+<script src="../assets/js/pages.js?v=34e8dce3" defer></script>
 </body>
 </html>

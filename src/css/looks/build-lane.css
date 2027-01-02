@@ -1,0 +1,22 @@
+/* что собираем «Лента»: одна светлая подложка, три равных участка на линии-векторе */
+.bln__pic { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding: clamp(24px, 3vw, 44px); border-radius: var(--r-lg); background: linear-gradient(160deg, #dff1fd, #eef4fb 55%, #e3f3fd); overflow: hidden; }
+.bln__z + .bln__z::before { content: ""; position: absolute; left: -12px; top: 42%; width: 46px; aspect-ratio: 1; border-radius: 50%; translate: -50% -50%; background: var(--vec-ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h13M12.5 6.5 18 12l-5.5 5.5'/%3E%3C/svg%3E") center / 22px no-repeat; box-shadow: 0 0 0 6px #e6f3fd, 0 12px 24px -8px rgba(0, 106, 170, .6); }
+.bln__z { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 14px; padding: 24px; border-radius: 24px; background: rgba(255, 255, 255, .82); box-shadow: 0 30px 60px -40px rgba(0, 60, 130, .5); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.bln__z .bq__more { display: none; }
+.bln__z .bq__q { margin-bottom: 8px; }
+.bln__z .bq__card { box-shadow: 0 0 0 1px var(--line); }
+.bln__z > :last-child { margin-top: auto; }
+.bln__z > .bq__page:last-child { margin-top: 0; flex: 1; }
+.bln__z .bq__log { padding-top: 8px; }
+.bln__z .bq__log > span { padding-bottom: 1.7em; font-size: 1.06em; }
+.bln__z .bq__src { background: var(--vec-soft); border-color: transparent; }
+.bln__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 32px; }
+.bln__list li { display: grid; align-content: start; gap: 10px; padding: 0 24px; }
+.bln__list p { color: var(--ink-2); }
+@media (max-width: 1100px) { .bln__pic { padding: 18px; gap: 14px; } .bln__z { padding: 16px; } .bln__z.bln__z { font-size: 14.5px; } .bln__list { gap: 14px; } .bln__list li { padding: 0 16px; } }
+@media (max-width: 860px) {
+  .bln__pic, .bln__list { grid-template-columns: 1fr; }
+  .bln__z + .bln__z::before { left: 50%; top: -7px; width: 38px; rotate: 90deg; }
+  .bln__pic { gap: 22px; }
+  .bln__list li { padding: 0; } .bln__list { gap: 24px; }
+}

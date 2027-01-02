@@ -28,9 +28,10 @@
 
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/geologica-cyrillic-text.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/geologica-latin-text.woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/pages.css?v=ce3d1901">
+<link rel="stylesheet" href="../assets/css/pages.css?v=0079496c">
 
-<link rel="preload" as="image" href="../assets/img/pages/otzyvy-hero-1000.webp" imagesrcset="../assets/img/pages/otzyvy-hero-640.webp 640w, ../assets/img/pages/otzyvy-hero-1000.webp 1000w, ../assets/img/pages/otzyvy-hero-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" media="(min-width: 901px)" href="../assets/img/pages/otzyvy-night-1000.webp" imagesrcset="../assets/img/pages/otzyvy-night-1000.webp 1000w, ../assets/img/pages/otzyvy-night-1600.webp 1600w" imagesizes="92vw" fetchpriority="high">
+<link rel="preload" as="image" media="(max-width: 900px)" href="../assets/img/pages/otzyvy-night-m-480.webp" imagesrcset="../assets/img/pages/otzyvy-night-m-480.webp 480w, ../assets/img/pages/otzyvy-night-m-900.webp 900w" imagesizes="(max-width: 520px) 100vw, 520px" fetchpriority="high">
 <script>document.documentElement.classList.replace('no-js', 'js'); setTimeout(function () { if (!window.MV) document.documentElement.classList.replace('js', 'no-js'); }, 5000);</script>
 
 <script type="application/ld+json">
@@ -243,11 +244,17 @@
 </div>
 
 <main id="main">
-<section class="ph phf sec--dark dark phf--img" id="intro" data-sec="hero" data-over>
-  <div class="phf__bg">
-    <img class="phf__img" src="../assets/img/pages/otzyvy-hero-1000.webp" srcset="../assets/img/pages/otzyvy-hero-640.webp 640w, ../assets/img/pages/otzyvy-hero-1000.webp 1000w, ../assets/img/pages/otzyvy-hero-1600.webp 1600w" sizes="100vw" width="1600" height="1067" alt="Пациент благодарит администратора у стойки клиники" fetchpriority="high" decoding="async">
+
+<section class="ph pha pha--night sec--dark dark" id="intro" data-sec="hero" data-over style="--bg: #000317">
+  <div class="pha__bg">
+    <div class="pha__fit">
+      <picture>
+        <source media="(max-width: 900px)" srcset="../assets/img/pages/otzyvy-night-m-480.webp 480w, ../assets/img/pages/otzyvy-night-m-900.webp 900w" sizes="(max-width: 520px) 100vw, 520px" width="900" height="900">
+        <img class="pha__img" src="../assets/img/pages/otzyvy-night-1000.webp" srcset="../assets/img/pages/otzyvy-night-1000.webp 1000w, ../assets/img/pages/otzyvy-night-1600.webp 1600w" sizes="92vw" width="1600" height="900" alt="Стеклянное облако отзыва, в нём зуб и пять звёзд" fetchpriority="high" decoding="async">
+      </picture>
+    </div>
   </div>
-  <div class="wrap phf__grid">
+  <div class="wrap pha__grid">
     <nav class="crumbs" aria-label="Хлебные крошки">
   <ol>
     <li><a href="../">Главная</a></li>
@@ -256,9 +263,9 @@
   </ol>
 </nav>
 
-    <h1 class="ph__h phf__h" data-rv>Отзывы и&nbsp;репутация стоматологии в&nbsp;интернете</h1>
-    <div class="phf__say">
-      <p class="ph__lead" data-rv style="--d:1">Перед записью пациент читает отзывы на&nbsp;Яндекс Картах, в&nbsp;2ГИС и&nbsp;на&nbsp;ПроДокторов. Мы&nbsp;помогаем клинике получать отзывы от&nbsp;настоящих пациентов, отвечаем на&nbsp;них так, чтобы не&nbsp;нарушить врачебную тайну, и&nbsp;следим за&nbsp;площадками. Отзывы не&nbsp;пишем и&nbsp;не&nbsp;покупаем.</p>
+    <h1 class="ph__h pha__h" data-rv>Отзывы и&nbsp;репутация стоматологии в&nbsp;интернете</h1>
+    <div class="pha__say">
+      <p class="ph__lead" data-rv style="--d:1">Перед записью пациент читает отзывы на&nbsp;Яндекс Картах, в&nbsp;2ГИС и&nbsp;на&nbsp;ПроДокторов. Помогаем получать отзывы настоящих пациентов, отвечаем на&nbsp;них без&nbsp;нарушения врачебной тайны и&nbsp;следим за&nbsp;площадками. Отзывы не&nbsp;пишем и&nbsp;не&nbsp;покупаем.</p>
       <div data-rv style="--d:2"><div class="ph__acts">
   <a href="#start" class="btn btn--light" data-magnetic data-pick="unsure">Разобрать отзывы клиники</a>
   <a href="#white" class="link link--light">Как мы работаем</a>
@@ -277,7 +284,7 @@
   <div>
     <h2 class="h2" data-rv>Что мешает рейтингу клиники расти</h2>
   </div>
-  <p class="sh__note" data-rv style="--d:1">Репутация стоматологической клиники весит больше, чем в&nbsp;других услугах: лечение стоит дорого, выбирают конкретного врача, а&nbsp;отзыв читают годами. При&nbsp;этом рейтинг чаще всего стоит на&nbsp;месте по&nbsp;четырём причинам.</p>
+  <p class="sh__note" data-rv style="--d:1">Лечение дорогое, и&nbsp;выбирают конкретного врача, поэтому отзывы читают внимательно. При&nbsp;этом рейтинг чаще всего стоит на&nbsp;месте по&nbsp;четырём причинам.</p>
 </div>
 
     <ul class="lodk" data-stack>
@@ -757,6 +764,6 @@
 <div class="mcta"><a href="#start" class="btn">Разобрать отзывы</a></div>
 
 <script src="../assets/js/vendor/lenis.min.js" defer></script>
-<script src="../assets/js/pages.js?v=8b6ebc34" defer></script>
+<script src="../assets/js/pages.js?v=34e8dce3" defer></script>
 </body>
 </html>

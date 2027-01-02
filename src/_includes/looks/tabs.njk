@@ -112,3 +112,32 @@
   </div>
 </section>
 {% endmacro %}
+
+{# «Предмет»: как «Вкладки», у каждой услуги сверху свой предмет (tb.art: имя картинки в img/pages) #}
+{% macro object(s) %}
+{{ useLook('qrows', 'rows') }}{{ useLook('tabs', 'pills') }}
+<section{{ c.attrs(s, 'lk-tabs-object') }}>
+  <div class="wrap">
+    {{ c.head(s) }}
+    <div class="tb" data-tabs>
+      <div class="tb__list" role="tablist" aria-label="Услуга">
+{% for tb in s.tabs %}
+        <button class="tb__btn" type="button" role="tab" id="tab-{{ tb.id }}{{ '-' + s.vsuf if s.vsuf }}" aria-controls="{{ tb.id }}{{ '-' + s.vsuf if s.vsuf }}" aria-selected="{{ 'true' if loop.first else 'false' }}">{{ tb.label | t | safe }}</button>
+{% endfor %}
+      </div>
+{% for tb in s.tabs %}
+      <div class="tb__panel" id="{{ tb.id }}{{ '-' + s.vsuf if s.vsuf }}" role="tabpanel" aria-labelledby="tab-{{ tb.id }}{{ '-' + s.vsuf if s.vsuf }}" tabindex="0"{% if not loop.first %} hidden{% endif %}>
+        <div class="tbo">
+          <div class="tbo__say"><p class="tbo__q">{{ tb.say | t | safe }}</p><p class="tb__lead">{{ tb.text | t | safe }}</p></div>
+          <img class="tbo__pic" src="/assets/img/pages/{{ tb.art }}-480.webp" srcset="/assets/img/pages/{{ tb.art }}-480.webp 480w, /assets/img/pages/{{ tb.art }}-960.webp 960w" sizes="(max-width: 860px) 92vw, 46vw" width="960" height="720" alt="" loading="lazy" decoding="async">
+        </div>
+        {{ cmp(tb) }}
+        <h3 class="yn__h tb__gh">{{ tb.groupsTitle or 'Что ищет пациент и что мы с этим делаем' }}</h3>
+        {{ q.body(tb.groups) }}
+      </div>
+{% endfor %}
+    </div>
+    {{ c.own(s) }}
+  </div>
+</section>
+{% endmacro %}

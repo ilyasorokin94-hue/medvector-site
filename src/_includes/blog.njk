@@ -1,33 +1,21 @@
-{# Главная блога: слева заголовок, справа статья, с которой стоит начать, под ними вход в рубрики.
-   Дальше рубрики из sections, у каждой свой цвет обложек. Статью первого экрана задаёт поле first в шапке страницы. #}
+{# Главная блога: первый экран «Ночь», под ним статья, с которой стоит начать, и вход в рубрики.
+   Дальше рубрики из sections, у каждой свой цвет обложек. Статью задаёт поле first в шапке страницы. #}
 {% extends "base.njk" %}
-
-{% block preload %}
-{% set fa = art(first.url).cover %}
-<link rel="preload" as="image" href="{{ fa.src }}-1000.webp" imagesrcset="{{ fa.src }}-640.webp 640w, {{ fa.src }}-1000.webp 1000w, {{ fa.src }}-1600.webp 1600w" imagesizes="(max-width: 820px) 100vw, 46vw" fetchpriority="high">
-{% endblock %}
 
 {% block main %}
 {% import "sec.njk" as S %}
-{% import "looks/_c.njk" as c %}
-{% import "looks/hero.njk" as H %}
 {% set fa = art(first.url).cover %}
-<section class="ph bl" id="intro" data-sec="hero">
+{{ S.section({ type: 'hero', id: 'intro', h: hero, crumbs: crumbs, page: 'blog', art: pageart[page.url] }, page.url) }}
+<section class="bl" id="first" aria-label="С чего начать">
   <div class="wrap">
-    {{ c.crumbs(crumbs) }}
-    <div class="bl__grid">
-      <div class="bl__text">
-        <h1 class="ph__h bl__h" data-rv>{{ hero.title | t | safe }}</h1>
-        <p class="ph__lead bl__lead" data-rv style="--d:1">{{ hero.lead | t | safe }}</p>
-        <div data-rv style="--d:2">{{ H.acts(hero) }}</div>
-      </div>
-      <article class="bl__first" data-rv>
-        <div class="bl__img"><img src="{{ fa.src }}-1000.webp" srcset="{{ fa.src }}-640.webp 640w, {{ fa.src }}-1000.webp 1000w, {{ fa.src }}-1600.webp 1600w" sizes="(max-width: 820px) 100vw, 46vw" width="1600" height="{{ fa.h or 1067 }}" alt="" fetchpriority="high" decoding="async"></div>
+    <article class="bl__first" data-rv>
+      <div class="bl__img"><img src="{{ fa.src }}-1000.webp" srcset="{{ fa.src }}-640.webp 640w, {{ fa.src }}-1000.webp 1000w, {{ fa.src }}-1600.webp 1600w" sizes="(max-width: 820px) 100vw, 46vw" width="1600" height="{{ fa.h or 1067 }}" alt="" loading="lazy" decoding="async"></div>
+      <div class="bl__side">
         <p class="bl__tag">{{ first.tag | t | safe }}</p>
         <h2 class="bl__t"><a href="{{ first.url }}">{{ first.title | t | safe }}</a></h2>
         <p class="bl__p">{{ first.text | t | safe }}</p>
-      </article>
-    </div>
+      </div>
+    </article>
     <nav class="bl__nav" aria-label="Рубрики блога">
       <ul>
 {% for s in sections %}

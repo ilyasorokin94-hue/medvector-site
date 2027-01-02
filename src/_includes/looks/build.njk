@@ -125,3 +125,112 @@
   </div>
 </section>
 {% endmacro %}
+
+{# ---------- общие части вариантов «Путь», «Лента» и «Слои»: один и тот же вымышленный пациент от запроса до записи ---------- #}
+{% macro bqQuery() %}
+<span class="bq__l">Пациент ищет</span>
+<span class="bq__q"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="m13 13 4.5 4.5" /></svg>all on 4 цена</span>
+<span class="bq__more"><span>all on 4 под ключ</span><span>зубы на 4 имплантах</span><span>протез на 4 имплантах</span><span>all on 4 или all on 6</span><span>имплантация всех зубов</span></span>
+{% endmacro %}
+{% macro bqAd() %}
+<span class="bq__l">Видит объявление</span>
+<span class="bq__card bq__ad"><small>Реклама</small><b>All-on-4: цена по этапам</b><span>Консультация хирурга и снимок КТ<i class="bq__w"> в клинике рядом с вами</i></span><small>Есть противопоказания, нужна консультация врача</small></span>
+<span class="bq__net"><img src="/assets/img/pages/direkt-allon4-480.webp" width="480" height="360" alt="" loading="lazy" decoding="async"><span><small>В Рекламной сети</small>Возврат тех, кто смотрел страницу</span></span>
+<span class="bq__no"><small>Показы исключены</small><span><s>бесплатно</s><s>по ОМС</s><s>вакансии</s></span></span>
+{% endmacro %}
+{% macro bqPage() %}
+<span class="bq__l">Читает страницу</span>
+<span class="bq__card bq__page"><img src="/assets/img/pages/direkt-allon4-480.webp" width="480" height="360" alt="" loading="lazy" decoding="async"><b>Все зубы на 4 имплантах</b><span class="bq__rows"><span>Цена по этапам</span><span>Врач и документы</span><span>Если мало кости</span></span><span class="bq__btn">Записаться</span></span>
+{% endmacro %}
+{% macro bqBook() %}
+<span class="bq__l">Записывается</span>
+<span class="bq__log"><span><small>12:04</small>Заявка с лендинга</span><span><small>12:10</small>Клиника перезвонила</span><span class="is-goal"><small>Четверг, 11:00</small>Консультация хирурга</span></span>
+<span class="bq__src"><small>Откуда заявка</small><span>Поиск Яндекса, запрос «all on 4 цена»</span></span>
+{% endmacro %}
+{# сроки подготовки одной строкой в четыре колонки #}
+{% macro bqDays(s) %}
+{% if s.days %}
+<ol class="bqd">
+{% for r in s.days %}
+  <li data-rv style="--d:{{ loop.index0 }}"><b>{{ r[0] | t | safe }}</b><span>{{ r[1] | t | safe }}</span></li>
+{% endfor %}
+</ol>
+{% endif %}
+{% endmacro %}
+
+{# «Путь»: тёмная сцена, запрос проходит через четыре стеклянных экрана к записи. Три пункта подсвечивают свой участок #}
+{% macro path(s) %}
+{{ useLook('build', 'parts') }}
+<section class="sec sec--dark dark lk-build-path"{% if s.id %} id="{{ s.id }}"{% endif %} data-sec="{{ s.type }}">
+  <div class="wrap">
+    {{ c.head(s) }}
+    <div class="bp" data-look="build-path">
+      <div class="bp__scene bq bq--dark" aria-hidden="true" data-rv="fade">
+        <picture>
+          <source media="(max-width: 860px)" srcset="/assets/img/pages/direkt-path-m-480.webp 480w, /assets/img/pages/direkt-path-m-900.webp 900w" sizes="(max-width: 600px) 100vw, 560px" width="900" height="1350">
+          <img class="bp__img" src="/assets/img/pages/direkt-path-1000.webp" srcset="/assets/img/pages/direkt-path-1000.webp 1000w, /assets/img/pages/direkt-path-1600.webp 1600w" sizes="100vw" width="1600" height="900" alt="" loading="lazy" decoding="async">
+        </picture>
+        <div class="bp__pane is-lit" data-i="0">{{ bqQuery() }}</div>
+        <div class="bp__pane is-lit" data-i="0">{{ bqAd() }}</div>
+        <div class="bp__pane" data-i="1">{{ bqPage() }}</div>
+        <div class="bp__pane" data-i="2">{{ bqBook() }}</div>
+      </div>
+      <ol class="bp__list">
+{% for i in s.items %}
+        <li class="bp__i{% if loop.first %} is-on{% endif %}" data-i="{{ loop.index0 }}">
+          <span class="bp__bar" aria-hidden="true"><i></i></span>
+          <h3 class="bp__h">{{ i.title | t | safe }}</h3>
+          <p>{{ i.text | t | safe }}</p>
+        </li>
+{% endfor %}
+      </ol>
+    </div>
+    {{ bqDays(s) }}
+    {{ c.own(s) }}
+  </div>
+</section>
+{% endmacro %}
+
+{# «Лента»: светлая подложка на всю ширину, три равных участка на одной линии-векторе, текст под каждым #}
+{% macro lane(s) %}
+{{ useLook('build', 'parts') }}
+<section{{ c.attrs(s, 'lk-build-lane') }}>
+  <div class="wrap">
+    {{ c.head(s) }}
+    <div class="bln">
+      <div class="bln__pic bq" aria-hidden="true" data-rv="scale">
+        <div class="bln__z">{{ bqQuery() }}{{ bqAd() }}</div>
+        <div class="bln__z">{{ bqPage() }}</div>
+        <div class="bln__z">{{ bqBook() }}</div>
+      </div>
+      <ol class="bln__list">
+{% for i in s.items %}
+        <li data-rv style="--d:{{ loop.index0 }}"><h3 class="h3">{{ i.title | t | safe }}</h3><p>{{ i.text | t | safe }}</p></li>
+{% endfor %}
+      </ol>
+    </div>
+    {{ bqDays(s) }}
+    {{ c.own(s) }}
+  </div>
+</section>
+{% endmacro %}
+
+{# «Слои»: конструкция из трёх плит, пункты стоят напротив своей плиты. Снизу вверх: кампании, лендинг, учёт #}
+{% macro layers(s) %}
+{{ useLook('build', 'parts') }}
+<section{{ c.attrs(s, 'lk-build-layers') }}>
+  <div class="wrap">
+    {{ c.head(s) }}
+    <div class="bly">
+      <div class="bly__pic" aria-hidden="true" data-rv="fade"><img src="/assets/img/pages/direkt-layers-640.webp" srcset="/assets/img/pages/direkt-layers-640.webp 640w, /assets/img/pages/direkt-layers-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 60vw" width="1200" height="900" alt="" loading="lazy" decoding="async"></div>
+      <ol class="bly__list" reversed>
+{% for i in s.items | reverse %}
+        <li class="bly__i" data-rv style="--d:{{ loop.index0 }}"><h3 class="h3">{{ i.title | t | safe }}</h3><p>{{ i.text | t | safe }}</p></li>
+{% endfor %}
+      </ol>
+    </div>
+    {{ bqDays(s) }}
+    {{ c.own(s) }}
+  </div>
+</section>
+{% endmacro %}

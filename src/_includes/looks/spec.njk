@@ -87,3 +87,99 @@
   </div>
 </section>
 {% endmacro %}
+
+{# «Снимок»: слева тёмная карточка с рентгеном и подписью s.shot, справа пункты списком. Картинка s.shotImg, по умолчанию снимок Директа #}
+{% macro xray(s) %}
+{% set im = s.shotImg or 'direkt-xray' %}
+<section{{ c.attrs(s, 'lk-spec-xray') }}>
+  <div class="wrap">
+    {{ c.head(s) }}
+    <div class="xr">
+      <div class="xr__side">
+        <div class="xr__card" data-rv="scale">
+          <div class="xr__pic" aria-hidden="true"><img src="/assets/img/pages/{{ im }}-480.webp" srcset="/assets/img/pages/{{ im }}-480.webp 480w, /assets/img/pages/{{ im }}-960.webp 960w" sizes="(max-width: 860px) 100vw, 42vw" width="960" height="1200" alt="" loading="lazy" decoding="async"><i class="xr__scan"></i></div>
+{% if s.shot %}
+          <p class="xr__say">{{ s.shot | t | safe }}</p>
+{% endif %}
+        </div>
+      </div>
+      <ol class="xr__l">
+{% for r in s.items %}
+        <li class="xr__i" data-rv><h3 class="h3">{{ r[0] | t | safe }}</h3><p>{{ r[1] | t | safe }}</p></li>
+{% endfor %}
+      </ol>
+    </div>
+    {{ c.own(s) }}
+  </div>
+</section>
+{% endmacro %}
+
+{# «На карте»: рельеф города с меткой, на нём карточка вымышленной клиники, пункты подсвечивают свою часть карточки. Шесть пунктов по порядку: описание, цены, врачи, фото, витрина, запись #}
+{% macro place(s) %}
+{{ useLook('spec', 'place') }}
+<section{{ c.attrs(s, 'lk-spec-place') }}>
+  <div class="wrap">
+    {{ c.head(s) }}
+    <div class="plm" data-look="spec-place" data-rv="scale">
+      <div class="plm__bg" aria-hidden="true"><img src="/assets/img/pages/karty-relief-800.webp" srcset="/assets/img/pages/karty-relief-800.webp 800w, /assets/img/pages/karty-relief-1500.webp 1500w" sizes="(max-width: 720px) 620px, 100vw" width="1500" height="1000" alt="" loading="lazy" decoding="async"></div>
+      <div class="plm__card" aria-hidden="true">
+        <div class="plm__p plm__ph" data-p="3">{% for f in ['vhod', 'holl', 'kabinet'] %}<img src="/assets/img/pages/karty-{{ f }}-320.webp" width="320" height="320" alt="" loading="lazy" decoding="async">{% endfor %}</div>
+        <div class="plm__p plm__who" data-p="0"><b>Стоматология «Демо»</b><span>Стоматологическая клиника, зубная имплантация, ортодонтия</span></div>
+        <div class="plm__p plm__go" data-p="5"><span>Записаться</span><span>Позвонить</span><span>Сайт</span></div>
+        <div class="plm__p plm__st" data-p="4"><span>Как проходит имплантация</span><span>Рассрочка на лечение</span><span>Первый визит ребёнка</span></div>
+        <div class="plm__p plm__pr" data-p="1"><span>Имплант под ключ<b>65&nbsp;000&nbsp;₽</b></span><span>Коронка из циркония<b>28&nbsp;000&nbsp;₽</b></span><span>Профгигиена<b>6&nbsp;000&nbsp;₽</b></span></div>
+        <div class="plm__p plm__dr" data-p="2"><span><i>И</i><span>Врач-имплантолог<small>стаж и диплом</small></span></span><span><i>О</i><span>Врач-ортодонт<small>стаж и диплом</small></span></span></div>
+        <small class="plm__tag">Пример: клиника вымышленная, цены условные</small>
+      </div>
+      <ol class="plm__l">
+{% for r in s.items %}
+        <li class="plm__i{% if loop.first %} is-on{% endif %}" data-i="{{ loop.index0 }}"><h3 class="plm__h">{{ r[0] | t | safe }}</h3><p>{{ r[1] | t | safe }}</p></li>
+{% endfor %}
+      </ol>
+    </div>
+    {{ c.own(s) }}
+  </div>
+</section>
+{% endmacro %}
+
+{# «Детали»: у каждого пункта работы своя маленькая деталь интерфейса. Написан под секцию «Что ещё входит в работу» Директа, порядок пунктов как в `extra` #}
+{% macro dkOk() %}<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5 8.3 14l7.2-7.5" /></svg>{% endmacro %}
+{% macro dkPic(n) %}
+{% if n == 0 %}
+<div class="dk__two">
+  <span class="dk__tile"><small>Поиск</small><b>2 600 ₽</b><small>за заявку</small></span>
+  <span class="dk__tile"><small>Рекламная сеть</small><b>2 200 ₽</b><small>за заявку</small></span>
+</div>
+<span class="dk__bar"><i style="--w:78%"><em>78% бюджета</em></i><i style="--w:22%"><em>22%</em></i></span>
+{% elseif n == 1 %}
+<span class="dk__rows">{% for r in ['Лицензия клиники', 'Предупреждение', 'Маркировка'] %}<span>{{ dkOk() }}{{ r }}</span>{% endfor %}</span>
+{% elseif n == 2 %}
+<span class="dk__note dk__note--b">Заявка, 11:32<b>Брекеты</b></span>
+<span class="dk__note">Новая заявка, 12:04<b>Имплантация, с лендинга</b></span>
+{% elseif n == 3 %}
+<span class="dk__say">Меняем цену на All-on-4</span>
+<span class="dk__say dk__say--us">Принял, обновлю лендинг и объявления</span>
+{% elseif n == 4 %}
+<span class="dk__week">{% for d in ['пн', 'вт', 'ср', 'чт', 'пт'] %}<span{% if d == 'чт' %} class="is-on"{% endif %}>{{ d }}</span>{% endfor %}</span>
+<span class="dk__call"><b>11:00</b>Созвон по отчёту</span>
+{% else %}
+<span class="dk__rows dk__rows--w"><span>{{ dkOk() }}Тексты</span><span>{{ dkOk() }}Дизайн лендинга</span><span class="is-wait"><i></i>Объявления</span></span>
+<span class="dk__yes">Да, запускаем</span>
+{% endif %}
+{% endmacro %}
+{% macro desk(s) %}
+<section{{ c.attrs(s, 'lk-spec-desk') }}>
+  <div class="wrap">
+    {{ c.head(s) }}
+    <ul class="dk">
+{% for r in s.items %}
+      <li class="dk__i" data-rv style="--d:{{ loop.index0 % 3 }}">
+        <div class="dk__pic" aria-hidden="true">{{ dkPic(loop.index0) }}</div>
+        <div class="dk__t"><h3 class="h3">{{ r[0] | t | safe }}</h3><p>{{ r[1] | t | safe }}</p></div>
+      </li>
+{% endfor %}
+    </ul>
+    {{ c.own(s) }}
+  </div>
+</section>
+{% endmacro %}

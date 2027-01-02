@@ -28,9 +28,10 @@
 
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/geologica-cyrillic-text.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/geologica-latin-text.woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/pages.css?v=ce3d1901">
+<link rel="stylesheet" href="../assets/css/pages.css?v=0079496c">
 
-<link rel="preload" as="image" href="../assets/img/pages/med-hero-1000.webp" imagesrcset="../assets/img/pages/med-hero-640.webp 640w, ../assets/img/pages/med-hero-1000.webp 1000w, ../assets/img/pages/med-hero-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" media="(min-width: 901px)" href="../assets/img/pages/med-night-1000.webp" imagesrcset="../assets/img/pages/med-night-1000.webp 1000w, ../assets/img/pages/med-night-1600.webp 1600w" imagesizes="92vw" fetchpriority="high">
+<link rel="preload" as="image" media="(max-width: 900px)" href="../assets/img/pages/med-night-m-480.webp" imagesrcset="../assets/img/pages/med-night-m-480.webp 480w, ../assets/img/pages/med-night-m-900.webp 900w" imagesizes="(max-width: 520px) 100vw, 520px" fetchpriority="high">
 <script>document.documentElement.classList.replace('no-js', 'js'); setTimeout(function () { if (!window.MV) document.documentElement.classList.replace('js', 'no-js'); }, 5000);</script>
 
 <script type="application/ld+json">
@@ -229,11 +230,17 @@
 </div>
 
 <main id="main">
-<section class="ph phf sec--dark dark phf--img" id="intro" data-sec="hero" data-over>
-  <div class="phf__bg">
-    <img class="phf__img" src="../assets/img/pages/med-hero-1000.webp" srcset="../assets/img/pages/med-hero-640.webp 640w, ../assets/img/pages/med-hero-1000.webp 1000w, ../assets/img/pages/med-hero-1600.webp 1600w" sizes="100vw" width="1600" height="1067" alt="Светлый коридор многопрофильного медицинского центра" fetchpriority="high" decoding="async">
+
+<section class="ph pha pha--night sec--dark dark" id="intro" data-sec="hero" data-over style="--bg: #000620">
+  <div class="pha__bg">
+    <div class="pha__fit">
+      <picture>
+        <source media="(max-width: 900px)" srcset="../assets/img/pages/med-night-m-480.webp 480w, ../assets/img/pages/med-night-m-900.webp 900w" sizes="(max-width: 520px) 100vw, 520px" width="900" height="900">
+        <img class="pha__img" src="../assets/img/pages/med-night-1000.webp" srcset="../assets/img/pages/med-night-1000.webp 1000w, ../assets/img/pages/med-night-1600.webp 1600w" sizes="92vw" width="1600" height="900" alt="Стеклянный медицинский крест с зубом внутри, к нему сходятся световые нити из районов города" fetchpriority="high" decoding="async">
+      </picture>
+    </div>
   </div>
-  <div class="wrap phf__grid">
+  <div class="wrap pha__grid">
     <nav class="crumbs crumbs--one" aria-label="Хлебные крошки">
   <ol>
     <li><a href="../">Главная</a></li>
@@ -241,8 +248,8 @@
   </ol>
 </nav>
 
-    <h1 class="ph__h phf__h" data-rv>Продвижение частных клиник и&nbsp;медицинских центров</h1>
-    <div class="phf__say">
+    <h1 class="ph__h pha__h" data-rv>Продвижение частных клиник и&nbsp;медицинских центров</h1>
+    <div class="pha__say">
       <p class="ph__lead" data-rv style="--d:1">Агентство медицинского маркетинга. Чаще всего работаем со&nbsp;стоматологиями. Реклама в&nbsp;Яндексе, сайт, Карты и&nbsp;отзывы так&nbsp;же приводят пациентов в&nbsp;частные клиники и&nbsp;медицинские центры. Тексты готовим с&nbsp;учётом закона о&nbsp;рекламе.</p>
       <div data-rv style="--d:2"><div class="ph__acts">
   <a href="#start" class="btn btn--light" data-magnetic data-pick="unsure">Бесплатный разбор</a>
@@ -752,6 +759,6 @@
 <div class="mcta"><a href="#start" class="btn">Бесплатный разбор</a></div>
 
 <script src="../assets/js/vendor/lenis.min.js" defer></script>
-<script src="../assets/js/pages.js?v=8b6ebc34" defer></script>
+<script src="../assets/js/pages.js?v=34e8dce3" defer></script>
 </body>
 </html>

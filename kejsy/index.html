@@ -28,9 +28,10 @@
 
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/geologica-cyrillic-text.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/geologica-latin-text.woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/pages.css?v=ce3d1901">
+<link rel="stylesheet" href="../assets/css/pages.css?v=0079496c">
 
-<link rel="preload" as="image" href="../assets/img/pages/kejsy-hero-1000.webp" imagesrcset="../assets/img/pages/kejsy-hero-640.webp 640w, ../assets/img/pages/kejsy-hero-1000.webp 1000w, ../assets/img/pages/kejsy-hero-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" media="(min-width: 901px)" href="../assets/img/pages/kejsy-night-1000.webp" imagesrcset="../assets/img/pages/kejsy-night-1000.webp 1000w, ../assets/img/pages/kejsy-night-1600.webp 1600w" imagesizes="92vw" fetchpriority="high">
+<link rel="preload" as="image" media="(max-width: 900px)" href="../assets/img/pages/kejsy-night-m-480.webp" imagesrcset="../assets/img/pages/kejsy-night-m-480.webp 480w, ../assets/img/pages/kejsy-night-m-900.webp 900w" imagesizes="(max-width: 520px) 100vw, 520px" fetchpriority="high">
 <script>document.documentElement.classList.replace('no-js', 'js'); setTimeout(function () { if (!window.MV) document.documentElement.classList.replace('js', 'no-js'); }, 5000);</script>
 
 <script type="application/ld+json">
@@ -155,11 +156,17 @@
 
 <main id="main">
 
-<section class="ph phf sec--dark dark phf--img" id="intro" data-sec="hero" data-over>
-  <div class="phf__bg">
-    <img class="phf__img" src="../assets/img/pages/kejsy-hero-1000.webp" srcset="../assets/img/pages/kejsy-hero-640.webp 640w, ../assets/img/pages/kejsy-hero-1000.webp 1000w, ../assets/img/pages/kejsy-hero-1600.webp 1600w" sizes="100vw" width="1600" height="1067" alt="Модель челюсти, блокнот, ручка, телефон и кофе на светлом столе" fetchpriority="high" decoding="async">
+
+<section class="ph pha pha--night sec--dark dark" id="intro" data-sec="hero" data-over style="--bg: #000621">
+  <div class="pha__bg">
+    <div class="pha__fit">
+      <picture>
+        <source media="(max-width: 900px)" srcset="../assets/img/pages/kejsy-night-m-480.webp 480w, ../assets/img/pages/kejsy-night-m-900.webp 900w" sizes="(max-width: 520px) 100vw, 520px" width="900" height="900">
+        <img class="pha__img" src="../assets/img/pages/kejsy-night-1000.webp" srcset="../assets/img/pages/kejsy-night-1000.webp 1000w, ../assets/img/pages/kejsy-night-1600.webp 1600w" sizes="92vw" width="1600" height="900" alt="Стеклянный отчёт, по линии роста стоят пять коронок" fetchpriority="high" decoding="async">
+      </picture>
+    </div>
   </div>
-  <div class="wrap phf__grid">
+  <div class="wrap pha__grid">
     <nav class="crumbs crumbs--one" aria-label="Хлебные крошки">
   <ol>
     <li><a href="../">Главная</a></li>
@@ -167,8 +174,8 @@
   </ol>
 </nav>
 
-    <h1 class="ph__h phf__h" data-rv>Кейсы продвижения стоматологий</h1>
-    <div class="phf__say">
+    <h1 class="ph__h pha__h" data-rv>Кейсы продвижения стоматологий</h1>
+    <div class="pha__say">
       <p class="ph__lead" data-rv style="--d:1">Кейсы медицинского маркетинга: реклама в&nbsp;Яндекс Директе и&nbsp;карточки на&nbsp;Яндекс Картах для&nbsp;стоматологий в&nbsp;разных городах России. Показываем бюджет, стоимость заявки и&nbsp;записи по&nbsp;месяцам, а&nbsp;не&nbsp;охваты.</p>
       <div data-rv style="--d:2"><div class="ph__acts">
   <a href="#start" class="btn btn--light" data-magnetic data-pick="unsure">Оставить заявку</a>
@@ -466,7 +473,7 @@
 </div>
 
     <div class="rpf__stage" data-rv><div class="rep">
-  <div class="rep__head"><b>Отчёт за неделю, имплантация</b><span class="tag">образец, клиника вымышленная</span></div>
+  <div class="rep__head"><b>Отчёт за неделю, имплантация</b><span class="tag">пример, цифры условные</span></div>
   <dl class="rep__kpis">
     <div><dt>заявок</dt><dd>15</dd></div>
     <div><dt>записи на консультацию</dt><dd>3</dd></div>
@@ -474,8 +481,8 @@
   </dl>
   <section class="rep__scroll" tabindex="0" aria-label="Таблица отчёта">
     <table class="rep__table">
-      <caption class="sr">Образец недельного отчёта, клиника вымышленная</caption>
-      <thead><tr><th scope="col">Канал</th><th scope="col">Расход</th><th scope="col">Переходы</th><th scope="col">Заявки</th><th scope="col">Цена заявки</th><th scope="col">Записи</th></tr></thead>
+      <caption class="sr">Пример недельного отчёта, клиника вымышленная, цифры условные</caption>
+      <thead><tr><th scope="col">Канал</th><th scope="col">Расход</th><th scope="col">Заявки</th><th scope="col">Цена заявки</th><th scope="col">Записи</th><th scope="col">Визиты</th></tr></thead>
       <tbody>
         <tr><th scope="row">Поиск</th><td data-l="Расход">27&nbsp;300&nbsp;₽</td><td data-l="Переходы">105</td><td data-l="Заявки">11</td><td data-l="Цена заявки">2&nbsp;482&nbsp;₽</td><td data-l="Записи">2</td></tr>
         <tr><th scope="row">Рекламная сеть</th><td data-l="Расход">10&nbsp;200&nbsp;₽</td><td data-l="Переходы">290</td><td data-l="Заявки">4</td><td data-l="Цена заявки">2&nbsp;550&nbsp;₽</td><td data-l="Записи">1</td></tr>
@@ -486,7 +493,7 @@
   <ul class="rep__notes">
     <li><b>Что сделали.</b> Убрали 23 запроса без намерения лечиться: «бесплатно», «по ОМС», «обучение», «вакансии».</li>
     <li><b>Что дальше.</b> Проверяем второй вариант первого экрана на странице услуги.</li>
-    <li><b>От клиники.</b> Отметки записей из CRM, за неделю 2 визита.</li>
+    <li><b>От клиники.</b> Отметки о записях и визитах из CRM.</li>
   </ul>
 </div>
 </div>
@@ -619,6 +626,6 @@
 <div class="mcta"><a href="#start" class="btn">Бесплатный разбор</a></div>
 
 <script src="../assets/js/vendor/lenis.min.js" defer></script>
-<script src="../assets/js/pages.js?v=8b6ebc34" defer></script>
+<script src="../assets/js/pages.js?v=34e8dce3" defer></script>
 </body>
 </html>

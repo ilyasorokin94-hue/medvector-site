@@ -4,7 +4,7 @@
 {% macro money() %}
 <div class="mo">
   <div class="mo__row" data-rv data-play>
-    <p class="mo__who">Яндексу<small>первый рекламный депозит, напрямую в&nbsp;кабинет клиники. Рекомендуем 150&nbsp;000&nbsp;₽, минимум 100&nbsp;000&nbsp;₽</small></p>
+    <p class="mo__who">Яндексу<small>первый рекламный депозит, весь идёт на&nbsp;показы. Рекомендуем 150&nbsp;000&nbsp;₽, минимум 100&nbsp;000&nbsp;₽</small></p>
     <p class="mo__sum">150&nbsp;000&nbsp;₽</p>
     <span class="mo__bar" aria-hidden="true"><i></i></span>
   </div>
@@ -49,7 +49,19 @@
 <div class="af">
   <h3 class="sc__title">{{ o.afterTitle | t | safe }}</h3>
   <div class="af__grid">
-    <div class="af__case af__case--yes" data-rv><h4>{{ o.after[0][0] | t | safe }}</h4><p>{{ o.after[0][1] | t | safe }}</p></div>
+    <div class="af__case af__case--yes" data-rv>
+      <h4>{{ o.after[0][0] | t | safe }}</h4><p>{{ o.after[0][1] | t | safe }}</p>
+{% if o.stay %}
+      <table class="af__own">
+        <caption>{{ o.stayTitle | t | safe }}</caption>
+        <tbody>
+{% for r in o.stay %}
+          <tr><th scope="row">{{ r[0] | t | safe }}</th><td>{{ r[1] | t | safe }}</td></tr>
+{% endfor %}
+        </tbody>
+      </table>
+{% endif %}
+    </div>
     <div class="af__case" data-rv style="--d:1">
       <h4>{{ o.after[1][0] | t | safe }}</h4><p>{{ o.after[1][1] | t | safe }}</p>
       <table class="af__own">
@@ -101,7 +113,7 @@
         </div>
         <div class="ofz__ya" data-rv style="--d:2">
           <p class="ofz__sum">150&nbsp;000&nbsp;₽</p>
-          <p class="ofz__cap"><b>Яндексу</b>первый рекламный депозит, напрямую в&nbsp;кабинет клиники. Рекомендуем 150&nbsp;000&nbsp;₽, минимум 100&nbsp;000&nbsp;₽</p>
+          <p class="ofz__cap"><b>Яндексу</b>первый рекламный депозит, весь идёт на&nbsp;показы. Рекомендуем 150&nbsp;000&nbsp;₽, минимум 100&nbsp;000&nbsp;₽</p>
         </div>
       </div>
       <div class="ofz__side">
@@ -153,7 +165,7 @@
     {{ c.head(s, 'ofw__head') }}
     <dl class="ofw__money">
       <div class="ofw__m" data-rv>
-        <dt>Яндексу<small>первый рекламный депозит, напрямую в&nbsp;кабинет клиники. Рекомендуем 150&nbsp;000&nbsp;₽, минимум 100&nbsp;000&nbsp;₽</small></dt>
+        <dt>Яндексу<small>первый рекламный депозит, весь идёт на&nbsp;показы. Рекомендуем 150&nbsp;000&nbsp;₽, минимум 100&nbsp;000&nbsp;₽</small></dt>
         <dd>150&nbsp;000&nbsp;₽</dd>
       </div>
       <div class="ofw__m ofw__m--zero" data-rv style="--d:1">

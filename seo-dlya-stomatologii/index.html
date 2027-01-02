@@ -28,9 +28,10 @@
 
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/geologica-cyrillic-text.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/geologica-latin-text.woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/pages.css?v=ce3d1901">
+<link rel="stylesheet" href="../assets/css/pages.css?v=0079496c">
 
-<link rel="preload" as="image" href="../assets/img/pages/seo-hero-1000.webp" imagesrcset="../assets/img/pages/seo-hero-640.webp 640w, ../assets/img/pages/seo-hero-1000.webp 1000w, ../assets/img/pages/seo-hero-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" media="(min-width: 901px)" href="../assets/img/pages/seo-night-1000.webp" imagesrcset="../assets/img/pages/seo-night-1000.webp 1000w, ../assets/img/pages/seo-night-1600.webp 1600w" imagesizes="92vw" fetchpriority="high">
+<link rel="preload" as="image" media="(max-width: 900px)" href="../assets/img/pages/seo-night-m-480.webp" imagesrcset="../assets/img/pages/seo-night-m-480.webp 480w, ../assets/img/pages/seo-night-m-900.webp 900w" imagesizes="(max-width: 520px) 100vw, 520px" fetchpriority="high">
 <script>document.documentElement.classList.replace('no-js', 'js'); setTimeout(function () { if (!window.MV) document.documentElement.classList.replace('js', 'no-js'); }, 5000);</script>
 
 <script type="application/ld+json">
@@ -143,7 +144,7 @@
           "name": "Входят ли статьи в продвижение сайта?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Да. Регулярная публикация статей входит в продвижение сайта. Темы берём из вопросов пациентов по услугам клиники, медицинскую часть читает врач. Эти же статьи активно влияют на продвижение в нейросетях: Алисе и ChatGPT нужен текст, на который можно сослаться."
+            "text": "Да. Регулярная публикация статей входит в продвижение сайта. Темы берём из вопросов пациентов по услугам клиники, медицинскую часть читает врач. Эти же статьи помогают и в нейросетях: Алисе и ChatGPT нужен текст, на который можно сослаться."
           }
         },
         {
@@ -251,11 +252,17 @@
 </div>
 
 <main id="main">
-<section class="ph phf sec--dark dark phf--img" id="intro" data-sec="hero" data-over>
-  <div class="phf__bg">
-    <img class="phf__img" src="../assets/img/pages/seo-hero-1000.webp" srcset="../assets/img/pages/seo-hero-640.webp 640w, ../assets/img/pages/seo-hero-1000.webp 1000w, ../assets/img/pages/seo-hero-1600.webp 1600w" sizes="100vw" width="1600" height="1067" alt="Женщина вечером дома читает с планшета" fetchpriority="high" decoding="async">
+
+<section class="ph pha pha--night sec--dark dark" id="intro" data-sec="hero" data-over style="--bg: #000317">
+  <div class="pha__bg">
+    <div class="pha__fit">
+      <picture>
+        <source media="(max-width: 900px)" srcset="../assets/img/pages/seo-night-m-480.webp 480w, ../assets/img/pages/seo-night-m-900.webp 900w" sizes="(max-width: 520px) 100vw, 520px" width="900" height="900">
+        <img class="pha__img" src="../assets/img/pages/seo-night-1000.webp" srcset="../assets/img/pages/seo-night-1000.webp 1000w, ../assets/img/pages/seo-night-1600.webp 1600w" sizes="92vw" width="1600" height="900" alt="Лупа над стопкой результатов поиска, в ней зубы с брекетами" fetchpriority="high" decoding="async">
+      </picture>
+    </div>
   </div>
-  <div class="wrap phf__grid">
+  <div class="wrap pha__grid">
     <nav class="crumbs" aria-label="Хлебные крошки">
   <ol>
     <li><a href="../">Главная</a></li>
@@ -264,9 +271,9 @@
   </ol>
 </nav>
 
-    <h1 class="ph__h phf__h" data-rv><span class="nw">SEO-продвижение</span> сайта стоматологии</h1>
-    <div class="phf__say">
-      <p class="ph__lead" data-rv style="--d:1">Сео-продвижение сайта клиники: работаем над&nbsp;тем, чтобы стоматологию находили в&nbsp;Яндексе и&nbsp;Google по&nbsp;ключевым услугам в&nbsp;её&nbsp;городе. Это имплантация, брекеты, лечение, детский приём. Мест в&nbsp;выдаче не&nbsp;обещаем. Каждый месяц показываем, что сделано и&nbsp;как изменились позиции, посетители и&nbsp;заявки.</p>
+    <h1 class="ph__h pha__h" data-rv><span class="nw">SEO-продвижение</span> сайта стоматологии</h1>
+    <div class="pha__say">
+      <p class="ph__lead" data-rv style="--d:1">Помогаем пациентам находить клинику в&nbsp;Яндексе и&nbsp;Google: по&nbsp;имплантации, брекетам, лечению и&nbsp;детскому приёму. Каждый месяц показываем, что сделано и&nbsp;как изменились позиции, посетители и&nbsp;заявки. Мест в&nbsp;выдаче не&nbsp;обещаем.</p>
       <div data-rv style="--d:2"><div class="ph__acts">
   <a href="#start" class="btn btn--light" data-magnetic data-pick="site">Обсудить продвижение</a>
   <a href="#work" class="link link--light">Что мы делаем</a>
@@ -562,7 +569,7 @@
       <li class="likd__i" data-rv style="--d:0"><h3 class="likd__h"><a class="likd__a" href="../yandex-karty/">Яндекс Карты</a></h3><p>По&nbsp;запросам вроде «стоматология рядом» Яндекс показывает карту с&nbsp;клиниками. Карточка и&nbsp;сайт усиливают друг друга.</p></li>
       <li class="likd__i" data-rv style="--d:1"><h3 class="likd__h"><a class="likd__a" href="../sajt-dlya-stomatologii/">Сайт для&nbsp;стоматологии</a></h3><p>Если сайт устарел или собран на&nbsp;шаблоне, который нельзя доработать, собираем новый и&nbsp;переносим нужное без&nbsp;потери позиций.</p></li>
       <li class="likd__i" data-rv style="--d:0"><h3 class="likd__h"><a class="likd__a" href="../kompleksnyj-marketing/">Комплексный маркетинг</a></h3><p>SEO входит в&nbsp;ежемесячное ведение вместе с&nbsp;Картами, площадками и&nbsp;отзывами.</p></li>
-      <li class="likd__i" data-rv style="--d:1"><h3 class="likd__h"><a class="likd__a" href="../geo-prodvizhenie/">Продвижение в&nbsp;нейросетях</a></h3><p>Алиса и&nbsp;ChatGPT берут сведения из&nbsp;поиска. Статьи, которые мы&nbsp;регулярно публикуем на&nbsp;сайте, активно влияют на&nbsp;то, что они отвечают пациентам о&nbsp;клинике.</p></li>
+      <li class="likd__i" data-rv style="--d:1"><h3 class="likd__h"><a class="likd__a" href="../geo-prodvizhenie/">Продвижение в&nbsp;нейросетях</a></h3><p>Алиса и&nbsp;ChatGPT берут сведения из&nbsp;поиска. Чем понятнее сайт клиники, тем точнее они о&nbsp;ней отвечают.</p></li>
     </ul>
     <p class="own" data-rv>О&nbsp;рекламе клиник, требованиях к&nbsp;медицинским сайтам и&nbsp;привлечении пациентов пишем в <a href="../blog/">блоге</a>.</p>
 
@@ -609,7 +616,7 @@
         </details>
         <details class="qa__item">
           <summary><span class="qa__q">Входят&nbsp;ли статьи в&nbsp;продвижение сайта?</span><span class="qa__ic" aria-hidden="true"></span></summary>
-          <div class="qa__a"><p>Да. Регулярная публикация статей входит в&nbsp;продвижение сайта. Темы берём из&nbsp;вопросов пациентов по&nbsp;услугам клиники, медицинскую часть читает врач. Эти&nbsp;же статьи активно влияют на&nbsp;продвижение в&nbsp;нейросетях: Алисе и&nbsp;ChatGPT нужен текст, на&nbsp;который можно сослаться.</p></div>
+          <div class="qa__a"><p>Да. Регулярная публикация статей входит в&nbsp;продвижение сайта. Темы берём из&nbsp;вопросов пациентов по&nbsp;услугам клиники, медицинскую часть читает врач. Эти&nbsp;же статьи помогают и&nbsp;в&nbsp;нейросетях: Алисе и&nbsp;ChatGPT нужен текст, на&nbsp;который можно сослаться.</p></div>
         </details>
         <details class="qa__item">
           <summary><span class="qa__q">Продвигаете в&nbsp;Google или только в&nbsp;Яндексе?</span><span class="qa__ic" aria-hidden="true"></span></summary>
@@ -732,6 +739,6 @@
 <div class="mcta"><a href="#start" class="btn">Обсудить продвижение</a></div>
 
 <script src="../assets/js/vendor/lenis.min.js" defer></script>
-<script src="../assets/js/pages.js?v=8b6ebc34" defer></script>
+<script src="../assets/js/pages.js?v=34e8dce3" defer></script>
 </body>
 </html>

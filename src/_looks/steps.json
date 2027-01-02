@@ -16,10 +16,13 @@
     "/yandex-karty/": { "first-month": ["chart", "line", "deck"], "monthly": ["sheet", "rail", "zigzag"], "price": ["strip", "cols", "sticky"] },
     "/kompleksnyj-marketing/": { "audit": ["line", "deck", "zigzag"], "seo": ["sheet", "rail", "deck"] },
     "/kejsy/": { "template": ["sheet", "rail", "deck"] },
-    "/yandex-direkt/": { "conditions": ["cols", "strip", "ticket"] }
+    "/yandex-direkt/": { "conditions": ["cols", "strip", "ticket"], "launch": ["path", "lane", "layers"] }
   },
   "names": {
     "steps-rail": "Рельс",
+    "build-path": "Путь",
+    "build-lane": "Лента",
+    "build-layers": "Слои",
     "steps-deck": "Колода",
     "steps-chart": "График",
     "steps-zigzag": "Зигзаг",
