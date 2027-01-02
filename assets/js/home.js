@@ -725,7 +725,8 @@
       e.preventDefault(); show(i);
       if (still.matches) p.go(i);
     });
-    list.addEventListener('toggle', turn, true);
+    // пока ответ раскрывается, строки едут. На слабом компьютере это дольше отведённого стрелке времени, поэтому она следит за высотой самих строк
+    var rows = new ResizeObserver(turn); items.forEach(function (d) { rows.observe(d); });
     addEventListener('resize', turn);
     turn();
   }
