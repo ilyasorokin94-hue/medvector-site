@@ -369,7 +369,7 @@ main { position: relative; display: block; }
 }
 @media (max-width: 660px) {
   /* на телефоне окно выше, в кадре все города сразу. Та же граница 660 стоит в home-globe.js */
-  .gp__stage { aspect-ratio: 350 / 450; min-height: 0; border-radius: 24px; }
+  .gp__stage { aspect-ratio: 350 / 400; min-height: 0; border-radius: 24px; }
   .gp__sky { font-size: calc(min(34px, 8.5vw) * var(--t-k)); }
   .gp.is-calm .gp__stage { aspect-ratio: auto; padding: 84% 16px 18px; }
   .gp.is-calm .gp__stage::after { height: 46%; }
