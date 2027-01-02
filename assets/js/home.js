@@ -232,6 +232,32 @@
     var ok = $('[data-form-ok]', f); if (ok) { ok.hidden = false; ok.focus && ok.focus(); }
   });
 
+  /* ---------- поля заявки и клавиатура на телефоне ----------
+     Клавиатура закрывает низ экрана, а сама от прокрутки не убирается: можно увести страницу к подвалу и остаться с цифрами без поля.
+     Поэтому поле с подписью держим над клавиатурой, пока человек не листает сам, а когда он увёл поле с экрана, клавиатуру убираем.
+     Набранное остаётся в поле. Тот же код стоит в src/js/00-core.js. */
+  var vv = window.visualViewport;
+  if (vv && !fine) {
+    var fld = null, moved = false;
+    var boxOf = function (el) { return el && el.matches && el.matches('input:not([type="checkbox"]):not([type="radio"])') ? el.closest('.f2__row, .fld') : null; };
+    var seen = function () { var b = fld.getBoundingClientRect(); return { top: b.top - vv.offsetTop, bottom: b.bottom - vv.offsetTop, h: b.height }; };
+    var hold = function () {
+      if (!fld || moved || vv.scale > 1.05) return;
+      var b = seen(), head = hdr && !hdr.classList.contains('is-hidden') ? hdr.offsetHeight : 0;
+      // 56 px снизу: там Safari держит плашку с адресом сайта
+      if (b.top >= head + 12 && b.bottom <= vv.height - 56) return;
+      scrollBy({ top: b.top - head - Math.max(12, (vv.height - head - b.h) / 2 - 20), behavior: 'instant' });
+    };
+    document.addEventListener('focusin', function (e) { fld = boxOf(e.target); moved = false; if (fld) { setTimeout(hold, 350); setTimeout(hold, 700); } });
+    document.addEventListener('focusout', function () { fld = null; });
+    vv.addEventListener('resize', hold);
+    document.addEventListener('touchmove', function () { moved = true; }, { passive: true });
+    addEventListener('scroll', function () {
+      if (!fld || !moved) return;
+      var b = seen(); if (b.bottom < -24 || b.top > vv.height + 24) document.activeElement.blur();
+    }, { passive: true });
+  }
+
   /* ---------- видео под первым экраном ----------
      На компьютере при обычной связи ролик ставит маленький скрипт прямо в разметке первого экрана (.is-early), до первой отрисовки,
      слово «МедВектор» сразу стекло (.is-film). Если его не было, ролик ставится здесь после загрузки. Ушли с первого экрана: пауза.

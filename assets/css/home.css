@@ -970,7 +970,7 @@ button.link { border: 0; cursor: pointer; }
   .rz__h b { width: 100%; }
   .rz__w--site .rz__h { position: relative; padding: 12px 6px 12px; }
   .rz__w--site .rz__h em { position: absolute; right: 4px; top: 10px; }
-  .rz__page { grid-template-columns: auto minmax(0, 1fr); gap: 24px 12px; height: auto; max-height: 470px; padding: 0 14px; }
+  .rz__page { grid-template-columns: auto minmax(0, 1fr); gap: 24px 12px; height: auto; padding: 0 14px 24px; }
   .rz__nav { height: 36px; margin: 0 -14px -8px; padding: 0 14px; gap: 12px; }
   .rz__nav i { width: 30px; }
   .rz__nav i:first-child { width: 66px; }
@@ -981,13 +981,19 @@ button.link { border: 0; cursor: pointer; }
   .rz__s--doc p { gap: 10px; }
   .rz__s--doc svg { width: 40px; }
   .rz__s b { padding: 0 20px; font-size: 15px; }
-  .rz__img { grid-column: 1 / -1; grid-row: 5; margin: -2px 0 -64px; }
+  .rz__img { grid-column: 1 / -1; grid-row: 5; margin: -2px 0 0; }
+  /* плашки короче своих рамок: «Добавить запись» раньше выходила за рамку кнопки и упиралась в рамку врача */
+  .rz__s > em { padding: 0 9px; font-size: 12.5px; }
+  .rz__s--btn > em { left: 50%; translate: -50% 0; }
 }
-/* узкий телефон: плашки двух соседних блоков встают рядом и не выходят за край нарисованной страницы */
+/* узкий телефон: кнопка уже, поля нарисованной страницы меньше, чтобы обе рамки были шире своих плашек */
 @media (max-width: 379px) {
-  .rz__s--btn > em { left: 8px; }
-  .rz__s--doc > em { left: auto; right: -2px; }
-  .rz__s--btn > em, .rz__s--doc > em { padding: 0 9px; font-size: 12.5px; }
+  .rz__page { gap: 24px 10px; padding-inline: 10px; }
+  .rz__nav { margin-inline: -10px; padding-inline: 10px; }
+  .rz__s b { padding: 0 15px; }
+  .rz__s--doc > em { left: 10px; }
+  .rz__s--doc p { gap: 8px; }
+  .rz__s--doc svg { width: 32px; }
 }
 @media (max-width: 359px) {
   .rz__s--doc { grid-column: 1 / -1; grid-row: 5; }
