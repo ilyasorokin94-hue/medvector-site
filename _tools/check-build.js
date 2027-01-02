@@ -6,7 +6,8 @@
 //   у страницы нет title, description, canonical, lang="ru" или не ровно один h1;
 //   у картинки нет alt, width или height;
 //   в sitemap.xml нет страницы сайта или есть адрес, которого нет.
-// Замечания (не ломают проверку): стрелка «→» и длинное тире в тексте страниц.
+// Замечания (не ломают проверку): стрелка «→» и длинное тире в тексте страниц;
+//   своя длительность движения в стилях внутренних страниц вместо общих --m1, --m2, --m3.
 const fs = require('fs');
 const path = require('path');
 
@@ -94,6 +95,20 @@ for (const dir of ['assets/css']) {
   for (const f of fs.readdirSync(d).filter(f => f.endsWith('.css'))) {
     const css = fs.readFileSync(path.join(d, f), 'utf8');
     for (const m of css.matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)/g)) if (!exists(m[1], path.join(d, f))) err(`/${dir}/${f}`, `нет файла для url(${m[1]})`);
+  }
+}
+
+// движение: на весь сайт три скорости, --m1, --m2, --m3 (src/css/00-base.css). Свои числа оставлены только здесь:
+// смена страниц, панель выбора, рисунки первого экрана и две цепочки, где пункты встают один за другим
+const SVOI = new Set(['00-base.css', '90-pick.css', 'looks/hero-art.css', 'looks/hero-photo.css', 'looks/offer-bill.css', 'looks/steps-line.css']);
+for (const dir of ['', 'looks/']) {
+  const d = path.join(root, 'src/css', dir);
+  if (!fs.existsSync(d)) continue;
+  for (const f of fs.readdirSync(d).filter(f => f.endsWith('.css') && !SVOI.has(dir + f))) {
+    const css = fs.readFileSync(path.join(d, f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    // «transform .4s, opacity var(--m1) .1s» → своя длительность у первой части; задержка при общей длительности не в счёт
+    const own = [...css.matchAll(/(?:^|[;{\s])(?:transition|animation)(?:-duration)?:([^;}]*)/g)].flatMap(m => m[1].split(/,(?![^(]*\))/)).map(v => v.trim()).filter(v => !v.includes('var(--m') && /(^|[\s(])(?!0m?s)[\d.]+m?s\b/.test(v));
+    if (own.length) notes.push(`src/css/${dir}${f}: своя длительность движения, мест: ${own.length}. Возьмите var(--m1), var(--m2) или var(--m3): ${own[0].slice(0, 70)}`);
   }
 }
 
