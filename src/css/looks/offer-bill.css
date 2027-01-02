@@ -57,4 +57,5 @@
   .sc__list { grid-template-columns: minmax(0, 1fr); }
   .rc { padding: 22px 18px 28px; }
   .af__own td { white-space: normal; }
+  .af__own th { width: 54%; }
 }

@@ -28,7 +28,7 @@
 .vx--n .vx__col:not(.vx__col--key) { color: var(--ink-3); }
 @media (max-width: 760px) {
   .vx--2::before { display: none; }
-  .vx__top { padding: 12px 0 14px; }
+  .vx__top { padding: 12px 0 14px; box-shadow: 0 1px 0 var(--line); }
   .vx__col { font-size: calc(19px * var(--h-k)); }
   .vx__top, .vx__row { column-gap: 0; }
   .vx--2 .vx__top, .vx--2 .vx__row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }

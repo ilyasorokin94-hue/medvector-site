@@ -154,7 +154,7 @@
 .st__lead { font-size: calc(clamp(18px, 1.4vw, 21px) * var(--t-k)); line-height: 1.5; }
 .st__items { margin-top: 24px; }
 .st__items li { text-wrap: pretty; }
-.st--form .ticks, .st--form .ticks li { border-color: rgba(0, 15, 64, .22); }
+.st--form .ticks, .st--form .ticks li { border-color: rgba(0, 15, 64, .3); }
 .st--form .ticks li::after { background: #fff; }
 .st__promise { margin-top: 24px; font-size: calc(15px * var(--t-k)); line-height: 1.5; color: var(--ink); opacity: .85; }
 .sec--azure .st__promise { opacity: 1; }
@@ -169,7 +169,7 @@
 .fm__opt input:focus-visible + span { outline: 2px solid var(--vec); outline-offset: 3px; }
 .fm__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .fld { display: grid; gap: 6px; min-width: 0; }
-.fld > span { font-size: calc(14px * var(--t-k)); color: var(--ink-3); }
+.fld > span { font-size: calc(14px * var(--t-k)); color: var(--ink-3); text-wrap: balance; }
 .fld small { font-size: inherit; }
 .fld input, .fld select { width: 100%; min-width: 0; min-height: 54px; padding: 0 18px; border: 1px solid var(--line); border-radius: var(--r); background: var(--fog); font-size: calc(17px * var(--t-k)); outline: none; transition: border-color var(--m1), background-color var(--m1), box-shadow var(--m1); }
 .fld select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--vec) 50%), linear-gradient(135deg, var(--vec) 50%, transparent 50%); background-position: calc(100% - 22px) 50%, calc(100% - 16px) 50%; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 44px; }
@@ -180,7 +180,7 @@
 .fm__c input.is-bad { outline: 2px solid #c4314b; outline-offset: 2px; }
 .fm__c a { color: inherit; }
 .fm__send { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
-.fm__after { flex: 1 1 200px; font-size: calc(14px * var(--t-k)); line-height: 1.4; color: var(--ink-3); }
+.fm__after { flex: 1 1 200px; font-size: calc(14px * var(--t-k)); line-height: 1.4; color: var(--ink-3); text-wrap: pretty; }
 .fm__ok { padding: 14px 16px; border-radius: 12px; background: var(--vec-soft); color: var(--ink); font-size: calc(15px * var(--t-k)); line-height: 1.4; }
 .fm .stub { justify-self: start; }
 .no-js .fm__dir { display: grid; }
@@ -191,6 +191,12 @@
 @media (max-width: 560px) {
   .fm__row { grid-template-columns: minmax(0, 1fr); }
   .fm { border-radius: 20px; }
+  .fld > span, .fm__c, .fm__after { font-size: calc(15px * var(--t-k)); }
+  .st__promise { font-size: calc(16px * var(--t-k)); }
+}
+/* узкий телефон: варианты «Тест Директа» и «Сайт и Карты» в одну строку */
+@media (max-width: 379px) {
+  .fm__opt span { padding: 0 14px; }
 }
 
 /* ---------- текст статьи и документов ---------- */
@@ -230,8 +236,10 @@
 .prose__rel li { border-bottom: 1px solid var(--line); }
 .prose__rel a { display: block; padding: 16px 0; font-size: calc(clamp(18px, 1.5vw, 21px) * var(--t-k)); font-weight: 500; letter-spacing: -.015em; text-decoration: none; transition: color var(--m1), padding var(--m1) var(--ease); }
 .prose__rel a:hover { color: var(--vec-ink); padding-left: 10px; }
+/* документы: воздух под шапкой и перед подвалом, как у статей */
+.doc { padding: clamp(28px, 3.4vw, 56px) 0 var(--sec); }
 .prose .doc__warn { margin: 22px 0 30px; padding: 16px 20px; border-radius: var(--r); background: var(--vec-soft); font-size: calc(15px * var(--t-k)); }
-.fill { padding: 0 4px; border-radius: 4px; background: var(--vec-soft); }
+.fill { margin: 0 -3px; padding: 0 3px; border-radius: 4px; background: var(--vec-soft); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 
 /* ---------- служебные страницы: 404 и «спасибо» ----------
    Слева заголовок и шаги, справа польза: картинка на 404, список «что пригодится» на «спасибо». Ниже разделы сайта. */
@@ -333,9 +341,10 @@
   .ftr__logo { width: 210px; }
   .ftr__col { gap: 0; }
   .ftr__col h2 { margin-bottom: 4px; }
-  .ftr__col a { display: flex; align-items: center; min-height: 44px; padding: 6px 0; line-height: 1.3; }
+  .ftr__col a { display: flex; align-items: center; min-height: 44px; padding: 10px 0; line-height: 1.3; }
   .ftr__bottom { gap: 0 28px; padding-top: 12px; }
-  .ftr__bottom p { padding: 12px 0 4px; }
+  .ftr__bottom p { display: flex; align-items: center; min-height: 44px; }
+  .ftr__bottom nav { display: grid; gap: 0; }
   .ftr__bottom a { display: inline-flex; align-items: center; min-height: 44px; }
 }
 /* под палец: логотип в шапке, ссылки-подчёркивания и строка согласия получают зону нажатия не меньше 44 px; вид не меняется */
@@ -357,6 +366,7 @@
 @media (max-width: 420px) {
   main h1[class] { font-size: calc(min(38px, 9.6vw) * var(--h-k)); }
   main h1.art-p__h, main h1.kh__h { font-size: calc(min(34px, 9.1vw) * var(--h-k)); }
+  .prose h1 { font-size: calc(min(34px, 8.6vw) * var(--h-k)); }
 }
 /* подзаголовки карточек: строки поровну, без одинокого слова в последней */
 @media (max-width: 760px) {

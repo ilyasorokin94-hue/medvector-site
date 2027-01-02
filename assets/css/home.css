@@ -337,6 +337,7 @@ main { position: relative; display: block; }
 /* список городов: его читают программы чтения с экрана, а глазами он виден, когда города не сменяются (анимация отключена, нет скриптов или видеокарты) */
 .gp__all { list-style: none; position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); }
 .gp.is-calm .gp__all, .gp.is-flat .gp__all, .no-js .gp__all { z-index: 2; left: 36px; right: 36px; bottom: 26px; width: auto; height: auto; clip-path: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 22px; font: 400 calc(17px * var(--t-k))/1.5 var(--text); color: #dbe6ff; text-shadow: 0 0 10px #01061a; }
+.gp__all li { white-space: nowrap; }
 .g2__nums { grid-column: 1 / 13; grid-row: 3; display: flex; flex-wrap: wrap; gap: 16px clamp(32px, 4vw, 72px); margin: clamp(20px, 2.4vw, 36px) 0 0; }
 .g2__nums dt { font-size: calc(clamp(40px, 4.2vw, 60px) * var(--h-k)); }
 .g2__nums dd { margin-top: 8px; max-width: 150px; font-size: calc(15px * var(--t-k)); line-height: 1.3; color: var(--ink-3); }
@@ -399,7 +400,7 @@ main { position: relative; display: block; }
 .c3__list { border-top: 1px solid var(--ink); }
 .c3__row { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 20px; align-items: baseline; width: 100%; padding: clamp(16px, 1.9vw, 28px) 0; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; cursor: pointer; transition: padding var(--m2) var(--ease), color var(--m1); }
 .c3__row b { grid-row: 1 / 3; align-self: center; white-space: nowrap; font: var(--h-w) calc(clamp(30px, 4.4vw, 58px) * var(--h-k))/1 var(--disp); letter-spacing: var(--h-ls); text-transform: var(--h-tt); }
-.c3__row span { font-size: calc(15px * var(--t-k)); color: var(--ink-3); text-align: right; }
+.c3__row > span { font-size: calc(15px * var(--t-k)); color: var(--ink-3); text-align: right; }
 .c3__row em { font-style: normal; font-weight: var(--t-b); font-size: calc(16px * var(--t-k)); text-align: right; }
 .c3__row.is-on { color: var(--vec-ink); border-bottom-color: var(--vec); }
 .c3__view { position: sticky; top: calc(var(--hdr) + 24px); display: grid; gap: 22px; justify-items: start; padding: clamp(24px, 2.8vw, 44px); border-radius: var(--r-lg); background: var(--fog); }
@@ -436,7 +437,7 @@ main { position: relative; display: block; }
   .cnums { gap: 14px 22px; }
   .c3__row { grid-template-columns: 1fr; }
   .c3__row b { grid-row: auto; }
-  .c3__row span, .c3__row em { text-align: left; }
+  .c3__row > span, .c3__row em { text-align: left; }
 }
 
 /* ---------- 4. услуги ---------- */
@@ -965,6 +966,12 @@ button.link { border: 0; cursor: pointer; }
   .rz__s b { padding: 0 20px; font-size: 15px; }
   .rz__img { grid-column: 1 / -1; grid-row: 5; margin: -2px 0 -64px; }
 }
+/* узкий телефон: плашки двух соседних блоков встают рядом и не выходят за край нарисованной страницы */
+@media (max-width: 379px) {
+  .rz__s--btn > em { left: 8px; }
+  .rz__s--doc > em { left: auto; right: -2px; }
+  .rz__s--btn > em, .rz__s--doc > em { padding: 0 9px; font-size: 12.5px; }
+}
 @media (max-width: 359px) {
   .rz__s--doc { grid-column: 1 / -1; grid-row: 5; }
   .rz__img { display: none; }
@@ -1054,7 +1061,7 @@ button.link { border: 0; cursor: pointer; }
 @media (max-width: 860px) {
   #cases .c3__row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 12px; padding: 13px 0 14px; }
   #cases .c3__row b { flex: 0 0 100%; font-size: calc(clamp(26px, 7.6vw, 34px) * var(--h-k)); }
-  #cases .c3__row span, #cases .c3__row em { font-size: calc(14px * var(--t-k)); line-height: 1.35; }
+  #cases .c3__row > span, #cases .c3__row em { font-size: calc(14px * var(--t-k)); line-height: 1.35; }
   #cases .c3__row.is-on { padding-left: 18px; }
   /* метки карточки обычной строкой: при переносе запятая остаётся у слова, а не начинает новую строку */
   .ctag { display: block; }
@@ -1097,9 +1104,10 @@ button.link { border: 0; cursor: pointer; }
   .ftr__logo { width: 210px; }
   .ftr__col { gap: 0; }
   .ftr__col h2 { margin-bottom: 4px; }
-  .ftr__col a { display: flex; align-items: center; min-height: 44px; padding: 6px 0; line-height: 1.3; }
+  .ftr__col a { display: flex; align-items: center; min-height: 44px; padding: 10px 0; line-height: 1.3; }
   .ftr__bottom { gap: 0 28px; padding-top: 12px; }
-  .ftr__bottom p { padding: 12px 0 4px; }
+  .ftr__bottom p { display: flex; align-items: center; min-height: 44px; }
+  .ftr__bottom nav { display: grid; gap: 0; }
   .ftr__bottom a { display: inline-flex; align-items: center; min-height: 44px; }
 }
 /* под палец: логотип в шапке, ссылки-подчёркивания и строка согласия получают зону нажатия не меньше 44 px; вид не меняется */

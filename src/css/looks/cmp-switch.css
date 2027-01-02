@@ -32,6 +32,9 @@
   .cs__head { margin-bottom: 28px; }
   .cs__form { position: sticky; top: 12px; z-index: 3; margin: 0 0 12px; }
   .hdr:not(.is-hidden) ~ main .cs__form { top: calc(var(--hdr) + 8px); }
+  /* подложка цвета секции: строки уходят под переключатель целиком, без обрывков сверху и по краям */
+  .cs__form::before { content: ''; position: absolute; z-index: -1; inset: -16px -6px 50%; background: var(--paper); }
+  .sec--fog .cs__form::before { background: var(--fog); }
   .cs__seg, .sec--fog .cs__seg { box-shadow: 0 12px 30px -18px rgba(0, 15, 64, .45), inset 0 0 0 1px var(--line); }
   .cs__seg { flex-wrap: nowrap; }
   .cs__b { flex: 1 1 0; justify-content: center; min-width: 0; padding: 6px 10px; font-size: calc(14px * var(--t-k)); text-align: center; }

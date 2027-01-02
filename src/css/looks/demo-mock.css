@@ -9,6 +9,20 @@
   .dm__pic { position: relative; top: 0; margin-bottom: 24px; }
 }
 @media (max-width: 560px) {
-  .dm__pic .art--phone { width: 132px; right: 8px; }
+  /* от верхнего края, а не от нижнего: меню нарисованного сайта остаётся открытым при любой высоте окна */
+  .dm__pic .art--phone { width: 128px; right: 8px; top: 114px; bottom: auto; }
   .dm__pic .pn b { font-size: 13px; }
+  .dm__pic .br__h { font-size: 21px; }
+  .dm__pic .br__h, .dm__pic .br__p { margin-right: 104px; }
+  .dm__pic .br__cards { grid-template-columns: minmax(0, 1fr); gap: 6px; margin-right: 112px; }
+  .dm__pic .br__cards span { padding: 9px 10px; }
+}
+/* узкий телефон: слово «Стоматология» не касается нарисованного телефона; на самом узком окно показано без него */
+@media (max-width: 379px) {
+  .dm__pic .br__h { font-size: 19px; }
+  .dm__pic .br__h, .dm__pic .br__p { margin-right: 108px; }
+}
+@media (max-width: 339px) {
+  .dm__pic .art--phone { display: none; }
+  .dm__pic .br__h, .dm__pic .br__p, .dm__pic .br__cards { margin-right: 0; }
 }

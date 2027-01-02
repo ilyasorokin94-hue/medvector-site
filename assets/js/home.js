@@ -675,7 +675,7 @@
   /* сайты: лента выезжает при появлении и едет, только пока секция рядом с экраном */
   function sites1(sec) {
     var show = one('.w5__show', sec);
-    seen(show, function () { sec.classList.add('v-go'); }, .2);
+    seen(show, function () { sec.classList.add('v-go'); }, wide() ? .2 : .05);
     if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { sec.classList.toggle('is-near', e[e.length - 1].isIntersecting); }, { rootMargin: '10% 0px' }).observe(show);
     else sec.classList.add('is-near');
   }

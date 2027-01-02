@@ -32,7 +32,8 @@
 .br__bar { display: flex !important; align-items: center; gap: 5px; padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--fog); font-size: 11px; color: var(--ink-3); }
 .br__bar i { width: 8px; height: 8px; border-radius: 50%; background: rgba(0, 15, 64, .16); }
 .br__bar span { margin-left: 8px; padding: 3px 10px; border-radius: 99px; background: var(--paper); }
-.br__nav { display: flex !important; align-items: center; gap: 12px; padding: 14px 18px 4px; font-size: 11px; color: var(--ink-3); white-space: nowrap; overflow: hidden; }
+/* пункт меню, которому не хватило места, уходит целиком, а не обрывается на полуслове */
+.br__nav { display: flex !important; flex-wrap: wrap; align-items: center; gap: 12px; height: 34px; padding: 14px 18px 4px; font-size: 11px; line-height: 16px; color: var(--ink-3); white-space: nowrap; overflow: hidden; }
 .br__nav b { margin-right: auto; font-size: 12px; }
 .br__h { padding: 14px 18px 0; font: 500 24px/1.06 var(--disp); letter-spacing: -.035em; color: var(--ink); }
 .br__p { padding: 6px 18px 0; font-size: 12px; }
@@ -102,4 +103,9 @@
   .rep__table th:first-child, .rep__table td:nth-child(2) { grid-column: span 2; font-weight: 500; }
   .rep__table td:nth-child(2) { text-align: right; }
   .rep__table td:nth-child(n+3)::before { content: attr(data-l); display: block; margin-bottom: 2px; font-size: 13px; font-weight: 400; color: var(--ink-3); }
+}
+/* самый узкий телефон: четыре числа двумя парами, таблица не едет вбок */
+@media (max-width: 359px) {
+  .rep__table tr { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  .rep__table th:first-child, .rep__table td:nth-child(2) { grid-column: auto; }
 }

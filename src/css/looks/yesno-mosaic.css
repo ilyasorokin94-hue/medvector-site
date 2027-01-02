@@ -16,6 +16,10 @@
   .ym--no .ym__t::before, .ym--yes .ym__t::before { left: 16px; top: 18px; }
   .ym--yes .ym__t::before { left: 17px; top: 20px; }
 }
-@media (max-width: 360px) {
-  .ym__tiles { grid-template-columns: minmax(0, 1fr); }
+/* телефон: плитка во всю ширину, значок слева в строке с текстом; две узкие колонки рвали текст по слову в строке */
+@media (max-width: 600px) {
+  .ym__tiles { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .ym__t { padding: 15px 18px 15px 50px; font-size: calc(16px * var(--t-k)); }
+  .ym--no .ym__t::before { left: 18px; top: 18px; }
+  .ym--yes .ym__t::before { left: 19px; top: 20px; }
 }

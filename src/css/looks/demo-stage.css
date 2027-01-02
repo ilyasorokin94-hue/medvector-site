@@ -17,8 +17,21 @@
 }
 @media (max-width: 600px) {
   .dmst__list { grid-template-columns: minmax(0, 1fr); }
-  .dmst__screen .art--phone { width: 128px; right: -14px; bottom: -48px; }
+  /* от верхнего края, а не от нижнего: меню нарисованного сайта остаётся открытым при любой высоте окна */
+  .dmst__screen .art--phone { width: 128px; right: -14px; top: 90px; bottom: auto; }
   .dmst__screen .pn b { font-size: 13px; }
-  .dmst__screen .br__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .dmst__screen .br__cards span:nth-child(3) { display: none; }
+  /* слева от нарисованного телефона: текст окна и плитки в один столбец, ничего не закрыто */
+  .dmst__screen .br__h { font-size: 21px; }
+  .dmst__screen .br__h, .dmst__screen .br__p { margin-right: 104px; }
+  .dmst__screen .br__cards { grid-template-columns: minmax(0, 1fr); gap: 6px; margin-right: 112px; }
+  .dmst__screen .br__cards span { padding: 9px 10px; }
+}
+/* узкий телефон: слово «Стоматология» не касается нарисованного телефона; на самом узком окно показано без него */
+@media (max-width: 379px) {
+  .dmst__screen .br__h { font-size: 19px; }
+  .dmst__screen .br__h, .dmst__screen .br__p { margin-right: 108px; }
+}
+@media (max-width: 339px) {
+  .dmst__screen .art--phone { display: none; }
+  .dmst__screen .br__h, .dmst__screen .br__p, .dmst__screen .br__cards { margin-right: 0; }
 }
