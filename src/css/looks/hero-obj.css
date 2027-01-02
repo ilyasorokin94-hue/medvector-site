@@ -37,32 +37,45 @@ main > .pha[data-over]:first-child { margin-top: calc(-1 * var(--hdr)); padding-
   .pha--cobalt .pha__fit { right: -5cqw; top: 42%; width: 112cqw; }
   .pha--cobalt .pha__img { -webkit-mask: linear-gradient(180deg, transparent 0, #000 12%, #000 84%, transparent 100%); mask: linear-gradient(180deg, transparent 0, #000 12%, #000 84%, transparent 100%); }
 }
-/* на узком экране предмет сверху квадратом, текст ниже */
+/* на узком экране предмет сверху, текст под ним. Картинка берёт высоту, что осталась от экрана после заголовка, текста и кнопки: кнопка видна без прокрутки.
+   ::before держит ряды до кнопки не ниже экрана, всё лишнее уходит в ряд картинки (1fr). Её наименьшая высота стоит в ряду, а не у .pha__bg: иначе cqh внутри равен нулю и картинка пропадает */
 @media (max-width: 900px) {
-  .pha { display: block; min-height: 0; }
+  .pha { display: grid; grid-template-columns: var(--gut) minmax(0, 1fr) var(--gut); grid-template-rows: minmax(clamp(170px, 30svh, 216px), 1fr) repeat(4, auto); min-height: 0; }
+  .pha::before { content: ''; grid-area: 1 / 1 / 5 / 2; min-height: min(100svh, 860px); }
   main > .pha:first-child, main > .pha[data-over]:first-child { padding-top: 0; }
-  .pha__bg { position: relative; inset: auto; height: min(100vw, 520px); -webkit-mask: linear-gradient(180deg, #000 84%, transparent 100%); mask: linear-gradient(180deg, #000 84%, transparent 100%); }
-  main > .pha[data-over]:first-child .pha__bg { height: calc(min(100vw, 520px) + 8px); }
-  .pha__fit, .pha--full .pha__fit { right: auto; left: 50%; top: 0; width: min(100vw, 520px); height: min(100vw, 520px); aspect-ratio: auto; translate: -50% 0; }
-  main > .pha[data-over]:not(.pha--full):first-child .pha__fit { top: 32px; }
-  .pha:not(.pha--full) .pha__img { -webkit-mask: linear-gradient(180deg, transparent 0, #000 9%); mask: linear-gradient(180deg, transparent 0, #000 9%); }
-  .pha--full .pha__img { -webkit-mask: none; mask: none; }
-  .pha--full.pha--cobalt .pha__img { -webkit-mask: linear-gradient(180deg, transparent 0, #000 9%); mask: linear-gradient(180deg, transparent 0, #000 9%); }
-  .pha--full.pha--night .pha__fit::after { background: linear-gradient(180deg, transparent 74%, var(--bg) 100%); }
-  .pha__grid { display: block; margin-top: 4px; }
-  .pha .crumbs { margin-bottom: 14px; font-size: 13px; }
+  .pha__bg { position: relative; inset: auto; grid-area: 1 / 1 / 2 / -1; }
+  .pha__fit { --s: min(100cqw, 100cqh - 14px, 520px); right: auto; left: 50%; top: calc((100cqh + 24px - var(--s)) / 2); width: var(--s); height: var(--s); aspect-ratio: auto; translate: -50% 0; }
+  .pha:not(.pha--full) .pha__img { -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent), linear-gradient(180deg, transparent, #000 9%, #000 86%, transparent calc(100% - 7px)); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent), linear-gradient(180deg, transparent, #000 9%, #000 86%, transparent calc(100% - 7px)); mask-composite: intersect; }
+  .pha--full .pha__fit { inset: 0; width: 100%; height: 100%; translate: none; }
+  .pha--full .pha__img { object-position: 50% 12%; }
+  .pha--full.pha--cobalt .pha__img { -webkit-mask: linear-gradient(180deg, transparent, #000 9%, #000 84%, transparent); mask: linear-gradient(180deg, transparent, #000 9%, #000 84%, transparent); }
+  .pha--full.pha--night .pha__fit::after { background: linear-gradient(180deg, transparent 62%, var(--bg) 100%); }
+  .pha__grid { display: contents; }
+  .pha__grid > * { position: relative; z-index: 2; }
+  .pha .crumbs, .pha__h, .pha__say, .pha .ph__facts { grid-column: 2; }
+  .pha .crumbs { grid-row: 2; margin: 0 0 14px; font-size: 13px; }
   .pha .crumbs li + li::before { margin: 0 9px; }
   .pha__h { max-width: 13em; }
-  .pha__say .ph__lead { max-width: 620px; }
+  .pha__say { margin-top: 16px; padding-bottom: 16px; }
+  .pha__say .ph__lead { max-width: 620px; margin-bottom: 20px; }
+  .pha .ph__facts { grid-row: 5; margin-top: 24px; }
   .pha__tag { left: calc(var(--mx) * 1%); top: calc(var(--my) * 1%); width: calc(var(--mw) * 1%); }
   .pha__tag--panel, .pha__tag--pill { width: auto; }
-  .pha__tag--bar { font-size: max(17px, 4.3cqh); }
+  .pha__tag--bar { font-size: max(13px, 4.6cqh); }
   .pha__tag--panel { font-size: max(12px, 3cqh); }
   .pha__tag--pill { padding: 9px 16px; font-size: max(15px, 3.6cqh); }
 }
-@media (min-width: 521px) and (max-width: 900px) {
-  .pha:not(.pha--full) .pha__img { -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
-  .pha--full .pha__fit { width: 100vw; height: 100vw; top: -8vw; }
+@media (max-width: 720px) {
+  .pha .crumbs { margin: -8px 0 -4px; }
+  .pha__say .ph__lead { font-size: 17px; line-height: 1.42; }
+}
+/* картинка совсем маленькая: подписи в своё стекло уже не помещаются */
+@container (max-width: 270px) { .pha__tag--panel { display: none; } }
+@container (max-height: 200px) { .pha__tag--bar, .pha__tag--pill { display: none; } }
+/* вторая ссылка стоит под кнопкой и может остаться за краем экрана, кнопка нет */
+@media (max-width: 560px) {
+  .pha .ph__acts { flex-direction: column; align-items: flex-start; }
+  .pha--two::before { min-height: calc(min(100svh, 860px) + 54px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .pha__tag--bar > span::after { animation: none; }

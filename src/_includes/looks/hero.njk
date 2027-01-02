@@ -306,7 +306,7 @@
 {% macro obj(s, look) %}
 {{ useLook('hero', 'obj') }}
 {% set h = s.h %}{% set img = ((s.art or {}).looks or {})[look] %}
-<section class="ph pha pha--{{ look }}{% if img.full %} pha--full{% endif %}{% if look != 'light' %} sec--dark dark{% endif %}"{% if s.id %} id="{{ s.id }}"{% endif %} data-sec="hero"{% if look != 'light' and not PICK %} data-over{% endif %} style="--bg: {{ img.bg }}">
+<section class="ph pha pha--{{ look }}{% if img.full %} pha--full{% endif %}{% if h.cta2 %} pha--two{% endif %}{% if look != 'light' %} sec--dark dark{% endif %}"{% if s.id %} id="{{ s.id }}"{% endif %} data-sec="hero"{% if look != 'light' and not PICK %} data-over{% endif %} style="--bg: {{ img.bg }}">
   <div class="pha__bg">
     <div class="pha__fit">
       <picture>
