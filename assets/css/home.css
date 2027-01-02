@@ -221,6 +221,19 @@ main { position: relative; display: block; }
 
 @media print {
   .hdr, .mnav, .vecline, .ftr, #start { display: none !important; }
+  /* цвета как на экране: иначе фон не печатается, и белый текст тёмных секций остаётся на белой бумаге */
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* заголовок не отрывается от своего текста, строка и карточка не рвутся между листами */
+  h1, h2, h3, h4, .cap { break-after: avoid; break-inside: avoid; }
+  li, tr, dl > div, figure, details { break-inside: avoid; }
+  /* надпись первого экрана подобрана скриптом под окно, у листа своя ширина; переписка в отчёте видна сразу */
+  .hv2__wm { font-size: 17.6vw !important; }
+  .js .cx__feed, .js .cx__feed > * { opacity: 1 !important; transform: none !important; }
+  .cx { break-inside: avoid; }
+  /* стопка услуг на бумаге не затемняет первую панель, движущаяся лента образцов не печатается */
+  #services .s1__p { position: relative !important; top: 0 !important; transform: none !important; }
+  #services .s1__p:first-child::after { opacity: 0 !important; }
+  .w5__show { display: none; }
   .js [data-rv], .js .ln > span { opacity: 1 !important; transform: none !important; }
   /* на бумаге всё в конечном виде: полосы, отметки и рамки печатаются нарисованными */
   *, *::before, *::after { animation-duration: 0s !important; animation-delay: 0s !important; transition: none !important; }

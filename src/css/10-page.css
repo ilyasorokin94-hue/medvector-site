@@ -296,7 +296,7 @@
 @media print {
   .pg main { padding-top: 0; }
   .ftr, .st, #start, .vset__bar, .pick-bar { display: none !important; }
-  .sec--dark, .sec--azure, .dark { background: none !important; color: #000 !important; }
+  [data-stack].is-stack > * { position: static !important; }
   .js [data-rv] { opacity: 1 !important; transform: none !important; clip-path: none !important; }
 }
 

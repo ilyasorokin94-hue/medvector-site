@@ -173,6 +173,9 @@ html { scroll-behavior: auto !important; }
 @keyframes pgin { from { opacity: 0; transform: translateY(12px); } }
 @media print {
 .hdr, .mnav, .mcta, .burger { display: none !important; }
+* { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+h1, h2, h3, h4, .cap { break-after: avoid; break-inside: avoid; }
+li, tr, dl > div, figure, details { break-inside: avoid; }
 .js [data-rv] { opacity: 1 !important; transform: none !important; }
 *, *::before, *::after { animation-duration: 0s !important; animation-delay: 0s !important; transition: none !important; }
 }
@@ -435,7 +438,7 @@ html { scroll-behavior: auto !important; }
 @media print {
 .pg main { padding-top: 0; }
 .ftr, .st, #start, .vset__bar, .pick-bar { display: none !important; }
-.sec--dark, .sec--azure, .dark { background: none !important; color: #000 !important; }
+[data-stack].is-stack > * { position: static !important; }
 .js [data-rv] { opacity: 1 !important; transform: none !important; clip-path: none !important; }
 }
 .art-p__head { padding: clamp(28px, 3.4vw, 56px) 0 clamp(40px, 5vw, 76px); }
