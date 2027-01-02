@@ -28,7 +28,8 @@ main > .phf:first-child { margin-top: calc(-1 * var(--hdr)); padding-top: calc(v
 }
 /* на телефоне фото сверху, текст ниже на тёмном. Доля фото (--ph) такая, чтобы заголовок, пояснение и кнопка помещались на первом экране */
 @media (max-width: 720px) {
-  .phf { --ph: clamp(132px, 25svh, 230px); min-height: 0; }
+  /* открытая часть фото: на высоком экране до 230 px, на низком (айфон с открытой адресной строкой) меньше, чтобы кнопка была видна сразу */
+  .phf { --ph: clamp(84px, calc(78svh - 450px), 230px); min-height: 0; }
   main > .phf:first-child { padding-top: calc(var(--hdr) + 16px); }
   .phf--img .phf__grid { grid-template-rows: auto var(--ph) auto auto auto; }
   .phf--img .phf__bg { bottom: auto; height: calc(var(--hdr) + 16px + var(--ph) + 140px); border-radius: 0; }
