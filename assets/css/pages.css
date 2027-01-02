@@ -2076,7 +2076,8 @@ html:has(.is-obrazec) { scroll-padding-top: calc(var(--hdr) + 52px); }
 .dk__rows svg { flex: none; width: 22px; height: 22px; padding: 3px; border-radius: 50%; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; background: var(--vec-ink); }
 .dk__note { position: relative; z-index: 1; display: grid; gap: 2px; padding: 14px 16px; border-radius: 16px; background: var(--paper); box-shadow: 0 20px 40px -24px rgba(0, 60, 130, .55); font-size: 13px; color: var(--ink-3); }
 .dk__note b { font-size: 15px; color: var(--ink); }
-.dk__note--b { z-index: 0; margin: 0 14px -34px; padding-bottom: 30px; opacity: .6; box-shadow: none; }
+.dk__note--b { z-index: 0; margin: 0 14px -34px; padding-bottom: 30px; background: #fafbfc; box-shadow: none; }
+.dk__note--b b { color: var(--ink-3); }
 .dk__say { align-self: flex-start; max-width: 88%; padding: 11px 15px; border-radius: 18px 18px 18px 5px; background: var(--paper); box-shadow: 0 16px 30px -24px rgba(0, 60, 130, .6); }
 .dk__say--us { align-self: flex-end; border-radius: 18px 18px 5px 18px; background: var(--vec-ink); color: #fff; }
 .dk__week { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; text-align: center; font-size: 14px; color: var(--ink-3); }
