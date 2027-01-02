@@ -208,6 +208,8 @@ main { position: relative; display: block; }
   /* заголовок не отрывается от своего текста, строка и карточка не рвутся между листами */
   h1, h2, h3, h4, .cap { break-after: avoid; break-inside: avoid; }
   li, tr, dl > div, figure, details { break-inside: avoid; }
+  /* закрытые ответы на бумаге раскрыты */
+  details::details-content { height: auto !important; content-visibility: visible !important; }
   .js [data-rv] { opacity: 1 !important; transform: none !important; }
   /* на бумаге всё в конечном виде: полосы, отметки и рамки печатаются нарисованными */
   *, *::before, *::after { animation-duration: 0s !important; animation-delay: 0s !important; transition: none !important; }

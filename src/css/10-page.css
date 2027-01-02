@@ -131,6 +131,27 @@
 .qa__item[open] .qa__ic::before { border-color: #fff; transform: rotate(225deg); margin-top: -2px; }
 .qa__a { padding: 0 64px 28px 0; max-width: 820px; color: var(--ink-2); }
 .sec--fog .qa__ic { background: var(--paper); }
+/* вопросы, где на компьютере раскрыты все ответы: на телефоне скрипт делает из них такой же список, ответ по нажатию */
+article.is-fold { display: block; margin: 0; padding: 0; border-top: 0; border-bottom: 1px solid var(--line); }
+article.is-fold:first-child { border-top: 1px solid var(--line); }
+.fqf summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 24px 0; list-style: none; cursor: pointer; }
+.fqf summary::-webkit-details-marker { display: none; }
+.fqf p { max-width: none; margin: 0; padding-bottom: 28px; }
+.fqf[open] .qa__ic { background: var(--ink); border-color: var(--ink); }
+.fqf[open] .qa__ic::before { border-color: #fff; transform: rotate(225deg); margin-top: -2px; }
+.dark article.is-fold { border-color: var(--line-dark); }
+.dark .fqf .qa__ic { background: none; border-color: var(--line-dark); }
+.dark .fqf[open] .qa__ic { background: #fff; border-color: #fff; }
+.dark .fqf[open] .qa__ic::before { border-color: var(--ink); }
+/* ответ раскрывается плавно, где браузер это умеет; в остальных открывается сразу. То же на главной */
+@supports (interpolate-size: allow-keywords) and selector(::details-content) {
+  .qa__item, .fqf { interpolate-size: allow-keywords; }
+  .qa__item::details-content, .fqf::details-content { height: 0; overflow: clip; transition: height var(--m2) var(--ease), content-visibility var(--m2) allow-discrete; }
+  .qa__item[open]::details-content, .fqf[open]::details-content { height: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qa__item::details-content, .fqf::details-content { transition: none; }
+}
 .fq { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
 .fq__head { grid-column: 1 / 5; }
 .fq__head .sh { display: block; position: sticky; top: calc(var(--hdr) + 32px); }

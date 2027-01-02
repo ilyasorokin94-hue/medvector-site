@@ -226,6 +226,8 @@ main { position: relative; display: block; }
   /* заголовок не отрывается от своего текста, строка и карточка не рвутся между листами */
   h1, h2, h3, h4, .cap { break-after: avoid; break-inside: avoid; }
   li, tr, dl > div, figure, details { break-inside: avoid; }
+  /* закрытые ответы на бумаге раскрыты */
+  details::details-content { height: auto !important; content-visibility: visible !important; }
   /* надпись первого экрана подобрана скриптом под окно, у листа своя ширина; переписка в отчёте видна сразу */
   .hv2__wm { font-size: 17.6vw !important; }
   .js .cx__feed, .js .cx__feed > * { opacity: 1 !important; transform: none !important; }
