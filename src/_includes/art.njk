@@ -40,14 +40,14 @@
 
 {# Образец объявления: слева само объявление, справа коротко, за счёт чего оно работает. why: [строки] #}
 {% macro adv(d) %}
-<figure class="obr">
-  <div class="obr__card">
-    <p class="obr__u"><span>Реклама</span> {{ d.site or 'сайт клиники' }}</p>
-    <p class="obr__t">{{ d.t }}</p>
-    <p class="obr__p">{{ d.p }}</p>
-    <p class="obr__w">{{ d.w or 'Имеются противопоказания, необходима консультация специалиста' }}</p>
+<figure class="obyav">
+  <div class="obyav__card">
+    <p class="obyav__u"><span>Реклама</span> {{ d.site or 'сайт клиники' }}</p>
+    <p class="obyav__t">{{ d.t }}</p>
+    <p class="obyav__p">{{ d.p }}</p>
+    <p class="obyav__w">{{ d.w or 'Имеются противопоказания, необходима консультация специалиста' }}</p>
   </div>
-  <div class="obr__why">
+  <div class="obyav__why">
     <p>{{ d.h or 'Почему так' }}</p>
     <ul>
 {% for i in d.why %}

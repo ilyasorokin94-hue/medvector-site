@@ -40,7 +40,7 @@ const href = key => {
 const esc = s => String(s).replace(/&(?!(?:[a-z]+|#\d+);)/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const glue = s => s
   .replace(/(\d) (?=\d{3}(?!\d))/g, '$1&nbsp;')
-  .replace(/(\d) (₽|%|м²|рабоч|дн|мес|недел|минут|секунд|час|страниц|счёт|счета|этап|оффер|клиник|лет|год|млн|млрд|тыс|январ|феврал|март|апрел|ма[йя]|июн|июл|август|сентябр|октябр|ноябр|декабр)/g, '$1&nbsp;$2')
+  .replace(/(\d) (₽|%|м²|рабоч|дн|мес|недел|мин(?![а-яё])|минут|секунд|час|страниц|счёт|счета|этап|оффер|клиник|лет|год|млн|млрд|тыс|январ|феврал|март|апрел|ма[йя]|июн|июл|август|сентябр|октябр|ноябр|декабр)/g, '$1&nbsp;$2')
   .replace(/(\d) кв\. м(?![а-яё])/g, '$1&nbsp;кв.&nbsp;м')
   // «часть 7», «статьи 24», «пункт 5», «№ 852» не расходятся по строкам
   .replace(/((?:^|[\s(«>;])(?:[Чч]аст[а-яё]+|[Сс]тать[а-яё]+|[Пп]ункт[а-яё]*|[Пп]риложени[а-яё]+|[Шш]аг[а-яё]*|№)) (?=\d)/g, '$1&nbsp;')
@@ -49,9 +49,11 @@ const glue = s => s
   // длинное слово («для стоматологической») предлог из трёх букв не держит: вместе они шире строки заголовка на телефоне
   .replace(/(?<=^|[\s(«"„>;])(?!(?:ли|же|бы|б|ж) )([А-Яа-яЁё]{1,2}|(?:[Дд]ля|[Бб]ез|[Пп]од|[Нн]ад|[Пп]ри|[Пп]ро)(?! [А-Яа-яЁё-]{13})) (?=\S)/g, '$1&nbsp;')
   .replace(/ (—|–) /g, '&nbsp;$1 ');
-// «All-on-4», «GEO-продвижение», «Санкт-Петербург», «чего-то», «какой-нибудь» не рвутся на дефисе
+// «All-on-4», «GEO-продвижение», «Санкт-Петербург», «чего-то», «по-разному», «чек-лист», «клинику-конкурента» не рвутся на дефисе
+const WHOLE = /All-on-\d|(?:GEO|SEO|AEO|CRM|QR|IP)-[а-яё]+|Санкт-Петербург[а-яё]*|[А-Яа-яЁё]+-(?:то|либо|нибудь|таки)(?![А-Яа-яЁё])|(?<![А-Яа-яЁё])[Пп]о-[а-яё]+|(?:[Чч]ек|[Пп]райс|[Кк]олл|[Мм]инус|[Кк]онтент)-[а-яё]+|[Кк]линик[а-яё]+-конкурент[а-яё]*/g;
+const keep = s => s.replace(WHOLE, '<span class="nw">$&</span>');
 // **так** в тексте страницы выделяет слова полужирным, *так* курсивом с засечками (акцент в заголовке)
-const typo = s => (s == null ? '' : glue(esc(s)).replace(/All-on-\d|(?:GEO|SEO)-[а-яё]+|Санкт-Петербург[а-яё]*|[А-Яа-яЁё]+-(?:то|либо|нибудь|таки)(?![А-Яа-яЁё])/g, '<span class="nw">$&</span>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<em>$1</em>'));
+const typo = s => (s == null ? '' : keep(glue(esc(s))).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<em>$1</em>'));
 // Тот же текст без разметки: для JSON-LD и атрибутов.
 const plain = s => String(s == null ? '' : s).replace(/<[^>]+>/g, '').replace(/\*/g, '').replace(/&nbsp;/g, ' ').replace(/ /g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 
@@ -139,7 +141,7 @@ module.exports = function (cfg) {
     if (!cols.length) return t;
     return t.replace(/<tbody>([\s\S]*?)<\/tbody>/, (b, rows) => '<tbody>' + rows.replace(/<tr>([\s\S]*?)<\/tr>/g, (r, cells) => {
       let i = 0;
-      return '<tr>' + cells.replace(/<(td|th)(\s[^>]*)?>/g, (c, tag, at) => `<${tag}${at || ''}${cols[i] ? ` data-label="${cols[i++]}"` : (i++, '')}>`) + '</tr>';
+      return '<tr>' + cells.replace(/<(td|th)(\s[^>]*)?>/g, (c, tag, at) => `<${tag}${at || ''}${cols[i] && !/data-label/.test(at || '') ? ` data-label="${cols[i++]}"` : (i++, '')}>`) + '</tr>';
     }) + '</tbody>');
   }));
   cfg.addNunjucksGlobal('related', related);
@@ -238,7 +240,9 @@ module.exports = function (cfg) {
     if (!/^\/($|blog\/|politika\/|soglasie\/)/.test(this.page.url || '') || !(this.page.outputPath || '').endsWith('.html')) return content;
     const a = content.indexOf('<main'), b = content.indexOf('</main>');
     if (a < 0 || b < 0) return content;
-    return content.slice(0, a) + content.slice(a, b).replace(/>([^<>]*[А-Яа-яЁё\d][^<>]*)</g, (m, text) => '>' + glue(text) + '<') + content.slice(b);
+    const main = content.slice(a, b).replace(/>([^<>]*[А-Яа-яЁё\d][^<>]*)</g, (m, text) => '>' + glue(text) + '<')
+      .replace(/(<\/?([a-zA-Z][\w-]*)[^<>]*>)([^<>]*-[^<>]*)(?=<)/g, (m, tag, name, text) => /^(?:option|title|text|tspan|textarea|script|style)$/i.test(name) || tag.includes('class="nw"') ? m : tag + keep(text));
+    return content.slice(0, a) + main + content.slice(b);
   });
 
   return {

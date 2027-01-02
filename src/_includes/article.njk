@@ -42,7 +42,7 @@
 {% set rest = toc.length - 5 if toc.length > 7 else 0 %}
       <ol{% if rest %} data-toc{% endif %}>
 {% for i in toc %}
-        <li><a href="#{{ i.id }}">{{ i.text | safe }}</a></li>
+        <li><a href="#{{ i.id }}"><span>{{ i.text | safe }}</span></a></li>
 {% endfor %}
       </ol>
 {% if rest %}

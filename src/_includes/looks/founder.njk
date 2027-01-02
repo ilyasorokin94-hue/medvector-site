@@ -6,7 +6,7 @@
 <section{{ c.attrs(s, 'lk-founder-letter') }}>
   <div class="wrap fd">
     <div class="fd__main">
-      <figure class="fd__ph" data-rv><img src="/assets/img/founder.webp" width="256" height="256" alt="Илья Сорокин, основатель МедВектора" loading="lazy" decoding="async"><figcaption>Илья Сорокин<small>основатель, Санкт-Петербург</small></figcaption></figure>
+      <figure class="fd__ph" data-rv><img src="/assets/img/founder.webp" width="256" height="256" alt="Илья Сорокин, основатель МедВектора" loading="lazy" decoding="async"><figcaption>Илья Сорокин<small>основатель, <span class="nw">Санкт-Петербург</span></small></figcaption></figure>
       <h2 class="h2" data-rv>{{ s.title | nodot | t | safe }}</h2>
 {% for p in s.paras %}
       <p class="fd__p" data-rv>{{ p | safe }}</p>
@@ -32,7 +32,7 @@
     <div class="fdp">
       <figure class="fdp__ph" data-rv>
         <img src="/assets/img/founder.webp" width="256" height="256" alt="Илья Сорокин, основатель МедВектора" loading="lazy" decoding="async">
-        <figcaption><b>Илья Сорокин</b>основатель, Санкт-Петербург</figcaption>
+        <figcaption><b>Илья Сорокин</b>основатель, <span class="nw">Санкт-Петербург</span></figcaption>
         <p class="stub">Заглушка: фото тестовое</p>
       </figure>
       <div class="fdp__txt">
@@ -65,7 +65,7 @@
 {% endfor %}
       <figure class="fdq__sign" data-rv>
         <img src="/assets/img/founder.webp" width="256" height="256" alt="Илья Сорокин, основатель МедВектора" loading="lazy" decoding="async">
-        <figcaption><b>Илья Сорокин</b>основатель, Санкт-Петербург<span class="stub">Заглушка: фото тестовое</span></figcaption>
+        <figcaption><b>Илья Сорокин</b>основатель, <span class="nw">Санкт-Петербург</span><span class="stub">Заглушка: фото тестовое</span></figcaption>
       </figure>
     </div>
     <div class="fdq__side" data-rv style="--d:1">
