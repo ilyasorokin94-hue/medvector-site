@@ -41,6 +41,14 @@
 .dark .crumbs, .crumbs--light { color: var(--on-dark-2); }
 .dark .crumbs a:hover, .crumbs--light a:hover { color: #fff; }
 
+/* на телефоне последний пункт повторяет заголовок под ним и уводит строку на вторую: остаётся путь назад, высотой под палец.
+   У страниц первого уровня это был бы один пункт «Главная», туда ведёт логотип: крошек нет */
+@media (max-width: 720px) {
+  .crumbs--one, .crumbs li:last-child { display: none; }
+  .crumbs { margin: -11px 0 13px; }
+  .crumbs a { display: inline-flex; align-items: center; min-height: 44px; }
+}
+
 /* ---------- первый экран: общее ---------- */
 .terms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 24px; border-top: 1px solid var(--line); }
 .terms li { display: grid; align-content: start; gap: 8px; padding-top: 18px; }

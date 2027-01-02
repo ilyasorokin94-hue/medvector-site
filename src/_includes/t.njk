@@ -5,7 +5,7 @@
 
 {# ---------- хлебные крошки ---------- #}
 {% macro crumbs(items) %}
-<nav class="crumbs" aria-label="Хлебные крошки">
+<nav class="crumbs{% if items | length == 1 %} crumbs--one{% endif %}" aria-label="Хлебные крошки">
   <ol>
     <li><a href="/">Главная</a></li>
 {% for c in items %}

@@ -34,7 +34,7 @@
 {% macro attrs(s, cls) %} class="sec {{ cls }}{% if s.tone == 'fog' %} sec--fog{% endif %}"{% if s.id %} id="{{ s.id }}"{% endif %} data-sec="{{ s.type }}"{% endmacro %}
 
 {% macro crumbs(items) %}
-<nav class="crumbs" aria-label="Хлебные крошки">
+<nav class="crumbs{% if items | length == 1 %} crumbs--one{% endif %}" aria-label="Хлебные крошки">
   <ol>
     <li><a href="/">Главная</a></li>
 {% for c in items %}
