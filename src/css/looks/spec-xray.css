@@ -1,12 +1,14 @@
-/* пункты «Снимок»: рентген в тёмной карточке, по экрану идёт линия света */
+/* пункты «Снимок»: рентген в тёмной карточке, линия света один раз проходит по снимку и остаётся на нём */
 .xr { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; }
 .xr__side { grid-column: 1 / 7; align-self: stretch; }
 .xr__card { position: sticky; top: calc(var(--hdr) + 24px); border-radius: var(--r-lg); background: #020a1c; color: #fff; overflow: hidden; }
 .xr__pic { position: relative; }
 .xr__pic img { width: 100%; height: auto; aspect-ratio: 1 / 1.08; object-fit: cover; object-position: 50% 30%; }
-.xr__scan { position: absolute; left: 5%; right: 7.5%; top: 9%; height: 16%; background: linear-gradient(180deg, transparent, rgba(42, 168, 242, .26) 96%, #bfe9ff 97%, #bfe9ff 100%); animation: xr-scan 6.5s var(--ease) infinite alternate; animation-play-state: paused; }
-.xr__card.is-in .xr__scan { animation-play-state: running; }
-@keyframes xr-scan { 0%, 8% { transform: translateY(0); } 92%, 100% { transform: translateY(345%); } }
+.xr__scan { position: absolute; left: 5%; right: 7.5%; top: 9%; height: 16%; background: linear-gradient(180deg, transparent, rgba(42, 168, 242, .26) 96%, #bfe9ff 97%, #bfe9ff 100%); transform: translateY(210%); }
+@media (prefers-reduced-motion: no-preference) {
+  .js .xr__scan { transition: transform calc(var(--m3) * 3) var(--ease) var(--m2); }
+  .js .xr__card:not(.is-in) .xr__scan { transform: none; transition: none; }
+}
 .xr__say { position: absolute; left: 0; right: 0; bottom: 0; padding: 72px clamp(20px, 2.4vw, 36px) clamp(20px, 2.2vw, 32px); background: linear-gradient(180deg, transparent, rgba(2, 8, 24, .92) 52%); font-size: calc(clamp(19px, 1.6vw, 23px) * var(--h3-k, 1)); font-weight: 500; line-height: 1.25; letter-spacing: -.015em; }
 .xr__l { grid-column: 7 / 13; padding-left: clamp(0px, 2.6vw, 40px); }
 .xr__i { display: grid; gap: 8px; padding: clamp(20px, 1.9vw, 28px) 0; border-bottom: 1px solid var(--line); }
@@ -18,4 +20,4 @@
   .xr__card { position: relative; top: 0; margin-bottom: 20px; }
   .xr__l { padding-left: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .xr__scan { animation: none; transform: translateY(210%); } }
+

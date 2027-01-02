@@ -1,4 +1,4 @@
-/* пункты по очереди подсвечивают свою часть образца: [data-i] пункт, [data-p] часть. Внутри [data-roll] образец ещё и прокручивается к ней. Навёл или нажал: показ останавливается */
+/* пункты по очереди подсвечивают свою часть образца, один круг: [data-i] пункт, [data-p] часть. Внутри [data-roll] образец ещё и прокручивается к ней. Навёл или нажал: показ сразу останавливается */
 MV.looks['spec-place'] = function (el) {
   var all = function (q) { return [].slice.call(el.querySelectorAll(q)); };
   var parts = all('[data-p]'), items = all('[data-i]'), roll = el.querySelector('[data-roll]');
@@ -13,7 +13,7 @@ MV.looks['spec-place'] = function (el) {
   };
   var plan = function () {
     clearTimeout(timer); timer = 0;
-    if (auto && seen) timer = setTimeout(function () { set((cur + 1) % items.length); plan(); }, 4200);
+    if (auto && seen) timer = setTimeout(function () { set((cur + 1) % items.length); auto = cur > 0; plan(); }, 4200);
   };
   var pick = function (i) { auto = false; set(i); plan(); };
   items.concat(parts).forEach(function (n) {
