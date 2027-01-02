@@ -65,8 +65,8 @@
     <p class="kl__res">{{ k.result | t | safe }}</p>
     <dl class="kl__n">
 {% if k.channel == 'maps' %}
-      <div><dt>звонков в месяц</dt><dd>{{ k.last.calls }}</dd></div>
-      <div><dt>маршрутов в месяц</dt><dd>{{ k.last.routes }}</dd></div>
+      <div><dt>{{ k.say.calls }}</dt><dd>{{ k.last.calls }}</dd></div>
+      <div><dt>{{ k.say.routes }}</dt><dd>{{ k.last.routes }}</dd></div>
       <div><dt>запросов в первой тройке</dt><dd>{{ k.e.top3 }} из {{ k.e.all }}</dd></div>
       <div><dt>запросов в первой десятке</dt><dd>{{ k.e.top10 }} из {{ k.e.all }}</dd></div>
 {% else %}
@@ -80,8 +80,9 @@
 {% if big %}
   <div class="kl__pic" aria-hidden="true">
 {% if k.channel == 'maps' %}
-    <p class="kl__cap">Место карточки: старт и шестой месяц</p>
+    <p class="kl__cap">Место карточки по запросам</p>
     <ul class="kl__pl">
+      <li><span></span><small>старт</small><small>6&nbsp;мес.</small></li>
 {% for g in k.places %}{% for r in g.rows %}{% if loop.index0 < 2 %}
       <li><span>{{ r.q }}</span><i class="km--{{ r.cells[0].s }}">{{ r.from }}</i><i class="km--{{ r.cells[r.cells.length - 1].s }}">{{ r.to }}</i></li>
 {% endif %}{% endfor %}{% endfor %}

@@ -103,7 +103,8 @@ function maps(k, miss) {
   }) };
   const shade = p => (p <= 3 ? 'a' : p <= 10 ? 'b' : p <= 20 ? 'c' : 'd');
   const places = k.places.map(([name, about, rows]) => ({ name, about, rows: rows.map(([q, p]) => ({ q, from: p[0], to: p[n], cells: p.map((v, i) => ({ v, s: shade(v), at: i ? k.points[i] + '-й месяц' : 'старт' })) })) }));
-  const facts = [[fmt(first.calls) + ' и ' + fmt(last.calls), 'звонков в месяц: до работы и на шестом месяце'], [fmt(last.routes), 'маршрутов в месяц, было ' + fmt(first.routes)], [fmt(last.site), 'переходов на сайт в месяц, было ' + fmt(first.site)], [e.top3 + ' из ' + e.all, 'запросов в первой тройке, в начале ' + (w.top3 || 'ни одного')]];
+  const say = { calls: word(last.calls, 'звонок', 'звонка', 'звонков') + ' в месяц', routes: word(last.routes, 'маршрут', 'маршрута', 'маршрутов') + ' в месяц' };
+  const facts = [[fmt(last.calls), say.calls + ', было ' + fmt(first.calls)], [fmt(last.routes), say.routes + ', было ' + fmt(first.routes)], [fmt(last.site), word(last.site, 'переход', 'перехода', 'переходов') + ' на сайт в месяц, было ' + fmt(first.site)], [e.top3 + ' из ' + e.all, 'запросов в первой тройке, в начале ' + (w.top3 || 'ни одного')]];
   const charts = [
     { title: 'Показы карточки', bars: bars(pts, p => p.views) },
     { title: 'Звонки', bars: bars(pts, p => p.calls) },
@@ -111,7 +112,7 @@ function maps(k, miss) {
     { title: 'Переходы на сайт', bars: bars(pts, p => p.site) },
   ];
   const table = pts.map((p, i) => ({ label: i ? p.m + '-й месяц' : 'Старт', ...p }));
-  return Object.assign(fill(k, vars, miss), { total, first, last, w, e, compare, places, facts, charts, table, mini: charts[1].bars });
+  return Object.assign(fill(k, vars, miss), { total, first, last, w, e, say, compare, places, facts, charts, table, mini: charts[1].bars });
 }
 
 function calc(data) {

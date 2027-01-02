@@ -1,4 +1,4 @@
-{# Заявка. Данные: s.d (title, lead, items, pick, button). Одна форма на странице, id="start". #}
+{# Заявка. Данные: s.d (title, lead, items, pick, dir, button). Одна форма на странице, id="start". dir — какая услуга уже выбрана в списке. #}
 {% import "looks/_c.njk" as c %}
 
 {# страницы услуг, которых нет среди общих ответов: своя услуга стоит первой и уже выбрана. В статье то же задаёт start.own: ['значение', 'Название'] #}
@@ -32,10 +32,10 @@
 {% endfor %}
 {% else %}
     <option value="implant">Имплантация</option>
-    <option value="all-on-4">All-on-4, полное восстановление</option>
-    <option value="ortho">Брекеты и элайнеры</option>
+    <option value="all-on-4"{% if d.dir == 'all-on-4' %} selected{% endif %}>All-on-4, полное восстановление</option>
+    <option value="ortho"{% if d.dir == 'ortho' %} selected{% endif %}>Брекеты и элайнеры</option>
     <option value="running">Реклама уже идёт, нужен разбор</option>
-    <option value="other">Другая услуга</option>
+    <option value="other"{% if d.dir == 'other' %} selected{% endif %}>Другая услуга</option>
 {% endif %}
   </select>
 </label>

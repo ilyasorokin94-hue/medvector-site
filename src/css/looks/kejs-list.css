@@ -44,6 +44,7 @@
 .kl__cap { margin-bottom: 18px; font-weight: 500; font-size: 17px; }
 .kl__pl li { display: grid; grid-template-columns: minmax(0, 1fr) 46px 46px; align-items: center; gap: 4px; font-size: 16px; }
 .kl__pl li + li { margin-top: 4px; }
+.kl__pl small { font-size: 13px; line-height: 1.2; text-align: center; white-space: nowrap; color: var(--ink-3); }
 .kl__pl i { display: grid; place-items: center; height: 38px; border-radius: 6px; background: var(--mc); box-shadow: inset 0 0 0 1px var(--mb, transparent); font-style: normal; color: var(--mt); }
 
 @media (max-width: 1200px) { .kl { grid-template-columns: repeat(2, minmax(0, 1fr)); } .kl__i--big .kl__n { grid-template-columns: repeat(2, auto); } }
