@@ -666,10 +666,10 @@
     var step = function (now) { var k = clamp((now - t0) / dur, 0, 1), e = 1 - Math.pow(1 - k, 4); node.textContent = pre + fmt(to * e) + post; if (k < 1) node.__raf = requestAnimationFrame(step); };
     step(t0);
   };
-  // письмо режем на слова, чтобы показывать их по одному
+  // письмо режем на слова, чтобы показывать их по одному; слово с дефисом держим целиком
   var words = function (sec) {
     var ps = qa('.t5__sheet > p', sec);
-    ps.forEach(function (p) { p.innerHTML = p.textContent.trim().split(/[ \n\t]+/).map(function (w) { return '<span class="t5__w">' + w + '</span>'; }).join(' '); });
+    ps.forEach(function (p) { p.innerHTML = p.textContent.trim().split(/[ \n\t]+/).map(function (w) { return '<span class="t5__w' + (w.indexOf('-') > 0 ? ' nw' : '') + '">' + w + '</span>'; }).join(' '); });
     return qa('.t5__w', sec);
   };
   var selected = function (tabs) { for (var i = 0; i < tabs.length; i++) if (tabs[i].getAttribute('aria-selected') === 'true') return i; return 0; };
