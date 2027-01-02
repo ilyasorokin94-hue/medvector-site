@@ -1,7 +1,7 @@
-/* потери «Лента»: карточки в ряд, прокрутка вбок с привязкой к карточке, первая карточка тёмная; на телефоне стопка */
-.lost { display: flex; gap: 16px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; padding-bottom: 22px; scrollbar-width: thin; scrollbar-color: var(--vec) var(--line); }
-.lost:focus-visible { outline: 2px solid var(--vec); outline-offset: 6px; border-radius: var(--r); }
-.lost__i { flex: 0 0 min(420px, 30%); display: flex; flex-direction: column; gap: 14px; padding: clamp(26px, 2.4vw, 38px); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--paper); scroll-snap-align: start; }
+/* потери «Карточки»: все пункты видны сразу, первая карточка тёмная. Пять стоят «две и три», четыре в ряд, на узком компьютере по две; на телефоне стопка.
+   Раньше это была лента вбок: на компьютере последняя карточка срезалась краем, а стрелок не было */
+.lost { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+.lost__i { grid-column: span 4; display: flex; flex-direction: column; gap: 14px; padding: clamp(26px, 2.4vw, 38px); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--paper); }
 .sec--fog .lost__i { border-color: transparent; }
 .lost__ex { color: var(--ink-2); }
 .lost__fix { display: grid; gap: 6px; margin-top: auto; padding-top: 22px; border-top: 1px solid var(--line); font-weight: 500; line-height: 1.45; }
@@ -10,5 +10,14 @@
 .lost__i:first-child .lost__ex { color: var(--on-dark-2); }
 .lost__i:first-child .lost__fix { border-top-color: var(--line-dark); }
 .lost__i:first-child .lost__fix small { color: var(--vec-dark); }
-@media (max-width: 1100px) { .lost__i { flex-basis: min(420px, 46%); } }
-@media (max-width: 760px) { .lost { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; overflow: visible; padding-bottom: 0; } }
+@media (min-width: 1101px) {
+  .lost__i:first-child:nth-last-child(5), .lost__i:first-child:nth-last-child(5) + .lost__i { grid-column: span 6; }
+  .lost__i:first-child:nth-last-child(4), .lost__i:first-child:nth-last-child(4) ~ .lost__i { grid-column: span 6; }
+}
+@media (min-width: 1280px) { .lost__i:first-child:nth-last-child(4), .lost__i:first-child:nth-last-child(4) ~ .lost__i { grid-column: span 3; } }
+@media (max-width: 1100px) {
+  .lost { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lost__i { grid-column: auto; }
+  .lost__i:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) { .lost { grid-template-columns: minmax(0, 1fr); gap: 12px; } }

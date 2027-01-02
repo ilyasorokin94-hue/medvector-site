@@ -25,6 +25,8 @@
 .cs:has(.cs__b:nth-child(2) input:checked) .cs__v:nth-child(1),
 .cs:has(.cs__b:nth-child(3) input:checked) .cs__v:nth-child(2),
 .cs:has(.cs__b:nth-child(4) input:checked) .cs__v:nth-child(3) { opacity: 1; visibility: visible; transform: none; }
+/* узкий компьютер: колонка уже двух надписей, поэтому выбор держится в одну строку, а отступы меньше */
+@media (min-width: 901px) and (max-width: 1180px) { .cs__seg { flex-wrap: nowrap; } .cs__b { padding: 6px 13px; font-size: calc(14px * var(--t-k)); text-align: center; } }
 @media (prefers-reduced-motion: reduce) { .cs__v { transition: none; transform: none !important; } }
 @media (max-width: 900px) {
   .cs { grid-template-columns: minmax(0, 1fr); gap: 0; }

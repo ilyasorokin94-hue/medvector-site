@@ -92,7 +92,7 @@
 <section{{ c.attrs(s, 'lk-loss-strip') }}>
   <div class="wrap">
     {{ c.head(s) }}
-    <ol class="lost" data-stack tabindex="0" aria-label="{{ s.title | nodot | escape }}" data-rv="fade">
+    <ol class="lost" data-stack data-rv="fade">
 {% for r in s.items %}
       <li class="lost__i">
         <h3 class="h3">{{ r.title | t | safe }}</h3>

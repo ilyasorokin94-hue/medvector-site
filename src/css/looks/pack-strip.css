@@ -1,5 +1,5 @@
 /* условия «Полоса»: тёмная секция, условия строкой крупных значений, под ними состав и кнопка */
-.pksp { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: calc(100% + 24px); margin: 0 0 clamp(48px, 5vw, 80px) -24px; overflow: hidden; }
+.pksp { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: calc(100% + 24px); margin: 0 0 clamp(48px, 5vw, 80px) -24px; clip-path: inset(0 0 0 24px); }
 .pksp--3, .pksp--5, .pksp--6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .pksp__c { display: grid; grid-template-rows: auto 1fr; gap: 14px; padding: 22px 24px 26px; border-top: 1px solid var(--line-dark); box-shadow: -1px 0 0 var(--line-dark); }
 .pksp dt { font-size: calc(14px * var(--t-k)); line-height: 1.35; color: var(--on-dark-2); }
@@ -19,7 +19,7 @@
 }
 @media (max-width: 600px) {
   .pksp, .pksp--3, .pksp--5, .pksp--6 { grid-template-columns: minmax(0, 1fr); }
-  .pksp { width: 100%; margin-left: 0; }
+  .pksp { width: 100%; margin-left: 0; clip-path: none; }
   .pksp__c { grid-template-rows: auto; gap: 6px; padding: 16px 0; box-shadow: none; }
   .pksp__ul { grid-template-columns: minmax(0, 1fr); }
   .pksp__act { justify-self: stretch; }

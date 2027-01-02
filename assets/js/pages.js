@@ -327,7 +327,7 @@
     var sideRO = new ResizeObserver(function (es) {
       es.forEach(function (e) { var el = e.target; if (el.scrollWidth > el.clientWidth + 1) el.tabIndex = 0; else el.removeAttribute('tabindex'); });
     });
-    $$('.cc[tabindex], .lost[tabindex], .rep__scroll[tabindex], .tbl[tabindex]').forEach(function (el) { sideRO.observe(el); });
+    $$('.cc[tabindex], .rep__scroll[tabindex], .tbl[tabindex]').forEach(function (el) { sideRO.observe(el); });
   }
 
   /* ---------- вопросы, где все ответы раскрыты («Оглавление» и «Тёмная лента») ----------
