@@ -483,8 +483,12 @@ html { scroll-behavior: auto !important; }
 .btn { will-change: auto; }
 }
 .mnav { overscroll-behavior: contain; }
-@media (max-width: 359px) {
-main h1[class] { font-size: calc(min(36px, 10vw) * var(--h-k)); }
+@media (max-width: 420px) {
+main h1[class] { font-size: calc(min(38px, 9.6vw) * var(--h-k)); }
+main h1.art-p__h, main h1.kh__h { font-size: calc(min(34px, 9.1vw) * var(--h-k)); }
+}
+@media (max-width: 760px) {
+main h3, main .h3 { text-wrap: balance; }
 }
 .prose__rel ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 0; }
 .prose__rel li { border-bottom: 0; }
